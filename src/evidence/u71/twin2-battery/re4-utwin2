@@ -1,0 +1,4 @@
+1. **Verdict: STANDS.**
+The transition from v1.0 to v1.1 correctly addresses the memory-bypass vulnerability by shifting the proof from a passive file-open log to an active process-isolation requirement (fresh process + `grep` of identifiers + process-start table validation). This effectively kills the "truth-in-RAM" carry-over from the cold-diagnosis phase.
+
+2. **Hardest Remaining Point:** The "re-negation" tautology. While the isolation proof now ensures no truth bytes are used during repair, the logic remains a symmetric flip ($\text{value} \to -\text{value}$). This proves the system can apply a diagnosed negation without a ledger, but it does not prove the system can *derive* the correct state independently. It confirms restoration, not discovery. As long as the "ledger-free restoration" scope is strictly maintained, the logic holds.

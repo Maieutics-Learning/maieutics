@@ -1,0 +1,2 @@
+1. NEEDS-PATCH.
+2. Leakage risk: Reporting k-NN distance distributions without hard-gate on 6 novel samples allows implicit overfit to novelty threshold, rendering clean-held FAR/GAIN optimistic/fraudulent.

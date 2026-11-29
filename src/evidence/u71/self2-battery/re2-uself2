@@ -1,0 +1,3 @@
+1. **Verdict: STANDS.** The protocol is sufficiently locked. SHA-identity, read-only weight constraints, and pre-filed abstention rules eliminate p-hacking and gradient smuggling. The "same-brain" constraint is strictly enforced.
+
+2. **Hardest Falsifier:** The "quantization-triviality" risk. If the L=0/L=2 split is merely a coarse-grained reflection of the MOUTH-TRUTH margin, then SELF-ACT doesn't prove "self-monitoring" or "agency," but simply a deterministic mapping of a previously measured separation. The result is a tautology: the model abstains because the weights were already known to be "sick." It proves the gate works, but not that the brain "knows" it is sick. This renders the behavioral shift trivial, though technically valid under the current narrow spec.

@@ -1,0 +1,2 @@
+1. NEEDS-PATCH.
+2. Leakage vulnerability: Reporting FAR/GAIN from clean-held ONLY while utilizing 4-way battery with mixture/novel suggests failure to isolate test distribution. If clean-held used for tuning, sensitivity optimistic. Without strict blind hold-out for final metric, descriptive observation, not validated claim.

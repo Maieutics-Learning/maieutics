@@ -1,0 +1,5 @@
+1. **Verdict: STANDS.**
+The protocol is logically sound, strictly gated, and computationally honest. By freezing the weights and using a pre-filed abstention rule based on the already-verified $\text{L}$ quantization from MOUTH-TRUTH, it eliminates "search" or "learning" leakage. The CPU-only constraint and SHA-lock prevent stealthy GPU-accelerated optimization or codebase drift.
+
+2. **Hardest Falsifier:**
+The "Triviality Gap." If $\text{L}=0$ merely reflects the quantization of the already-known "sick" set, the experiment proves *execution of a rule* rather than *emergence of self-monitoring*. To falsify the claim that this is a "useful act," one must prove the $\text{L}$ boundary is a tautology of the input set (i.e., the model isn't "sensing" sickness, it is simply executing a filter on a pre-sorted list). If $\text{L}$ is a proxy for "known-sick," the "act" is a metadata lookup, not an intelligence.

@@ -1,0 +1,2 @@
+1. Verdict: NEEDS-PATCH.
+2. Hardest Hole: shift from multiplicative to additive is heuristic patch for sign-flip, not principled optimization. If max_cg < 0, additive sG becomes sole driver of GAIN, decoupling gate from relative pair-gain magnitude. Replaced scaled bound with constant offset to bypass BLOCKED-THRESH. Data-fitting to restore throughput. Validate if sG is tuned to max_cg distribution or drifting threshold to force non-zero queries.

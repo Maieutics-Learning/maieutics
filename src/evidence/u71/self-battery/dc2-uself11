@@ -1,0 +1,6 @@
+CONSISTENT (close).
+
+The proposal successfully pivots from "feeling" (cognitive claim) to "carry" (transport claim), grounding the experiment in a frozen-weight, CPU-only environment with a pre-filed health rule. By replacing behavioral claims with a hash-differ sensitivity gate and a "no-harm" labeling check, the design moves from a vague psychological premise to a verifiable structural test.
+
+**Hardest Falsifier:**
+The **Sensitivity Gate** ($\text{zero-health vs. computed-health hash}$) is potentially tautological. If any change in the feature vector—regardless of its semantic "health" value—triggers a different graph hash, the test proves *transport* (the value reached the structure) but not *meaning*. To avoid a trivial "PASS," the verdict must be conditioned on the readback being byte-identical to the input health vector; otherwise, the sensitivity gate merely proves that the input isn't being ignored.

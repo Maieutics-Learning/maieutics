@@ -1,0 +1,2 @@
+1. NEEDS-PATCH.
+2. Data leakage: Using clean-held ONLY for FAR/GAIN while reporting mixture/TWINS-sick in same battery without rigorous cross-validation firewall creates high contamination probability between clean baseline and noisy/novel distributions.

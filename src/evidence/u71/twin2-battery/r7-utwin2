@@ -1,0 +1,6 @@
+1. **Verdict: STANDS.**
+The protocol is technically sound. By enforcing `REPAIR-ISOLATION` (zero truth-file reads) and `H4-SELF` (hash-equality to original), you eliminate the circularity of TWIN-1. The CPU-only, no-gradient constraint prevents "cheating" via optimization.
+
+2. **Hardest Falsifier:** 
+**The Triviality of Re-negation.** 
+Since the "lie" is defined as a sign-flip at `(a,j)`, the "repair" (`twin[a,j] = -twin[a,j]`) is a tautology. It does not discover the truth; it merely executes the inverse of the known mutation. To ensure the verdict is interpretable as "self-repair" rather than "scripted inversion," you must prove the twin cannot access the original weights but *can* access the diagnosis `(a,j)`. If the file-open log is compromised or the `(a,j)` coordinate is leaked from the truth-ledger rather than the cold-diag, the `TWIN-REPAIR` verdict becomes a null-op.

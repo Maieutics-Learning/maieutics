@@ -77,4 +77,4 @@ Last push before U70 neural work: `407c8227` (parent c826295b, 104 files). Every
 
 ## Push status
 
-- Last push 76d57604 2026-11-28 drained through F16 + ELI5/bio-gap/build docs (75 files/~6.7MB, parent af36550 match, secret-scan clean, ref verified match; vault github PAT, never left page/worker memory). UNPUSHED backlog for the next push: this receipt (CHATLOG PUSHED entry + this section + working-record line). F15 rivals and beyond each need own prereg + battery + countersign; NO compute without fresh countersign on the exact next-prereg version.
+- Last push 8a5d8c84 2026-11-28 drained U71 relay memos (5 files/~732KB: 3 synthesis memos + README + CHATLOG; parent 76d57604 match, secret-scan clean, ref verified match; vault github PAT, never left page/worker memory). UNPUSHED backlog for the next push: this receipt (CHATLOG PUSHED entry + this section + working-record line). F15 rivals and beyond each need own prereg + battery + countersign; NO compute without fresh countersign on the exact next-prereg version.

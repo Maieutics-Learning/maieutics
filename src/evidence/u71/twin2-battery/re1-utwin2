@@ -1,0 +1,3 @@
+1. **Verdict: STANDS.** The transition from v1.0 to v1.1 successfully pivots the isolation proof from a "file-open log" (which failed against mmap/cache bypass) to a "fresh-process" requirement. By mandating a new process with a clean file table and verified truth-absence at start, the bypass vector is effectively neutralized.
+
+2. **Hardest Point:** The "re-negation tautology." While the isolation is now technically sound, the repair remains a trivial operation: it merely flips a sign based on a provided index. It does not "solve" the fault in a cognitive or algorithmic sense; it simply applies a known inverse. However, since this is explicitly priced as a "restoration" proof rather than a "discovery" proof, it is logically consistent within the defined scope.

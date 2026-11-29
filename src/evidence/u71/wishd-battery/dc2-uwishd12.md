@@ -1,0 +1,2 @@
+1. CONSISTENT.
+2. The derivation binds sG as a population statistic derived from clean-held gains prior to battery scoring, eliminating leakage and parameter-tuning as degrees of freedom. By constraining +-sG to a descriptive sensitivity measure rather than a tunable hyperparameter, the data-fitting critique is neutralized. The logic holds; proceed to countersign.

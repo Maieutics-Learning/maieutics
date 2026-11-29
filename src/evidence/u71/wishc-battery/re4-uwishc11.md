@@ -1,0 +1,2 @@
+1. NEEDS-PATCH.
+2. Sample size (n=12) is statistically insignificant for a 48-node graph complexity; the E subset-pair validity is likely an artifact of overfit or noise rather than a robust signal, regardless of the NULL-uniform baseline.

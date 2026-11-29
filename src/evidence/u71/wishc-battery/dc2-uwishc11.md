@@ -1,0 +1,2 @@
+1. CONSISTENT.
+2. The probe's stringency is anchored by the null-comparison and clean 12/12 bar; the "permissive" margin is a tie-break, not a primary classifier, meaning it cannot independently introduce a false positive if the residuals are priced. No structural leakage or spec-break identified.

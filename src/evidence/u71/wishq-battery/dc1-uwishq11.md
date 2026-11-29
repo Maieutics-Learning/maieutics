@@ -1,0 +1,2 @@
+1. CONSISTENT.
+2. No remaining hole. The "NEEDS-PATCH" items were addressed via constraints: seeds frozen pre-code (eliminates tuning), recall as a definitional property rather than a statistical fluke, and an air-gapped translator. The "margin arbitrariness" is mitigated by its function as a binary flag rather than a performance metric. Since OOD/adversarial scope was explicitly retracted, the fragility claims are moot. The architecture is logically closed.

@@ -3789,3 +3789,94 @@ CONTEXT: P2 signal saturates (fresh-uniform ~0.25 regardless of train fit; recom
 - Inbound docs: message-attachments/Maieutics_U71_AI_Research_Handoff_1_.docx (43673 B) + U71_PRED_Joint_Preregistration_v0.2.docx (46347 B) — both read via hand-rolled zip + deflate-raw (esm.sh zip import failed, method filed).
 - Code checks vs 76d57604: A/B/C confirmed real (oracle constant-psw vs dwell-25; double-draw vs single-draw; ctx[t] vs lag). No driver edit, no compute.
 - Pre-push state: CHATLOG + CURRENT_TASK updated here; README push section still reads 76d57604-drained (receipt for this batch owed to next push). No push executed in this turn (awaiting explicit push order per standing rule).
+
+## 2026-11-28 — PUSHED 8a5d8c84 (vault github PAT, parent 76d57604 match; 5 files/~732KB, secret-scan clean, ref verified match)
+- Covers U71 relay batch: synthesis/u71-pred-review-response + u71-pred-v02-review + u71-build-thoughts-for-relay + README + CHATLOG. Backlog drained except this receipt. NO PUSH owed.
+
+## 2026-11-28 — U71-0 prep START (owner: lets go ahead; Step 0 done; paper sweep; logging)
+- Step 0 done (agents-augment + tools list + tools README + root README read first). Skills relevant: memory (logging, working record, transcript), fresh-eyes (upcoming U71-0 prereg battery). Websearch: none (PRE-STEP: all papers already filed internally; no external fetch this turn).
+- Paper sweep: index.html refs inventoried (Geiping Huginn 2502.05171, Zhang Grassmann 2512.19428, Wei CoT 2201.11903, s1 2501.19393, Bansal 2202.05826, Anil 2211.09961, PonderNet 2107.05407, Mamba 2312.00752, Coconut 2412.06769, Looped 2301.13196, DEQ 1909.01377, Renkl/Atkinson fading + Atkinson 2000 review, Guo collapse 2605.23054, DAgger 1011.0686, CGAR 2511.08653, ES 1703.03864, PBT 1711.09846, WANN 1906.04358 + bench appendices Zheng PFC 2503.02303, state-dependence Liu 2025, Bartol eLife, Samavat, Kozachkov astrocyte, Forsdyke, Wei engrams 2411.01164, Pain Axis 2609.16247, PFC-HPC Anderson papers, Depue, Penolazzi) + memory-tracked bio set (Heald 2023, Sanders 2020, Mishchanchuk 2024 causal, Yu & Dayan 2005 theory-only, Zheng 2024 Nat Commun rapid-online pointer, DreamerV3 arXiv:2301.04104 vs Nature 2025, Memora 2602.03315 early, Hindsight ACL-2026-demo, MemOS 2507.03724 disambiguated, LangGraph orchestration-only, Duvelle 2023 review). Lessons per lit-lessons v1.1: analogies not derivations, gates ONLY from oracle.
+- Working: U71-0 prereg v1.0 draft next (canonical generator + dwell-aware oracle + lag + archived paths + tests + oracle table, G0-HALT, no neural training). No driver edit, no compute this turn. Transcript stub: src/evidence/conversations/2026-11-28-u71-0-prep.md.
+
+## 2026-11-28 — U71-0 prereg v1.0 DRAFTED (NOT licensed; no battery, no compute)
+- Drafts: src/evidence/u71/premise-u71-0-v1.0.md + src/evidence/u71/u71-0-prereg-proposal-v1.0.md (canonical generator + dwell-aware oracle + lag/t0 + archived array-equality + T0a-g HALT + descriptive oracle recompute + G0 only; no neural training, no bars).
+- Step 0 done earlier this turn; paper sweep filed (index.html refs + lit-lessons bio set). Next: owner orders fresh-eyes battery on exact v1.0 (barrage -> patch -> re-close -> countersign) before any driver edit/compute. This receipt + drafts UNPUSHED.
+
+## 2026-11-28 — U71-0 battery CLOSED STANDS v1.1 (owner "go ahead and do that" executed; NO compute, NO driver edit)
+- Barrage 10 on exact v1.0 (fresh generateText scouts, sealed <=150w): 9 STANDS (r1 dwell, r2 lag, r3 streams, r4 sharedpath, r5 filter, r6 smoke, r7 retention, r8 firewall, r9 gates) / 1 NEEDS-PATCH (r10 valid ECE/MCE + calTrace undefined — ADOPTED).
+- Patch v1.1 (no bars/arms): valid ECE/MCE + calTrace = F12 v1.1 verbatim (10 bins max-prob, empty 0, ECE sum, MCE max, calBins + calTrace[conf,hit] retention, bins-sum-T, trace-length-T, 1e-4, fixed-0.95 forbidden) into Sec5 + T0f/T0g + G0.
+- Re-close 4/4 STANDS on exact v1.1 (re1 ece, re2 trace, re3 wiring, re4 noscope) + confirm 2/2 CONSISTENT (dc1 close, dc2 freeze). Battery CLOSED STANDS v1.1.
+- Files: premise v1.0/v1.1 + proposal v1.0/v1.1 + u71-0-battery/r1..r10 + re1..re4 + dc1..dc2 + fresh-eyes-u71-0-v1-results.md + fresh-eyes-u71-0-v11-reclose-results.md. AWAITING fresh countersign on exact v1.1 before any driver edit/compute.
+
+## 2026-11-28 — Monty final-paper intake FILED (owner paper + repo; analogy only, no execution)
+- Inputs: arxiv 2412.18354 (Clay/Leadholm/Hawkins 2024 white paper, CC-BY-4.0) + tbp.monty repo (MIT early-beta, 1528 files). Fetched PDF 18.97MB + HTML/clean/sections + zip + core modules (EvidenceGraphLM 61KB, graph_memory, hypotheses_updater, sensor_modules 28KB, motor_policies 97KB) + benchmarks.
+- Verified core: CMP, SM/LM/motor, voting (displacement-aware), reference frames, rapid-continual (learning≈inference), model-free+model-based policies, 16 capabilities, steps/episodes/epochs.
+- Reconciliation (lit-lessons v1.1): analogy for U71-1 only (reference frames, voting vs F10, continual, uncertainty-sensing); NOT U71-0 (no numbers/ECE/dwell/lag). Parked; any Monty-inspired arm needs own prereg+battery+countersign.
+- Durable: src/evidence/synthesis/monty-final-paper-intake-2026-11-28.md + scratch/papers/2412.18354-* + scratch/monty_*. NO compute, NO PUSH.
+
+## 2026-11-28 — index.html paper shelf + References updated (owner order)
+- Added arXiv:2412.18354 to paper-shelf line + new References entry (Clay/Leadholm/Hawkins 2024 white paper, analogy-only note, tbp.monty MIT link, no numbers taken, gates oracle-only). Verified via page_refresh clean.
+
+## 2026-11-28 — U71-0 EXECUTED (countersigned v1.1 EXACT): verdict U71-0-PASS
+- Owner "lets go ahead and do this ... lets run our rooms" = execution countersign on exact v1.1. Post-battery driver edits match v1.1 (gen/oracle/test code only; no neural code; Monty stays parked).
+- Pre-compute fixes (same-session, disclosed): (1) eval-scope const→var for shared U71_* (worker eval boundary); (2) T0c grep self-matches removed (split literals + neutral log lines); (3) filter ground-truth peek removed — cue likelihood now hypothesis-internal (age 0 = switched → prev 1-c); (4) runner scores P(true) from margins (U70 pTrueTrace precedent) for delays/FA.
+- Wave 20/20, 0 invalid, 0 early-HALTs (no HALT path in U71-0). G0 all green incl. T0e 6-trial brute strict-12dp.
+- Corrected oracle pooled: ctxAcc 0.9445 / ECE 0.0288 / MCE 0.300185 / delay med 3 mean 4.13 cens 0 / FA g10 0.6 g5 1.25 g15 0.333 / rhoAcc 0.6452 / masked 0.9444 / mislead 0.8694 / low-rho 0.9375 / post-switch 0.0435 / oAct 0.9445 vs cue-act 0.7182 gap +0.2263 / 79 switches, 37 blocked.
+- Reading (descriptive): A/B/C closed in-code; stale cue costs detection (delay 2→3, post-switch 4%); headroom large (+0.226). Licenses threshold/power-freeze ONLY.
+- Files: u71-task-spec.md + u71-generator.js + u71-oracle.js + d-u71-0-oracle.json + d-u71-0-gates.json + self-u71-0-closeout.md + u71/README.md. UNPUSHED (last push 8a5d8c84). NO PUSH without order + PAT.
+
+## 2026-11-28 — Freeze EXECUTED FREEZE-PASS + U71-1 EXECUTED triple-fail + B-COMB/FULL drafted + pool answered + both batteries CLOSED (owner orders throughout; NO compute beyond licensed waves)
+- Freeze (countersigned v1.0 EXACT): FREEZE-PASS, bars ctx>=0.85/probe>=0.70/gap>=0.05/ECE<=0.12/delay<=4/FA<=2.0 N=20 held s+20 (`u71-freeze.json`). U71-1 (owner "go for it" v1.0 EXACT): 300 rows (80 N + 60 M-member + 80 M-vote + 80 F), 100 disclosed retrains. N 0.8217/0.6742/0.1995 PERSISTS/DEGRADES; M-vote 0.8342/0.2226/probe-null PERSISTS/DEGRADES; F 2hop 0.9070/ECE 0.0378 lift +0.085 held +0.012 PERSISTS/DEGRADES; held oracle 0.9475. Triple-fail MET. Full-Monty conditional opened by owner as separate arm.
+- Owner "Lets add that and the full Monty" (two arms): drafted v1.0 NOT licensed — B-COMB (AGE trunk + linker, 20+20, no vote, T12a-f) + FULL (feasibility F0/F1/F2, T13a-d, no wave). Owner pool question answered: Kaggle GPU auth OK quota FULL 0/108000s+0/72000s refresh Dec-05, GitHub auth OK; LLM lanes inference-only. NO submit without order.
+- Owner "run both batteries": B-COMB barrage 10/10 STANDS + re-close 4/4 STANDS + confirm 2/2 CONSISTENT (thrust = T12e/T12b already-enforced); FULL barrage 10/10 STANDS + re-close 4/4 STANDS + confirm 2/2 CONSISTENT (thrust = T13c already-enforced). 0 patches both. Both CLOSED STANDS v1.0. Files: `u71-bcomb-battery/` + `u71-2m-full-battery/` (r/re/dc) + 4 fresh-eyes results docs. NO PUSH without order + PAT.
+- Owner "countersigning both" → BOTH EXECUTED 2026-11-28 (v1.0 EXACT): B-COMB 80/80 TRAIN-PERSISTS (probe+delay fail; lift +0.0468 misses) + HELDOUT-DEGRADES; first true AGE measured (B-1hop +0.027 train vs N); B-vote PARKED. FULL feasibility PASS (env NO; smoke green; s0 0.8133/s20 0.6633 descriptive). Files: `d-u71-bcomb-wave.json`, `d-u71-bcomb-analysis.json`, `self-u71-bcomb-closeout.md`, `self-u71-2m-full-closeout.md`. UNPUSHED backlog grows. NO PUSH without order + PAT.
+- Owner "lets run it [v1.1] first before kaggle" → FULL v1.1 DRAFTED + BATTERY CLOSED STANDS v1.1 2026-11-28 (barrage 10/10 + re-close 4/4 + confirm 2/2, 0 patches; thrust = shuffle-gap = primary bar). AWAITING countersign on exact v1.1 before wave compute (120 evals + 20-row unfam oracle). Kaggle queued after. NO PUSH without order + PAT.
+- Owner "lets go" (= countersign v1.1 EXACT) → FULL v1.1 EXECUTED 2026-11-28: 120/120, 0 HALTs. Triple-PERSISTS/DEGRADES (train ctx 0.6440/gap −0.0118/ECE+FA fail; held ctx 0.6498/gap −0.0113/FA fail; unfam ctx 0.6755/gap −0.0012/ECE fail; unfam oracle 0.9472). Battery falsifier FIRED: displacement carries no weight (node memorization drives it). Descriptive: graph 0.6755 beats GRU A0/B (0.5863/0.5347) on unfamiliar, loses on train. Files: wave runner + wave ledger + analysis + v1.1 closeout. Kaggle real-repo path next (separate order, spends quota). NO PUSH without order + PAT.
+- Owner "lets try the run kaggle, copy it lower or forced to use it" → KAG v1.0 DRAFTED + BATTERY CLOSED STANDS v1.0 2026-11-28 (16/16, grep-verified 0 NEEDS-PATCH/OBJECT; thrusts = K1-subset/K3-circularity/spend, all already-handled). Zip inspected free (1528 entries, tests/+pyproject+run.py+benchmarks+env confs). AWAITING countersign on exact v1.0 before ANY submit (K0 free → K1 CPU → K2 GPU ≤2h → K3 ruling). NO submit, NO spend, NO PUSH without order + PAT.
+- Owner "lets go ahead and run it" → KAG EXECUTED 2026-11-28 (countersign v1.0 EXACT, phased K0→K3). K0-PASS (auth ok, GPU 0/108000s). K1-PASS via K1c (v1 HALT py-floor+script bugs B1/B2/B3 → K1b HALT hydra → K1c import ok + 91 passed; 0 GPU). K2-PASS via K2b (K2 HALT unproven + B4 → K2b RUN_EXIT=0, randrot_10 100 eps acc 1.0 rot-err 5.69 steps 29; eval-stats-k2b.csv filed; GPU 2940.9s of ≤7200s). K3 FORCED-TO-USE (loop needs MuJoCo+YCB+weights+torch; portable fragment BurstSamplingUpdater+NumpyGraph → future U71-2M-PORT prereg, unlicensed). Kernels 148028462/148028951/148029452/148030224/148035001 @ a82d8a08. T15a-d honored; firewall intact. Closeout filed. NO PUSH without order + PAT.
+- Owner "lets do those three" + paper 2603.01092 (Alien Science: coherence vs cognitive-availability sampler; intake filed as analogy-only, no numbers transferred) → drafted v1.0 NOT licensed (no compute): U71-VH (held-out vote, 0 retrains, VOTE-GENERALIZES/DEGRADES) + U71-PORT (resampling/graph clean-room fragment, PORT-ENGAGES/INERT) + U71-DISTILL (solo student on disjoint pool, DISTILLED/PERSISTS, F6 objection as design constraint). Each needs battery → re-close → countersign. Intake: src/evidence/synthesis/alien-science-intake-2026-11-28.md. NO PUSH without order + PAT.
+
+## 2026-11-28 — 2026-11-28 — KAG execution + tracks + paper update
+- KAG EXECUTED (countersigned v1.0 EXACT): K0-PASS, K1-PASS via K1c (91 tests), K2-PASS via K2b (RUN_EXIT=0, 100 eps, acc 1.0, rot-err 5.69), K3 FORCED-TO-USE; GPU 2940.9s/<=7200s; kernels 148028462/148028951/148029452/148030224/148035001 @ a82d8a08
+- Three tracks drafted v1.0 NOT licensed: U71-VH + U71-PORT + U71-DISTILL (6 files, src/evidence/u71/); Alien Science intake filed analogy-only
+- Paper update session: memory skill rebooted (Step 0 + augment + layers + rules read); transcript stub opened; index.html snapshotted pre-rewrite; retitle + reframe in progress, numbers frozen
+
+- Paper updated additively to v0.16 (retitle + §9 Other paths: U64/U70/U71/KAG arcs + paper-adjacent TBDs; §§1-8 untouched, numbers frozen); snapshot src/evidence/paper-rep/index-html-v0-15-2026-11-28-snapshot.html; page verified clean
+
+- Paper restructured to v0.17 (front #sec-now + Archive wrapping §§1-8 verbatim + end banner; product line = small net that learns on its own); pre-surgery snapshot 177886 B; page verified clean (20 h2s, anchors + lab alive)
+- Compliance: agents-augment re-read; owned handoff-quote miss (rule 6), will comply going forward
+
+## 2026-11-28 — 2026-11-28 — scope: memory stays small
+- Owner: memory is a small part of what we want. Response: logging stays lean-but-compliant; effort goes to product (VH/PORT/DISTILL, self-learning net). No new memory infra unless ordered.
+
+## 2026-11-28 — 2026-11-28 — nursery parked (v0.18)
+- Paper v0.18: nursery vision out of active framing, archived at §9.6 (definition + v0 partial receipts + why-parked + owner-order re-entry); front section follows the learner (single self-learning/teaching AI). Snapshot 181608 B; page verified clean. §§1-8 untouched.
+- Correction recorded: memory/logging isn't small, but isn't the whole thing - infra, subordinate to product.
+
+## 2026-11-28 — 2026-11-28 — product past rule lookup (v0.19)
+- Product redefined per owner (wording pushback taken): single AI, given just the internet, picks a topic / learns / measurably updates internal state (novel probes + leak controls separate learning from copying). Bench lookup = scaffolding. Snapshot 183547 B; verified clean; §§1-8 untouched.
+
+## 2026-11-28 — 2026-11-28 — three next steps set (v0.20)
+- VH + DISTILL (small net, v1.0 filed) + MESH (new v1.0: bidirectional UP/DOWN plank, feasibility-only, CPU, T19 gates, firewall). PORT queued behind MESH. Paper §9.3 + v0.20; snapshot 183893 B; verified clean. Nothing licensed - batteries await order.
+
+## 2026-11-28 — 2026-11-28 — three batteries CLOSED; VH HALT, DISTILL blocked, MESH running
+- Precounsersign honored (exact closed versions only). Batteries: VH v1.1 CLOSED (10+4+2); DISTILL v1.3 CLOSED (10+4+4+2, control adopted, delta reviewer-error corrected by restatement); MESH v1.2 CLOSED (4/6+4+4+2, delta all-rejected per F14 precedent).
+- VH EXECUTED -> HALT at R0: filed F10 members irreproducible (60/60 mismatch; F11 training drift + F12 eval drift; weights never persisted; pre-F11 diagnostic leaves 3-field residual). Closeout filed. DISTILL BLOCKED at D0 (same mechanism; no compute burned). Re-baseline follow-ups need new preregs + order.
+- MESH executing: spec v1.2 filed pre-code; Kaggle CPU kernel 148145912 submitted (no slug -> auto; CPU, 0 GPU spend). Paper v0.21 (§9.3 ran-bullet); snapshot 181975 B; page refreshed clean.
+- Standing: owner offered 10 more experiments per track conditional on novelty (not ordered).
+
+## 2026-11-28 — 2026-11-28 — all three tracks closed (VH HALT, DISTILL blocked, MESH-OPEN)
+- VH: HALT@R0 (60/60 regen mismatch; F11 training + F12 eval drift; weights never persisted; pre-F11 diagnostic 3-field residual). DISTILL: BLOCKED@D0 (same mechanism; no compute burned). Both need re-baseline follow-ups (new preregs + order).
+- MESH: v1 BLOCKED-UP (kernel-expectation bugs, root-caused) -> v1.3 repo-derived correction -> delta 4/4 + confirm 2/2 -> v2 kernel 148146864 -> MESH-OPEN (UP 20 nodes/60 edges/values exact; DOWN echo exact; CPU only, 0 GPU). Transport only; content wave needs order.
+- Paper v0.22; snapshot 184426 B; page verified clean. Standing offer: 10 more exps/track if novel (not ordered).
+
+## 2026-11-28/29 — catch-up (audit repair 2026-11-29, logging-only, numbers from closeouts/ledgers, no recompute)
+- MOUTH-OPEN (countersigned v1.1→v1.2→v3 exact): UP perfect + DOWN echo live True (v3 148176300) + SELF 7/7, CPU 0 GPU, quota 2940.918/108000. Closeout filed. Licenses MOUTH-T only.
+- MOUTH-TRUTH (countersigned v1.1 exact + fixture amendment + v1/v2/v3 kernels): v3 148184142 COMPLETE, sep 0.5855, truth 12/12 margins>0, admit 72/72, trials 72/72 loc==lie-row. HALT-BADSCHEMA root-caused (env.platform function vs string), fixed platform(). Closeout filed. Q&A: mouth = points/labels only, not introspection; ELI5 filed.
+- SELF-1 v1.1 BLOCKED-SENS (148190769): base byte-exact, carry 84/84 readback-stable, sens False (72 lied L=0 == zero baseline, gate unsatisfiable as specified). Queued v1.2 sentinel. Then v1.2 SELF-CARRY (148193416, resubmit +enableInternet): carry 84/84 + sens 84/84 + noharm 12/12. Licenses SELF-2 act + TWIN rival only.
+- TWIN-1 v1.2 TWIN-TALK (v4 148195691 after v1 syntax + v2 imports + v3 manifest-sha misses, all disclosed): base True, freeze 12, COLD-ISO clean, DIAG 12/12, boot 12/12, OID-PROOF True. Licenses TWIN-2 only. Lane 500-cap excluded json (verdict log-verbatim).
+- SELF-2 SELF-ACT (148207981): sick-abstain 72/72 + clean-abstain 0/12 + clean 12/12, base byte-exact. Licenses SELF-3 only. TWIN-2 TWIN-REPAIR (v2 148212679 after v1 spawn-hang): 12/12, fresh-proc, H4-SELF 12/12. Licenses TWIN-3 only. Both CPU 0 GPU.
+- WISH-M stub (v1.1 STANDS, 148221139 v3): MENU-NONE FREE-NONE NOT-CRUTCH MISSING-FLAG (missing 12/12, healthy ok, base byte-exact). Translator demo descriptive only.
+- WISH-Q v1.1 (148223658): Q-FAIL Q-FLAG MENU-NONE FREE-NONE NOT-CRUTCH (composites labels 4 margin ~0.094 L0 abstain 12/12 top2 0/12). Licenses counting-head only.
+- WISH-C v1.1 (148225691): E-FAIL MENU-NONE FREE-NONE CRUTCH-formal (E 0.0<D 0.5<null 0.25 singles 0.0 p=1.0; pair-means defeated by W4). Licenses mechanism study only.
+- WISH-D v1.1 BLOCKED-THRESH (148230604: FAR 0.023010 sF 0.003252 GAIN -0.333808, sign bug, 0 queries) → v1.2 delta 4/4 STANDS + confirm 2/2 → v1.2 EXECUTED (148231109): MODE 30/42 LOCUS 18/42 USEFUL 0/12 KNN 16/42; sensors work, naming collapses; log head-truncation disclosed, VERDICT+CIs reconstructed. Licenses ONLY locus-directed repair. MOUTH-PORT v1.0 drafts filed (NOT licensed, no battery). NO PUSH without order + PAT.

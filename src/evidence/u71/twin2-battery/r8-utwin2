@@ -1,0 +1,6 @@
+1. **Verdict: STANDS.**
+The proposal is technically sound. The removal of the ledger-copy circularity (H4) and the enforcement of a `file-open` log firewall for `truth_mouth8.json` ensures the repair is derived solely from the diagnosis `(a,j)` and the current state. The constraints (CPU-only, no gradients, frozen SHA) prevent leakage.
+
+2. **Hardest Falsifier:** 
+**Verification of the "Repair Read" Isolation.** 
+If the system can prove the hash is correct without a `file-open` log of the truth file, it still doesn't prove the *source* of the negation was the diagnosis. The falsifier is a memory-mapped read or a cached version of the truth file residing in RAM from the `COLD-ISO` phase. If the "repair" simply reads a cached truth value to flip the bit, the `file-open` log is a superficial metric. True self-repair requires proving the operation `twin[a,j] = -twin[a,j]` was executed without referencing the original value.

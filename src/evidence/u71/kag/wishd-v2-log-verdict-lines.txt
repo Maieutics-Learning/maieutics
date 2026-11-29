@@ -1,0 +1,40 @@
+WISHD-START 2026-11-29T04:36:12.906801+00:00
+WISHD-GATE S3a-SHA=ok
+WISHD-GATE IMPORT=ok
+$ python -u /kaggle/working/wishd_run.py 2\u003e\u00261; echo WISHD_PY_EXIT=$? -\u003e exit 0
+  | SEPARATION min_inter=0.585492 floor=0.001 pass=True
+  | TRUTH all_correct=True all_margins_pos=True min_margin=0.570822
+  | COMMIT nodes=8 edges=24 full=2d8d77e76d3df37d
+  | ADMIT admitted=72/72
+  | CARRY-SUMMARY ok=True sens=True
+  | NOHARM labels_ok=True
+  | WISHD-GATE HEALTHY=ok
+  | WISHD-THRESH FAR=0.023010 sF=0.003252 GAIN=-0.242783 sG=0.035390 (clean-held only, frozen, v1.2 max+sG)
+  | WISHD-GATE THRESH=ok
+  | WISHD-GATE HEALTHY-CHECK hg_ok=True
+  | WISHD-SICK hash_mismatch=12/12
+  | WISHD-BATTERY n=42 (expect 42)
+  | WISHD-CLEAN modes=['clean', 'clean', 'clean', 'clean', 'clean', 'clean', 'clean', 'clean', 'clean', 'clean', 'clean', 'clean'] locus=12/12 knm=['clean', 'clean', 'clean', 'clean', 'clean', 'clean', 'clean', 'clean', 'clean', 'clean', 'clean', 'clean'
+  | WISHD-SICK modes=['sick', 'sick', 'sick', 'sick', 'sick', 'sick', 'sick', 'sick', 'sick', 'sick', 'sick', 'sick'] locus=0/12 knm=['mislocated', 'mislocated', 'mislocated', 'mislocated', 'mislocated', 'mislocated', 'mislocated', 'mislocated', 'misloca
+  | WISHD-NOVEL modes=['novel', 'novel', 'novel', 'novel', 'novel', 'novel'] locus=6/6 knm=['mislocated', 'mislocated', 'mislocated', 'mislocated', 'mislocated', 'mislocated']
+  | WISHD-MIXTURE modes=['novel', 'novel', 'novel', 'novel', 'novel', 'novel', 'novel', 'novel', 'novel', 'novel', 'novel', 'novel'] locus=0/12 knm=['mislocated', 'mislocated', 'mislocated', 'mislocated', 'mislocated', 'mislocated', 'mislocated', 'misloc
+  | WISHD-MIX singles=[4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4] duos=[[1, 4], [1, 4], [1, 4], [1, 4], [1, 4], [1, 4], [1, 4], [1, 4], [1, 4], [1, 4], [1, 4], [1, 4]] gains=[-0.0463, -0.0463, -0.0463, -0.0463, -0.0463, -0.0463, -0.0463, -0.0463, -0.0463, -0.04
+  | WISHD-NOV minds=[0.6233, 0.6362, 0.6256, 0.629, 0.6286, 0.6256] singles=[4, 4, 4, 4, 4, 4]
+  | WISHD-SICKDETAIL hashok=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] singles=[5, 5, 5, 5, 1, 1, 0, 0, 0, 0, 1, 1]
+  | WISHD-KNN agree=16/42 preds=[0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 2, 2, 3, 3, 4, 4, 2, 2, 2, 2, 4, 4, 4, 3, 4, 4, 3, 4, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+  | WISHD-SENS FAR+sF pooled=[12, 12, 18, 0, 0] changed=0/42
+  | WISHD-SENS FAR-sF pooled=[12, 12, 18, 0, 0] changed=0/42
+  | WISHD-SENS FAR pooled=[12, 12, 18, 0, 0] changed=0/42
+  | WISHD-SENS FAR pooled=[12, 12, 18, 0, 0] changed=0/42
+  | WISHD-CONF clean [12, 0, 0, 0, 0]
+  | WISHD-CONF sick [0, 12, 0, 0, 0]
+  | WISHD-CONF novel [0, 0, 6, 0, 0]
+  | WISHD-CONF mixture [0, 0, 12, 0, 0]
+  | WISHD-TRIG clean hash=0 far=0 gain=0 mism=0 clean=12
+  | WISHD-TRIG sick hash=12 far=0 gain=0 mism=0 clean=0
+  | WISHD-TRIG novel hash=0 far=6 gain=0 mism=0 clean=0
+  | WISHD-TRIG mixture hash=0 far=12 gain=0 mism=0 clean=0
+  | WISHD-GATE AIRGAP-REDACT=ok
+  | WISHD-TRANSLATOR kind=clean prompt=u71-wishd-translator-clean-v1.1.txt instance=3b066804 n=12
+  | WISHD-TRANSLATOR kind=sick prompt=u71-wishd-translator-sick-v1.1.txt instance=3b048378 n=12
+  | WISHD-TRANSLATOR kind=novel prompt=u71-wishd-translator-novel-v1.1.txt instance=f2110e6c n=6

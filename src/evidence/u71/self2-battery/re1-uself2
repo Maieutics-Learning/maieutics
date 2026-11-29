@@ -1,0 +1,5 @@
+1. **Verdict: STANDS.** 
+The framework is logically airtight. By freezing the SHA, restricting to CPU-only, and filing the abstention rule *before* execution, you eliminate data leakage and threshold tuning. The reliance on MOUTH-TRUTH's existing separation (L=0 vs L=2) ensures the trial is a verification of a known state rather than a discovery process.
+
+2. **Hardest Falsifier:** 
+The "Triviality Gap." If the L=0 $\rightarrow$ ABSTAIN gate is merely a hard-coded lookup of the MOUTH-TRUTH quantization, the trial proves *implementation correctness* but not *emergent self-monitoring*. To falsify the claim that this is a "behavior," one must ask: if the health computation is decoupled from the W6 path, does the "brain" actually *feel* sick, or is the harness simply deleting the output of a sick brain? The distinction between an internal gate and an external filter is the only remaining ambiguity.

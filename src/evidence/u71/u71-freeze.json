@@ -1,0 +1,104 @@
+{
+  "spec": "u71-freeze-prereg-proposal",
+  "version": "v1.0",
+  "oracleRef": {
+    "pooled": {
+      "ctxAcc": 0.9445,
+      "ece": 0.0288,
+      "detDelayMedian": 3,
+      "faPer100_g10": 0.6,
+      "gapAct": 0.2263
+    },
+    "ledger": "src/evidence/u71/d-u71-0-oracle.json"
+  },
+  "bars": {
+    "ctxAcc": 0.85,
+    "probe": 0.7,
+    "gap": 0.05,
+    "validECE": 0.12,
+    "detDelayMed": 4,
+    "censoredMaxFrac": 0.1,
+    "faPer100": 2,
+    "grace": 10,
+    "graceSensitivity": [
+      5,
+      15
+    ]
+  },
+  "power": {
+    "n": 20,
+    "trainSeeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "heldMap": "s+20 (20..39)",
+    "heldUnfamiliar": "U(s)=2000+s (U71-1 extras only)"
+  },
+  "calibration": "F12 v1.1 verbatim (10 bins max-prob, empty 0, ECE sum, MCE max, calBins+calTrace, bins-sum-T, trace-length-T, 1e-4, fixed-0.95 forbidden)",
+  "trainHashes": [
+    "c9b88b24",
+    "18ada3df",
+    "1bd1a540",
+    "3ee16fa9",
+    "c6cbb278",
+    "a6c1fce6",
+    "29149015",
+    "05a1ac08",
+    "7940f408",
+    "52766ad2",
+    "ecdb5268",
+    "93a08194",
+    "5e3b529a",
+    "413a5f8f",
+    "8d18a665",
+    "13daaaec",
+    "e357a00b",
+    "94a1129b",
+    "aaf68142",
+    "f30e8c30"
+  ],
+  "heldHashes": [
+    "bd8edb27",
+    "5d4ebafd",
+    "ef1dd234",
+    "571e56a6",
+    "00458997",
+    "7460e79c",
+    "96afd1b3",
+    "a3b62a09",
+    "fb40853b",
+    "3c7fe59d",
+    "863bb1eb",
+    "3ecdc16a",
+    "72560bb2",
+    "df423b1d",
+    "bcfcb5e9",
+    "257ee2ac",
+    "c26f74f5",
+    "e36d1523",
+    "daf50098",
+    "38bea9ef"
+  ],
+  "smoke": {
+    "s0_ctxAcc": 0.9533,
+    "s20_ctxAcc": 0.96
+  }
+}

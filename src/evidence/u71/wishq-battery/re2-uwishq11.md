@@ -1,0 +1,5 @@
+1. **Verdict**: NEEDS-PATCH.
+
+2. **Critique**: The artifact is a configuration dump masquerading as a premise. You've over-fitted the "patch" to noise. Doubling Q-COMP via seed expansion (k=0..11) without a corresponding increase in validation set size is just overfitting to the noise floor. The "Q-BLIND" logic is a fragile heuristic; a margin of 0.05 is statistically insignificant for $N=48$ given the jitter applied. The "translator redacted" clause is a black-box failure point that masks leakage between M1 and M2 phases.
+
+3. **Hardest Falsifier**: Cross-validation against a non-interleaved, out-of-distribution (OOD) control set where $g_0 \neq g_1$. If the $\text{mean recall} < 1.0$ persists despite the $Q$-score calibration, the entire versioning logic collapses into random seed lottery.

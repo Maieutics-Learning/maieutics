@@ -1,0 +1,2 @@
+1. VERDICT: NEEDS-PATCH.
+2. HOLE: Data leakage via k-NN k=3 reporting without gating. Reporting distance distributions on same-class neighbors without structural firewall between distance-metric and classification head risks overestimating precision via implicit label leakage.

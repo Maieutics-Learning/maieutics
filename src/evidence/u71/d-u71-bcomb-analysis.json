@@ -1,0 +1,53 @@
+{
+ "B_train": {
+  "n1": 20,
+  "n2": 20,
+  "h1": 0.8483,
+  "h2": 0.8952,
+  "lift": 0.0468,
+  "probe": 0.6405,
+  "ece2": 0.0434,
+  "delayMed": 9,
+  "fa": 0.8334,
+  "passCtx": 18,
+  "passProbe": 8,
+  "passLift": 4,
+  "s0": 0,
+  "s1": 2
+ },
+ "B_held": {
+  "n1": 20,
+  "n2": 20,
+  "h1": 0.6882,
+  "h2": 0.7483,
+  "lift": 0.0602,
+  "probe": 0.5463,
+  "ece2": 0.16056,
+  "delayMed": 8,
+  "fa": 10.45,
+  "passCtx": 4,
+  "passProbe": 5,
+  "passLift": 5,
+  "s0": 1,
+  "s1": 2
+ },
+ "F_filed": {
+  "h1": 0.8217,
+  "h2": 0.907,
+  "hh1": 0.7457,
+  "hh2": 0.7578
+ },
+ "N_filed": {
+  "h": 0.8217,
+  "hh": 0.7457
+ },
+ "synergySeeds": [
+  6
+ ],
+ "interferenceSeeds": [
+  1,
+  12
+ ],
+ "verdictTrain": "TRAIN-PERSISTS",
+ "verdictHeld": "HELDOUT-DEGRADES"
+}

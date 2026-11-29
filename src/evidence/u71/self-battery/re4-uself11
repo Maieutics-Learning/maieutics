@@ -1,0 +1,5 @@
+1. **Verdict:** STANDS.
+
+2. **Hardest Falsifier:** The **SENSITIVITY** gate (zero-health vs computed-health hash difference). 
+
+Because this is a "same-brain" CPU-only execution with no gradient updates, the risk is that the health-augmented features ($w_{12}, w_{13}$) are processed via a path that is computationally invisible to the final decision or the graph's structural hash. If the `GraphObjectModel.build_model` process treats these appended features as metadata or ignores them during the structural hash calculation, the graphs will appear identical despite different inputs. A `BLOCKED-SENS` result would prove the "carry" channel is a dead-end that never actually reaches the model's internal structure, rendering the "sensitivity" claim a failure of integration.

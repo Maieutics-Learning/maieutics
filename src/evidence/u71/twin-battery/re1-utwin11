@@ -1,0 +1,5 @@
+1. **Verdict: STANDS.**
+The v1.1 patch successfully addresses the "boot test in disguise" leakage via the W3 cold-isolation gate. By enforcing static greps, strict runtime ordering (predictions filed before builds), and ledger-only reads, the proposal structurally decouples diagnosis from execution. The numeric handshake (hashes/labels) removes semantic ambiguity.
+
+2. **Hardest Remaining Falsifier: Temporal Leakage via Shared State.**
+Even with the W3 gate, a "hidden" state (e.g., a shared cache, environment variable, or persistent disk artifact) could leak information from the original MOUTH-TRUTH run into the twin's cold-diagnosis phase. If the cold-diag module reads a cached result from a previous "live" run rather than the raw JSON weights, the isolation is breached. To be truly uninterpretable, the trial must prove a "clean slate" boot for every twin, ensuring the cold-diag is not simply recalling a previously executed graph's output.

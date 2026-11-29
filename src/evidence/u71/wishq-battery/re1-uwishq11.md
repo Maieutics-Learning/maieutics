@@ -1,0 +1,5 @@
+1. **Verdict**: NEEDS-PATCH.
+
+2. **Critique**: The "patch" is a collection of hyper-parameters and procedural flags masquerading as a system. You've defined a rigid success metric ($\text{mean recall} < 1.0$ for failure) which is statistically fragile given the small sample size ($N=48$, $12$ graphs). The "Q-BLIND" logic is an arbitrary heuristic ($\ge 9/12$, $L \ge 2$, $\text{margin} \ge 0.05$) that lacks a theoretical basis for generalizability. Redacting translators "fresh-per-phase" introduces uncontrolled variance that the current calibration cannot isolate.
+
+3. **Falsifier**: Distribution shift test. If input seeds shift $\pm 10\%$ from the $4000+k$ range, the rigid $\text{margin} \ge 0.05$ and $\text{recall} \ge 1.0$ thresholds will likely collapse, proving the system is overfitted to the specific $12$-graph seed set.

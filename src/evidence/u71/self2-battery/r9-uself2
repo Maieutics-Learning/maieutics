@@ -1,0 +1,5 @@
+1. **Verdict: STANDS.**
+The protocol is technically sound. By freezing the weights (MOUTH-TRUTH), the repository (SHA), and the abstention rule (S1) prior to execution, you eliminate gradient-based cheating and threshold-tuning. The "Clean-Intact" requirement (0/12 abstentions, 12/12 labels unchanged) ensures the gate does not degrade baseline performance.
+
+2. **Hardest Falsifier:** 
+**Quantization Triviality.** Does $L=0$ actually represent a "sick" state discovered by the model, or is it merely a re-statement of the frozen quantization bins defined in the health rule? If the "health" calculation is a deterministic mapping of known-bad features to the $L=0$ bin, the "act" is not an emergent behavior of the brain but a hard-coded conditional. The falsifier: if $L$ is purely a proxy for the "lied" set, the "act" is a trivial lookup table, not self-monitoring.

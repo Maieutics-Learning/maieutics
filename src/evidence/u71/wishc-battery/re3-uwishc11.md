@@ -1,0 +1,2 @@
+1. NEEDS-PATCH.
+2. Sample size n=12 is statistically insignificant for claiming robustness across a graph-gloss set; the E-floor pricing mechanism introduces a latent bias that risks over-fitting to the specific 21-candidate subset, rendering the "clean-only" gate a tautology rather than a rigorous validation.

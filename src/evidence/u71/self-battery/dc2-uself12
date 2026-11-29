@@ -1,0 +1,3 @@
+1. **CONSISTENT**. The transition from zero-baseline $(0,0)$ to sentinel-baseline $(-1,-1)$ resolves the collision with "sick" health quantization, restoring the sensitivity gate's satisfiability without altering the underlying model or carry mechanism.
+
+2. **Hardest Point**: The "weak-by-construction" nature of the sensitivity gate. Since any feature change almost certainly alters the graph hash, the sentinel repair proves the channel is *functional* (the data arrives), but not *robust* or *significant*. The result proves non-hijacking transport only; it does not prove the brain "perceives" or "utilizes" the health vector, only that the GraphObjectModel reflects the change. If readback passes and no-harm holds, the verdict is technically sound but scientifically thin.

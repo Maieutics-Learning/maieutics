@@ -1,0 +1,2 @@
+1. CONSISTENT.
+2. The "thin-n" risk is mitigated by the 12/12 clean bar and null-comparison stringency. Since no gate-leak or specification breach is identified in the residuals, the current adjudication holds.

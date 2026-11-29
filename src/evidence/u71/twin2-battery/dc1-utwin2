@@ -1,0 +1,4 @@
+1. **Verdict: CONSISTENT.**
+The transition from v1.0 to v1.1 correctly addresses the memory-bypass vulnerability by enforcing a fresh-process boundary. By requiring process-start file table verification (truth-absence) and a clean-grep of the repair function, the protocol eliminates the possibility of residual `truth_mouth8.json` data persisting in RAM/cache from the cold-diagnosis phase. The "re-negation" tautology is acceptable given the stated goal: proving ledger-free restoration, not independent discovery.
+
+2. **Hardest remaining point:** The transition from "truth-absence" in the file table to actual execution. While the process is fresh, the `diag(a,j)` input itself is a derivative of the truth. The proof relies entirely on the narrowness of the `self_repair` function; any leakage of the original value (rather than just the index/sign) into the repair process would collapse the isolation proof back into a trivial identity operation.

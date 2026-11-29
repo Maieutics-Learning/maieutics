@@ -1,0 +1,2 @@
+1. CONSISTENT.
+2. The closed-loop definition of sG as a population standard deviation derived strictly from clean-held gains — filed prior to battery query scoring — effectively eliminates data leakage and parameter overfitting. By anchoring the sensitivity to a pre-computed descriptive statistic rather than a tunable variable, the delta thrust is mathematically grounded. Proceed to countersign.

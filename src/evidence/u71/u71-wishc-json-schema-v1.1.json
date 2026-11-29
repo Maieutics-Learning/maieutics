@@ -1,0 +1,1 @@
+{"$comment":"WISH-C redacted visible JSON v1.1 (E sets allowed)","type":"object","required":["labels","margin","L","abstain"],"properties":{"labels":{"type":"array","items":{"type":"integer"},"minItems":1,"maxItems":2},"margin":{"type":"number"},"L":{"type":"integer"},"abstain":{"type":"boolean"}},"additionalProperties":false}

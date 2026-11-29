@@ -1,0 +1,40 @@
+{
+ "train": {
+  "n": 20,
+  "ctx": 0.644,
+  "shuf": 0.6558,
+  "gap": -0.0118,
+  "ece": 0.137572,
+  "delayMed": 2,
+  "fa": 6.7834,
+  "passCtx": 0,
+  "passGap": 2
+ },
+ "held": {
+  "n": 20,
+  "ctx": 0.6498,
+  "shuf": 0.6612,
+  "gap": -0.0113,
+  "ece": 0.110226,
+  "delayMed": 3,
+  "fa": 4.8167,
+  "passCtx": 1,
+  "passGap": 2
+ },
+ "unfam": {
+  "n": 20,
+  "ctx": 0.6755,
+  "shuf": 0.6767,
+  "gap": -0.0012,
+  "ece": 0.122661,
+  "delayMed": 2,
+  "fa": 6.4502,
+  "passCtx": 0,
+  "passGap": 1
+ },
+ "unfamOracleCtx": 0.9472,
+ "unfamOracleN": 20,
+ "verdictTrain": "TRAIN-PERSISTS",
+ "verdictHeld": "HELDOUT-DEGRADES",
+ "verdictUnfam": "UNFAM-DEGRADES"
+}
