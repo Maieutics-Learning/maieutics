@@ -27,10 +27,32 @@ function token() {
   // Reuse the probe module's credential parsing (token | legacy).
   var S = window.__pool.sources && window.__pool.sources.kaggle;
   if (!S || !S.getCreds) return Promise.resolve({ error: "no-probe" });
-  return S.getCreds().then(function (g) {
-    if (g.error) return { error: g.error };
-    if (!g.creds.token) return { error: "jobs-need-token" };
-    return { token: g.creds.token };
+  // Failover: slot order A ("kaggle") first through F ("kaggle6"), skipping
+  // slots marked dead unless a dead slot is the only one with a key (a
+  // re-pasted key clears on next successful test).
+  var SLOTS = (S.SLOTS && S.SLOTS.slice()) || ["kaggle", "kaggle2", "kaggle3", "kaggle4", "kaggle5", "kaggle6"];
+  // Status-aware: prefer a live slot; a dead slot is still tried if it is the
+  // only one with a key (a re-pasted key clears on next successful test).
+  function statusOf(slot) {
+    try {
+      var p = V.getStatus(slot);
+      return (p && typeof p.then === "function") ? p : Promise.resolve(p || null);
+    } catch (e) { return Promise.resolve(null); }
+  }
+  return Promise.all(SLOTS.map(function (slot) { return S.getCreds(slot); })
+    .concat(SLOTS.map(statusOf))).then(function (rs) {
+    var n = SLOTS.length;
+    var creds = SLOTS.map(function (slot, i) { return { slot: slot, g: rs[i], st: rs[n + i] }; });
+    function usable(c) { return !c.g.error && !!c.g.creds.token; }
+    var live = creds.filter(function (c) { return usable(c) && (!c.st || c.st.status !== "dead"); });
+    var any = creds.filter(usable);
+    var pick = live[0] || any[0];
+    if (!pick) {
+      var firstErr = (creds[0].g.error) || "no-key";
+      if (firstErr === "no-key") return { error: "no-key" };
+      return { error: firstErr };
+    }
+    return { token: pick.g.creds.token, slot: pick.slot };
   });
 }
 
@@ -57,7 +79,11 @@ function rpc(method, body, timeoutMs) {
       })).then(function (resp) {
         if (!resp) { finish({ ok: false, reason: "no-response" }); return; }
         if (resp.status === 401 || resp.status === 403) {
-          finish({ ok: false, reason: "auth-" + resp.status, needsRePaste: true }); return;
+          try {
+            var V = window.__pool && window.__pool.vault;
+            if (V && tk.slot) V.markAuthFailure(tk.slot, String(resp.status));
+          } catch (e) {}
+          finish({ ok: false, reason: "auth-" + resp.status, needsRePaste: true, slot: tk.slot }); return;
         }
         return resp.text().then(function (txt) {
           var j = null;
@@ -80,17 +106,23 @@ function secs(v) {
   return m ? parseFloat(m[1]) : null;
 }
 
-// quota() -> free read-only quota snapshot. {ok, refreshTime, gpu:{usedS,reservedS,allowedS}, tpu:{...}}
+// quota(slot?) -> free read-only quota snapshot for the ACTIVE slot (failover).
+// {ok, slot, refreshTime, gpu:{usedS,reservedS,allowedS}, tpu:{...}}
+// quotaBoth() probes A then B (2 free calls) for the card; a missing key
+// reports {slot, ok:false, reason} rather than failing the other slot.
 function quota() {
-  return rpc("GetAcceleratorQuotaStatistics", {}).then(function (r) {
-    if (!r.ok) return r;
-    var d = r.data || {};
-    function pack(q) {
-      q = q || {};
-      return { usedS: secs(q.timeUsed), reservedS: secs(q.timeReserved), allowedS: secs(q.totalTimeAllowed) };
-    }
-    return { ok: true, wallMs: r.wallMs, refreshTime: d.quotaRefreshTime || null,
-      gpu: pack(d.gpuQuota), tpu: pack(d.tpuQuota) };
+  return token().then(function (tk) {
+    if (tk.error) return { ok: false, reason: tk.error };
+    return rpc("GetAcceleratorQuotaStatistics", {}).then(function (r) {
+      if (!r.ok) return r;
+      var d = r.data || {};
+      function pack(q) {
+        q = q || {};
+        return { usedS: secs(q.timeUsed), reservedS: secs(q.timeReserved), allowedS: secs(q.totalTimeAllowed) };
+      }
+      return { ok: true, wallMs: r.wallMs, slot: tk.slot, refreshTime: d.quotaRefreshTime || null,
+        gpu: pack(d.gpuQuota), tpu: pack(d.tpuQuota) };
+    });
   });
 }
 
@@ -243,8 +275,66 @@ function runLogged(opts, onTick, pollOpts) {
   });
 }
 
+// quotaAll() -> {slot: {...}} for every slot (N free calls, N = slot count).
+// Each slot probed directly so a missing/dead slot never hides another.
+// quotaBoth() kept as an alias returning the same full map (older card code).
+function quotaAll() {
+  var S = window.__pool.sources && window.__pool.sources.kaggle;
+  var SLOTS = (S && S.SLOTS && S.SLOTS.slice()) || ["kaggle", "kaggle2", "kaggle3", "kaggle4", "kaggle5", "kaggle6"];
+  function one(slot) {
+    if (!S || !S.getCreds) return Promise.resolve({ slot: slot, ok: false, reason: "no-probe" });
+    return S.getCreds(slot).then(function (g) {
+      if (g.error) return { slot: slot, ok: false, reason: g.error };
+      if (!g.creds.token) return { slot: slot, ok: false, reason: "jobs-need-token" };
+      var auth = "Bearer " + g.creds.token;
+      return new Promise(function (resolve) {
+        var finished = false;
+        var timer = setTimeout(function () {
+          if (!finished) { finished = true; resolve({ slot: slot, ok: false, reason: "timeout>60000ms" }); }
+        }, CALL_TIMEOUT_MS);
+        function finish(x) { if (!finished) { finished = true; clearTimeout(timer); x.slot = slot; resolve(x); } }
+        Promise.resolve(fetch(RPC_BASE + "GetAcceleratorQuotaStatistics", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Authorization": auth },
+          body: JSON.stringify({})
+        })).then(function (resp) {
+          if (!resp) { finish({ ok: false, reason: "no-response" }); return; }
+          if (resp.status === 401 || resp.status === 403) {
+            try {
+              var V = window.__pool && window.__pool.vault;
+              if (V) V.markAuthFailure(slot, String(resp.status));
+            } catch (e) {}
+            finish({ ok: false, reason: "auth-" + resp.status, needsRePaste: true }); return;
+          }
+          return resp.text().then(function (txt) {
+            var j = null;
+            try { j = JSON.parse(txt); } catch (e) { finish({ ok: false, reason: "bad-json: " + txt.slice(0, 120) }); return; }
+            if (!resp.ok) { finish({ ok: false, reason: String((j && (j.message || j.error)) || ("http-" + resp.status)).slice(0, 200) }); return; }
+            function pack(q) {
+              q = q || {};
+              return { usedS: secs(q.timeUsed), reservedS: secs(q.timeReserved), allowedS: secs(q.totalTimeAllowed) };
+            }
+            finish({ ok: true, refreshTime: j.quotaRefreshTime || null,
+              gpu: pack(j.gpuQuota), tpu: pack(j.tpuQuota) });
+          }, function (e) { finish({ ok: false, reason: "bad-body: " + String((e && e.message) || e).slice(0, 120) }); });
+        }, function (e) { finish({ ok: false, reason: "net: " + String((e && e.message) || e).slice(0, 120) }); });
+      });
+    });
+  }
+  return Promise.all(SLOTS.map(one)).then(function (rs) {
+    var out = {};
+    for (var i = 0; i < SLOTS.length; i++) out[SLOTS[i]] = rs[i];
+    return out;
+  });
+}
+
+function quotaBoth() {
+  return quotaAll();
+}
+
 window.__pool.jobs.kaggle = {
-  quota: quota, submit: submit, status: status, output: output, run: run, runLogged: runLogged,
+  quota: quota, quotaBoth: quotaBoth, quotaAll: quotaAll, activeToken: token,
+  submit: submit, status: status, output: output, run: run, runLogged: runLogged,
   burnLog: readBurn,
   buildPush: buildPush, MACHINE_SHAPES: MACHINE_SHAPES.slice(), keyed: true, kind: "gpu-lane"
 };

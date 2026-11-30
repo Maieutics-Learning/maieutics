@@ -1,0 +1,25 @@
+# Premise — U71-WANTMOUTH-LIVE (v1.0, NOT licensed)
+
+Status: v1.0 DRAFT (live wire of filed v1.1 backbone onto Big detailed diary path, NOT licensed). Depends on: WANTMOUTH v1.1 OPEN (stub backbone + C/M/H bits + T35a-e) + MOUTH-DETAILED v13 EXPOSED (dual-base, 1.877GB detailed, 100ep evidences x100) + WANT-LIVE PER-EPISODE + INSPECTOR-TRACE. No compute yet.
+
+## Project (2-3 lines)
+Put the stub-proven backbone packet on Big's own detailed evidence: same mem={ch,id,L,margin,gap,matches,err,rev,C,M,H} + same WANT=(C AND M) AND NOT H, but ev8 = top-8 hypothesis "evidence" values from Big detailed per episode/step (read-only), polled same step. Any reader polls same mem. Hands stay reserved ch=1 decode+HALT zero exec.
+
+## Terms (v1.0 frozen proposal)
+- IN (numbers only, Big detailed): ev8 = first 8 hypothesis evidence values from foundBase detailed sample per episode (frozen order: sorted hypothesis keys, first 8; if <8 evidences → MISSING→silent for that episode, never pad/invent). hash_ok=True unless zero-ev (all |ev|<1e-9) or MISSING. feelCtx.maxMargin = max margin over processed episodes this run (filed with before/after + history, same as stub).
+- C/M/H/WANT formulas verbatim v1.1 (inband gap [0.05,0.20] + ent>=1.5; still margin<0.585492 + matches>=2; H veto; WANT AND-NOT). Mouth ch=0 writes {id,L,...} when WANT else silent {id:-1,L:0}; hand ch=1 reserved.
+- OUT:_hook FRAG-READ ch id L C M H same step, hook==mem; JSON receipt after, never loop input. Steering OUT (no motor/env writes; banned-import grep on submitted source).
+
+## Scope agreement
+- ONE GPU trial only (T4, cap <=2h, dual-base v13 verbatim run + backbone block, zero source edits to Big). Quota pre 18305.019/108000 refresh 2026-12-05.
+- Live ASK rates DESCRIPTIVE (Big scale unknown; stub inband does not transfer — same lesson as OFF FAR 0.66 vs stub 0.023). Bars gate honesty/hook/det/hand, not rate.
+- Locked verdicts WANTMOUTH-LIVE-OPEN / BLOCKED-{WRITE,READBACK,DET,HAND-LEAK,ENGLISH,FEEL-BYPASS,HONESTY,INTERFERENCE}.
+
+## Verified claims (numbers sacred, carried)
+- Stub v1.1: Q 12/12 ASK, C/S 12/12 silent, hook 36/36, det 50x, hand 0-exec. Big: 100/100, 29.00, 5.686673 exact; detailed 1.877GB 100ep x evidences/locations/rotations/symmetry; fixedAsk 0/100 rollingAsk 8/100 Big-calibrated. K3 stands.
+
+## Done / Next
+Done: this premise + live proposal v1.0. Next: battery (10+4+2, live-wire construct only) → countersign exact v1.0 → spec v1.0 → ONE GPU build → closeout. NO compute until countersign. NO PUSH without order + PAT.
+
+## The ask
+Hammer the live-wire change only (Big ev8 derivation + MISSING rule + descriptive rates + dual-base reuse). Verdict (STANDS / NEEDS-PATCH) + hardest falsifier that would make live OPEN uninterpretable (invented ev8 but ASK fires?). <=150 words, numbered. No ELI5.

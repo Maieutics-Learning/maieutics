@@ -1,0 +1,31 @@
+{
+  "n": 183,
+  "kept": [
+    ",{\"stream_name\":\"stdout\",\"time\":151.052413318,\"data\":\"K2B-GATE YCB=ok\\n\"}",
+    ",{\"stream_name\":\"stdout\",\"time\":163.977903715,\"data\":\"K2B-GATE PRETRAINED=ok\\n\"}",
+    ",{\"stream_name\":\"stdout\",\"time\":1599.510162806,\"data\":\"K2B-GATE RUN_EXIT=0\\n\"}",
+    ",{\"stream_name\":\"stdout\",\"time\":1599.511121465,\"data\":\"K2B-GATE CSV_COUNT_A=0 CSV_COUNT_B=1 TOTAL=1\\n\"}",
+    ",{\"stream_name\":\"stdout\",\"time\":1602.590382061,\"data\":\"K2B-GATE PASS\\n\"}",
+    ",{\"stream_name\":\"stdout\",\"time\":1602.596506318,\"data\":\"BIGDIAG-GATE-T32A PASS\\n\"}",
+    ",{\"stream_name\":\"stdout\",\"time\":1602.596863481,\"data\":\"BIGDIAG-BASES A_csvs=0 B_csvs=1\\n\"}",
+    ",{\"stream_name\":\"stdout\",\"time\":1602.598618268,\"data\":\"BIGDIAG-CSV foundBase=$MONTY_LOGS/projects/evidence_eval_runs/logs/randrot_10distinctobj_surf_agent eval=$MONTY_LOGS/projects/evidence_eval_runs/logs/randrot_10distinctobj_surf_agent/eval_stats.csv data_rows=100\\n\"}",
+    ",{\"stream_name\":\"stdout\",\"time\":1602.599123476,\"data\":\"BIGDIAG-CSV-COPIED bigdiag-eval.csv\\n\"}",
+    ",{\"stream_name\":\"stdout\",\"time\":1602.635980097,\"data\":\"BIGDIAG-METRICS n=100 correct=100 stepsMean=29.00 rotMean=5.69\\n\"}",
+    ",{\"stream_name\":\"stdout\",\"time\":1602.635996388,\"data\":\"BIGDIAG-GATE-T32B PASS\\n\"}",
+    ",{\"stream_name\":\"stdout\",\"time\":1602.636000666,\"data\":\"BIGDIAG-GATE-T32C PASS\\n\"}",
+    ",{\"stream_name\":\"stdout\",\"time\":1602.63600485,\"data\":\"BIGDIAG-GATE-T32D PASS\\n\"}",
+    ",{\"stream_name\":\"stdout\",\"time\":1602.636009128,\"data\":\"BIGDIAG-GATE-T32E PASS\\n\"}",
+    ",{\"stream_name\":\"stdout\",\"time\":1602.636331154,\"data\":\"BIGDIAG-VERDICT BIGDIAG-OPEN\\n\"}",
+    ",{\"stream_name\":\"stdout\",\"time\":1606.607715908,\"data\":\"MOUTHDETAILED-DRY detailCandidates=2 liveAskDry=0 liveIdsMissing=False\\n\"}",
+    ",{\"stream_name\":\"stdout\",\"time\":1606.607719828,\"data\":\"MOUTHDETAILED-GATE-T32E PASS\\n\"}",
+    ",{\"stream_name\":\"stdout\",\"time\":1606.607723329,\"data\":\"MOUTH-LIVE-DETAILED-VERDICT MOUTH-LIVE-DETAILED-EXPOSED\\n\"}",
+    ",{\"stream_name\":\"stdout\",\"time\":1606.607931821,\"data\":\"WANTMOUTH-LIVE-START\\n\"}",
+    ",{\"stream_name\":\"stdout\",\"time\":1606.608391253,\"data\":\"WANTMOUTH-DETAIL path=$MONTY_LOGS/projects/evidence_eval_runs/logs/randrot_10distinctobj_surf_agent/detailed_run_stats.json size=1877286698 ncands=1\\n\"}",
+    ",{\"stream_name\":\"stdout\",\"time\":1609.343780782,\"data\":\"WANTMOUTH-SCAN bytes=1877286698 episodes=100 triples=3710\\n\"}",
+    ",{\"stream_name\":\"stdout\",\"time\":1609.345653431,\"data\":\"WANTMOUTH-EP rows=100 missing=0\\n\"}",
+    ",{\"stream_name\":\"stdout\",\"time\":1609.345987864,\"data\":\"WANTMOUTH-MAXMARGIN 32.997763 over 100 eps\\n\"}",
+    ",{\"stream_name\":\"stdout\",\"time\":1609.350934631,\"data\":\"WANTMOUTH-LIVE-VERDICT missing=0 hveto=0 cmzero=100 ask=0 hook=100/100 det=True bypass=0 honest=True evProven=True handExec=0\\n\"}",
+    ",{\"stream_name\":\"stdout\",\"time\":1609.350945189,\"data\":\"WANTMOUTH-LIVE-GATE-T36 PASS\\n\"}",
+    ",{\"stream_name\":\"stdout\",\"time\":1609.350949343,\"data\":\"WANTMOUTH-LIVE-END\\n\"}"
+  ]
+}

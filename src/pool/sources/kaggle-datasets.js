@@ -29,10 +29,24 @@ function token() {
   if (!V) return Promise.resolve({ error: "no-vault" });
   var S = window.__pool.sources && window.__pool.sources.kaggle;
   if (!S || !S.getCreds) return Promise.resolve({ error: "no-probe" });
-  return S.getCreds().then(function (g) {
-    if (g.error) return { error: g.error };
-    if (!g.creds.token) return { error: "jobs-need-token" };
-    return { token: g.creds.token };
+  // Same A->F failover as the jobs lane (status-aware).
+  var SLOTS = (S.SLOTS && S.SLOTS.slice()) || ["kaggle", "kaggle2", "kaggle3", "kaggle4", "kaggle5", "kaggle6"];
+  function statusOf(slot) {
+    try {
+      var p = V.getStatus(slot);
+      return (p && typeof p.then === "function") ? p : Promise.resolve(p || null);
+    } catch (e) { return Promise.resolve(null); }
+  }
+  return Promise.all(SLOTS.map(function (slot) { return S.getCreds(slot); })
+    .concat(SLOTS.map(statusOf))).then(function (rs) {
+    var n = SLOTS.length;
+    var creds = SLOTS.map(function (slot, i) { return { slot: slot, g: rs[i], st: rs[n + i] }; });
+    function usable(c) { return !c.g.error && !!c.g.creds.token; }
+    var live = creds.filter(function (c) { return usable(c) && (!c.st || c.st.status !== "dead"); });
+    var any = creds.filter(usable);
+    var pick = live[0] || any[0];
+    if (!pick) return { error: (creds[0].g.error) || "no-key" };
+    return { token: pick.g.creds.token, slot: pick.slot };
   });
 }
 
