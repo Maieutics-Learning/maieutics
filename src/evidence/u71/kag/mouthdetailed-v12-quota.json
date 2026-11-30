@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "result": {
+    "ok": true,
+    "wallMs": 156.08500003814697,
+    "refreshTime": "2026-12-05T00:00:00Z",
+    "gpu": {
+      "usedS": 15325.055,
+      "reservedS": 0,
+      "allowedS": 108000
+    },
+    "tpu": {
+      "usedS": 0,
+      "reservedS": 0,
+      "allowedS": 72000
+    }
+  },
+  "pendingSrcChanges": true
+}

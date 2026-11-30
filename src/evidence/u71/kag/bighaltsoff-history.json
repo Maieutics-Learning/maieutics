@@ -1,0 +1,10 @@
+{
+  "detailCandidates": 0,
+  "fixedAsk": 0,
+  "rollingAsk": 0,
+  "xmax_err": 0.44102549352917986,
+  "mean_err": 0.2713141507663028,
+  "sd_err": 0.05783492089335303,
+  "FAR_roll": 0.6615382402937697,
+  "GAIN_roll": 0.49886041442253287
+}

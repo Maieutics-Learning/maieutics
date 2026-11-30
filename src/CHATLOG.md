@@ -3880,3 +3880,73 @@ CONTEXT: P2 signal saturates (fresh-uniform ~0.25 regardless of train fit; recom
 - WISH-Q v1.1 (148223658): Q-FAIL Q-FLAG MENU-NONE FREE-NONE NOT-CRUTCH (composites labels 4 margin ~0.094 L0 abstain 12/12 top2 0/12). Licenses counting-head only.
 - WISH-C v1.1 (148225691): E-FAIL MENU-NONE FREE-NONE CRUTCH-formal (E 0.0<D 0.5<null 0.25 singles 0.0 p=1.0; pair-means defeated by W4). Licenses mechanism study only.
 - WISH-D v1.1 BLOCKED-THRESH (148230604: FAR 0.023010 sF 0.003252 GAIN -0.333808, sign bug, 0 queries) → v1.2 delta 4/4 STANDS + confirm 2/2 → v1.2 EXECUTED (148231109): MODE 30/42 LOCUS 18/42 USEFUL 0/12 KNN 16/42; sensors work, naming collapses; log head-truncation disclosed, VERDICT+CIs reconstructed. Licenses ONLY locus-directed repair. MOUTH-PORT v1.0 drafts filed (NOT licensed, no battery). NO PUSH without order + PAT.
+
+- 2026-11-29 INSPECTOR+WANT v1.0 drafts (premise+proposal x4, NOT licensed) -> batteries CLOSED STANDS v1.0 (10/10+4/4+2/2 each, 0 patches) -> countersigned BOTH exact v1.0 -> INSPECTOR EXECUTED BLOCKED (T26d spec bug: shuffle post-sort no-op 0/12, zero/cut break clean; T26a/b/c green, trace live) -> WANT EXECUTED SILENT (ask 0/12, gates green, silence correct on synthetic shapes). Local CPU only, 0 GPU. NO PUSH without order + PAT.
+
+- 2026-11-29 v1.1 improve+retry (owner 'lets improve both then and retry?' -> deltas v1.1 filed, batteries 4/4+2/2 STANDS each -> 'go ahead and run' countersign): INSPECTOR v1.1 BLOCKED (shuffle 10/12 flips fixed, shuffle-clean 3/12 fails intactness; T26a/b/c green) -> WANT v1.1 SILENT (sd 0.2 pooled 0.1142, ask 0/12, T27b noise-proof working). Local CPU 0 GPU. NO PUSH without order + PAT.
+
+- 2026-11-29 order 'go ahead and run' + log-everything reminder: v1.2s undrafted/unreviewed so covers DELTAS + BATTERIES ONLY (inspector v1.2 minimal-shuffle + want v1.2 same shuffle reuse sd 0.2); retry builds need fresh countersign on exact v1.2s. Interpretation logged in CURRENT_TASK. NO compute on retries yet. NO PUSH.
+
+- 2026-11-29 v1.2 deltas+batteries done (no retries): inspector v1.2 CLOSED STANDS (4/4+2/2) + want v1.2 SPLIT 2-2 (adjudicated REJECT both, confirm 2/2 CONSISTENT) -> awaiting owner arbitration + countersign. Context preserved: CURRENT_TASK + CHATLOG + specs/ledgers/closeouts under src/evidence/u71/. NO compute on retries. NO PUSH.
+
+- 2026-11-29 v1.2 retries executed (countersigned both, adjudication kept; specs v1.2 before code): INSPECTOR-BLOCKED (swap flips 10/12, shuffle-clean 4/12; gate fails) + WANT-SILENT (felt 5/12 still 0/12, ask 0/12). Local CPU 0 GPU. Licenses only v1.3 (inspector gate) + 1.3 (real Q, Kaggle lane). Context in CURRENT_TASK + src/evidence/u71/. NO PUSH.
+
+- 2026-11-29 inspector v1.3 drafted + battery CLOSED STANDS (4/4+2/2, intactness->report) -> awaiting countersign. Paper 2603.01092 mesh question received (build-up path). NO compute. NO PUSH.
+
+- 2026-11-29 inspector v1.3 retry OPEN (countersigned; spec before code; flips 10/12, baseline 12/12). Microscope DONE. Licenses 1.3/locus/alien drafts. NO PUSH.
+
+- 2026-11-29 MOUTH-CHEAP-OPEN + BOTH BATTERIES CLOSED (mouth-port 10/10+4/4+2/2 + want13 10/10+4/4+2/2, 0 patches) -> countersigned BOTH exact v1.0 -> MOUTH-PORT EXECUTION: spec v1.0 filed before code + frag-port-v1.py filed then fixed (removed torch/MuJoCo/clean/sick from comments, numpy-only) + local property tests PASS (T18a/b/c/d green, 12/12+12/12, 50x det, ledger d-u71-mouth-port-local-v10.json). Next: Kaggle CPU kernel submit, then WANT-1.3 spec. CPU only 0 GPU. NO PUSH.
+
+- 2026-11-29 MOUTH-PORT kernel v1 COMPLETE BLOCKED-IMPORT (ref /code/maieuticsai/u71-mouth-port-cpu-v1, CPU 0 GPU): IMPORT_OK @a82d8a08, T18A/B/C/D PASS, frag 12/12+12/12, GRAPH FAIL No-module-tbp (my cwd bug). Analysis d-u71-mouth-port-analysis-v10.md. Kernel v2 staged (+2 lines sys.path, frag identical), NOT submitted, needs fresh countersign (spec v1.0 + kernel v2). WANT-1.3 spec queued. NO PUSH.
+
+- 2026-11-29 MOUTH-PORT-OPEN (kernel v2 COMPLETE, CPU 0 GPU): import ok @a82d8a08, graph 8 nodes, T18 all green, frag 12/12+12/12. Closeout filed. Next WANT-1.3 spec. NO PUSH.
+
+- 2026-11-29 WANT-1.3 spec filed + kernel staged pre-countersign (stub, not submitted). Full-sim queued as separate GPU preregs. NO PUSH.
+
+- 2026-11-29 CPU-first: GPU parked. WANT-1.3 local audit PASS (Q 12/12 in band), spec filed, kernel staged, awaiting countersign for CPU submit. NO PUSH.
+
+- 2026-11-29 WANT-1.3 v1 partial: real Q inband 12/12 ent 12/12 still 7/12 (first stable ties), WISHQ replicates filed. Full 36 owed in v2. NO PUSH.
+
+
+## 2026-11-29 WANT-1.3 v2 FULL-ASK (CPU wiring closed)
+- Blanket countersign 'countersigning everything until cpu is fully wired' covers v2 full-36 assembly + CPU submit + verdict (spec v1.0 exact, no bar moves).
+- Kernel /code/maieuticsai/u71-want13-cpu-v2 (148270101) COMPLETE CPU 0 GPU, quota 2940.918/108000 unchanged. Q12 replicates v1; C12 0/12 silent; S12 0/12 abstain; T27C/D/E/F PASS hook 36/36 false-want 0/12; FULL-VERDICT WANT-ASK. Files: kag/want13-kernel-v2.py + submit json + d-u71-want13-analysis-v11.md + self-u71-want13-closeout.md. CPU wiring CLOSED. GPU/full-sim parked. NO PUSH.
+
+
+## 2026-11-29 BIGDIAG v1.0 EXECUTED BIGDIAG-OPEN (hook-everything countersign)
+- Live /code/maieuticsai/u71-bigdiag-gpu-v2 (148282862) COMPLETE T4, +1192.37s (2940.918->4133.287039/108000). Dead v1 UNKNOWN zero-spend abandoned (timeoutSeconds-7200 reject, disclosed). 100/100 correct, 29.00 steps, 5.6867 rot (K2b exact). Observer post-hoc sequential, T29a-e PASS. NEEDS filed (EXPOSED 38-col vs MISSING per-step). Licenses ONLY helper-port proposals. NO PUSH.
+
+## 2026-11-29 HALTS-ON/OFF EXECUTED (pre-countersigned ON-then-OFF, no further prompts)
+- ON battery 10/10+4/4+2/2 CLOSED; spec filed BEFORE code; kernel /code/maieuticsai/u71-haltson-v1-strict (148339548) COMPLETE. Verdict HALTS-ON-PASS (100/100, 29.00, 5.686673, detail 0, ASK 0 SILENT, banned-grep NONE).
+- OFF battery 10/10+4/4+2/2 CLOSED; spec filed BEFORE code; kernel /code/maieuticsai/u71-haltsoff-v1-game2 (148345209) COMPLETE. Verdict HALTS-OFF-REPORT (same observables, rolling FAR 0.6615/GAIN 0.4989 from Big clean; stub BAND do NOT transfer). Comparison filed (strictness proves no-fabrication, report-only proves self-calibration shape). Spend 4133.287->7573.142 (+3439.85s). NO PUSH.
+
+## 2026-11-29 MOUTH-LIVE v1.0 EXECUTED MOUTH-LIVE-MISSING (blanket countersign)
+- Battery 10/10+4/4+2/2 CLOSED STANDS; spec filed BEFORE code; kernel /code/maieuticsai/u71-mouthlive-v1-expose (148382341) COMPLETE 26 polls. 100/100, detailCandidates 0 fifth replicate, ASK 0 SILENT, honesty green, tail beyond 8000-char window disclosed. Spend +1476.38s (7573.142->9049.526). NO PUSH.
+
+## 2026-11-29 WANT-LIVE v1.0 EXECUTED PER-EPISODE + V2 REPLICATE
+- Battery 10/10+4/4+2/2 CLOSED STANDS; spec+kernel filed. Lane BLOCKED (v1 148387229 + v2 148393976 UNKNOWN, batch cap 2 zombies), freed after ~18min. V1 COMPLETE 24 polls (+2127.72s ->11177.25), V2 COMPLETE +9 polls (+819.89s ->11997.14). 100/100, 29.00, 5.686673, detail 0 sixth/seventh MISSING. Offline replay fixedAsk=0/100 rollingAsk=8/100 (stub BAND asks nothing on Big). Verdict PER-EPISODE. NO PUSH.
+
+## 2026-11-29 INSPECTOR-LIVE v1.0 BLOCKED (platform window, zero spend)
+- Battery+spec+kernel READY. Submit rejected '[object Object]' (COMPLETED v1/v2 linger in batch-GPU count, no cancel API; P100 same). Retries immediate+5x10min+5x10min+10min loop. NO science verdict; NO spend; NO PUSH.
+
+## 2026-11-30 EXPOSE-GATE v1.0 + INSPECTOR RETRY BLOCKED + MOUTH-DETAILED v1.1
+- Expose-first fix filed `u71-liveport-exposegate-v1.0.md` (EXPOSE table before code + socket-match + offline replay + import-ok != loop-ok). Inspector retry T4 rejected (batch cap ~4h+). Quota 12006.152/108000.
+- MOUTH-DETAILED v1.1 battery CLOSED STANDS (10/10+4/4+2/2, 0 patches); spec filed BEFORE code; kernel `kag/mouthlive-detailed-kernel-v1.py` 14184B (sed flip + git diff + load_detailed=True); submit /code/maieuticsai/u71-mouthdetailed-v11-flagflip (148431461) COMPLETE. Verdict MOUTH-LIVE-MISSING (patch True verified, 100/100/29.00/5.686673, detailCandidates 0 eighth MISSING). Analysis+closeout filed. Quota 13484.823/108000. NO PUSH.
+
+## 2026-11-30 WHERE-FOUND + Q&A (no GPU)
+- Code walk a82d8a08 filed `u71-mouthlive-detailed-where-v12-note.md`: writer DetailedJSONHandler (:63) + logger DetailedGraphMatchingLogger (:522) + switch init_monty_data_loggers (:334-354, True iff ANY DETAILED); v1.1 sed wiped by BASIC yaml; v1.2 = hydra `logging=detailed_info_evidence_eval_runs` (proven by detailed_logging_config_test.py). Q&A: modifying Monty = in-kernel one-line sed (diff-logged, no fork, steering OUT); hydra = run.py config composer, logging= picks conf/logging yaml. NO PUSH.
+
+## 2026-11-30 MOUTH-DETAILED v1.2 DRAFTED + BATTERY CLOSED STANDS (no GPU submit yet)
+- Owner "ok, lets go ahead and do it" = draft+battery order. Premise+proposal v1.2 filed (hydra override, ZERO edits, empty-diff receipt, size guard + first-40 fallback). Barrage 10/10 STANDS (r1..r10-umd12) + re-close 4/4 STANDS + confirm 2/2 CONSISTENT, 0 patches. Results `fresh-eyes-u71-mouthdetailed-v12-results.md`. README steps 17-29 + CURRENT STATE + push sections updated for contextless walk from 4a9960a1. AWAITING countersign exact v1.2 + spec S1 BEFORE code before ONE GPU submit. NO PUSH.
+
+## 2026-11-30 MOUTH-DETAILED v1.2 EXECUTED BLOCKED-OBSERVER (countersigned exact v1.2)
+- Spec v1.2 filed BEFORE code; kernel v2 14131B (zero-edit receipt + `logging=detailed_info_evidence_eval_runs`); submit /code/maieuticsai/u71-mouthdetailed-v12-hydra (148437430) T4 COMPLETE, RUN_EXIT=0. T32a PASS (diff empty + grep False + DETAILED compose 191-194 + SHA). T32b/c/d VOID (observer searched `monty_runs` nCsvs 0/nData 0/detailCandidates 0; override writes `evidence_eval_runs/logs` per yaml output_dir + run lines 189/3971/36132 — tree never listed). T32e PASS (hook honest 0 SILENT, fabOk true). 9th-MISSING NOT licensed (wrong socket). Spend +1840.232s (13484.823->15325.055/108000). Analysis v12 + closeout v12 + hook/observer/quota/hits filed. Licenses ONLY v1.3 path-fix. NO PUSH.
+
+## 2026-11-30 MOUTH-DETAILED v1.3 DRAFTED + BATTERY CLOSED STANDS (owner "lets fix it" = draft+battery order, NO GPU yet)
+- Premise+proposal v1.3 filed (dual-base fix: BOTH monty_runs + evidence_eval_runs/logs, load_stats on evidence_eval_runs base + fallback, copy eval CSV + detailed_run_stats* from found base, LOGS trees both, zero edits, hydra retained, wrong-base-again = BLOCKED disclosed). Barrage r1..r10-umd13 10/10 STANDS + re-close re1..re4-umd13 4/4 STANDS + confirm dc1..dc2-umd13 2/2 CONSISTENT, 0 patches. Results `fresh-eyes-u71-mouthdetailed-v13-results.md`. README steps 30 + CURRENT STATE + push; RESULTS_INDEX v13 row; CURRENT_TASK v1.3 section. AWAITING fresh countersign exact v1.3 + spec S1 BEFORE code before ONE GPU submit. NO PUSH.
+
+## 2026-11-30 MOUTH-DETAILED v1.3 EXECUTED EXPOSED (pre-countersigned blanket "everything until this is fixed")
+- Spec v1.3 filed BEFORE code (T32h dual-base; bars EXPOSED/MISSING/BLOCKED). Kernel v3 16028B (v1.2 run verbatim + DUALBASE-A/B, load_stats B-first, banned-grep, foundBase logging; offline 0 banned imports, run verbatim, no sed, no timeout). Quota pre 15325.055/108000.
+- Submit title-only T4 enableInternet (no slug/timeout): /code/maieuticsai/u71-mouthdetailed-v13-dualbase (148444114). Poll 28x60s COMPLETE, failureMessage "". Spend +1537.536s (->16862.591/108000).
+- Observer: foundBase evidence_eval_runs/logs (nCsvsA 0/nCsvsB 1), 100/100/29.0/5.686673 exact (38-col eval 55648B). Hook: detailCandidates 2 (B=2/A=0), liveIdsMissing false, liveAskDry 0, fabOk true. Sample 1877286801B; chunked scan episode_steps/evidences/possible_locations/possible_rotations/symmetry_evidence x100 each; per-step rows >>1000 (eval num_steps sum 2900). Run-hits: output_dir 189, DETAILED compose 191/194, RUN_EXIT=0 36132. T32f offline ids-only 50/50 ca3dcbc7, no English.
+- Verdict MOUTH-LIVE-DETAILED-EXPOSED (9th measured, first EXPOSED; v1.2 VOID stands). Analysis v13 + closeout v13 + 7 kag receipts filed (observer/hook/eval/quota/hits/frag-dryrun/sample-head-1MB; full 1.88GB sample in scratch/v13/ only, over src/ file limit). Licenses ONLY v1.4 gate-freeze (new prereg+battery+countersign). NO PUSH.

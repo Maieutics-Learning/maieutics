@@ -1,0 +1,9 @@
+{
+  "ok": true,
+  "liveRef": "/code/maieuticsai/u71-mouthdetailed-v11-flagflip",
+  "liveKernelId": 148431461,
+  "url": "https://www.kaggle.com/code/maieuticsai/u71-mouthdetailed-v11-flagflip",
+  "gpu": "T4 NvidiaTeslaT4",
+  "spec": "src/evidence/u71/u71-mouthlive-spec-v1.1.md",
+  "kernelSource": "src/evidence/u71/kag/mouthlive-detailed-kernel-v1.py (14184B)"
+}

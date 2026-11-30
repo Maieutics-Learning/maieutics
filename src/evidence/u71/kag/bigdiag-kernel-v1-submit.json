@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "liveRef": "/code/maieuticsai/u71-bigdiag-gpu-v2",
+  "liveKernelId": 148282862,
+  "runStatus": "COMPLETE",
+  "deadRef": "/code/maieuticsai/u71-bigdiag-gpu-v1 (kernelId 148272247, UNKNOWN, timeoutSeconds-7200 scheduler reject, zero spend, abandoned)",
+  "gpu": "T4",
+  "gpuUsedS_before": 2940.918,
+  "gpuUsedS_after": 4133.287039,
+  "gpuSpendS": 1192.369039,
+  "quotaAllowedS": 108000,
+  "quotaRefresh": "2026-12-05T00:00:00Z",
+  "spec": "src/evidence/u71/u71-bigdiag-spec-v1.0.md",
+  "kernelSource": "src/evidence/u71/kag/bigdiag-kernel-v1.py (9970B, K2b bytes verbatim + post-hoc sequential observer, no timeout param)",
+  "observer": "src/evidence/u71/kag/bigdiag-observer.json",
+  "evalCsv": "src/evidence/u71/kag/bigdiag-eval.csv (101 lines, header+100)"
+}

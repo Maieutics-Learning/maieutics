@@ -1,0 +1,20 @@
+{
+ "qMargins": [
+  0.0944,
+  0.0945,
+  0.0944,
+  0.0944,
+  0.0944,
+  0.0944,
+  0.0944,
+  0.0944,
+  0.0944,
+  0.0944,
+  0.0945,
+  0.0944
+ ],
+ "inBand": 12,
+ "feelPass": 12,
+ "askEligible": 12,
+ "note": "local audit with filed Q margins; ent assumed high (composite mix); full ent+swap check owed in Kaggle CPU kernel after countersign"
+}

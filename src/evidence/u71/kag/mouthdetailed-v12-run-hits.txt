@@ -1,0 +1,13 @@
+189:       output_dir: ${path.expanduser:${oc.env:MONTY_LOGS}/projects/evidence_eval_runs/logs}
+305: INFO:tbp.monty:setup_experiment:146:{'do_eval': True, 'do_train': False, 'monty_config': {'monty_class': <class 'tbp.monty.frameworks.models.evidence_matching.model.MontyForEvidenceGraphMatching'>, 'motor_system_config':
+3971: INFO:tbp.monty:save_state_dir:736:saving model to /kaggle/working/tbp-logs/projects/evidence_eval_runs/logs/randrot_10distinctobj_surf_agent/0
+7770: INFO:tbp.monty:save_state_dir:736:saving model to /kaggle/working/tbp-logs/projects/evidence_eval_runs/logs/randrot_10distinctobj_surf_agent/0
+11225: INFO:tbp.monty:save_state_dir:736:saving model to /kaggle/working/tbp-logs/projects/evidence_eval_runs/logs/randrot_10distinctobj_surf_agent/0
+14818: INFO:tbp.monty:save_state_dir:736:saving model to /kaggle/working/tbp-logs/projects/evidence_eval_runs/logs/randrot_10distinctobj_surf_agent/0
+18156: INFO:tbp.monty:save_state_dir:736:saving model to /kaggle/working/tbp-logs/projects/evidence_eval_runs/logs/randrot_10distinctobj_surf_agent/0
+21587: INFO:tbp.monty:save_state_dir:736:saving model to /kaggle/working/tbp-logs/projects/evidence_eval_runs/logs/randrot_10distinctobj_surf_agent/0
+25556: INFO:tbp.monty:save_state_dir:736:saving model to /kaggle/working/tbp-logs/projects/evidence_eval_runs/logs/randrot_10distinctobj_surf_agent/0
+29073: INFO:tbp.monty:save_state_dir:736:saving model to /kaggle/working/tbp-logs/projects/evidence_eval_runs/logs/randrot_10distinctobj_surf_agent/0
+32599: INFO:tbp.monty:save_state_dir:736:saving model to /kaggle/working/tbp-logs/projects/evidence_eval_runs/logs/randrot_10distinctobj_surf_agent/0
+36131: INFO:tbp.monty:save_state_dir:736:saving model to /kaggle/working/tbp-logs/projects/evidence_eval_runs/logs/randrot_10distinctobj_surf_agent/0
+36132: RUN_EXIT=0

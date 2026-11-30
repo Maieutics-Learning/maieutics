@@ -1,0 +1,3 @@
+# DC2 confirm BIGDIAG v1.0
+
+CONSISTENT

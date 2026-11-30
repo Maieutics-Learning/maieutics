@@ -1,0 +1,9 @@
+{
+  "ok": true,
+  "liveRef": "/code/maieuticsai/u71-wantlive-v1-ask",
+  "liveKernelId": 148387229,
+  "url": "https://www.kaggle.com/code/maieuticsai/u71-wantlive-v1-ask",
+  "gpu": "T4",
+  "spec": "src/evidence/u71/u71-wantlive-spec-v1.0.md",
+  "kernelSource": "src/evidence/u71/kag/wantlive-kernel-v1.py (12985B)"
+}

@@ -1,0 +1,24 @@
+{
+  "sha": "a82d8a087240d03723a64c981187ec5cee6d556e",
+  "shaOk": true,
+  "run_exit": 0,
+  "nCsvs": 0,
+  "evalCsv": null,
+  "headerCols": [],
+  "nData": 0,
+  "nCorrect": 0,
+  "accOk": false,
+  "stepsMean": -1.0,
+  "stepsOk": false,
+  "rotMean": -1.0,
+  "rotOk": false,
+  "detailCandidates": 0,
+  "needsPreview": {
+    "EXPOSED": [
+      "per-episode"
+    ],
+    "MISSING": [
+      "per-step evidence_vector unless detailFiles>0 (see detailCandidates)"
+    ]
+  }
+}

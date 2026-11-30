@@ -1,0 +1,63 @@
+{
+  "phase": "INSPECTOR v1.0 local build (countersigned exact v1.0)",
+  "spec": "src/evidence/u71/u71-inspector-spec-v1.0.md",
+  "module": "src/evidence/u71/inspector-v1.js",
+  "t26a_hook_rows": {
+    "hook": 72,
+    "rows": 72,
+    "pass": true
+  },
+  "t26b_no_english": {
+    "pass": true
+  },
+  "t26c_determinism50": {
+    "pass": true
+  },
+  "t26d": {
+    "flips": {
+      "shuffle": 0,
+      "zero": 12,
+      "cut4": 12,
+      "forceduo": 12
+    },
+    "cleanOk": {
+      "shuffle": 12,
+      "zero": 2,
+      "cut4": 10,
+      "forceduo": 12
+    }
+  },
+  "base": {
+    "graveLabels": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "graveAll4_of12": 12,
+    "cleanCorrect_of12": 12,
+    "margins": [
+      0.3613,
+      0.3689,
+      0.3677,
+      0.3662,
+      0.3497,
+      0.3456,
+      0.3664,
+      0.3498,
+      0.3458,
+      0.3429,
+      0.334,
+      0.3465
+    ]
+  },
+  "verdict": "INSPECTOR-OPEN"
+}

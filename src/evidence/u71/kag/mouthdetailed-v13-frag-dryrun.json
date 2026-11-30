@@ -1,0 +1,14 @@
+{
+  "rows": 100,
+  "detRuns": 50,
+  "detOk": 50,
+  "detHash": "ca3dcbc7",
+  "idsOnly": true,
+  "hasEnglish": false,
+  "sampleIds": [
+    "0|LM_0|1170100843|50",
+    "1|LM_0|1680878960|28",
+    "2|LM_0|2497867848|23"
+  ],
+  "note": "offline, logged Big rows only (eval csv 100 + detailed 100ep scan filed in analysis); no ASK, no English generation"
+}

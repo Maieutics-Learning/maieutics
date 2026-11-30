@@ -1,0 +1,16 @@
+{
+  "gpu": {
+    "usedS": 16862.591,
+    "reservedS": 0,
+    "allowedS": 108000
+  },
+  "tpu": {
+    "usedS": 0,
+    "reservedS": 0,
+    "allowedS": 72000
+  },
+  "refreshTime": "2026-12-05T00:00:00Z",
+  "kernel": "/code/maieuticsai/u71-mouthdetailed-v13-dualbase",
+  "kernelId": 148444114,
+  "spendS": 1537.536
+}

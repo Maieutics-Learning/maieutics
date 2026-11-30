@@ -1,0 +1,9 @@
+{
+  "ok": true,
+  "liveRef": "/code/maieuticsai/u71-haltsoff-v1-game2",
+  "liveKernelId": 148345209,
+  "url": "https://www.kaggle.com/code/maieuticsai/u71-haltsoff-v1-game2",
+  "gpu": "T4",
+  "spec": "src/evidence/u71/u71-bighalts-off-spec-v1.0.md",
+  "kernelSource": "src/evidence/u71/kag/bighaltsoff-kernel-v1.py (11996B)"
+}

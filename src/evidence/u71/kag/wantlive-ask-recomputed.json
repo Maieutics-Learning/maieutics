@@ -1,0 +1,13 @@
+{
+  "method": "S1 spec formula exact offline replay on v1 run CSV (kernel-side wantlive-ask.json beyond 500-file ListKernelSessionOutput cap; disclosed)",
+  "fixedAsk": 0,
+  "rollingAsk": 8,
+  "xmax_err": 0.44102549352917986,
+  "mean_err": 0.2713141507663029,
+  "sd_err": 0.057834920893353035,
+  "median_err": 0.28205829948917277,
+  "FAR_roll": 0.6615382402937697,
+  "GAIN_roll": 0.49886041442253287,
+  "perStepAsk": 0,
+  "n": 100
+}

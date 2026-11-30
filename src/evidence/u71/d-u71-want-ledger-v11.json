@@ -1,0 +1,154 @@
+{
+  "phase": "WANT v1.1 retry (countersigned exact v1.1)",
+  "spec": "src/evidence/u71/u71-want-spec-v1.1.md",
+  "calibration": {
+    "sd": 0.2,
+    "mg": 0.1142,
+    "md": 0.6938
+  },
+  "askComp_of12": 0,
+  "askClean": 0,
+  "askSick": 0,
+  "cleanIntact_of12": 12,
+  "comp": [
+    {
+      "qid": "Q0",
+      "top1": 4,
+      "gap": 0.0309,
+      "d0": 0.6302,
+      "ent": 2.075,
+      "L": 2,
+      "want": null,
+      "stillTied": false,
+      "felt": false
+    },
+    {
+      "qid": "Q1",
+      "top1": 4,
+      "gap": 0.1753,
+      "d0": 0.7774,
+      "ent": 2.076,
+      "L": 2,
+      "want": null,
+      "stillTied": false,
+      "felt": false
+    },
+    {
+      "qid": "Q2",
+      "top1": 4,
+      "gap": 0.2313,
+      "d0": 0.4617,
+      "ent": 2.072,
+      "L": 2,
+      "want": null,
+      "stillTied": false,
+      "felt": false
+    },
+    {
+      "qid": "Q3",
+      "top1": 4,
+      "gap": 0.1411,
+      "d0": 0.8059,
+      "ent": 2.076,
+      "L": 2,
+      "want": null,
+      "stillTied": false,
+      "felt": true
+    },
+    {
+      "qid": "Q4",
+      "top1": 4,
+      "gap": 0.0045,
+      "d0": 0.5949,
+      "ent": 2.076,
+      "L": 2,
+      "want": null,
+      "stillTied": false,
+      "felt": false
+    },
+    {
+      "qid": "Q5",
+      "top1": 0,
+      "gap": 0.0296,
+      "d0": 0.7753,
+      "ent": 2.076,
+      "L": 2,
+      "want": null,
+      "stillTied": false,
+      "felt": false
+    },
+    {
+      "qid": "Q6",
+      "top1": 4,
+      "gap": 0.0983,
+      "d0": 0.7762,
+      "ent": 2.077,
+      "L": 2,
+      "want": null,
+      "stillTied": false,
+      "felt": true
+    },
+    {
+      "qid": "Q7",
+      "top1": 4,
+      "gap": 0.164,
+      "d0": 0.6105,
+      "ent": 2.075,
+      "L": 2,
+      "want": null,
+      "stillTied": false,
+      "felt": false
+    },
+    {
+      "qid": "Q8",
+      "top1": 4,
+      "gap": 0.1548,
+      "d0": 0.585,
+      "ent": 2.074,
+      "L": 2,
+      "want": null,
+      "stillTied": false,
+      "felt": false
+    },
+    {
+      "qid": "Q9",
+      "top1": 4,
+      "gap": 0.123,
+      "d0": 0.8195,
+      "ent": 2.074,
+      "L": 2,
+      "want": null,
+      "stillTied": false,
+      "felt": true
+    },
+    {
+      "qid": "Q10",
+      "top1": 4,
+      "gap": 0.0853,
+      "d0": 0.8372,
+      "ent": 2.078,
+      "L": 2,
+      "want": null,
+      "stillTied": false,
+      "felt": true
+    },
+    {
+      "qid": "Q11",
+      "top1": 4,
+      "gap": 0.1326,
+      "d0": 0.6524,
+      "ent": 2.074,
+      "L": 2,
+      "want": null,
+      "stillTied": false,
+      "felt": true
+    }
+  ],
+  "gates": {
+    "t27a": true,
+    "t27d": true,
+    "t27e": "0/0"
+  },
+  "falseWant": 0,
+  "verdict": "WANT-SILENT"
+}
