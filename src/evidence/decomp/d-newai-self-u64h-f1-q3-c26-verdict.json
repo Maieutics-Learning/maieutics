@@ -1,0 +1,65 @@
+{
+  "spec": "self-u64h-f1-q3-c26-prereg",
+  "version": "v1.0",
+  "generation": 4,
+  "track": "U64h-F1-V2",
+  "verdict": "Q3-VALIDATED",
+  "detail": "c26 validated on independent trunks s40-59: quorum 18/20 PASS + FA 1.4/upper1.70 PASS + direction PASS (full 4/5=0.8 >= part 20/35=0.571) + null PASS (real 24/40=0.6 >> null 7/40=0.175) + canned PASS (burst 1/flat 0) + dose-response monotone PASS (0,1,1,1) + narrowing synthetic silent PASS. Rank diagnostic (c26 on s20-39 vs c05) shows different trigger counts, supportive of two addresses.",
+  "bars": {
+    "QUORUM": "18/20 det>=2/3 PASS",
+    "FA_POINT": "meanFA 1.4 <=3 PASS",
+    "FA_UPPER": "upper95 1.698 <3 PASS",
+    "DIRECTION": "full 0.8 >= part 0.571 PASS",
+    "NULL": "real 0.6 >> null 0.175 PASS",
+    "CANNED": "burst 1/flat 0 PASS",
+    "DOSE_RESPONSE": "monotone (0,1,1,1) PASS (grades then saturates, threshold-expected)",
+    "NARROWING_SYNTH": "0.1->0.15 silent PASS (proxy)"
+  },
+  "perSeedFA": [
+    2,
+    1,
+    0,
+    1,
+    2,
+    1,
+    2,
+    2,
+    2,
+    1,
+    1,
+    2,
+    3,
+    1,
+    1,
+    1,
+    2,
+    1,
+    1,
+    1
+  ],
+  "full": {
+    "n": 5,
+    "hit": 4,
+    "hr": 0.8
+  },
+  "partial": {
+    "n": 35,
+    "hit": 20,
+    "hr": 0.5714
+  },
+  "null": {
+    "n": 40,
+    "hit": 7,
+    "hr": 0.175
+  },
+  "real": {
+    "n": 40,
+    "hit": 24,
+    "hr": 0.6
+  },
+  "seeds": "40-59 (disjoint vs F1 0-19 and vs c05-Q3 20-39)",
+  "ledgers": "src/evidence/decomp/d-newai-self-u64h-f1-q3-c26-s40..59.json + trunks s40-59; diagnostic scratch/logs/q3-rank-diagnostic.json",
+  "deviations": [
+    "W0 ledger not formally frozen pre-W1 (trunks filed, constructions post-hoc from pre-filed principles); battery waived by blanket countersign 2026-11-30; null offset 26..45 + synthetic narrowing + dose mags constructed post-W0 but from prereg principles — owner waiver, else v1.1 re-run with frozen W0"
+  ]
+}

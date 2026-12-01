@@ -1,0 +1,85 @@
+{
+  "spec": "self-u69b-store-prereg-v1.0",
+  "version": "v1.0",
+  "track": "U69b-STORE",
+  "verdict": "INCONCLUSIVE",
+  "detail": "floor 0/12 stationary + 0/12 transfer probe arms >=0.45 across 3 candidate bases; no Phase-1 80-train spend per prereg gate",
+  "bars": {
+    "FLOOR": "0/12 probe arms >=0.45 (stationary + transfer)",
+    "STORE_WORKS_2x2": "NOT-TESTED (no clearing base, Phase-1 blocked)",
+    "ROUTING_DEAD_2x2": "NOT-REACHED (floor blocks interpretable null)",
+    "PIN": "12/12 (trains COMPLETE, stackHash matched on transfer load)",
+    "RULE_IDENTITY": "12/12 (transfer rule novel per seed, filed per ledger)",
+    "CONTROLS": "filed per train ledger (S-updates, gate, overlap where applicable)"
+  },
+  "probes": {
+    "long1600": {
+      "stationaryTwo": {
+        "20": 0.225,
+        "21": 0.215,
+        "22": 0.175,
+        "23": 0.27
+      },
+      "transferTwo": {
+        "20": 0.225,
+        "21": 0.3,
+        "22": 0.27,
+        "23": 0.29
+      },
+      "transferAdapt": {
+        "20": 0.7133,
+        "21": 0.7067,
+        "22": 0.82,
+        "23": 0.8733
+      }
+    },
+    "stat1600": {
+      "stationaryTwo": {
+        "20": 0.195,
+        "21": 0.195,
+        "22": 0.175,
+        "23": 0.275
+      },
+      "transferTwo": {
+        "20": 0.325,
+        "21": 0.275,
+        "22": 0.27,
+        "23": 0.34
+      },
+      "transferAdapt": {
+        "20": 0.7067,
+        "21": 0.7,
+        "22": 0.7533,
+        "23": 0.8867
+      }
+    },
+    "single800": {
+      "stationaryTwo": {
+        "20": 0.23,
+        "21": 0.22,
+        "22": 0.265,
+        "23": 0.245
+      },
+      "transferTwo": {
+        "20": 0.255,
+        "21": 0.26,
+        "22": 0.275,
+        "23": 0.205
+      },
+      "transferAdapt": {
+        "20": 0.5533,
+        "21": 0.7,
+        "22": 0.82,
+        "23": 0.6867
+      }
+    }
+  },
+  "cumulative": "0/36 v1.2+floor+long+stat+single stationary-equivalent arms >=0.45 (v1.2 0/20 max<0.45; probes 0/12 stationary + 0/12 transfer)",
+  "gate": "HOLD — no Phase-1 80-train spend; no overlap-drop statement filed (precondition unmet by design)",
+  "drivers": [
+    "src/evidence/decomp/newai-selfu69b-long-driver.js",
+    "src/evidence/decomp/newai-selfu69b-stat-driver.js",
+    "src/evidence/decomp/newai-selfu69b-single-driver.js"
+  ],
+  "ledgers": "src/evidence/decomp/d-newai-self-u69-dense-s20..23-{1600st,stat1600st,single800st}.json + evals + transfers"
+}

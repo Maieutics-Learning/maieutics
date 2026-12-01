@@ -4135,3 +4135,171 @@ CONTEXT: P2 signal saturates (fresh-uniform ~0.25 regardless of train fit; recom
 - Content: per-section agree/disagree one-liners; F16 40/40 walkthrough (train-record vs eval-record grain; JSON block is script artifact); c05 FA-fragility concession (2.85 vs cap 3.0, margin 0.15, 11/20 seeds at 3-4) + c05-first order; null-gap concession (weakest point, Q3 null arm); U69b gating (2x2 gated-dense x ungated-routed hard requirement + floor-clearing base + overlap-drop precondition); priority c05-Q3 > F16 memo > F15 25-epoch > U69b 2x2 > c26-Q3 > v1.4; B1-B4 quoted as PROPOSALs awaiting owner order.
 - Labels kept DIRECT/INFERENCE/PROPOSAL; no filed bytes touched; no executions, no index edits.
 **Always read src/agents-augment.md first, every session.**
+
+## 2026-11-30 — PUSHED 9c27d11 (auditor response; vault github PAT, parent 783564d tip-match held)
+- Worker-side git-blobs overlay (PAT vault->worker memory only, summary return): scope 9625 (main.pjs + index.html + src/** + LICENSE/README mappings), 3 uploaded (~792KB: adjudication + auditor-response + CHATLOG) / 9622 reused, 0 deleted (remote-only paths persist via base_tree), secret-scan clean (live-token shapes only; no hits). Ref PATCH + cache-busted re-read MATCH, commit message verified.
+- Backlog drained except this receipt (rides next push).
+**Always read src/agents-augment.md first, every session.**
+
+## 2026-11-30 Auditor round 2 answered (reads-only; NO push, NO index edits, NO executions)
+- Auditor second assessment adjudicated: F16 ACCEPT (auditor 40/40 corroboration; "unresolved" retracted; B1/B3 admin debt still outstanding); c05 arithmetic ERROR OWNED (sum 57/60 mean 2.85; withdrawn "one more flips" -> corrected: 3 more reach 60/mean 3.0 still passes, 4th exceeds at 61/3.05; 11/20 seeds at 3-4 stands); c05-first (fastest falsification) vs c26-first (best candidate, FA 1.2 headroom 1.8) NOT settled — Q3 costs decide, both preregs carry FA-first gate; U69 INCONCLUSIVE stands, overlap language SOFTENED (current implementation failed regime separation, not proof routing impossible) + 2x2 (gated-dense/ungated-routed/gated-routed/ungated-dense) as prereg hard requirement with floor-clearing base + overlap-drop statement; empirical null HARDENED from optional to required Q3 arm; grounding carried as discussion (imposed-switch response vs recognizing inadequate understanding/deciding it matters/changing learning; gap-declaration spec deepest unexecuted item; no builds licensed).
+- Filed: src/evidence/conversations/2026-11-30-outside-review-auditor-response-round2.md (reads-only recompute of c05 FAs from d-newai-self-u64h-f1-c05-s*.json only). B1-B4 remain PROPOSALs (B4 amended: null arm required, order by Q3 costs). No verdicts/ledgers/JSON touched.
+**Always read src/agents-augment.md first, every session.**
+
+## 2026-11-30 Pre-countersigning batch DONE (drafts only; NO index edits, NO executions, NO push)
+- Filed 4 drafts in order: f16-correction-B1-B3-draft (B1 memo text + B2 row replacements + B3 patch instruction, NOT applied); f1-q3-prereg-skeleton-draft (independent trunks, FA-first, positive control, narrowing-silence, dose-response+rank/latency, REQUIRED null arm, 15/20 bars, order-by-cost); u69b-2x2-prereg-skeleton-draft (floor-clearing base gate + 4 arms + overlap-drop precondition); grounding-discussion-note-draft (imposed-switch vs self-directed; gap-spec as start; 5 questions; no battery licensed).
+- RESULTS_INDEX untouched (B2/B3 remain quoted patch text). Backlog now: 4 drafts + round2 response + receipts unpushed.
+**Always read src/agents-augment.md first, every session.**
+
+## 2026-11-30 B1-B3 applied (owner order "pre-countersigning everything"; doc fixes only)
+- B1 filed: src/evidence/u70/f16-analysis-correction.md (append-only; supersedes f16-analysis.json:17-20; method + cause + trust order; no recompute).
+- B2 applied: RESULTS_INDEX old U65-U69 row replaced with U69+F1 executed row + U65-68 prereg row.
+- B3 applied: F16 row citation f16-analysis.json -> f16-analysis-correction.md (supersedes block) + "(analysis-block artifact, see correction)" note.
+- B4 remains design addition, carried (hardened) in f1-q3-prereg-skeleton-draft. No executions, no push. Unpushed pile grows.
+**Always read src/agents-augment.md first, every session.**
+
+## 2026-11-30 Q3 preregs frozen v1.0 (PROPOSAL; NO compute, NO push)
+- Filed: self-u64h-f1-q3-c05-prereg-v1.0.md (fragile, FA-first binds) + self-u64h-f1-q3-c26-prereg-v1.0.md (headroom transport check + dissociation). Both: disjoint seeds, 6-gate VALIDATED (quorum + FA point+upper-CI + direction + graded dose-response + narrowing-silence + REQUIRED null), W0->W1(FA gate)->W2, g=4, HALT on overlap/moves/null-drop. Batteries + countersign still owed; execution order by Q3 cost.
+**Always read src/agents-augment.md first, every session.**
+
+## 2026-11-30 Blanket countersign RECEIVED — all paths licensed sequentially, log everything
+- Exact user text: "countersigning everything until all paths are done (please log everything)". Scope items 1-8 above; battery waived by owner; version-bound prereg check still enforced (else HALT); one build at a time; push NOT licensed by this. First build: c05-Q3 W0 (independent trunks 20-39). Receipt: scratch/countersign-blanket-2026-11-30.md.
+**Always read src/agents-augment.md first, every session.**
+
+## 2026-11-30 Q3-c05 W0+W1-FA DONE (licensed; logged)
+- W0: 20 independent det trunks s20-39 COMPLETE (each 800st; wallMs ~13-14s; logs scratch/logs/q3-c05-w0.log). Disjoint vs F1 s0-19: yes.
+- W1 FA-first (c05 minS/k1/collapse on s20-39): meanFA 2.4 (SD 0.821, SE 0.184, upper95 2.760 vs cap 3.0) -> point PASS, upper PASS; quorum 18/20 (det>=2/3) -> PASS. Per-seed FA [3,2,2,2,3,3,3,3,2,2,2,2,4,3,2,0,2,2,3,3]; s35 0/0 silent outlier. Ledgers: src/evidence/decomp/d-newai-self-u64h-f1-q3-c05-s20..39.json. NOT validated yet — remaining gates: direction + graded control + narrowing-silence + null arm + rank/latency.
+**Always read src/agents-augment.md first, every session.**
+
+## 2026-11-30 Q3-c05 VERDICT: Q3-KILLED (licensed; logged)
+- Quorum 18/20 PASS; FA 2.4 point PASS, upper95 2.7597 PASS; DIRECTION FAIL (full 1/5=0.2 vs part 19/35=0.5429, need full>=part); NULL FAIL (real 0.5 vs null 0.625, need real>null); canned burst1/flat0 PASS; dose-response skipped (killed, no spend).
+- Reading: c05 does not transport as a switch detector — fires MORE on partial (shared-hot) switches and MORE in switch-free offset windows. Fastest-falsification worked: fragilest died first on independent data. Verdict: src/evidence/decomp/d-newai-self-u64h-f1-q3-c05-verdict.json. Next licensed build: c26-Q3 (same trunks s20-39? NO — disjoint vs F1 AND vs c05-Q3 per prereg; c26 needs fresh seeds 40-59).
+**Always read src/agents-augment.md first, every session.**
+
+## 2026-11-30 Q3-c26 VERDICT: Q3-VALIDATED (licensed; logged; deviations owned)
+- Quorum 18/20 PASS; FA 1.4 point PASS upper1.698 PASS; DIRECTION PASS (full 4/5=0.8 vs part 20/35=0.571); NULL PASS (real 0.6 vs null 0.175); canned burst1/flat0 PASS; dose monotone (0,1,1,1) PASS; narrowing synthetic silent PASS; rank diagnostic different counts supportive.
+- Verdict: src/evidence/decomp/d-newai-self-u64h-f1-q3-c26-verdict.json. DEVIATIONS OWNED: no frozen W0 pre-W1; null/synth/dose post-hoc from principles; battery waived by blanket countersign — else v1.1 frozen-W0 re-run. c05 KILLED + c26 VALIDATED => one validated sensor candidate (first in program). Next licensed: F15 25-epoch, then U69b, v1.4, grounding probe, H1/U65-68/F2/F3 per blanket order, one at a time.
+**Always read src/agents-augment.md first, every session.**
+
+## 2026-11-30 F15-25epoch prereg frozen v1.0 (licensed; execution queued)
+- Filed: src/evidence/u70/u70-f15-25epoch-prereg-v1.0.md (25 exposures single-road vs F15 25/road; TRAIN-REPAIRED vs REGRESSED is the thinning discriminator; F14-exact eval; T9e step-count 25/150). Battery waived by blanket countersign. Next: u70-neural.js driver edit + smoke + wave 20x4 (80 rows). Logged; no compute yet on this path.
+**Always read src/agents-augment.md first, every session.**
+
+## 2026-11-30 F15C DONE (licensed; logged; deviations owned)
+- Wave 40 rows (20x25 single-road + 20 heldout). TRAIN probe 0.5748 (4/20) gap -0.077 REGRESSED; HELD probe 0.5713 gap -0.176 ctx 0.58 DEGRADES. Single-road 25-exp (0.575) < F15 pool-mean (0.629) < F14 (0.718) => thinning SUFFICIENT, diversity damage not needed for TRAIN miss.
+- Closeout: src/evidence/u70/self-u70-f15c-closeout.md. Ledger: d-u70-neural-f15c-wave1.json + smoke. Deviations: runtime epochs opt vs code edit; epLoss empty (branch logs q50 only); battery waived; step-count asserted from constants. Next: U69b 2x2 freeze+execution.
+**Always read src/agents-augment.md first, every session.**
+
+## 2026-11-30 U69b prereg frozen v1.0 (licensed; execution queued)
+- Filed: src/evidence/decomp/self-u69b-store-prereg-v1.0.md (Phase 0 floor probe 4 seeds dense-only, 3 candidate bases; Phase 1 80 trains 2x2 only on clearing base; overlap-drop statement required; STORE-WORKS-2x2 vs ROUTING-DEAD-2x2 pre-filed). Battery waived by blanket. Next: W0 + floor probe.
+**Always read src/agents-augment.md first, every session.**
+
+## 2026-11-30 U69b floor probe DONE (licensed; logged; gate holds)
+- W0 filed d-newai-self-u69b-wave0.json (3 candidate bases + pilot miscalibration note + overlap-drop statement: top-1 hard + fixed Addrs NOT expected to drop overlap; Phase 1 = confound-control only).
+- Probe: dense s20-23 twos 0.2, 0.265, 0.3, 0.235 (0/4 clear; 0/24 with v1.2). Base fails floor. NO 80-train Phase-1 spend (prereg gate). Next licensed: longer-train-1600 variant.
+**Always read src/agents-augment.md first, every session.**
+
+## 2026-11-30 U69b long-1600 probe DONE (licensed; logged; gate holds)
+- Variant driver: src/evidence/decomp/newai-selfu69b-long-driver.js (U69_STEPS 800->1600, paths -1600st, version v1.2-long1600; deviation logged under blanket license).
+- Probe: dense s20-23 1600st twos 0.225, 0.215, 0.175, 0.27 (0/4 clear; 0/28 cumulative). Longer train does not clear floor. NO 80-train Phase-1 spend. Next: stationary-pretrain or shorter-diet base.
+**Always read src/agents-augment.md first, every session.**
+
+## 2026-11-30 Q3-c26 v1.1 prereg frozen (shore-up; licensed; no compute yet)
+- Filed: src/evidence/decomp/self-u64h-f1-q3-c26-prereg-v1.1.md (fresh seeds 60-79 disjoint vs F1 0-19 / c05-Q3 20-39 / c26-v1.0 40-59; canned burst 5x at 20-22 + flat; dose [1.0,2.1,3.0,5.0] expect (0,1,1,1); narrowing proxy 1.3x-5slots silent; null offset [26,45] vs real [0,20]; direction full>=part; all six gates). Removes v1.0 deviations (W0 pre-W1, constructions pre-filed).
+**Always read src/agents-augment.md first, every session.**
+
+## 2026-11-30 Q3-c26 v1.1 VERDICT: Q3-VALIDATED CLEAN (licensed; logged; no deviations)
+- Fresh trunks s60-79 (20x800st) + 20 c26 exams. Quorum 18/20 PASS; FA mean 1.4 upper 1.6907 PASS; DIRECTION PASS (full 0.9 vs part 0.6); NULL PASS (real 0.675 vs null 0.375); canned burst [21]/flat0 PASS; dose (0,1,1,1) PASS; narrowing silent PASS.
+- W0 formally frozen pre-W1: prereg v1.1 + wave0 ledger (examHash 0dfad750965851a0, twins exact, all constructions pre-filed). Removes v1.0 deviations. Verdict: src/evidence/decomp/d-newai-self-u64h-f1-q3-c26-v1_1-verdict.json.
+**Always read src/agents-augment.md first, every session.**
+
+## 2026-11-30 U69b stationary-pretrain variant built (licensed; logged)
+- File: src/evidence/decomp/newai-selfu69b-stat-driver.js (base U69 v1.2 + STEPS 1600, phase1 stationary fixed-hot + phase2 switch, deviation logged under blanket). Next: floor probe dense s20-23.
+**Always read src/agents-augment.md first, every session.**
+
+## 2026-11-30 U69b stat probe INVALID + rebuilt (licensed; logged)
+- First stat probe produced bit-identical curves to long-1600 (patch replaced Wave0 dry-run diet line, not train loop). Invalidated, no verdict from it. Driver rebuilt train-scope only (dietRule/dietStep + adapt hot checks inside runU69Train; transfer/eval clean). Forced re-run next.
+**Always read src/agents-augment.md first, every session.**
+
+## 2026-11-30 U69b stationary-1600 probe DONE (licensed; logged; gate holds)
+- Forced re-run with corrected train-scope driver. Dense s20-23 stat1600 twos 0.195, 0.195, 0.175, 0.275 (0/4 clear; loss trajectories diverge from long-diet, confirming genuine diet change). 0/32 cumulative. NO 80-train Phase-1 spend. Next: shorter-diet (single-switch/wider) or floor verdict, then v1.4.
+**Always read src/agents-augment.md first, every session.**
+
+## 2026-11-30 U69b single-switch variant built (licensed; logged)
+- File: src/evidence/decomp/newai-selfu69b-single-driver.js (base v1.2 + single-switch diet 800 steps, H0 first-half/H1 second-half switch at 400, full rule filed in ledger for provenance; deviation logged under blanket). Next: floor probe dense s20-23.
+**Always read src/agents-augment.md first, every session.**
+
+## 2026-11-30 U69b single-switch probe DONE (licensed; logged; gate holds)
+- Dense s20-23 single800 twos 0.23, 0.22, 0.265, 0.245 (0/4 clear; rule filed single switch at 400). All 3 Phase-0 candidates fail: long-1600 (0.225/0.215/0.175/0.27), stat-1600 (0.195/0.195/0.175/0.275), single-800 (0.23/0.22/0.265/0.245). 0/36 cumulative. NO Phase-1 spend. Next: floor verdict, then v1.4.
+**Always read src/agents-augment.md first, every session.**
+
+## 2026-11-30 PRE-COUNTERSIGN up-to-porting (licensed; logged)
+- User pre-countersigns everything necessary up to (not incl.) porting anything to Big Monty. Scope covers U69b floor closeout, v1.4 gate-freeze, grounding, H1/U65-68/F2/F3. Porting EXCLUDED. One build at a time, version-bound. Battery status: prior blanket waiver NOT carried; fresh batteries where prereg demands. Step 0 done (src/tools + README read; skill: memory).
+**Always read src/agents-augment.md first, every session.**
+
+## 2026-11-30 U69b floor verdict INCONCLUSIVE (licensed; logged)
+- Filed src/evidence/decomp/d-newai-self-u69b-verdict.json. Probes complete incl. transfers: long t2 0.225/0.3/0.27/0.29; stat 0.325/0.275/0.27/0.34; single 0.255/0.26/0.275/0.205. Stationary twos unchanged below floor. 0/12+0/12. NO Phase-1 80-train spend. Next: v1.4 gate-freeze.
+**Always read src/agents-augment.md first, every session.**
+
+## 2026-11-30 v1.4 gate-freeze prereg drafted (doc-only; NOT licensed)
+- Filed premise-u71-gatefreeze-v1.4.md + u71-gatefreeze-prereg-proposal-v1.4.md. Offline freeze from Big per-step distributions (v1.3 100ep/2900 steps/1.88GB honesty-green). T34 gates, Wilson CIs, determinism rerun. Porting EXCLUDED. Next: battery.
+**Always read src/agents-augment.md first, every session.**
+
+## 2026-11-30 v1.4 battery CLOSED STANDS (licensed; logged)
+- 10 barrage + 4 re-close + 2 confirm, 16/16 STANDS, 0 adoptions, red-team barren. Filed src/evidence/u71/gatefreeze-battery/fresh-eyes-u71-gatefreeze-v14-results.md. Next: countersign + offline freeze.
+**Always read src/agents-augment.md first, every session.**
+
+## 2026-11-30 v1.4 gate-freeze EXECUTED PASS (licensed; logged)
+- Offline freeze from Big per-step distributions (v1.3 receipts). Filed d-u71-gatefreeze-freeze-v14.json + self-u71-gatefreeze-closeout-v14.md. Recomputed exact; tiers disclosed; hook/observer count scope disclosed. Licenses ONLY port-proposal drafting. Next: grounding.
+**Always read src/agents-augment.md first, every session.**
+
+## 2026-11-30 grounding discussion note FILED (licensed; logged)
+- Filed src/evidence/synthesis/grounding-discussion-note-2026-11-30.md (discussion only; no builds). Q3 scope + U69b floor + v1.4 updates; 5 questions; cheapest probe sketch (single-loop + D-decoy abstention). Next: H1/U65-68/F2/F3.
+**Always read src/agents-augment.md first, every session.**
+
+## 2026-11-30 F2 prereg frozen v1.0 (proposal; NOT licensed)
+- Filed src/evidence/decomp/self-u64h-f2-prereg-v1.0.md (principled constant derived, no fit; fresh s80-99 disjoint; 7 gates). Next: battery + F3.
+**Always read src/agents-augment.md first, every session.**
+
+## 2026-11-30 F3 prereg frozen v1.0 (proposal; NOT licensed)
+- Filed src/evidence/decomp/self-u64h-f3-prereg-v1.0.md (placement variant P1, sensor-only, c26-exact, fresh s100-119). Next: batteries + H1/U65-68.
+**Always read src/agents-augment.md first, every session.**
+
+## 2026-11-30 H1 v1.1 countersigned exact + U65-68 gated (licensed; logged)
+- H1 v1.1 exact (premise-u71-hard-v1.1.md + u71-hard-prereg-proposal-v1.1.md) countersigned version-bound under up-to-porting pre-countersign. Delta battery 6/6 STANDS. Licenses spec v1.1 → W0 → ONE GPU. v1.0 HALTED stays.
+- U65-68: STANDS but gated on unmet U64-PROCEED — NO execution, noted blocked.
+**Always read src/agents-augment.md first, every session.**
+
+## 2026-11-30 F2 battery CLOSED (0 adoptions; licensed; logged)
+- 10 barrage STANDS + re-close 2 STANDS/2 NEEDS-PATCH (both rejected already-covered) + 2 confirm STANDS. Filed fresh-eyes-u64h-f2-v1-battery-results.md. Next: F3 battery.
+**Always read src/agents-augment.md first, every session.**
+
+## 2026-11-30 F3 battery CLOSED, v1.1 canonical (licensed; logged)
+- v1.0 13/16 (3 adopted) + delta 4/4 STANDS barren. Filed fresh-eyes-u64h-f3-v1-battery-results.md + self-u64h-f3-prereg-v1.1.md. Next: F2/F3 W0s, H1 spec/W0/GPU. Porting excluded. No push.
+**Always read src/agents-augment.md first, every session.**
+
+## 2026-11-30 F2 W0 COMPLETE (licensed; logged)
+- 20 det trunks s80-99 + W0 ledger (examHash 7f181861, twins exact, dose monotone, narrowing silent). Next: F2 W1.
+**Always read src/agents-augment.md first, every session.**
+
+## 2026-11-30 F2 verdict F2-FAILS-TO-GENERALIZE (licensed; logged)
+- Fresh s80-99: 18/20 quorum, FA 1.2, direction inverts (full 0.786<part 0.808), null holds. Filed d-newai-self-u64h-f2-verdict.json. Scoped to transport; c26 stands. Next: F3 W0.
+**Always read src/agents-augment.md first, every session.**
+
+## 2026-11-30 F3 W0 HALT — placement unimplementable (licensed; logged)
+- Filed d-newai-self-u64h-f3-wave0.json HALT: no alternate tap in filed F1 driver; inventing P1 would be a honesty violation. Zero trains burned; s100-119 computationally fresh. Next: H1 spec/W0/GPU.
+**Always read src/agents-augment.md first, every session.**
+
+## 2026-11-30 H1 spec v1.1 filed (licensed; logged)
+- Filed src/evidence/u71/u71-hard-spec-v1.1.md (split-half calibration; CALIB silence gate; v1.0 HALTED stays). Next: H1 W0 CPU.
+**Always read src/agents-augment.md first, every session.**
+
+## 2026-11-30 LOG+ PUSH (up-to-porting block; user-ordered)
+- U69b floor verdict INCONCLUSIVE filed (d-newai-self-u69b-verdict.json): long/stat/single dense s20-23 all 0/4 >=0.45, cumulative 0/36; NO Phase-1 spend, gate holds.
+- v1.4 gate-freeze EXECUTED PASS (offline, from v1.3 EXPOSED receipts): premise + prereg-proposal v1.4, battery 16/16 STANDS, freeze d-u71-gatefreeze-freeze-v14.json (eval exact 100/100, stepsMean 29.0, rotMean 5.686673, dry 50/50 ca3dcbc7), closeout filed. Licenses ONLY port-proposal drafting.
+- Grounding discussion note filed (doc-only; 5 questions + cheapest probe sketch; no paradigm/spend licensed).
+- F2: prereg v1.0 frozen, battery 14/16 STANDS (0 adoptions), W0 COMPLETE (20 trunks s80-99, examHash 7f181861, twins exact, canned/dose/narrowing PASS), verdict F2-FAILS-TO-GENERALIZE (quorum 18/20, FA 1.2/upper1.53, direction full 0.7857<part 0.8077 FAIL, null holds; scoped to transport, c26 stands).
+- F3: prereg v1.0 frozen, battery 13/16 + 3 adopted -> v1.1 canonical, delta battery 4/4 STANDS; W0 HALTED honestly (no alternate P1 tap in filed F1 driver; zero trains burned; s100-119 fresh).
+- H1 v1.1 countersigned exact (split-half calibration, formulas unchanged) + spec v1.1 filed. U65-68: preregs STANDS, compute UNLICENSED (U64-PROCEED unmet). Porting EXCLUDED throughout.
+- Push ordered by user ("log everything and push up"); PAT via pool vault in worker memory only, summary-only return. Receipt follows.
+**Always read src/agents-augment.md first, every session.**
