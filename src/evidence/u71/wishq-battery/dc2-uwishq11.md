@@ -1,2 +1,0 @@
-1. CONSISTENT.
-2. No hole. Claims are narrowly scoped; the "adversarial fragility" and "OOD" gaps are explicitly excluded from the claim set, and the translator leakage is mitigated via air-gap grep. The "margin arbitrariness" is a descriptive flag, not a performance metric. System stands.

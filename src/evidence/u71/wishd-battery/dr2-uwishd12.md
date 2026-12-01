@@ -1,3 +1,0 @@
-1. VERDICT: NEEDS-PATCH.
-2. HOLE: transition from multiplicative (1.2x) to additive (sG) margin is a heuristic patch for a sign-flip error in the pair-gain definition. Since pair-gain is non-positive by construction on clean, you swapped scaling for constant offset to bypass BLOCKED-THRESH. Empirical data-fitting, not principled bound. Without formal proof sG maintains separation across the distribution (not just current clean set), merely shifted the failure point.
-3. GATE-DROP: Valid, provided sparsity doesn't bias d(single-best).

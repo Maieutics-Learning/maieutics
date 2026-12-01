@@ -78,3 +78,6 @@ Last push before U70 neural work: `407c8227` (parent c826295b, 104 files). Every
 ## Push status
 
 - Last push 8a5d8c84 2026-11-28 drained U71 relay memos (5 files/~732KB: 3 synthesis memos + README + CHATLOG; parent 76d57604 match, secret-scan clean, ref verified match; vault github PAT, never left page/worker memory). UNPUSHED backlog for the next push: this receipt (CHATLOG PUSHED entry + this section + working-record line). F15 rivals and beyond each need own prereg + battery + countersign; NO compute without fresh countersign on the exact next-prereg version.
+
+## Archival note 2026-12-01 (condensation)
+Battery member files (r/re/dc/dr scouts, reclose/confirm stubs, kag receipts, review wave stubs) were merged VERBATIM (byte-exact, per-file bytes+sha1 manifest) into per-directory `bundle-members.md` to relieve the src 10,000-file cap (10000 -> 9070). Pattern citations in results docs (e.g. `f8-battery/r1..r10`) now resolve to the bundle in the same directory. 33 exactly-referenced files plus all code, preregs, specs, drivers, verdicts, closeouts, W0s, READMEs, results docs and indexes were left in place untouched. Reconstruction: split bundle on @@@BEGIN/END FILE markers.

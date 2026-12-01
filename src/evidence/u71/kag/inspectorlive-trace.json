@@ -1,9 +1,0 @@
-{
-  "traceRows": 100,
-  "stepsMean": 29.0,
-  "stepsSd": 7.063993204979744,
-  "rotMean": 5.686673,
-  "rotSd": 5.159073156621352,
-  "errMean": 0.2713141507663028,
-  "detOk": true
-}

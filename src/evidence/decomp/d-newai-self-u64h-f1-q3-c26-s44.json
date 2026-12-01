@@ -1,1 +1,0 @@
-{"cell":"c26","seed":44,"accRec":0.9,"rec1":1,"rec2":0.82,"rec3":0.88,"triggers":[21,60,146],"nTriggers":3,"hits":1,"falseAlarms":2,"detectRate":1,"B0":0.3973,"rule":{"hotSeq":[[0,2],[0,3],[2,3],[1,3]],"b":[225,373,619],"shSteps":[75,404,738]}}

@@ -1,1 +1,0 @@
-{"spec":"self-u69-store-prereg-v1.2","version":"v1.2","track":"U69-STORE","arm":"route","seed":5,"steps":800,"verdict":"COMPLETE","n":200,"frozenTest":true,"evalOf":"src/evidence/decomp/d-newai-self-u69-route-s5-800st.json","stackHash":"258d2f060684ce382778e203959ab791abb5df79af174deef19ff568886d4d6e","accScratch":0.5,"accTwo":0.305,"accOracle":0.27,"accFwd":0.195}

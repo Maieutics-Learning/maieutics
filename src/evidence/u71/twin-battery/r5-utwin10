@@ -1,3 +1,0 @@
-1. **Verdict: STANDS.** The proposal is technically sound, structurally isolated (CPU-only, no gradients), and avoids the SELF-1 observer-patient entanglement by enforcing a cold-diagnosis $\rightarrow$ boot sequence.
-
-2. **Hardest Falsifier:** **Cold-Diagnosis Leakage.** If the "cold" diagnosis (predicting the lied row from weights) relies on any runtime artifacts or implicit graph construction rather than pure matrix arithmetic on frozen weights, the "offline" claim is void. If the twin cannot be diagnosed via a separate, non-booting process, the handshake is mere mimicry of a known state rather than an independent verification of a fix. The verdict is uninterpretable if the "cold" diagnosis is functionally identical to "booting" the model to see what it outputs.

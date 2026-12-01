@@ -1,5 +1,0 @@
-1. **Verdict: STANDS.**
-The shift from $(0,0)$ to $(-1,-1)$ is a purely formal correction to a spec collision. Since the health rule is frozen and the baseline is now unreachable, the sensitivity gate is no longer unsatisfiable by construction. No change to the underlying model or data justifies a "patch" over a "repair."
-
-2. **Hardest Falsifier:**
-The "Weak-Gate Paradox." If the sensitivity gate is merely checking for *any* hash difference between the sentinel and the computed health, it only proves that the input vector changed—not that the "brain" processed the health information meaningfully. If the `GraphObjectModel` produces distinct hashes for any non-identical input regardless of semantic value, the SENSITIVITY pass is trivial. The verdict remains interpretable only if NO-HARM confirms the "transport" didn't corrupt the decision, but the "sensitivity" itself becomes a shallow check of input-divergence rather than functional integration.

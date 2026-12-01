@@ -1,5 +1,0 @@
-1. **Verdict: STANDS.** 
-The proposal effectively closes the "cold-diagnosis leakage" loop by enforcing a strict temporal and architectural firewall. The transition from v1.0 to v1.1 correctly transforms a discovered vulnerability (diag sharing boot path) into a checkable constraint (W3 static grep + runtime ordering).
-
-2. **Hardest Remaining Falsifier: Ledger-Symmetry Paradox.**
-The primary risk is that "revert-from-ledger" on the twin is a tautology. If the ledger used for the revert is the same ledger that defines the "truth" for the cold-diagnosis, the handshake merely confirms the ledger's internal consistency, not the twin's state. To ensure TWIN-TALK is interpretable and not circular, the **post-revert labels** must be verified against a **third-party, read-only hash of the original weights**, independent of the twin's recovery ledger. Without this, "identical post-revert" is just a pointer-match, not a physical restoration.

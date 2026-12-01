@@ -1,2 +1,0 @@
-1. NEEDS-PATCH.
-2. Sample size n=12 is statistically insignificant for a permutation-based descriptive analysis; the risk of a False Positive is too high to validate the E-floor price against a uniform-21 NULL baseline.

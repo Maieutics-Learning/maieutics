@@ -1,2 +1,0 @@
-1. Verdict: NEEDS-PATCH
-2. Hardest Hole: multiplicative (1.2x) to additive (+sG) is a heuristic pivot to bypass a broken bound. Since pair-gain is non-positive by construction on clean, the additive term is a manual override to force positive GAIN. Smells like data-fitting to avoid BLOCKED-THRESH rather than principled shift. If sG is tuned to the current validation set's sigma, no generalizability. Prove sG is derived from the noise distribution, not just the number that makes the gate open.

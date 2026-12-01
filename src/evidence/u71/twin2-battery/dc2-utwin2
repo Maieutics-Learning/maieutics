@@ -1,4 +1,0 @@
-1. **Verdict: CONSISTENT.**
-The transition from v1.0 to v1.1 correctly addresses the memory/mmap bypass by shifting the burden of proof from "file not opened" to "process isolation." The use of a fresh process, combined with `grep` validation of the binary/source and OS-level file table verification, provides a technically sound barrier against residual memory leaks from the cold-diagnosis phase.
-
-2. **Hardest Remaining Point:** The **tautology of re-negation**. While the isolation proof is now robust, the actual "repair" is a trivial sign-flip of a known error. This proves *restoration* (the ability to apply a known fix without the original truth file), but it does not prove *discovery* or *intelligence*. The system is essentially a mirror; it reflects the diagnosis back into the state. As long as this is "priced" as restoration-not-discovery, the logic holds.

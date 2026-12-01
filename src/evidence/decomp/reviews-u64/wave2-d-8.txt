@@ -1,2 +1,0 @@
-VERDICT: CHALLENGE
-REASON: ORACLE-EDGE-outcome 4/20 FAIL is miscounted; ledger totals 5/20.

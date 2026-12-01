@@ -1,2 +1,0 @@
-1. VERDICT: NEEDS-PATCH.
-2. HOLE: The "uniform-21 with teeth" baseline is insufficient to prevent leakage given the exact permutation p descriptive. If p is known or recoverable, the E-subset-pair candidates are effectively cherry-picked, rendering the n=12 graph sample size statistically irrelevant. The margin 0.05 tie-break is too permissive for N=48 node gloss; it fails to distinguish true signal from stochastic noise in the E-floor pricing.

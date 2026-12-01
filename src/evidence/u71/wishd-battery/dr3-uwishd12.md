@@ -1,2 +1,0 @@
-1. Verdict: NEEDS-PATCH.
-2. Hardest Hole: transition lacks theoretical basis for the scale of sG. Since max(clean pair-gain) is non-positive by construction, replaced relative bound with static offset. Without adaptive sigma or distribution-aware scaling, arbitrary constant to bypass BLOCKED-THRESH. Empirical data-fitting. If sG tuned to training set noise floor, collapses on OOD where additive gap insufficient.

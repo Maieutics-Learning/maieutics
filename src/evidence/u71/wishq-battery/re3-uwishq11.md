@@ -1,5 +1,0 @@
-1. **Verdict**: NEEDS-PATCH.
-
-2. **Critique**: The artifact is a configuration log masquerading as a methodology. "Q-COMP doubled" and "Q-BLIND" thresholds are arbitrary heuristics, not rigorous validations. The "clean-only" gate is a leakage risk; interleaving 12 clean controls without a dynamic baseline is a naive attempt at noise reduction. The "Q-score 1.0/0.5/0.0" is a coarse quantization that destroys gradient information and ignores variance. Redacting the translator "fresh-per-phase" suggests an unstable mapping that likely collapses under distributional shift.
-
-3. **Falsifier**: Out-of-distribution (OOD) robustness test: Shift the input distribution by $3\sigma$ on the `x+2.0 jitter` axis. If the `Q-FLAG` trigger rate exceeds $5\%$ or the "clean-margin calibration" fails to normalize the top-2 descriptive shift, the system is overfitting to the seed set.

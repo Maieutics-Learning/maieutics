@@ -1,5 +1,0 @@
-1. **Verdict: STANDS.**
-The protocol is logically sound. By restricting the repair mechanism to a simple sign-flip (re-negation) of the diagnosed coordinate $(a,j)$ and enforcing a strict file-open log (zero reads of truth weights), the proposal eliminates circularity and "smuggling" of the answer from the ledger.
-
-2. **Hardest Falsifier:** 
-**Log-bypass/Memory-leakage.** If the "cold-diagnosis" phase (which is permitted to read the ledger) caches the original weight of $(a,j)$ in volatile memory before the twin boots, the "self-repair" phase could simply write that cached value back to the weight matrix without triggering a file-open event. This would simulate a self-heal via memory persistence rather than a logical inversion of the sick weight. A strictly enforced memory-wipe between diagnosis and boot is required to ensure the repair is truly ledger-free.

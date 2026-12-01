@@ -1,3 +1,0 @@
-# re2 umd12 (re-close)
-
-{"ok":true,"result":"VERDICT: STANDS\n\n1. **Falsifier:** The \"Handler Gap.\" Even if the Hydra override successfully injects `DetailedGraphMatchingLogger` and `DetailedJSONHandler` into the runtime environment, the internal logic of `MontyExperiment.init_monty_data_loggers` (or subsequent call sites) may explicitly filter for `Basic` handlers or fail to iterate through the custom handler list, resulting in a `detailed_run_stats.json` that is either empty or contains only header metadata despite the config being \"correct.\" If the detailed rows are never computed by the core loop, the EXPOSED verdict becomes uninterpretable as there is no data to validate.","pendingSrcChanges":true}

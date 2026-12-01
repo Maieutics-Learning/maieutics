@@ -1,5 +1,0 @@
-1. **Verdict: STANDS.**
-The proposal is technically sound, strictly bounded, and avoids "magic" by substituting cognitive claims with verifiable hash-diffs and readback identity. The firewall between the carry-channel and the decision-logic is well-defined.
-
-2. **Hardest Falsifier: Hash Collision/Symmetry.**
-The risk is a "blind spot" where the `zero-health` and `computed-health` graphs produce different hashes but identical structural representations (or identical activation paths) within the `GraphObjectModel`. If the sensitivity gate passes based on a hash-diff that the model's internal logic ignores (effectively treating them as identical), the `SENSITIVITY` pass becomes a trivial artifact of the hashing algorithm rather than a proof that the channel reaches the "Monty-side structure." This would render a `SELF-CARRY` verdict an empty victory.

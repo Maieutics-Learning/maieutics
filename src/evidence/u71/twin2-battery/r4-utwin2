@@ -1,5 +1,0 @@
-1. **Verdict**: STANDS. 
-The proposal effectively closes the circularity loop identified in TWIN-1. By restricting the repair mechanism to a simple sign-flip (re-negation) based on a cold-diagnosis coordinate $(a,j)$ and explicitly banning truth-file reads during the repair phase (verified via file-open logs), the experiment isolates the "self-heal" to a deterministic operation. The constraints (CPU-only, no gradients, frozen SHA) prevent leakage or opportunistic optimization.
-
-2. **Hardest Falsifier**: **Log-bypass / Memory-cached Truth.**
-If the repair process accesses a cached version of the original weights resident in RAM (loaded during the initial "cold-diagnosis" phase) rather than operating solely on the "sick" twin's state, the `file-open log == 0` constraint is bypassed. A successful H4-SELF verdict is uninterpretable if the system cannot prove the truth-file was not read *at any point* prior to the repair window and held in a hidden buffer.
