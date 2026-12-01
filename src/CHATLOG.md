@@ -4302,4 +4302,17 @@ CONTEXT: P2 signal saturates (fresh-uniform ~0.25 regardless of train fit; recom
 - F3: prereg v1.0 frozen, battery 13/16 + 3 adopted -> v1.1 canonical, delta battery 4/4 STANDS; W0 HALTED honestly (no alternate P1 tap in filed F1 driver; zero trains burned; s100-119 fresh).
 - H1 v1.1 countersigned exact (split-half calibration, formulas unchanged) + spec v1.1 filed. U65-68: preregs STANDS, compute UNLICENSED (U64-PROCEED unmet). Porting EXCLUDED throughout.
 - Push ordered by user ("log everything and push up"); PAT via pool vault in worker memory only, summary-only return. Receipt follows.
+- PUSHED 12499cd (parent 9c27d11): 248 uploaded / 9623 reused, refMatch + msgMatch true.
+**Always read src/agents-augment.md first, every session.**
+
+## 2026-12-01 External review adjudicated (reads-only; NO new compute/push)
+- Docx handoff verified claim-by-claim against source + raw ledgers. Headline CONFIRMED: driver detectRate = bins-with-any-trigger/3 contradicts prereg "windows with >=1 hit/3" (same driverHash f2cc36e6f631 across F1/Q3v11/F2). Corrected quorums 9/20, 14/20, 14/20 (hits bit-exact 60/60). Q3-VALIDATED CLEAN quorum gate FAILS -> claim WITHDRAWN pending new evidence. F2 verdict UNCHANGED (already failed; quorum now fails too).
+- Extension found: c05 shares the bug (F1 c05 19/20->13/20; Q3 c05 18/20->11/20, already KILLED); Q3-c05 ledgers lack hashes.
+- Also CONFIRMED: zero-B0 degeneracy counts (7/20, 5/20; +F1 10/20), F15c total-budget confound (reading corrected, verdict stands), U69b 0/36-vs-0/44 + seed reuse, F3 cover version pointer, stale index line-144 clause, missing 11-30 transcripts.
+- Filed (append-only, originals untouched): src/evidence/decomp/c26-detectrate-correction-2026-12-01.md + src/evidence/synthesis/outside-review-c26-adjudication-2026-12-01.md (proposals P1-P6: c26-R1, F15c matched-budget, errata, grounding freezes, index+transcripts, amended verdicts). AWAITING owner order. NO index edits, NO push.
+**Always read src/agents-augment.md first, every session.**
+
+## 2026-12-01 Reviewer response filed; LOG+PUSH (user-ordered)
+- Filed conversation-ready response src/evidence/conversations/2026-12-01-c26-reviewer-response.md: all 10 reviewer questions answered from independent recomputation (9 CONFIRMED/adopted, F15c verdict-stands/reading-corrected split, c05 extension the reviewer missed, owner decision framed: license P1 c26-R1 or retire sensor line).
+- Push ordered ("log everything including a response ... then push"); PAT via pool vault in worker memory only, summary-only return. Receipt follows.
 **Always read src/agents-augment.md first, every session.**
