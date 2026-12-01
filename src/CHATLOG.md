@@ -4315,4 +4315,13 @@ CONTEXT: P2 signal saturates (fresh-uniform ~0.25 regardless of train fit; recom
 ## 2026-12-01 Reviewer response filed; LOG+PUSH (user-ordered)
 - Filed conversation-ready response src/evidence/conversations/2026-12-01-c26-reviewer-response.md: all 10 reviewer questions answered from independent recomputation (9 CONFIRMED/adopted, F15c verdict-stands/reading-corrected split, c05 extension the reviewer missed, owner decision framed: license P1 c26-R1 or retire sensor line).
 - Push ordered ("log everything including a response ... then push"); PAT via pool vault in worker memory only, summary-only return. Receipt follows.
+- PUSHED bc106b8 (parent 12499cd): 4 uploaded / 9870 reused, refMatch true (tip=bc106b8, parent 12499cd, message carries 2026-12-01 — script's msgMatch:false was its stale hardcoded '2026-11-30' check, verified via ref GET). Backlog now: PUSHED receipt only.
+**Always read src/agents-augment.md first, every session.**
+
+## 2026-12-01 R0 → R1-CALIB EXECUTED: CALIBRATION-INCONCLUSIVE, recommend RETIRE c26 (track-licensed; logged)
+- R0 (reads-only): full 40-cell rescore qualifies [] (corrected accounting); c26 best real-vs-null in matrix (F1 0.65/0.2, Q3 0.675/0.375, F2 0.8/0.3) but refractory-coupled nulls (caveat 3). Filed c26-r0-report-2026-12-01.md. Verdict: weak-to-moderate signal → calibrate.
+- R1-calib prereg v1.0 → battery 10+4+2 (9 STANDS + 7 NEEDS-PATCH ALL ADOPTED; first battery attempt returned fiction due to object-form instruction — discarded, re-run plain-string) → v1.1 canonical. Filed battery results.
+- W0 COMPLETE (examHash 70e1b55858a99719; 40 trunks s120-139 switch+stable trained 800st; units/canned/invariants/twins exact). Two repairs pre-filing (stable-rule verification vs u64bReplayRule; array-identity twin check) — implementation-level, hash covers final bytes, disclosed in W0 implNotes + closeout.
+- W1 CALIBRATION-INCONCLUSIVE: NO policy eligible (best stableRate 0.2167 > 0.10; scores -0.275..+0.033). Stable-bin fire ≈ switch-window hit for ALL policies (A0.1 0.35/0.383, C 0.25/0.217). Trigger not switch-specific; R0 caveat-3 confound confirmed load-bearing. Filed closeout (retire recommendation; F3 held; validation NOT licensed).
+- Next: owner order — (a) retire + redirect, or (b) matrix-sweep proposal. NO auto-pivot, NO push.
 **Always read src/agents-augment.md first, every session.**
