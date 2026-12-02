@@ -141,3 +141,7 @@ more restructuring-victim stubs locally, no remote effect).
 - Test both familiar held-out and new H1-H6 plus clean: familiar held-out 15/problem, clean 15, novel 20/class. Report per-class accuracy, abstention rate, confusion distribution, evidence/match counts, and nearest-model confusion on novel failures.
 - Failure branches: familiar fail means encoding/plumbing is uncertain — halt novel claims and diagnose trace mapping, normalization, scales, tolerances/weights; novel fail means analyze nearest-model confusion and propose the path toward generalization (sparser encoding, exemplar consolidation, movement/pose variation, threshold calibration).
 - Data dependency: this run needs analog-trace capture for all train/test trials; the 12-exam demo is insufficient and binary matrices cannot be substituted.
+
+## 12. Amendment v1.8 null-dial (user-ordered 2026-12-02)
+- Knob `c` may be `null` per sensor-trial. Null means: raw `value` still reported every slot as normal; `brightness` stays flat at baseline (1.0, never brighter/dimmer); `on` = 0 always; `fired`/triggers suppressed (no fire ticks); Monty `hsv` therefore constant baseline (bright/4 = 0.25) while location + raw motion still vary.
+- Purpose: let Monty see line motion/shape without brightness voting, as a control against stale-plateau dominance. Numeric knob behavior unchanged.
