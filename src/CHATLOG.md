@@ -4511,3 +4511,22 @@ CONTEXT: P2 signal saturates (fresh-uniform ~0.25 regardless of train fit; recom
 - Always read src/agents-augment.md first, every session.
 - Places verified: src/README.md:10 present; src/gameplan/GAMEPLAN.md tail admin-pointer present; src/CHATLOG.md historic 2026-11-19 pointers present, tail pointer filed here; scratch/CURRENT_TASK.md pointer filed in working record.
 - No plan/substance change (pointer-only, format touch per snapshot rule).
+
+## 2026-12-02 — 2026-12-02 — push + v1.7 Kaggle draft
+- PUSHED 1f82b45 (transcript tail pointer, parent 3328a88) + c5a321d (CHATLOG tail + freeze v1.7, parent 1f82b45). Secret-scan clean, ref verified by fresh GET (tip c5a321d, parent 1f82b45). PAT in page/worker memory only, summary-only return. Unpushed after push: none from this arc.
+- v1.7 Kaggle draft STARTED (user: draft the data then run it on Kaggle): freeze v1.7 needs analog traces for train/test (12-exam demo 102KB insufficient, binary matrices forbidden). Demo slots carry pt/raw/bright/on/fired; adapter v1 recipe (clone v0.58.0 + RUNTIME_DEPS + torch-scatter/sparse CPU + editable) is the proven Kaggle path. Open: train count (proposing 10/problem x3 = 30 exemplars), sensor set (16 alive vs 3 champions, size/embed tradeoff), test 45+15+120=180 trials. No kernel submitted yet, no quota burned.
+- Always read src/agents-augment.md first, every session.
+
+## 2026-12-02 — 2026-12-02 — v1.7 exemplar analog Kaggle COMPLETE (stale-collapse)
+- Kernel /code/maieuticsai/fivecond-v17-exemplars-net v1 COMPLETE (CPU, 0 GPU; first kernel fivecond-v17-exemplars v1 ERRORed on DNS — no internet; resubmit with enableInternet:true fixed it). 9/9 checks pass (clone/checkout/editable/dataset 210/import/train 30/learn 30/test 180/adapter_run).
+- MEASURED: fam_switch 0.0, fam_blip 0.0, fam_stale 1.0; clean_dist {stale:15}, clean_abstain 0.0; novel H1-H6 all 20/20 stale (pos1 10 + pos0 10 each); fam_confusion {switch->stale:15, blip->stale:15}; learn_sec 2.0, match 3461.3s total, 19.229s/trial.
+- Failure branch (freeze v1.7 s11) FIRES on familiar fail: halt novel claims (all-novel->stale is the same collapse, not generalization). Diagnose: stale S2 whole-exam plateaus make dense graphs that out-evidence sparse switch/blip transients; location grid shared across exemplars so discrimination rides hsv alone (tolerance 0.15, weight 1); normalization bright/4 + time_step 0.02 + max_match_distance 0.5 unvalidated. Paths: sparser encoding, exemplar consolidation, threshold calibration, movement/pose variation.
+- Data (tmp, regenerate via scratch/v17-draft-spec.md + drivers + eseed ranges): scratch/v17-train.json (30) + v17-test-famclean.json (60) + v17-test-novelA/B.json (60+60) + v17-compact.json (689KB) + scratch/kaggle-v17-exemplar.py (697KB, embedded). Results: scratch/v17-results.json (1279B). Recipe: parity 4/4 rankTopS triggers; train eseeds 5000-5009/6000-6009/7000-7009; fam held-out 5010-5024/6010-6024/7010-7024; clean 8010-8024; H1-H6 9000-9519 (10 pos + 10 neg/class); sensors S0/S1/S2; knob 1.0.
+- Always read src/agents-augment.md first, every session.
+
+## 2026-12-02 — lines+dials framing + next stops
+- User framing CONFIRMED: wide sensor suite spans everything we can think of; each sensor = graphed line (raw up/down) + dial (alarm threshold up/down, including null/off flat 1.0).
+- Status: dial-use untaught (Monty never changed knobs; c=1.0 frozen, tolerances/weights fixed) + output-reading untaught (v1.7 stale-collapse: fam 0/0/1.0, clean 15->stale, novel 120->stale).
+- Next stops = one of those two: (A) teach dials (threshold calibration / null control) or (B) teach output reading (sparser encoding, shape vs brightness-sum, movement/pose).
+- Freeze v1.8 null-dial wired: v17-trace + demo-run KNOB=null -> raw normal, bright 1.0 flat, on 0, fired suppressed, hsv 0.25; numeric unchanged; unit 10/10.
+- Always read src/agents-augment.md first, every session.
