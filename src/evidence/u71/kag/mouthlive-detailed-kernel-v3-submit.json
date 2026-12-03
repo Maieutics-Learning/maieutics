@@ -1,9 +1,0 @@
-{
-  "ok": true,
-  "liveRef": "/code/maieuticsai/u71-mouthdetailed-v13-dualbase",
-  "liveKernelId": 148444114,
-  "url": "https://www.kaggle.com/code/maieuticsai/u71-mouthdetailed-v13-dualbase",
-  "gpu": "T4 NvidiaTeslaT4",
-  "spec": "src/evidence/u71/u71-mouthlive-spec-v1.3.md",
-  "kernelSource": "src/evidence/u71/kag/mouthlive-detailed-kernel-v3.py (16028B)"
-}

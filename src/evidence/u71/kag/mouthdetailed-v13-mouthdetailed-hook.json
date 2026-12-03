@@ -1,9 +1,0 @@
-{
-  "detailCandidates": 2,
-  "detailA": 0,
-  "detailB": 2,
-  "foundBase": "$MONTY_LOGS/projects/evidence_eval_runs/logs/randrot_10distinctobj_surf_agent",
-  "liveAskDry": 0,
-  "liveIdsMissing": false,
-  "fabOk": true
-}

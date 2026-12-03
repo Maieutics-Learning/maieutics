@@ -18,3 +18,18 @@ Discipline: submit Sat–Mon, 5h buffer, never save across Saturday midnight.
 Constraint: TinyNN harness is JS/browser — Kaggle Python kernels cannot run it
 (no benefit porting mid-experiment; bit-identity would break). Phase 3 and
 transfer stay LOCAL (0 pool). Kaggle funds only the torch-arch/scale hinges.
+
+## Strategic pivot (user-ordered 2026-12-02, authorization pregranted)
+- The Big Monty fork is now the MAIN FOCUS. Local browser work serves in a
+  SUPPORT role: sensor batteries, per-sense characterization, firing snapshots,
+  and co-firing/coverage analyses that feed Monty-side work — not ends in
+  themselves.
+- The Constraint above stands as a technical fact (Python kernels cannot run
+  the JS harness; porting breaks bit-identity), but its consequence changes:
+  local findings must be re-expressed in Monty-ingestible form (sensor
+  definitions, firing tables, evidence formats) so the fork can consume them,
+  rather than local work pretending to be the destination.
+- Open prereqs (filed, not assumed): fork location/branch; vault re-auth
+  (poolKeys currently empty — secrets live with the user); quota state past
+  the Dec-05 refresh; scope of any Python port (only where bit-identity is
+  not required). No Kaggle submit without explicit per-submit order.

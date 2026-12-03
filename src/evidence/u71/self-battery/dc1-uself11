@@ -1,6 +1,0 @@
-**CONSISTENT (close)**
-
-The proposal successfully pivots from vague "feeling" to a concrete transport problem: verifying that a health vector can be carried into the model structure (SENSITIVITY) and read back (CARRY) without altering the original decision boundary (NO-HARM). The shift to rule-measured separation and frozen-weight read-back removes cognitive claims and replaces them with verifiable hash-differencing.
-
-**Hardest Falsifier:**
-A "Readback-Only" success: If the health vector is read back identically but the resulting graph hashes are identical to the zero-health baseline, the "Carry" is merely a passive attribute not integrated into the structure. The SENSITIVITY gate (zero-vs-computed hash-differ) is the only thing preventing this from being a trivial data-passing exercise; if it fails, the transport is non-existent regardless of readback success.

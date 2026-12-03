@@ -1,5 +1,0 @@
-# Fresh-eyes WISH-D v1.2 delta barrage results
-
-Delta 4 on v1.2 one-line change: 4/4 NEEDS-PATCH, single convergent thrust (additive +sG is heuristic/data-fitting to bypass BLOCKED-THRESH; sG scale unjustified; prove sG from noise distribution).
-
-Adjudication: 0 functional ADOPTED, 1 gloss ADOPTED (1-sigma multiplier is convention, priced openly; sensitivity +-sG is the guard). Thrust rejected with derivation: sG is NOT a hand-picked constant — it is the population std of the clean-held pair-gains, a deterministic zero-free-parameter function of derivation-only data, filed before any battery outcome exists (zero queries scored: nothing to fit to). max+sG is the standard one-sided null-ceiling construction; the formula cannot be data-fitting because there is no battery data. Whether mixture gains clear it is exactly what S2 measures, filed verbatim either way. OOD-collapse objection is scope (mechanism probe on filed stack, not a population/OOD claim). Gate-drop valid (reviewer 2 concedes; finiteness is the checkable property).

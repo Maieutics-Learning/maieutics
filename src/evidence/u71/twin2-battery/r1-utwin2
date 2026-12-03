@@ -1,5 +1,0 @@
-1. **Verdict: STANDS.**
-The protocol is logically sound. By enforcing `REPAIR-ISOLATION` (zero truth-file reads) and `S1-REPAIR` (strict float64 negation of the diagnosed coordinate), the proposal eliminates circularity and data leakage. The transition from TWIN-1 (ledger-copy) to TWIN-2 (self-inversion) effectively tests the system's ability to restore state using only internal diagnostic telemetry.
-
-2. **Hardest Falsifier:**
-**Log-file/Memory residue.** If the `cold-diagnosis` phase (S2) caches the "correct" weight value in a shared memory buffer or temporary log file accessible during the `self-repair` phase, the `REPAIR-ISOLATION` check (file-open logs) is bypassed. The repair would not be a "blind" negation of a sick value but a restoration from a hidden cache. To invalidate the verdict, one must prove the repair logic accessed any external state beyond the specific `(a,j)` coordinate and its current value.

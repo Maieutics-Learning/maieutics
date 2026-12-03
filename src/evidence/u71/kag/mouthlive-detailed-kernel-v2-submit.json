@@ -1,9 +1,0 @@
-{
-  "ok": true,
-  "liveRef": "/code/maieuticsai/u71-mouthdetailed-v12-hydra",
-  "liveKernelId": 148437430,
-  "url": "https://www.kaggle.com/code/maieuticsai/u71-mouthdetailed-v12-hydra",
-  "gpu": "T4 NvidiaTeslaT4",
-  "spec": "src/evidence/u71/u71-mouthlive-spec-v1.2.md",
-  "kernelSource": "src/evidence/u71/kag/mouthlive-detailed-kernel-v2.py (14131B)"
-}

@@ -1,9 +1,0 @@
-{
-  "ok": true,
-  "liveRef": "/code/maieuticsai/u71-haltson-v1-strict",
-  "liveKernelId": 148339548,
-  "url": "https://www.kaggle.com/code/maieuticsai/u71-haltson-v1-strict",
-  "gpu": "T4",
-  "spec": "src/evidence/u71/u71-bighalts-on-spec-v1.0.md",
-  "kernelSource": "src/evidence/u71/kag/bighalts-on-kernel-v1.py (11133B)"
-}
