@@ -4991,3 +4991,8 @@ CONTEXT: P2 signal saturates (fresh-uniform ~0.25 regardless of train fit; recom
 - PUSHED fd8c66e8 (worker-side git-blobs overlay, PAT vault->worker memory only; parent a11169eb; 12 files: 1E countersign + 4 prereg v1.1 patches + 4 review twins + INDEX + CHATLOG + transcript; secret-scan clean; blobs 12/12 ~1.03MB; ref PATCH 200 + re-probe MATCH). Backlog drained except this receipt.
 
 ## 2026-12-04 — N-redesign COMPLETE 67/67 (kernel maieuticsai/n-router-redesign, ~15 min): RUN PASS descriptive. R0 reproduces N-spec; R1 identical everywhere (d=0, dots cancel — owned miss filed); R2 d2 0/-0.0556/0, CIs incl 0, all inside nulls. Post-review single CHALLENGE adjudicated CONFIRM (PASS = plumbing tier, not routing win). Filed: results + note + countersign + INDEX row (this entry). NEXT: A2.
+
+- PUSHED dde2634b (parent fd8c66e8; 6 files: N results+note+countersign+INDEX+CHATLOG+transcript; secret-scan clean; blobs 6/6 ~1.05MB; ref PATCH 200 + re-probe MATCH=true tip=dde2634b). Backlog drained except this receipt.
+
+## 2026-12-04 — A2 wave CLOSED (kernel a2-alien-phase-b-sampling-cpu 149632201, COMPLETE 11/11, CPU 83s)
+- Released sampler defaults: n_gen 1000 → 976 distinct triplets → top-20 β=0.7, scored 20/20; coh 273 ≡ avail 273 keys; model bytes match manifests; train files present-not-executed; no LLM keys. Post-review single CHALLENGE → CONFIRM. Filed a2-results.json + sampled JSONs + note + countersign + twin; INDEX updated. Unpushed grows. NEXT: push A2 pile, then P0.

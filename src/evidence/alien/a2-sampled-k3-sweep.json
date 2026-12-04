@@ -1,0 +1,25 @@
+{
+  "config": {
+    "coherence_model": "models/coherence_model",
+    "availability_model": "models/availability_model",
+    "availability_model_type": "two_tower",
+    "token_mapping": null,
+    "n_gen": 1000,
+    "gen_top_k": 0,
+    "gen_temperature": 1.0,
+    "tt_top_k": 10,
+    "exhaustive_ks": [],
+    "seed": 42,
+    "k": 3,
+    "n_candidate_sets": 976
+  },
+  "betas": [
+    {
+      "beta": 0.7,
+      "results_path": "results/demo/k3/beta_0.7/results.json",
+      "n_selected": 20,
+      "mean_coh_z_top": -0.5413356832841392,
+      "mean_avail_z_top": 2.7741739800505982
+    }
+  ]
+}

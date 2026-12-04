@@ -1,0 +1,401 @@
+{
+  "config": {
+    "beta": 0.7,
+    "top_k": 20,
+    "k": 3,
+    "fusion_formula": "(1 - beta) * z_coh + beta * z_avail",
+    "coherence_model": "models/coherence_model",
+    "availability_model": "models/availability_model",
+    "availability_model_type": "two_tower",
+    "token_mapping": null,
+    "n_gen": 1000,
+    "gen_top_k": 0,
+    "gen_temperature": 1.0,
+    "tt_top_k": 10,
+    "exhaustive_ks": [],
+    "seed": 42,
+    "n_candidate_sets": 976
+  },
+  "top_k_sequences": [
+    {
+      "cluster_ids": [
+        36,
+        161,
+        162
+      ],
+      "length": 3,
+      "coherence": -4.147927165031433,
+      "availability": 0.24237027764320374,
+      "unavailability": -0.24237027764320374,
+      "avg_nll_coherence": 4.147927165031433,
+      "avg_nll_availability": -0.24237027764320374,
+      "rank_coherence": 341,
+      "rank_availability": 6,
+      "rank_fused": 1,
+      "fusion_score": 2.5232851375246637,
+      "z_coherence": 0.6564925322811231,
+      "z_availability": 3.323339111200467
+    },
+    {
+      "cluster_ids": [
+        64,
+        130,
+        184
+      ],
+      "length": 3,
+      "coherence": -6.024662256240845,
+      "availability": 0.21918410062789917,
+      "unavailability": -0.21918410062789917,
+      "avg_nll_coherence": 6.024662256240845,
+      "avg_nll_availability": -0.21918410062789917,
+      "rank_coherence": 896,
+      "rank_availability": 1,
+      "rank_fused": 2,
+      "fusion_score": 2.2024131163296072,
+      "z_coherence": -1.6079332951508087,
+      "z_availability": 3.8354187212497854
+    },
+    {
+      "cluster_ids": [
+        125,
+        194,
+        250
+      ],
+      "length": 3,
+      "coherence": -4.152447024981181,
+      "availability": 0.26335591077804565,
+      "unavailability": -0.26335591077804565,
+      "avg_nll_coherence": 4.152447024981181,
+      "avg_nll_availability": -0.26335591077804565,
+      "rank_coherence": 343,
+      "rank_availability": 18,
+      "rank_fused": 3,
+      "fusion_score": 2.197213506976303,
+      "z_coherence": 0.6510389721838432,
+      "z_availability": 2.8598597361730715
+    },
+    {
+      "cluster_ids": [
+        57,
+        96,
+        246
+      ],
+      "length": 3,
+      "coherence": -3.8727957804997764,
+      "availability": 0.2791410982608795,
+      "unavailability": -0.2791410982608795,
+      "avg_nll_coherence": 3.8727957804997764,
+      "avg_nll_availability": -0.2791410982608795,
+      "rank_coherence": 120,
+      "rank_availability": 26,
+      "rank_fused": 4,
+      "fusion_score": 2.0544025050581243,
+      "z_coherence": 0.9884597960621316,
+      "z_availability": 2.5112350946278355
+    },
+    {
+      "cluster_ids": [
+        145,
+        163,
+        223
+      ],
+      "length": 3,
+      "coherence": -5.793330907821655,
+      "availability": 0.24651405215263367,
+      "unavailability": -0.24651405215263367,
+      "avg_nll_coherence": 5.793330907821655,
+      "avg_nll_availability": -0.24651405215263367,
+      "rank_coherence": 860,
+      "rank_availability": 8,
+      "rank_fused": 5,
+      "fusion_score": 1.8636308358785143,
+      "z_coherence": -1.3288141576078016,
+      "z_availability": 3.2318215473726504
+    },
+    {
+      "cluster_ids": [
+        79,
+        95,
+        99
+      ],
+      "length": 3,
+      "coherence": -3.991384824117025,
+      "availability": 0.2892833650112152,
+      "unavailability": -0.2892833650112152,
+      "avg_nll_coherence": 3.991384824117025,
+      "avg_nll_availability": -0.2892833650112152,
+      "rank_coherence": 232,
+      "rank_availability": 34,
+      "rank_fused": 6,
+      "fusion_score": 1.8546781332008515,
+      "z_coherence": 0.8453729563290404,
+      "z_availability": 2.287237494717342
+    },
+    {
+      "cluster_ids": [
+        121,
+        161,
+        162
+      ],
+      "length": 3,
+      "coherence": -4.57592248916626,
+      "availability": 0.27944156527519226,
+      "unavailability": -0.27944156527519226,
+      "avg_nll_coherence": 4.57592248916626,
+      "avg_nll_availability": -0.27944156527519226,
+      "rank_coherence": 510,
+      "rank_availability": 27,
+      "rank_fused": 7,
+      "fusion_score": 1.7952443154125763,
+      "z_coherence": 0.1400831197164275,
+      "z_availability": 2.504599113568069
+    },
+    {
+      "cluster_ids": [
+        33,
+        247,
+        262
+      ],
+      "length": 3,
+      "coherence": -4.057338356971741,
+      "availability": 0.2951659560203552,
+      "unavailability": -0.2951659560203552,
+      "avg_nll_coherence": 4.057338356971741,
+      "avg_nll_availability": -0.2951659560203552,
+      "rank_coherence": 294,
+      "rank_availability": 40,
+      "rank_fused": 8,
+      "fusion_score": 1.7398605188509153,
+      "z_coherence": 0.7657949253612514,
+      "z_availability": 2.157317201775057
+    },
+    {
+      "cluster_ids": [
+        92,
+        111,
+        270
+      ],
+      "length": 3,
+      "coherence": -6.8752836386362715,
+      "availability": 0.23016388714313507,
+      "unavailability": -0.23016388714313507,
+      "avg_nll_coherence": 6.8752836386362715,
+      "avg_nll_availability": -0.23016388714313507,
+      "rank_coherence": 959,
+      "rank_availability": 2,
+      "rank_fused": 9,
+      "fusion_score": 1.7247647162901065,
+      "z_coherence": -2.6342736863355816,
+      "z_availability": 3.5929240317011164
+    },
+    {
+      "cluster_ids": [
+        78,
+        261,
+        262
+      ],
+      "length": 3,
+      "coherence": -5.881080071131389,
+      "availability": 0.25579020380973816,
+      "unavailability": -0.25579020380973816,
+      "avg_nll_coherence": 5.881080071131389,
+      "avg_nll_availability": -0.25579020380973816,
+      "rank_coherence": 875,
+      "rank_availability": 12,
+      "rank_fused": 10,
+      "fusion_score": 1.688459716579568,
+      "z_coherence": -1.43469029999189,
+      "z_availability": 3.026952580824479
+    },
+    {
+      "cluster_ids": [
+        30,
+        66,
+        102
+      ],
+      "length": 3,
+      "coherence": -3.8885184129079184,
+      "availability": 0.3027743399143219,
+      "unavailability": -0.3027743399143219,
+      "avg_nll_coherence": 3.8885184129079184,
+      "avg_nll_availability": -0.3027743399143219,
+      "rank_coherence": 134,
+      "rank_availability": 48,
+      "rank_fused": 11,
+      "fusion_score": 1.6833440371873152,
+      "z_coherence": 0.9694892258058511,
+      "z_availability": 1.989281813493657
+    },
+    {
+      "cluster_ids": [
+        81,
+        261,
+        270
+      ],
+      "length": 3,
+      "coherence": -6.29804523785909,
+      "availability": 0.247135192155838,
+      "unavailability": -0.247135192155838,
+      "avg_nll_coherence": 6.29804523785909,
+      "avg_nll_availability": -0.247135192155838,
+      "rank_coherence": 919,
+      "rank_availability": 9,
+      "rank_fused": 12,
+      "fusion_score": 1.6713350348131422,
+      "z_coherence": -1.9377909757879677,
+      "z_availability": 3.2181033250707607
+    },
+    {
+      "cluster_ids": [
+        66,
+        149,
+        162
+      ],
+      "length": 3,
+      "coherence": -3.835657517115275,
+      "availability": 0.3075259327888489,
+      "unavailability": -0.3075259327888489,
+      "avg_nll_coherence": 3.835657517115275,
+      "avg_nll_availability": -0.3075259327888489,
+      "rank_coherence": 97,
+      "rank_availability": 50,
+      "rank_fused": 13,
+      "fusion_score": 1.629019163908453,
+      "z_coherence": 1.0332699790164241,
+      "z_availability": 1.884340243147894
+    },
+    {
+      "cluster_ids": [
+        57,
+        73,
+        105
+      ],
+      "length": 3,
+      "coherence": -5.865074634552002,
+      "availability": 0.26116859912872314,
+      "unavailability": -0.26116859912872314,
+      "avg_nll_coherence": 5.865074634552002,
+      "avg_nll_availability": -0.26116859912872314,
+      "rank_coherence": 872,
+      "rank_availability": 17,
+      "rank_fused": 14,
+      "fusion_score": 1.6111038596109126,
+      "z_coherence": -1.4153785046620915,
+      "z_availability": 2.908167730013629
+    },
+    {
+      "cluster_ids": [
+        75,
+        150,
+        209
+      ],
+      "length": 3,
+      "coherence": -4.43715771039327,
+      "availability": 0.2946265935897827,
+      "unavailability": -0.2946265935897827,
+      "avg_nll_coherence": 4.43715771039327,
+      "avg_nll_availability": -0.2946265935897827,
+      "rank_coherence": 471,
+      "rank_availability": 38,
+      "rank_fused": 15,
+      "fusion_score": 1.6107145872689357,
+      "z_coherence": 0.3075135420830413,
+      "z_availability": 2.1692293209200333
+    },
+    {
+      "cluster_ids": [
+        132,
+        195,
+        219
+      ],
+      "length": 3,
+      "coherence": -6.02428126335144,
+      "availability": 0.25761687755584717,
+      "unavailability": -0.25761687755584717,
+      "avg_nll_coherence": 6.02428126335144,
+      "avg_nll_availability": -0.25761687755584717,
+      "rank_coherence": 895,
+      "rank_availability": 15,
+      "rank_fused": 16,
+      "fusion_score": 1.6083845535627916,
+      "z_coherence": -1.6074735978057353,
+      "z_availability": 2.9866094755778745
+    },
+    {
+      "cluster_ids": [
+        193,
+        194,
+        224
+      ],
+      "length": 3,
+      "coherence": -4.1498968203862505,
+      "availability": 0.3019929528236389,
+      "unavailability": -0.3019929528236389,
+      "avg_nll_coherence": 4.1498968203862505,
+      "avg_nll_availability": -0.3019929528236389,
+      "rank_coherence": 342,
+      "rank_availability": 46,
+      "rank_fused": 17,
+      "fusion_score": 1.6008122245636522,
+      "z_coherence": 0.6541159909794342,
+      "z_availability": 2.0065391818140315
+    },
+    {
+      "cluster_ids": [
+        124,
+        156,
+        231
+      ],
+      "length": 3,
+      "coherence": -4.78022034962972,
+      "availability": 0.2876433730125427,
+      "unavailability": -0.2876433730125427,
+      "avg_nll_coherence": 4.78022034962972,
+      "avg_nll_availability": -0.2876433730125427,
+      "rank_coherence": 590,
+      "rank_availability": 31,
+      "rank_fused": 18,
+      "fusion_score": 1.594494932803426,
+      "z_coherence": -0.10641802681695052,
+      "z_availability": 2.3234576297835874
+    },
+    {
+      "cluster_ids": [
+        130,
+        183,
+        197
+      ],
+      "length": 3,
+      "coherence": -6.975505352020264,
+      "availability": 0.2412196695804596,
+      "unavailability": -0.2412196695804596,
+      "avg_nll_coherence": 6.975505352020264,
+      "avg_nll_availability": -0.2412196695804596,
+      "rank_coherence": 963,
+      "rank_availability": 5,
+      "rank_fused": 19,
+      "fusion_score": 1.5175659738824494,
+      "z_coherence": -2.755198923636891,
+      "z_availability": 3.348750929962167
+    },
+    {
+      "cluster_ids": [
+        8,
+        63,
+        217
+      ],
+      "length": 3,
+      "coherence": -7.186991453170776,
+      "availability": 0.24259865283966064,
+      "unavailability": -0.24259865283966064,
+      "avg_nll_coherence": 7.186991453170776,
+      "avg_nll_availability": -0.24259865283966064,
+      "rank_coherence": 972,
+      "rank_availability": 7,
+      "rank_fused": 20,
+      "fusion_score": 1.4196947513012312,
+      "z_coherence": -3.0103732377056347,
+      "z_availability": 3.31829531801846
+    }
+  ]
+}
