@@ -4927,3 +4927,10 @@ CONTEXT: P2 signal saturates (fresh-uniform ~0.25 regardless of train fit; recom
 - Countersign staff trio: MATH CHALLENGE sustained vs my brief (stale v2 regret 710 carried in; file correctly has 719 — owned brief error, kernel clean); IMPL CONFIRM; ALT CONTAINED. Verdicts STAND.
 - Filed: results JSON + src/evidence/decision/d1-note.md (with v1/v2 void log) + RESULTS_INDEX row (this entry).
 - NEXT: push pile (n + d1 files + index + log); then F2M Stage 1 still HALTED (needs v1.3 license), max_size-ignored diagnosis, full-Monty composition.
+- PUSHED 90cb9f92 (worker-side git-blobs overlay, PAT in worker memory only; parent b8484252; 233 in scope, 233 reused / 6 uploaded ~1.1MB: n-results.json, n-note.md, d1-results.json, d1-note.md, RESULTS_INDEX.md, CHATLOG.md; 0 deleted, secret-scan clean; ref PATCH 200 + cache-busted re-read MATCH + commit-message MATCH). Backlog drained except this receipt.
+
+## 2026-12-04 — W13a max_size diagnosis COMPLETE: identical-by-construction, not leak (kernel 149552659, user-ordered full run)
+- W13a-triggered follow-up. Kernel scratch/kaggle-w13a-maxsize.py (W13a skeleton verbatim + cap ladder A401/B399/C10 + attr introspection). v1 (149551125) ERROR: my enableInternet:false blocked github clone (mechanical, owned); v2 (149552659) COMPLETE 21/21, CPU. Retrieved byte-exact via root.superFetch → promoted src/evidence/w13-boundary/w13a-maxsize-results.json (2492B).
+- MEASURED: A401 med 1.0 (maxnodes 1) evmean −296.0603959733825 (W11-O value again); B399 bit-identical; C10 missing 12/12 (cap binds); attrs lm.max_graph_size + gm.max_graph_size + gm.max_nodes_per_graph=2000.
+- Verdict: CAP-BINDS-WHEN-SMALL → A/B identical because both caps non-binding (1 node vs ~20k). W13a label REFINED (leak-suspect → untestable-at-these-caps); lumping STANDS. Single review CONFIRM. Filed: results + src/evidence/w13-boundary/w13a-maxsize-note.md + RESULTS_INDEX row (this entry).
+- NEXT: push (maxsize files + index + log); then F2M v1.3 synthetic-scope license decision; then full-Monty composition.
