@@ -9,4 +9,8 @@ Redesign (isolation: ONLY router changes):
 - E0 gates: 12/12 learns per LM per arm, rosters green, 28×2 infers complete per arm (same as N-spec).
 - Frozen bars (descriptive + comparative, no fix claims): per-arm route-acc / U-gap / confusion tables + 1000-shuffle null per arm (same post-hoc as N-spec) + paired R1−R0 / R2−R0 deltas with 95% Wilson difference-CIs. Any "redesign fixes routing" claim requires CIs excluding 0 on FROZEN familiar + a held-out confirmation run (separately licensed).
 
+## v1.1 patch (single MATH review 2026-12-04, NEEDS-PATCH → adopted as framing; no isolation change)
+- Pilot-scale framing (adopted): n=28 tests/arm is thin — paired deltas with Wilson difference-CIs quantify, they do not prove. CIs overlapping zero is an expected fileable outcome (RUN PASS either way). Any "rival wins" language needs the separately-licensed held-out confirm (gate unchanged).
+- R1 assumption stated (adopted): length-normalized margin assumes margin scales with dots; checked descriptively via margin-vs-dots scatter from filed tables (no new compute; 5x-n rejected as scope-breaking). No scale → R1 reported mis-specified heuristic, not failed fix.
+
 Verdict: RUN PASS = E0 green all arms + 3 route tables + deltas filed. Rival wins descriptively or not — recorded either way. Cost: one Kaggle CPU kernel (≈N timing, 0 GPU).

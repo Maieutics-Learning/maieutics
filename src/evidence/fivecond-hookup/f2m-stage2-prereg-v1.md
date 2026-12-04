@@ -13,3 +13,8 @@ Stage-3 (novel, SEPARATELY licensed — NOT authorized by this file):
 - Gated on Stage-2 PASS + its own prereg version + its own per-submit order. H1–H6 novel diets, fresh eseeds, familiar-first per s11. Any novel run without that version = license violation.
 
 Verdict rule: Stage-2 RUN PASS = E0 green + tables filed; discrimination claims only where CIs exclude chance + Fisher margins met (margins frozen in-kernel header before run). Cost: one Kaggle CPU kernel (~15–20 min per 1E timing).
+
+## v1.1 patch (staff trio 2026-12-04: MATH NEEDS-PATCH + IMPL LICENSE + ALT NEEDS-PATCH)
+- Pilot-scale framing (MATH adopted): pairwise tables at 15/class quantify, they do not prove; Wilson CIs will be wide, Fisher underpowered for small effects. Preregistered contrast margins must be cavernous; CIs-overlap-zero is fileable (Stage-2 PASS either way). No significance claims; discrimination language needs margins met AND Stage-3 novel confirm.
+- Header hash-gate (IMPL adopted): driver records header SHA at freeze and asserts it before contrasts (read-only lock — no silent drift between substrate freeze and table computation).
+- Memorization rival (ALT partial): index-vs-rule reading of familiar discrimination is admitted; containment is PRESENT via the Stage-3 novel gate (H1–H6 fresh eseeds decide it), not absent. Linear-transform invariance test logged as Stage-3 battery candidate, not a Stage-2 addition (new-data scope change rejected).

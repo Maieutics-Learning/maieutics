@@ -11,4 +11,8 @@ Phase B (sampling only — NO training, NO novelty/diversity claims):
 - Frozen bars: intake-complete (assets hashed + inventory) + dependency table + the three claim checks labeled + sampling inventory (n requested vs n produced vs n scored). No "alien"/novelty judgments, no diversity numbers as claims (report counts only).
 - Standing rule honored: Alien Space is a candidate generator, never the judge of its own ideas; Monty supplies the epistemic need (no self-grading).
 
+## v1.1 patch (single IMPL review 2026-12-04, NEEDS-PATCH → adopted; "unverifiable leak" fix)
+- Baseline resolution order (adopted): the 273-atom / 40-idea checks UNVERIFIABLE-in-zip must be re-resolved against the HF tarballs FIRST (data lives there per A1). If still absent after fetch, those checks stay UNVERIFIABLE and the corresponding comparative numbers are OMITTED (never zero-filled) — inventory-only filing.
+- Firewall implementable as driver asserts (adopted): (a) no training code paths executed (import blocklist: train_coherence/train_availability); (b) outputs scored only with released models; (c) any check still UNVERIFIABLE → its numbers omitted. Driver fails closed (BLOCKED) on any assert trip.
+
 Verdict: A2 PASS = assets durable + checks labeled + sampling inventory filed (or BLOCKED with priced requirements if HF/keys/compute unavailable). Cost: fetch + local CPU only, 0 Kaggle training, 0 keys unless sampling requires them (then BLOCKED, not worked around).
