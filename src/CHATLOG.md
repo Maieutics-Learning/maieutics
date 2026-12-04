@@ -4996,3 +4996,8 @@ CONTEXT: P2 signal saturates (fresh-uniform ~0.25 regardless of train fit; recom
 
 ## 2026-12-04 — A2 wave CLOSED (kernel a2-alien-phase-b-sampling-cpu 149632201, COMPLETE 11/11, CPU 83s)
 - Released sampler defaults: n_gen 1000 → 976 distinct triplets → top-20 β=0.7, scored 20/20; coh 273 ≡ avail 273 keys; model bytes match manifests; train files present-not-executed; no LLM keys. Post-review single CHALLENGE → CONFIRM. Filed a2-results.json + sampled JSONs + note + countersign + twin; INDEX updated. Unpushed grows. NEXT: push A2 pile, then P0.
+
+PUSHED ae3a3270 (parent dde2634b): 9 files (a2-results + 2 sampled JSONs + note + countersign + fresh-eyes twin + INDEX + CHATLOG + transcript). Strict secret-scan clean (earlier hit was prose mention of token prefix, no token present). PATCH 200 returns ref=ae3a3270 (authoritative); GET re-probe lagged at dde2634b (known read lag, same as a11169eb wave). NEXT: P0.
+
+## 2026-12-04 — P0 wave CLOSED (kernel big-monty-p0-port-v1-1-cpu 149633248, COMPLETE 35/35, CPU ~276s)
+- v1.1 surgery (Wilson/Newcombe/Fisher + seqno guard + const-morph) on p0-port base. E0 12+28 green; fam 3/6 vs late 5/6, gap d=.33 CI(-.17,.67) incl 0, Fisher p=.55; clean_abst 0.0 single-point (halt UNDETERMINED → N3 gate residual); constmorph flat dots=0. Post-review single CHALLENGE → CONFIRM. Filed results+note+countersign+twin; INDEX updated. Unpushed: P0 pile (+A2 CHATLOG receipt line). NEXT: push P0 pile, then Stage-2.
