@@ -219,3 +219,15 @@ Caveat (applies to every row above whose inputs are scratch-only): the durable r
 | U71-MOUTH-DETAILED-v13 | EXECUTED EXPOSED (148444114 COMPLETE RUN_EXIT=0; foundBase `evidence_eval_runs/logs`, 100/100/29.00/5.686673 exact; detailed sample 1877286801B, 100ep x evidences/possible_locations/possible_rotations/symmetry_evidence; T32a/b/c/d/e PASS; T32f offline ids-only 50/50 `ca3dcbc7`; spend +1537.536s →16862.591/108000; licenses ONLY v1.4 gate-freeze) | `premise-u71-mouthlive-v1.3.md` + `u71-mouthlive-prereg-proposal-v1.3.md` + `u71-mouthlive-spec-v1.3.md` + `kag/mouthlive-detailed-kernel-v3.py` (16028B) + submit + `mouthdetailed-battery/*-umd13.md` (16) + `fresh-eyes-u71-mouthdetailed-v13-results.md` + `d-u71-mouthlive-detailed-analysis-v13.md` + `self-u71-mouthlive-detailed-closeout-v13.md` + `kag/mouthdetailed-v13-*.json/csv/txt` | `kag/mouthlive-detailed-kernel-v3.py` (executed) | CONFIRMED |
 
 Battery pattern (glossary): barrage 10 fresh scouts (r1..r10) + re-close 4 (re1..re4) + confirm 2 (dc1..dc2) = 16 files/track; WISH-D v1.2 delta adds dr1..dr4 + dc1..dc2 (6 more). STANDS = no adoptable falsifier; NEEDS-PATCH = at least one adoption.
+
+
+## Fivecond W-series (Monty adapter, upstream tbp.monty v0.58.0, no fork)
+
+| Claim | Numbers | Artifacts | Code | Status |
+|---|---|---|---|---|
+| W11 voxel-scale 1-node CONFIRMED (census pair) | O med 1.0 12/12 exactly 1; A 69; B 267; C 426 (dots med 307.5); 21/23 PASS, kernel 149517333 CPU | `src/evidence/w11-voxels/w11-full-fix2-results.json` + premise `src/evidence/w11-voxels/w11-premise-v1.md` | `scratch/kaggle-w11-full.py` (fix2; regenerable recipe in CHATLOG 2026-12-04 W11 entry) | CONFIRMED (mechanism functional + integrated under synthetic regime; real-text generalisation unproven) |
+| W11 evidence sign flip (stronger than bar) | evmean O -296.06 vs A +379.27 / B +568.53 / C +569.47 | same + `src/evidence/w11-voxels/fresh-eyes-w11-v1-3x-results.md` (R12 adjudication) | same | CONFIRMED as directional flip; evdrop bar FAILs as written (assumed same sign) |
+| W11 acc void on synthetic | O 0.417 / A 0.667 / B 0.5 / C 0.417 (n=12 same-distribution) | same | same | CONFIRMED as void (ill-posed here, needs real-text problems) |
+
+
+| W12 real-memory voxel-scale CONFIRMED (43/43) | O med 1.0 12/12 / A 63 / B 114 / C 129; margins 0.02->1.7-17.7; O==P0 parity exact; kernels 149521602/149524009/149526251 CPU | `src/evidence/w12-voxels/w12-results-v4.json` + `w12-v4-note.md` + prereg `w12-prereg-v1.md` | `scratch/kaggle-w12-voxels-real.py` (surgery from recovered P0; recipe in CHATLOG 2026-12-04) | CONFIRMED (mechanism functional + integrated under real-memory regime; confusion-shift not resolution) |
