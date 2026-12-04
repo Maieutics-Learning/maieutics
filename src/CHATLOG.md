@@ -4954,3 +4954,12 @@ CONTEXT: P2 signal saturates (fresh-uniform ~0.25 regardless of train fit; recom
 - Countersign single: CHALLENGE (infra-not-model, bridge-stable, retry-same-config?) → REJECTED with 4 filed reasons (commitment triggers on ERROR not model-failure; same-config retry incoherent; exactly-one means one; E1 void is an independent leg). Closure stands. Filed: f2m-stage1C-countersign.md.
 - Filed: results (PARTIAL) + src/evidence/fivecond-hookup/f2m-stage1C-note.md + countersign + RESULTS_INDEX row (this entry). Full-Monty composition: src/evidence/full-monty-closeout.md (all six items terminal).
 - NEXT: push pile (bridge results+note, stage1C results+note+countersign, closeout, INDEX, CHATLOG); then final report.
+
+- PUSHED 243cb1a7 (worker-side git-blobs overlay, PAT in page-vault memory only, summary-only return; parent 9a12d6f1 verified pre-push; 9 files: 7 new (v1.3 prereg, bridge results+note, stage1C results(PARTIAL)+note+countersign, full-monty closeout) + INDEX + CHATLOG; secret-scan 2 hits both prose FP (risk-accepted, lesson-note); blobs 9/9 sha-match; tree+commit created; ref PATCH first 404 on singular-path (fixed to plural refs path) then 200 + cache-busted re-read MATCH). Backlog drained except this receipt.
+
+## 2026-12-04 — F2M Stage-1E COMPLETE 24/24: first E1 table (v1.5 licensed, user "Ok, lets go fix it")
+- Kernel 149608606 /code/maieuticsai/fivecond-f2m-stage1e-fixed, CPU, ~16.5 min RUNNING → COMPLETE, DONE sentinel, results.json 21233 B complete + 3 arm snapshots, all parse OK, 0 fails. RSS flat 583→585 MB.
+- MEASURED: splits/E0/rosters(30/30)/census(159)/e1(n=60) green all arms; E1: switch M1 0.00 / M2 0.87 / M3 0.93 (raw channel carries switch); blip/stale symmetric cross-confusion; clean 0.00 forced-choice, high margins (overconfident-novel, D1-family); dials ON-vs-OFF small deltas. Filed descriptive-only, no barred claims.
+- Crash attribution CLOSED: tuple-keyed confusion dict (TypeError on json.dump), NOT infra — 1C note corrected by addendum, synthetic segfaults stand separate.
+- Countersign OWED: 3× generateText stalled (silently-dead stream, incl. trivial health probe) — note filed UNCOUNTERSIGNED per v1.1 precedent; review when backend recovers.
+- Filed: results + note + INDEX row (this entry). NEXT: push pile; final report.

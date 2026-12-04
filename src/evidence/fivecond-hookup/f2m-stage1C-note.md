@@ -57,3 +57,11 @@ does not matter: the run is spent.
 4. Program impact: the "full Monty with sensors" terminus is NOT reached via this path. The
    full-run order's remaining deliverable is the composition report (written separately):
    W13a/b collapse, N null, D1 NO-GO, F2M terminal — the honest full-Monty record.
+
+## Addendum 2026-12-04 (cause identified by Stage-1D — supersedes the attribution above)
+The 'traceless worker death at write-out (teardown segfault / OOM, undetermined)' verdict above
+is WRONG. Stage-1D's caught _block detail proves the identical death is a `TypeError: keys must
+be str, int, float, bool or None` from tuple-keyed `confusion` dicts hitting json.dump — a
+deterministic driver serialization bug in OUR code, not Monty's (see f2m-stage1D-note.md).
+Stage-1C had the identical builder and single end-dump: same cause. The synthetic-arc segfaults
+stay as filed (different regime/signature). Owned misdiagnosis, corrected on the record.
