@@ -5006,3 +5006,8 @@ PUSHED 85a0d4a4 (parent ae3a3270, chain intact): 7 files (P0 results+note+counte
 
 ## 2026-12-04 — Stage-2 wave CLOSED (kernel f2m-stage-2-discrimination-cpu 149634718, COMPLETE 29/29, CPU ~18min, 0 fails)
 - Hash-gate locked; fam acc M1 17/45, M2 21/45, M3 26/45; M2-M1 d=+.09 margin +.40 NOT met (p=.52); M3-M2 non-inf met (p=.40); pair .80 bar nowhere; switch recall M2 .87/M3 .93, halt=false (Stage-3 gated but not halted); clean abst 0/15. Post-review single CHALLENGE → CONFIRM. Filed results+note+countersign+twin; INDEX updated. Unpushed: Stage-2 pile (+P0 receipt). NEXT: push Stage-2 pile = FULL-RUN COMPLETE.
+
+PUSHED 70a50d58 (parent 85a0d4a4, chain intact): 7 files (Stage-2 results+note+countersign+twin+INDEX+CHATLOG+transcript). Strict secret-scan clean, PATCH 200 authoritative. FULL-RUN COMPLETE: N + A2 + P0 + Stage-2 all RUN PASS descriptive, all pushed (dde2634b → ae3a3270 → 85a0d4a4 → 70a50d58).
+
+## 2026-12-04 — N1 wave CLOSED (149671966 v1.1b COMPLETE 41/42; first attempt 149671681 ERRORed on kill-switch 403 — fail-closed worked, embedded-artifact fix, fresh slug)
+- Surprise: persist MAE 0.4211 wins; lin-vs-persist transient win-rate 0.3639 (CI below 0.5); lin-vs-mean 0.5252; port-bar FAIL filed honestly, surprise-halt=true (N2/N3 independent). Kill-switch green (embedded sha 5df603eb). Post-review single CHALLENGE (embedded=bypass?) → CONFIRM (hash is the gate). Filed results+note+countersign+twin; INDEX updated. NEXT: push N1 pile, then N2.
