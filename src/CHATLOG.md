@@ -4963,3 +4963,16 @@ CONTEXT: P2 signal saturates (fresh-uniform ~0.25 regardless of train fit; recom
 - Crash attribution CLOSED: tuple-keyed confusion dict (TypeError on json.dump), NOT infra — 1C note corrected by addendum, synthetic segfaults stand separate.
 - Countersign OWED: 3× generateText stalled (silently-dead stream, incl. trivial health probe) — note filed UNCOUNTERSIGNED per v1.1 precedent; review when backend recovers.
 - Filed: results + note + INDEX row (this entry). NEXT: push pile; final report.
+
+- PUSHED 74bcd9d2 (worker-side git-blobs overlay, PAT in page-vault only; parent 243cb1a7 verified pre-push; 8 files: v1.4+v1.5 preregs, 1C-note addendum, 1D note, 1E results+note, INDEX, CHATLOG; scan 2 prose FPs; blobs 8/8 sha-match; ref PATCH 200 + cache-busted MATCH). Backlog drained except this receipt.
+
+## 2026-12-04 — Forward licenses filed (F2M Stage-2 + N-redesign + A2 + Big-Monty port; user "All countersigned to go forward")
+- Step 0 done (agents-augment + tools list + README). Skills: memory, fresh-eyes, eval-harness. Websearch none (no external fact saves compute); rabbithole none (execution tracks).
+- Filed 4 prereg v1.0 LICENSED-by-user-order (fresh-eyes pre-countersign OWED, backend dead): src/evidence/fivecond-hookup/f2m-stage2-prereg-v1.md (discrimination familiar+clean, Stage-3 novel separately gated per s11); src/evidence/n-finegrid/n-redesign-prereg-v1.md (R0 baseline vs R1 norm-margin vs R2 per-sensor majority, same grids/LMs/seeds); src/evidence/alien/a2-prereg-v1.md (HF sampling only, no training, no novelty claims); src/evidence/bigmonty-port-prereg-v1.md (adopts gameplan v1.1 §§1-8 frozen, P0→N1→N2→N3, CPU, E0 100%, reproduce-shapes acceptance).
+- Backend probe (Observed, this session): page_eval root.generateText health probe 90s timeout, zero chunks — silently-dead stream (same as 1E 3x stalls). Pre-countersigns filed OWED, not skipped; no compute fired; per-kernel submit orders still required. Transcript stub src/evidence/conversations/2026-12-04-forwards.md. Unpushed grows: 4 preregs + transcript + CHATLOG (this entry).
+- NEXT: retry fresh-eyes (singles on N/A2, staff trio on F2M-Stage2/Big-Monty) when backend recovers → adjudicate → version up → per-kernel submits (order: N → A2 → F2M-Stage2 → P0).
+
+## 2026-12-04 — Backend error explained + log-everything order (user "log everything, handoff note, then push")
+- Backend error (Observed): generateText requests hang with zero chunks and no error until eval timeout. Evidence: 1E wave 1x300s page_eval + 1x600s worker-driven + 1x90s Reply-OK probe (filed f2m-stage1E-note.md §Countersign); today same 90s Reply-OK probe via page_eval, page responsive, eval unfinished. No syntaxErrors/perchanceErrors. NOT Kaggle/storage/push (74bcd9d2 MATCH, kernels COMPLETE). Effect: fresh-eyes pre/post countersigns OWED (1E + 4 new preregs); all else unaffected. Recovery test: single Reply-OK probe, first non-empty chunk = back.
+- Log-everything: transcript 2026-12-04-forwards.md appended (backend Q&A + this order); this CHATLOG entry; handoff note rewritten into scratch/CURRENT_TASK.md (private working record). Unpushed after this entry: 4 preregs + transcript + CHATLOG + (this receipt).
+- Push: queued next, needs order + PAT (never in files/chat). No compute fired this wave; per-kernel submits still required.
