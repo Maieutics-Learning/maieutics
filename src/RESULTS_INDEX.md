@@ -231,3 +231,14 @@ Battery pattern (glossary): barrage 10 fresh scouts (r1..r10) + re-close 4 (re1.
 
 
 | W12 real-memory voxel-scale CONFIRMED (43/43) | O med 1.0 12/12 / A 63 / B 114 / C 123 (corrected 2026-12-04, was misfiled as 129); margins 0.02->1.7-17.7; O==P0 parity exact; kernels 149521602/149524009/149526251 CPU | `src/evidence/w12-voxels/w12-results-v4.json` + `w12-v4-note.md` + prereg `w12-prereg-v1.md` | `scratch/kaggle-w12-voxels-real.py` (surgery from recovered P0; recipe in CHATLOG 2026-12-04) | CONFIRMED (mechanism functional + integrated under real-memory regime; confusion-shift not resolution) |
+
+## Licensed queue (design-reviewed, NO compute — 2026-12-04; each firing kernel needs its own per-submit order)
+
+| Claim | Design | Artifacts | Code | Status |
+|---|---|---|---|---|
+| W13a boundary probe LICENSED | vox 399u vs 401u same-centroid, leak-vs-sharp label, plumbing + 6-decimal evidence compare | `src/evidence/w13-boundary/w13a-prereg-v1.md` + `src/evidence/licensing/singles-v1-results.md` | (to be built) | LICENSED (single review LICENSE, no patch) |
+| W13b phase sweep LICENSED | O-null + A-test × phases [0,0.1,0.25,0.4,0.5]u, lump-vs-aliasing label, per-phase census | `src/evidence/w13-phase/w13b-prereg-v1.1.md` + singles + `v11-rechecks-results.md` | (to be built) | LICENSED (single LICENSE → v1.1 note → re-check LICENSE) |
+| F2M fivecond-regen + hookup LICENSED | Stage 0 local regen + parity + durable promotion + hash/order gates; Stage 1 E0 + E1 descriptive, novel gated | `src/evidence/fivecond-hookup/f2m-prereg-v1.1.md` + `src/evidence/licensing/staff-trios-results.md` + rechecks | (to be built) | LICENSED (staff trio 3×LICENSE → v1.1 → re-check LICENSE) |
+| D1 read-only decision kernel LICENSED | 6 arms (NONE/CUR/REF/RAND/ORACLE/S-NOISE), fixed policy, log-only, numeric go/no-go (a–d), LOG firewall | `src/evidence/decision/d1-prereg-v1.1.md` + trios + rechecks | (to be built) | LICENSED (trio 3×NEEDS-PATCH → v1.1 → re-check LICENSE) |
+| A1 Alien Phase A LICENSED | intake + static verification only (273 atoms, 40-idea eval, code paths, forward-pin SHA); no training/generation | `src/evidence/alien/a1-prereg-v1.1.md` + singles + rechecks | (fetch + local only) | LICENSED (single LICENSE → v1.1 → re-check LICENSE) |
+| N-series fine-grid spec LICENSED | Idea2 router verbatim × grids A/B/C, plumbing + descriptive route tables + random-router post-hoc | `src/evidence/n-finegrid/n-spec-v1.1.md` + singles + rechecks | (to be built) | LICENSED (single LICENSE → v1.1 → re-check LICENSE) |

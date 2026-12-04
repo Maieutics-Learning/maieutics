@@ -4884,3 +4884,13 @@ CONTEXT: P2 signal saturates (fresh-uniform ~0.25 regardless of train fit; recom
 - Order "Go for it, liscensing and precountersigning all of it" = license + pre-countersign the queued items (boundary probe, phase sweep, fivecond regen + hookup, Alien Phase A, read-only decision kernel, N1/N2/N3 spec). Prep done: main.pjs confirmed generateText import (line 4) for stateless reviews; 399u context re-grep'd (R12 adopted boundary probe + phase sweep as mini-preregs, Big-Monty gameplan-only). No preregs drafted yet, no reviews run, no compute, no quota burned — user interrupted with "log everyting" before drafting started.
 - Status: licensing pass QUEUED, not started. Unpushed: this entry (rides next push on order).
 - Always read src/agents-augment.md first, every session.
+
+## 2026-12-04 — AUTHORIZATION COMPLETE: all six items licensed + pre-countersigned (user-ordered "resume authorizing everything")
+- Step 0 done (this session: tools list + README; skills: memory + fresh-eyes + eval-harness — fresh-eyes ran the reviews, eval-harness froze the bars). **Always read src/agents-augment.md first, every session.**
+- PUSHED 6d968e2e first (3 files: C-correction + Q&A + log entries; parent 20d2375d; verified cache-busted MATCH; PAT in worker memory only).
+- Drafted 6 licensing docs: w13a-prereg-v1 (boundary), w13b-prereg-v1 (phase), f2m-prereg-v1 (fivecond regen+hookup), d1-prereg-v1 (read-only decision kernel), a1-prereg-v1 (Alien Phase A), n-spec-v1 (N fine-grid). Big-Monty untouched (gameplan-only, per order scope).
+- Pre-countersign round 1 — 4 singles, all LICENSE: W13a (n=12 ACCEPT scope; distant-mgs REJECT, accessor proven by W11/W12), W13b (granularity PARTIAL note; zero-baseline REJECT reviewer error), A1 (forward-pin PARTIAL), N-spec (random-router post-hoc ACCEPT). Round 2 — staff trios: F2M 3×LICENSE (+hash gate, +order-invariance); D1 3×NEEDS-PATCH (+numeric go/no-go (a–d), +S-NOISE arm, +LOG firewall). 3 reviewer errors logged (W13b phase-0 misread; F2M familiar-judgment + descriptive-only category errors).
+- Patched to v1.1 (copy-exact + targeted edits; D1 v1.0 post-hoc wording struck, not silently edited). Re-check round: 5/5 LICENSE, 0 new flaws. All six LICENSED: W13a v1.0, W13b/F2M/D1/A1/N v1.1.
+- Filed: 6 preregs (v1.0) + 5 v1.1s + 3 review-result files (singles / trios / rechecks) + RESULTS_INDEX licensed-queue rows + scratch record. No compute burned (0 GPU, quota untouched); each firing kernel still needs its own per-submit order.
+- Unpushed: everything in this entry (rides next push on order).
+- Always read src/agents-augment.md first, every session.
