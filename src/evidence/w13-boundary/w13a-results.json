@@ -1,0 +1,105 @@
+{
+ "checks": [
+  {
+   "name": "w13a_python",
+   "ok": true,
+   "detail": "3.13.18"
+  },
+  {
+   "name": "w13a_torch",
+   "ok": true,
+   "detail": "2.11.0+cpu"
+  },
+  {
+   "name": "w13a_pyg",
+   "ok": true,
+   "detail": "rc=0"
+  },
+  {
+   "name": "w13a_clone",
+   "ok": true,
+   "detail": "rc=0"
+  },
+  {
+   "name": "w13a_deps",
+   "ok": true,
+   "detail": "rc=0"
+  },
+  {
+   "name": "w13a_imports",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "name": "w13a_traindots",
+   "ok": true,
+   "detail": "med=307.5 min=282"
+  },
+  {
+   "name": "w13a_file_L399",
+   "ok": true,
+   "detail": "12 filed"
+  },
+  {
+   "name": "w13a_file_L401",
+   "ok": true,
+   "detail": "12 filed"
+  },
+  {
+   "name": "w13a_census_L399",
+   "ok": true,
+   "detail": "{\"med\": 1.0, \"min\": 1, \"max\": 1, \"missing\": 0}"
+  },
+  {
+   "name": "w13a_census_L401",
+   "ok": true,
+   "detail": "{\"med\": 1.0, \"min\": 1, \"max\": 1, \"missing\": 0}"
+  },
+  {
+   "name": "w13a_infer_L399",
+   "ok": true,
+   "detail": "{\"evmean\": -296.0603959733825, \"acc\": 0.4166666666666667}"
+  },
+  {
+   "name": "w13a_infer_L401",
+   "ok": true,
+   "detail": "{\"evmean\": -296.0603959733825, \"acc\": 0.4166666666666667}"
+  },
+  {
+   "name": "w13a_bar_plumbing",
+   "ok": true,
+   "detail": "both arms filed+census+infer"
+  },
+  {
+   "name": "w13a_bar_leak",
+   "ok": true,
+   "detail": "BOUNDARY-LEAK SUSPECT med=1/1 dev=0.00e+00"
+  }
+ ],
+ "passed": 15,
+ "total": 15,
+ "census": {
+  "L399": {
+   "med": 1,
+   "min": 1,
+   "max": 1,
+   "missing": 0
+  },
+  "L401": {
+   "med": 1,
+   "min": 1,
+   "max": 1,
+   "missing": 0
+  }
+ },
+ "results": {
+  "L399": {
+   "evmean": -296.0603959733825,
+   "acc": 0.4166666666666667
+  },
+  "L401": {
+   "evmean": -296.0603959733825,
+   "acc": 0.4166666666666667
+  }
+ }
+}

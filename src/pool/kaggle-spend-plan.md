@@ -33,3 +33,10 @@ transfer stay LOCAL (0 pool). Kaggle funds only the torch-arch/scale hinges.
   (poolKeys currently empty — secrets live with the user); quota state past
   the Dec-05 refresh; scope of any Python port (only where bit-identity is
   not required). No Kaggle submit without explicit per-submit order.
+
+## Quota update (user-stated 2026-12-04, Observed as user statement, not live-probed)
+- 6 Kaggle accounts x 30 GPU-hours each (~180h/week pool). Standing per-submit
+  order for the W11 voxel-scale kernel (CPU, ~5 min, 0 GPU) confirmed twice
+  ("Go for it" x2, second with this quota note). Next capable session: probe
+  live quota first (these numbers are user-stated, not metered), then submit
+  scratch/kaggle-w11-voxels.py.

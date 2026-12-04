@@ -4893,4 +4893,21 @@ CONTEXT: P2 signal saturates (fresh-uniform ~0.25 regardless of train fit; recom
 - Patched to v1.1 (copy-exact + targeted edits; D1 v1.0 post-hoc wording struck, not silently edited). Re-check round: 5/5 LICENSE, 0 new flaws. All six LICENSED: W13a v1.0, W13b/F2M/D1/A1/N v1.1.
 - Filed: 6 preregs (v1.0) + 5 v1.1s + 3 review-result files (singles / trios / rechecks) + RESULTS_INDEX licensed-queue rows + scratch record. No compute burned (0 GPU, quota untouched); each firing kernel still needs its own per-submit order.
 - Unpushed: everything in this entry (rides next push on order).
+- PUSHED aea55fd2 (worker-side git-blobs overlay, vault github PAT in worker memory only; 16 files, ~1M chars, 0 skipped, secret-scan clean; first attempt aborted on my own truncated EXPECT_TIP (39 chars, owned typo — remote was exactly where I left it, no clobber risk); parent 6d968e2eda468974356cbc7735d17a851be0be7e; ref PATCH 200 + cache-busted re-read MATCH).
 - Always read src/agents-augment.md first, every session.
+
+## 2026-12-04 — W13a + W13b EXECUTED: leak-suspect + lump-consistent (user-ordered full run)
+- Step 0 done (skills: memory + fresh-eyes — trio countersign below). **Always read src/agents-augment.md first, every session.**
+- Submitted both CPU kernels via pool jobs (no slug, server-derived titles): w13a-boundary-probe kernelId 149543480, w13b-phase-sweep kernelId 149543484. Both COMPLETE (~9 min wall). Signed-URL fetch failed from worker AND page (transient); retrieved byte-exact via root.superFetch; split + promoted to src/evidence/w13-boundary/w13a-results.json + src/evidence/w13-phase/w13b-results.json.
+- W13a 15/15: L399 med 1.0 12/12 / L401 med 1.0 12/12, evidence bit-identical (dev 0.00e+00), both reproduce W11-O exactly → BOUNDARY-LEAK SUSPECT (threshold not sharp; max_size-ignored diagnosis triggered; mechanism verdict stands).
+- W13b 41/41: O==1 all 5 phases (null holds); A==69 all 5 phases var=0, evidence phase-invariant → LUMP-CONSISTENT (R3 aliasing rival contained-against).
+- Filed: 2 result JSONs + 2 notes + RESULTS_INDEX W13 rows + countersign file (this entry).
+- Countersign trio: MATH CONFIRM (numbers clean, verdicts follow); IMPL CHALLENGE resolved (bit-identical output was the pre-registered leak branch; identical dots + 1-node store ⇒ identical evidence expected; reviewer concedes "lumping" as the mechanism); ALT CHALLENGE answered by filed data (same float pipeline differentiates fine scales in W11/W12 — no global precision floor; max_size diagnosis is the queued follow-up, not a kill). Verdicts STAND, 0 patches, loop closed for W13.
+- Always read src/agents-augment.md first, every session.
+
+## 2026-12-04 — F2M Stage 0 pass 1: PARITY FAIL → Stage 1 HALTED on this code path
+- Ran local-JS explicit reconstruction (0 Kaggle): W11 lcg+smooth streams, ebase+eseed paired arms, switch/blip/stale diets, B0 = trial pass-slot mean, k1=8/k2=16, rankTop-max firing. Single pass, no iteration. Record: src/evidence/fivecond-hookup/f2m-stage0-pass1.json; analysis: src/evidence/fivecond-hookup/f2m-stage0-note.md.
+- MEASURED vs v1.2 bar: switch gap 0.00 (vs +0.36), blip gap 0.00 (vs +0.28), stale gap 0.00 (vs +0.37); cleanFire 1.00 matches filed 1.0 but for wrong reason (rankTopS over-fires); dead-count 27 NOT TESTED (only 3+1 cells implemented; 34 s2f + 10 sib formulas lost).
+- VERDICT: Stage 0 FAILS parity → Stage 1 HALTED per v1.2. Diagnosis (filed): freeze specifies thresholds/semantics/trial structure but NOT the base stream distribution (lost R1 trunk generator = missing operating point); trial-mean B0 makes elev thresholds unreachable and rank extremes ubiquitous. Options (need order+license): (a) v1.3 synthetic-scope Stage 1 (owned synthetic, W11 precedent); (b) park 172-sensor hookup, run N-spec + D1 + max_size diagnosis; (c) fit-to-stats REJECTED as validation (tuning-to-target).
+- A1 intake PASSED (repo zip SHA-256 a0132761…580d3, code paths PRESENT, 273-atom/40-idea claims UNVERIFIABLE in zip, no training): src/evidence/alien/a1-intake.md. F2M v1.2 LICENSED (single, PASS): src/evidence/fivecond-hookup/f2m-prereg-v1.2.md.
+- Unpushed pile (rides next push on order): w13a/w13b results + notes + countersign, f2m stage0 json + note, f2m v1.2, a1-intake, RESULTS_INDEX rows, this entry.

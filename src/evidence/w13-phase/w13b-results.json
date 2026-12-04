@@ -1,0 +1,315 @@
+{
+ "checks": [
+  {
+   "name": "w13b_python",
+   "ok": true,
+   "detail": "3.13.18"
+  },
+  {
+   "name": "w13b_torch",
+   "ok": true,
+   "detail": "2.11.0+cpu"
+  },
+  {
+   "name": "w13b_pyg",
+   "ok": true,
+   "detail": "rc=0"
+  },
+  {
+   "name": "w13b_clone",
+   "ok": true,
+   "detail": "rc=0"
+  },
+  {
+   "name": "w13b_deps",
+   "ok": true,
+   "detail": "rc=0"
+  },
+  {
+   "name": "w13b_imports",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "name": "w13b_traindots",
+   "ok": true,
+   "detail": "med=307.5 min=282"
+  },
+  {
+   "name": "w13b_file_O_p0",
+   "ok": true,
+   "detail": "12 filed"
+  },
+  {
+   "name": "w13b_file_A_p0",
+   "ok": true,
+   "detail": "12 filed"
+  },
+  {
+   "name": "w13b_census_O_p0",
+   "ok": true,
+   "detail": "{\"med\": 1.0, \"min\": 1, \"max\": 1, \"missing\": 0}"
+  },
+  {
+   "name": "w13b_census_A_p0",
+   "ok": true,
+   "detail": "{\"med\": 69.0, \"min\": 69, \"max\": 69, \"missing\": 0}"
+  },
+  {
+   "name": "w13b_infer_O_p0",
+   "ok": true,
+   "detail": "{\"evmean\": -296.0603959733825, \"acc\": 0.4166666666666667}"
+  },
+  {
+   "name": "w13b_infer_A_p0",
+   "ok": true,
+   "detail": "{\"evmean\": 379.271521850108, \"acc\": 0.6666666666666666}"
+  },
+  {
+   "name": "w13b_file_O_p0.1",
+   "ok": true,
+   "detail": "12 filed"
+  },
+  {
+   "name": "w13b_file_A_p0.1",
+   "ok": true,
+   "detail": "12 filed"
+  },
+  {
+   "name": "w13b_census_O_p0.1",
+   "ok": true,
+   "detail": "{\"med\": 1.0, \"min\": 1, \"max\": 1, \"missing\": 0}"
+  },
+  {
+   "name": "w13b_census_A_p0.1",
+   "ok": true,
+   "detail": "{\"med\": 69.0, \"min\": 69, \"max\": 69, \"missing\": 0}"
+  },
+  {
+   "name": "w13b_infer_O_p0.1",
+   "ok": true,
+   "detail": "{\"evmean\": -296.0603959733825, \"acc\": 0.4166666666666667}"
+  },
+  {
+   "name": "w13b_infer_A_p0.1",
+   "ok": true,
+   "detail": "{\"evmean\": 379.271521850108, \"acc\": 0.6666666666666666}"
+  },
+  {
+   "name": "w13b_file_O_p0.25",
+   "ok": true,
+   "detail": "12 filed"
+  },
+  {
+   "name": "w13b_file_A_p0.25",
+   "ok": true,
+   "detail": "12 filed"
+  },
+  {
+   "name": "w13b_census_O_p0.25",
+   "ok": true,
+   "detail": "{\"med\": 1.0, \"min\": 1, \"max\": 1, \"missing\": 0}"
+  },
+  {
+   "name": "w13b_census_A_p0.25",
+   "ok": true,
+   "detail": "{\"med\": 69.0, \"min\": 69, \"max\": 69, \"missing\": 0}"
+  },
+  {
+   "name": "w13b_infer_O_p0.25",
+   "ok": true,
+   "detail": "{\"evmean\": -296.0603959733825, \"acc\": 0.4166666666666667}"
+  },
+  {
+   "name": "w13b_infer_A_p0.25",
+   "ok": true,
+   "detail": "{\"evmean\": 379.271521850108, \"acc\": 0.6666666666666666}"
+  },
+  {
+   "name": "w13b_file_O_p0.4",
+   "ok": true,
+   "detail": "12 filed"
+  },
+  {
+   "name": "w13b_file_A_p0.4",
+   "ok": true,
+   "detail": "12 filed"
+  },
+  {
+   "name": "w13b_census_O_p0.4",
+   "ok": true,
+   "detail": "{\"med\": 1.0, \"min\": 1, \"max\": 1, \"missing\": 0}"
+  },
+  {
+   "name": "w13b_census_A_p0.4",
+   "ok": true,
+   "detail": "{\"med\": 69.0, \"min\": 69, \"max\": 69, \"missing\": 0}"
+  },
+  {
+   "name": "w13b_infer_O_p0.4",
+   "ok": true,
+   "detail": "{\"evmean\": -296.0603959733825, \"acc\": 0.4166666666666667}"
+  },
+  {
+   "name": "w13b_infer_A_p0.4",
+   "ok": true,
+   "detail": "{\"evmean\": 379.271521850108, \"acc\": 0.6666666666666666}"
+  },
+  {
+   "name": "w13b_file_O_p0.5",
+   "ok": true,
+   "detail": "12 filed"
+  },
+  {
+   "name": "w13b_file_A_p0.5",
+   "ok": true,
+   "detail": "12 filed"
+  },
+  {
+   "name": "w13b_census_O_p0.5",
+   "ok": true,
+   "detail": "{\"med\": 1.0, \"min\": 1, \"max\": 1, \"missing\": 0}"
+  },
+  {
+   "name": "w13b_census_A_p0.5",
+   "ok": true,
+   "detail": "{\"med\": 69.0, \"min\": 69, \"max\": 69, \"missing\": 0}"
+  },
+  {
+   "name": "w13b_infer_O_p0.5",
+   "ok": true,
+   "detail": "{\"evmean\": -296.0603959733825, \"acc\": 0.4166666666666667}"
+  },
+  {
+   "name": "w13b_infer_A_p0.5",
+   "ok": true,
+   "detail": "{\"evmean\": 379.271521850108, \"acc\": 0.6666666666666666}"
+  },
+  {
+   "name": "w13b_bar_plumbing",
+   "ok": true,
+   "detail": "cells=10/10"
+  },
+  {
+   "name": "w13b_bar_nullctrl",
+   "ok": true,
+   "detail": "O==1 all 5 phases"
+  },
+  {
+   "name": "w13b_bar_table",
+   "ok": true,
+   "detail": "A per-phase=[69.0, 69.0, 69.0, 69.0, 69.0]"
+  },
+  {
+   "name": "w13b_bar_lump",
+   "ok": true,
+   "detail": "LUMP-CONSISTENT var=0"
+  }
+ ],
+ "passed": 41,
+ "total": 41,
+ "census": {
+  "O_p0": {
+   "med": 1,
+   "min": 1,
+   "max": 1,
+   "missing": 0
+  },
+  "A_p0": {
+   "med": 69,
+   "min": 69,
+   "max": 69,
+   "missing": 0
+  },
+  "O_p0.1": {
+   "med": 1,
+   "min": 1,
+   "max": 1,
+   "missing": 0
+  },
+  "A_p0.1": {
+   "med": 69,
+   "min": 69,
+   "max": 69,
+   "missing": 0
+  },
+  "O_p0.25": {
+   "med": 1,
+   "min": 1,
+   "max": 1,
+   "missing": 0
+  },
+  "A_p0.25": {
+   "med": 69,
+   "min": 69,
+   "max": 69,
+   "missing": 0
+  },
+  "O_p0.4": {
+   "med": 1,
+   "min": 1,
+   "max": 1,
+   "missing": 0
+  },
+  "A_p0.4": {
+   "med": 69,
+   "min": 69,
+   "max": 69,
+   "missing": 0
+  },
+  "O_p0.5": {
+   "med": 1,
+   "min": 1,
+   "max": 1,
+   "missing": 0
+  },
+  "A_p0.5": {
+   "med": 69,
+   "min": 69,
+   "max": 69,
+   "missing": 0
+  }
+ },
+ "results": {
+  "O_p0": {
+   "evmean": -296.0603959733825,
+   "acc": 0.4166666666666667
+  },
+  "A_p0": {
+   "evmean": 379.271521850108,
+   "acc": 0.6666666666666666
+  },
+  "O_p0.1": {
+   "evmean": -296.0603959733825,
+   "acc": 0.4166666666666667
+  },
+  "A_p0.1": {
+   "evmean": 379.271521850108,
+   "acc": 0.6666666666666666
+  },
+  "O_p0.25": {
+   "evmean": -296.0603959733825,
+   "acc": 0.4166666666666667
+  },
+  "A_p0.25": {
+   "evmean": 379.271521850108,
+   "acc": 0.6666666666666666
+  },
+  "O_p0.4": {
+   "evmean": -296.0603959733825,
+   "acc": 0.4166666666666667
+  },
+  "A_p0.4": {
+   "evmean": 379.271521850108,
+   "acc": 0.6666666666666666
+  },
+  "O_p0.5": {
+   "evmean": -296.0603959733825,
+   "acc": 0.4166666666666667
+  },
+  "A_p0.5": {
+   "evmean": 379.271521850108,
+   "acc": 0.6666666666666666
+  }
+ }
+}

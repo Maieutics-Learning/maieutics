@@ -1,0 +1,55 @@
+{
+ "filed": {
+  "switch_gap": 0.36,
+  "blip_gap": 0.28,
+  "stale_gap": 0.37,
+  "dead_count": 27,
+  "union_pos": 1,
+  "union_clean": 1
+ },
+ "measured": {
+  "switch_rankTop_gap": 0,
+  "switch_rates": {
+   "pos": 1,
+   "neg": 1,
+   "gap": 0
+  },
+  "blip_meanS_gap": 0,
+  "blip_rates": {
+   "pos": 0,
+   "neg": 0,
+   "gap": 0
+  },
+  "stale_minS_gap": 0,
+  "stale_rates": {
+   "pos": 0,
+   "neg": 0,
+   "gap": 0
+  },
+  "cleanFire3": 1,
+  "flatN_fires": false,
+  "order_invariant": true
+ },
+ "demo12": {
+  "switch": {
+   "rankTopS|collapse|k1": true,
+   "meanS|elev|k1": false,
+   "minS|elev|k2": false
+  },
+  "blip": {
+   "rankTopS|collapse|k1": true,
+   "meanS|elev|k1": false,
+   "minS|elev|k2": false
+  },
+  "stale": {
+   "rankTopS|collapse|k1": true,
+   "meanS|elev|k1": false,
+   "minS|elev|k2": false
+  },
+  "clean": {
+   "rankTopS|collapse|k1": true,
+   "meanS|elev|k1": false,
+   "minS|elev|k2": false
+  }
+ }
+}
