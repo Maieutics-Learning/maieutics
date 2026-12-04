@@ -5001,3 +5001,8 @@ PUSHED ae3a3270 (parent dde2634b): 9 files (a2-results + 2 sampled JSONs + note 
 
 ## 2026-12-04 — P0 wave CLOSED (kernel big-monty-p0-port-v1-1-cpu 149633248, COMPLETE 35/35, CPU ~276s)
 - v1.1 surgery (Wilson/Newcombe/Fisher + seqno guard + const-morph) on p0-port base. E0 12+28 green; fam 3/6 vs late 5/6, gap d=.33 CI(-.17,.67) incl 0, Fisher p=.55; clean_abst 0.0 single-point (halt UNDETERMINED → N3 gate residual); constmorph flat dots=0. Post-review single CHALLENGE → CONFIRM. Filed results+note+countersign+twin; INDEX updated. Unpushed: P0 pile (+A2 CHATLOG receipt line). NEXT: push P0 pile, then Stage-2.
+
+PUSHED 85a0d4a4 (parent ae3a3270, chain intact): 7 files (P0 results+note+countersign+twin+INDEX+CHATLOG+transcript). Strict secret-scan clean, PATCH 200 authoritative. NEXT: Stage-2.
+
+## 2026-12-04 — Stage-2 wave CLOSED (kernel f2m-stage-2-discrimination-cpu 149634718, COMPLETE 29/29, CPU ~18min, 0 fails)
+- Hash-gate locked; fam acc M1 17/45, M2 21/45, M3 26/45; M2-M1 d=+.09 margin +.40 NOT met (p=.52); M3-M2 non-inf met (p=.40); pair .80 bar nowhere; switch recall M2 .87/M3 .93, halt=false (Stage-3 gated but not halted); clean abst 0/15. Post-review single CHALLENGE → CONFIRM. Filed results+note+countersign+twin; INDEX updated. Unpushed: Stage-2 pile (+P0 receipt). NEXT: push Stage-2 pile = FULL-RUN COMPLETE.
