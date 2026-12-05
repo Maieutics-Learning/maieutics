@@ -5017,3 +5017,6 @@ PUSHED 70a50d58 (parent 85a0d4a4, chain intact): 7 files (Stage-2 results+note+c
 
 ## 2026-12-05 — N3 wave CLOSED (149675417 COMPLETE 46/46, 0 fails)
 - 60 fresh exams (window-disjoint green); 36-combo sweep; gate combo clean abst 0.97 but covered 4/24 → NOT met; anti-signal +0.30 (rule abstains right answers); capture curve flat (P-F holds fresh). Post-review single CHALLENGE → CONFIRM. Filed results+note+countersign+twin; INDEX updated. NEXT: push N3 pile, then Stage-3 prereg + A2 recon.
+
+## 2026-12-05 — Stage-3 wave CLOSED (149677924 v2 COMPLETE 39/39, 0 fails; v1 ERRORed on splice SyntaxError, fixed, fresh slug)
+- Familiar gate met exactly (deterministic reproduction); H2/H6 4/5 parent-routed, position variants 2/5; M2==M3; memorization partially contained (gain yes, position no). Post-review single CHALLENGE → CONFIRM. Filed results+note+countersign+twin+prereg v1.1+pre-trio; INDEX updated. NEXT: push Stage-3 pile, then A2 reconstruction.
