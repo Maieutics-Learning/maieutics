@@ -5110,3 +5110,11 @@ PUSHED abc49c1 (parent 4dabe76, verified MATCH=true): egress-watch pile (probes 
 
 ## 2026-12-05 — Egress BLOCKED durably (~4h, probes 5–15 all dns=1) — refires queued, pile pushed
 - No green probe in ~4h. Filed src/evidence/next-steps/egress-blocked-2026-12-05.md (evidence + standing + refire rule: encoding v4 / U69 v2, fresh slugs, byte-exact retry-equipped sources). INDEX encoding/U69 rows note ERRORED-infra + queued refires. This is a hard infra block: no script-side workaround (no DNS, no route). Remaining licensed work otherwise complete: H1 CLOSED, N-heldout-A CLOSED, F1 SUPERSEDED, E5 BLOCKED-on-material.
+
+PUSHED 74a93e9 (parent abc49c1, verified MATCH=true): egress-blocked status pile. Backlog: this receipt line only.
+
+## 2026-12-05 — Owner licensed+countersigned status pile; alternate-key probe K2 COMPLETE dns=1 (no fix)
+- Receipt: owner "giving you license an countersigning all of this" on the 74a93e9 summary (H1+N-heldout-A CLOSED+pushed, F1 SUPERSEDED, E5 v1.0 BLOCKED-on-material, encoding v1-v3 + U69 v1 ERRORED-infra 0 files, refire rule v4/v2 fresh slugs byte-exact, 15 probes ~4h, quotas untouched; E5-v1.1/Q3/V_live need separate licenses, not fired). Plus: "try it with another one of the kaggle keys".
+- All 6 Kaggle slots: kernels/list auth ok (entries=1 each); quotas GPU 0/108000s, TPU 0/72000s (untouched).
+- K2 probe: forced-auth slot kaggle2 (danielzikuanli) egress-probe-cpu-16-k2 v1, COMPLETE polls=6: dns=1 Errno -3, curl 28 resolve-timeout 20s, Docker internal resolv.conf, /tmp writable. Same wall as slot-kaggle probes.
+- Verdict: account switch does NOT restore egress — platform-wide container network outage, not per-account. No further key-switch attempts. Filed src/evidence/next-steps/egress-probe-k2-2026-12-05.md. NEXT: keep probing ~20-30 min; refire encoding v4 + U69 v2 on green; then notes + post-reviews + push.
