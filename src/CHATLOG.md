@@ -5014,3 +5014,6 @@ PUSHED 70a50d58 (parent 85a0d4a4, chain intact): 7 files (Stage-2 results+note+c
 
 ## 2026-12-05 — N2 wave CLOSED (149672709 COMPLETE 43/43, 0 fails)
 - Retention: A 12/12→10/12; B_after 1/6 vs scratch 6/6 (Fisher p=.015, proactive interference); contra 8/12; rosters exact. Post-review single CHALLENGE → CONFIRM (bar = measured curves). Filed results+note+countersign+twin; INDEX updated. NEXT: push N2 pile, then N3.
+
+## 2026-12-05 — N3 wave CLOSED (149675417 COMPLETE 46/46, 0 fails)
+- 60 fresh exams (window-disjoint green); 36-combo sweep; gate combo clean abst 0.97 but covered 4/24 → NOT met; anti-signal +0.30 (rule abstains right answers); capture curve flat (P-F holds fresh). Post-review single CHALLENGE → CONFIRM. Filed results+note+countersign+twin; INDEX updated. NEXT: push N3 pile, then Stage-3 prereg + A2 recon.
