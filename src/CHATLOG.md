@@ -5091,3 +5091,12 @@ PUSHED b7a6ef5 (parent 2526529, chain intact): 21 files (H1 results+note+post-co
 ## 2026-12-05 — Encoding v3 + U69 v1 ERRORED (persistent Kaggle DNS outage, 0 files each)
 - v3 (149707399): 5/5 clone attempts DNS-fail over ~8 min (retry loop worked as coded) → ModuleNotFoundError, 0 files. U69 v1 (149707501): same DNS wall; good news in its log tail: `PASS a3_exams | a3=9 docs=3` + `PASS dataset_load | trials=84` — the 87.5KB script (A3 embed + DUAL/SINGLE surgery) is syntactically valid through line 102 (import is the only failure). Both ERRORs are infra-only, no science.
 - N-heldout succeeded ~2h earlier with the identical clone step → egress broke after. Firing egress-probe-cpu (149708715): DNS resolve + curl github.com/raw/pypi + resolv.conf, ~1 min. If github-only is broken → switch clone URL to a working mirror (infra change, filed); if all-egress broken → wait + re-probe, refire v4/U69-v2 when green.
+
+PUSHED b3cb434 (parent b7a6ef5, verified MATCH): log pile (v3+U69 submits, ERRORs, probe plan, DNS diagnosis). Backlog: this receipt line only.
+
+## 2026-12-05 — Egress diagnosis CONFIRMED (full DNS outage, kernels blind)
+- Probe 149708715 COMPLETE: socket.gethostbyname → gaierror Errno -3; curl github/raw/pypi all "Resolving timed out"; resolv.conf = Docker 127.0.0.11. Full container DNS failure, not github-specific, not a flag issue (identical submits had internet 2h ago). Plan: wait + re-probe every ~20-30 min (cheap 90s probes, fresh slugs); when green → refire encoding v4 + U69 v2 (fresh slugs, retry-equipped sources already filed+pushed). No science changes while waiting.
+
+## 2026-12-05 — Probe-4: hosts-workaround FAILS (no route, not just DNS) — BLOCKED-on-infra
+- Probe-4 (149711862) COMPLETE: DNS still down (dns_rc=1); /etc/hosts IS writable (append rc=0, kernels run as root); but TCP to 140.82.114.4 times out (curl 25s, git ls-remote 90s). So: no DNS AND no direct-IP route — full container egress failure. IP/hosts/pip-mirror workarounds cannot help; nothing script-side can fix.
+- Standing: N-heldout Part A CLOSED+pushed (got through pre-outage). Encoding (v1-v3 ERRORED-infra) + U69 (v1 ERRORED-infra) sources filed+pushed, retry-equipped, ready to refire on recovery. Track status: BLOCKED-on-infra (Kaggle container egress outage since ~05:00 UTC), NOT on rules/materials. NEXT: push this pile; keep probing ~20-30 min; refire encoding v4 + U69 v2 when green; then notes + post-reviews + push.
