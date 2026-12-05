@@ -9,12 +9,13 @@ Scope (adapter-side search with a FROZEN protocol, not a claimed fix):
   - C1 sign-of-curvature: s[t] = sign(d2(raw)[t]) × min(1, |d2(raw)[t]| / B0), d2 = second difference over slots.
   - C2 local-variance: v[t] = sd(raw[t-2..t+2]) / B0, 5-slot window, edges mirrored.
   - C3 bright-robustness: r[t] = clip((bright[t] − raw[t]) / B0, −1, 1).
-  Each candidate is tested ALONE (appended to the frozen v22 sensor set, never replacing it mid-battery) and then all-pairs, on the identical v22 28-test battery + clean/random controls, same dials (c=0.977, g=1.0), same B0 rule, fair slots/seeds.
+  Each candidate is tested ALONE (appended to the frozen sensor message set, never replacing it mid-battery) and then all-pairs, on the identical 28-test battery + clean/random controls, same null-dial pipeline as the frozen N script (raw-only, h0 flat; bt/b pass-through), same B0 rule, fair slots/seeds. Grid arm B (32/200) only — the question is channel efficacy, not grid scaling (answered by N).
+- Scored classes (the battery's routable classes): chess-fam (es 108–113), chess-late (es 120–125), wiki (es 210–215). Novel/clean descriptive only (no correct route).
 - Nothing else changes: no store writes, no decider changes, no threshold tuning per candidate (frozen reporting: per-class accuracy + Wilson CIs).
 
 Frozen bars (descriptive + kill rule):
-- Primary: blip accuracy and stale accuracy separately (not pooled) vs the switch-collapse baseline, with 95% CIs. Family ALIVE only if ≥1 candidate lifts BOTH blip and stale with CIs excluding the baseline. Else the family is DEAD, filed honestly, no rescue analysis. Per-candidate blip/stale deltas filed separately; ALIVE names the qualifying candidate(s); non-qualifying candidates recorded DEAD individually (no masking).
-- Secondary: switch must not regress below its M3b level (guardrail, not a gate).
+- Primary: per-class accuracy (chess-fam, chess-late, wiki separately, never pooled) vs the frozen baseline, with 95% CIs. Family ALIVE only if ≥1 candidate lifts BOTH chess-fam AND wiki (the two weak classes per P0/N baselines) with CIs excluding the baseline. Else the family is DEAD, filed honestly, no rescue analysis. Per-candidate per-class deltas filed separately; ALIVE names the qualifying candidate(s); non-qualifying candidates recorded DEAD individually (no masking).
+- Secondary: chess-late must not regress below its baseline level (guardrail, not a gate).
 - No fix claims, no learning claims, no decision use of any candidate regardless of outcome.
 
 Firewall: adapter-side only (no Monty fork); store/dials frozen during the battery (no learning writes); record-only; candidates never gate abstain/route/learn. Claim ceiling: computational demonstration.
@@ -24,3 +25,7 @@ Cost: 1 CPU Kaggle kernel (battery re-run ×7 configs: 3 alone + 3 pairs + all-t
 ## v1.1 patch (single pre-review 2026-12-05, NEEDS-PATCH → adopted)
 - Kill-rule naming: ALIVE names the qualifying candidate(s); per-candidate deltas filed, non-qualifiers DEAD individually (no masking).
 - Firewall: store/dials frozen during battery, no learning writes. No other changes.
+
+## v1.2 patch (build-time catch 2026-12-05, author-found before any compute)
+- Grounded the kill rule in the battery's real classes: blip/stale do not exist in the 28-test battery (routable classes are chess-fam es 108–113, chess-late es 120–125, wiki es 210–215; novel/clean have no correct route). ALIVE now needs chess-fam + wiki lifts (the weak classes); chess-late is the guardrail.
+- Pipeline honesty: null-dial pipeline as frozen (raw-only), not c=0.977/g=1.0 (P0-era dials, not the frozen N script); grid arm B (32/200) only, stated explicitly. No other changes.
