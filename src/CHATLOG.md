@@ -5011,3 +5011,6 @@ PUSHED 70a50d58 (parent 85a0d4a4, chain intact): 7 files (Stage-2 results+note+c
 
 ## 2026-12-04 — N1 wave CLOSED (149671966 v1.1b COMPLETE 41/42; first attempt 149671681 ERRORed on kill-switch 403 — fail-closed worked, embedded-artifact fix, fresh slug)
 - Surprise: persist MAE 0.4211 wins; lin-vs-persist transient win-rate 0.3639 (CI below 0.5); lin-vs-mean 0.5252; port-bar FAIL filed honestly, surprise-halt=true (N2/N3 independent). Kill-switch green (embedded sha 5df603eb). Post-review single CHALLENGE (embedded=bypass?) → CONFIRM (hash is the gate). Filed results+note+countersign+twin; INDEX updated. NEXT: push N1 pile, then N2.
+
+## 2026-12-05 — N2 wave CLOSED (149672709 COMPLETE 43/43, 0 fails)
+- Retention: A 12/12→10/12; B_after 1/6 vs scratch 6/6 (Fisher p=.015, proactive interference); contra 8/12; rosters exact. Post-review single CHALLENGE → CONFIRM (bar = measured curves). Filed results+note+countersign+twin; INDEX updated. NEXT: push N2 pile, then N3.
