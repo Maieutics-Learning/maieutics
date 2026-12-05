@@ -5041,3 +5041,9 @@ PUSHED d97a9f5 (parent 6b0bc78, verified MATCH): receipt commit (1 file: CHATLOG
 
 ## 2026-12-05 — Hygiene: kernel sources promoted to durable storage (agents-augment §2)
 - Step 0 re-read (agents-augment + tools + README; skills relevant: memory for logging; no new reviews — mechanical promotion). 36 `scratch/kaggle-*.py` (~1 MB) → byte-exact copies under `src/tools/kernels/` + README mapping waves→scripts→kernel IDs. Pre-copy secret-scan clean (no github_pat/KGAT/AIza/gsk/sk-ant hits); recon template carries placeholders only. NEXT: push hygiene pile (reviews + CHATLOG + 37 kernel files).
+
+PUSHED 9d514eb (parent 74c87a4, verified MATCH): hygiene pile, 41 files (36 kernels + kernels README + 3 verbatim reviews + CHATLOG), 305 reused, new-file secret-scan clean, PATCH 200 + cache-busted MATCH. Backlog: this receipt line (next pile).
+
+## 2026-12-05 — Pre-countersign wave CLOSED (5 preregs drafted + 5 fresh-eyes singles + adjudication; NO compute fired)
+- Step 0 re-read (agents-augment + tools + README; memory for logging; fresh-eyes for the 5 pre-reviews; pool checked: Kaggle quota green, GPU 0/108000s, refresh 2026-12-12). U-line sources inventoried mechanically (decomp-8.json: 827 entries) before drafting F1.
+- Filed: F1 (v1.0, LICENSE→CONFIRM), encoding-fix (v1.1, 2 adoptions), U69+A3 (v1.1, 2 adoptions), H1 (v1.1, 2 adoptions), N-heldout+E5 (v1.0, LICENSE→CONFIRM) + 5 countersigns + 5 twins + blocked-list v1.0 (user items 8–11 verbatim + unblock conditions + dependency map). All PROPOSED + pre-countersigned, UNLICENSED. Pool lane free. NEXT: owner license to execute (recommend F1 + encoding first), then per-kernel submit orders.
