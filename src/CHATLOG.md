@@ -5100,3 +5100,8 @@ PUSHED b3cb434 (parent b7a6ef5, verified MATCH): log pile (v3+U69 submits, ERROR
 ## 2026-12-05 — Probe-4: hosts-workaround FAILS (no route, not just DNS) — BLOCKED-on-infra
 - Probe-4 (149711862) COMPLETE: DNS still down (dns_rc=1); /etc/hosts IS writable (append rc=0, kernels run as root); but TCP to 140.82.114.4 times out (curl 25s, git ls-remote 90s). So: no DNS AND no direct-IP route — full container egress failure. IP/hosts/pip-mirror workarounds cannot help; nothing script-side can fix.
 - Standing: N-heldout Part A CLOSED+pushed (got through pre-outage). Encoding (v1-v3 ERRORED-infra) + U69 (v1 ERRORED-infra) sources filed+pushed, retry-equipped, ready to refire on recovery. Track status: BLOCKED-on-infra (Kaggle container egress outage since ~05:00 UTC), NOT on rules/materials. NEXT: push this pile; keep probing ~20-30 min; refire encoding v4 + U69 v2 when green; then notes + post-reviews + push.
+
+PUSHED 4dabe76 (parent b3cb434, verified MATCH): BLOCKED-on-infra pile (probe-4, diagnosis). Backlog: this receipt line only.
+
+## 2026-12-05 — Egress watch: still down after ~1.5h (probes 5–10 all dns=1)
+- Probes egress-probe-cpu-5/7/8/9/10 COMPLETE with dns=1 (github.com unresolvable). Probe-6 title poisoned by an orphaned submit from a 500s-timeout eval (submit executed server-side, client timed out; resubmit errored) — skipped, used 7/8/9/10. CPU quota untouched in spirit (90s probes, GPU 0/108000s). Encoding v4 + U69 v2 refires stay queued on green. No science changes.
