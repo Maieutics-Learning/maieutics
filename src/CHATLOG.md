@@ -5020,3 +5020,6 @@ PUSHED 70a50d58 (parent 85a0d4a4, chain intact): 7 files (Stage-2 results+note+c
 
 ## 2026-12-05 — Stage-3 wave CLOSED (149677924 v2 COMPLETE 39/39, 0 fails; v1 ERRORed on splice SyntaxError, fixed, fresh slug)
 - Familiar gate met exactly (deterministic reproduction); H2/H6 4/5 parent-routed, position variants 2/5; M2==M3; memorization partially contained (gain yes, position no). Post-review single CHALLENGE → CONFIRM. Filed results+note+countersign+twin+prereg v1.1+pre-trio; INDEX updated. NEXT: push Stage-3 pile, then A2 reconstruction.
+
+## 2026-12-05 — A2-recon wave CLOSED (149682889 v5 COMPLETE 10/10 PASS; v2 ERROR paren typo, v3 7/10 missing out-dir, v4 7/10 retired models, all filed honestly)
+- gemini-3.8-flash (provider-directed successor to retired 2.0-flash) 3/3 seq 56.7/48.5/59.9 s; proposals 9,085/9,396/8,346 B verbatim; metadata 3×success:true; usage $0.0301493 / 9,623 tokens; groq fallback unused (v5 try-loop unneeded). Post-review single CHALLENGE (model-drift/black-box/PROVISIONAL) → CONFIRM (frozen bar = filed artifacts, same CLI/inputs/params). Filed 3 proposals+metadata+usage+cli-log+results+note+post-countersign+v2-twin; INDEX updated. NEXT: push A2-recon pile = FULL-RUN COMPLETE.

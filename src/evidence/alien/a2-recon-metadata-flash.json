@@ -1,0 +1,118 @@
+{
+  "method": "inference",
+  "timestamp": "2026-12-05T00:59:15.962713",
+  "parameters": {
+    "results_path": "input/results.json",
+    "top_k": 3,
+    "sequences_available": 20,
+    "max_concurrent": 1,
+    "total_clusters_available": 273,
+    "k": 3,
+    "reconstruct_top_k": 3,
+    "reconstruction_model": "gemini/gemini-3.8-flash"
+  },
+  "samples": [
+    {
+      "sample_index": 0,
+      "cluster_ids": [
+        36,
+        161,
+        162
+      ],
+      "super_atoms": [
+        {
+          "cluster_id": 36,
+          "name": "The provenance of a text can be forensically determined by measuring its distributional divergence from optimal language-model predictability. Because machine-generated content fundamentally relies on sequential token optimization, it predictably gravitates toward local probability maxima\u2014leaving mathematical fingerprints characterized by low-entropy smoothness, syntactic invariance, and hypersensitivity to prompt constraints. By evaluating a text through techniques such as perturbation-induced probability curvature, proxy-model distribution mapping, and local variance tracking, analytical models can reliably distinguish the statistically optimized, highly probable outputs of algorithmic generators from the idiosyncratic, high-entropy 'burstiness' and hierarchical logic inherent to human authorship."
+        },
+        {
+          "cluster_id": 161,
+          "name": "Confidence calibration techniques\u2014such as temperature scaling and its adaptive or non-linear variants\u2014mitigate machine learning overconfidence by mathematically transforming raw output scores (logits) into calibrated probability distributions. By applying learned scalars, auxiliary networks, or statistical wrappers to soften or shape these distributions, calibration ensures that a model's predicted certainty aligns precisely with its actual empirical accuracy and the inherent uncertainty of the data, thereby improving decision-making reliability without altering the fundamental ranking of the model's predictions."
+        },
+        {
+          "cluster_id": 162,
+          "name": "Conformal prediction and risk control frameworks transform uncalibrated black-box AI outputs into distribution-free statistical guarantees by comparing new predictions against a held-out calibration dataset to compute nonconformity scores. By mapping raw model uncertainty into rigorous mathematical probabilities, systems can dynamically construct prediction sets or strict rejection thresholds that guarantee the true answer is captured\u2014or the overall error rate remains bounded below a user-defined risk tolerance\u2014ensuring safe and reliable model deployment without requiring architectural changes or retraining."
+        }
+      ],
+      "inference_scores": {
+        "avg_nll_coherence": 4.147927165031433,
+        "avg_nll_availability": -0.24237027764320374,
+        "rank_coherence": 341,
+        "rank_availability": 6,
+        "rank_fused": 1,
+        "fusion_score": 2.5232851375246637
+      },
+      "success": true,
+      "reconstructed": true,
+      "output_path": "reconstructions/flash/inference/3bb554e80e728f0b/seq_0_3e4c191431f840b1/reconstructed_blog.md",
+      "time": 56.653223276138306
+    },
+    {
+      "sample_index": 1,
+      "cluster_ids": [
+        64,
+        130,
+        184
+      ],
+      "super_atoms": [
+        {
+          "cluster_id": 64,
+          "name": "Transforming arbitrary natural language tasks into 'cloze' (fill-in-the-blank) exercises structurally aligns downstream applications with the Masked Language Modeling (MLM) objectives originally used to pre-train large transformers. Reformulating problems to require missing-token prediction within a contextual prompt bypasses the need to train task-specific classification layers from scratch; instead, the format directly unlocks the model's latent linguistic and semantic knowledge, dramatically improving inference capabilities and sample efficiency in data-scarce, few-shot, or zero-shot environments."
+        },
+        {
+          "cluster_id": 130,
+          "name": "Reframing information extraction from isolated, rigid classification pipelines into unified, semantically grounded frameworks\u2014achieved through joint multi-task modeling, shared semantic representation spaces, or generative sequence-to-sequence architectures\u2014enables interconnected sub-tasks like entity recognition and relation mapping to mutually inform one another. Integrating inherent structural dependencies and semantic overlaps directly into the extraction mechanism mitigates pipeline error propagation, eliminates discrete label rigidity, and significantly improves processing precision and adaptability across diverse knowledge domains."
+        },
+        {
+          "cluster_id": 184,
+          "name": "Automated neural network structural optimization\u2014encompassing both architecture search and targeted sparsity\u2014circumvents the prohibitive computational cost of exhaustive candidate training by utilizing inexpensive surrogate evaluation mechanisms. By deploying over-parameterized weight-sharing supernets, analyzing early-stage training dynamics, and calculating zero-cost mathematical proxies at initialization, search algorithms can rapidly navigate massive design spaces to isolate highly efficient, task-optimal model structures under strict resource constraints."
+        }
+      ],
+      "inference_scores": {
+        "avg_nll_coherence": 6.024662256240845,
+        "avg_nll_availability": -0.21918410062789917,
+        "rank_coherence": 896,
+        "rank_availability": 1,
+        "rank_fused": 2,
+        "fusion_score": 2.2024131163296072
+      },
+      "success": true,
+      "reconstructed": true,
+      "output_path": "reconstructions/flash/inference/3bb554e80e728f0b/seq_1_fd553d77e4c761cb/reconstructed_blog.md",
+      "time": 48.46586322784424
+    },
+    {
+      "sample_index": 2,
+      "cluster_ids": [
+        125,
+        194,
+        250
+      ],
+      "super_atoms": [
+        {
+          "cluster_id": 125,
+          "name": "By applying dimensionality reduction techniques and intrinsic dimension estimation to the high-dimensional representations of neural networks, researchers can isolate the low-dimensional geometric manifolds where true information processing occurs, a mathematical distillation that separates core semantic concepts, task logic, and behavioral intents from ambient noise to enable the direct measurement of model capacity, the unsupervised interpretation of latent features, and the precise steering of model behavior."
+        },
+        {
+          "cluster_id": 194,
+          "name": "Conceptualizing deep neural network layers as temporal states of a continuous dynamical system\u2014rather than a strict, linear sequence of transformations\u2014enables the decoupling of architectural depth from computational cost. By utilizing mechanisms such as progressive layer expansion, stochastic pathway routing, iterative weight-tying, and continuous additive updates, network architectures can dynamically adapt their computation depth, bypass redundant processing, and efficiently inherit learned features, thereby scaling model expressivity while maintaining stable signal propagation and reducing overall training overhead."
+        },
+        {
+          "cluster_id": 250,
+          "name": "Automated AI-driven feedback pipelines\u2014such as Reinforcement Learning from AI Feedback (RLAIF)\u2014overcome the bottlenecks of costly human annotation and rigid heuristic metrics by utilizing highly capable 'critic' models to autonomously evaluate the outputs of a target model. By leveraging advanced semantic assessment, structured rubrics, and explicit self-explanation, automated judges generate dense, multidimensional reward signals that scale the alignment and optimization of AI systems across complex, subjective, or multi-modal domains, provided the evaluating critic maintains a baseline capability advantage over the model being trained."
+        }
+      ],
+      "inference_scores": {
+        "avg_nll_coherence": 4.152447024981181,
+        "avg_nll_availability": -0.26335591077804565,
+        "rank_coherence": 343,
+        "rank_availability": 18,
+        "rank_fused": 3,
+        "fusion_score": 2.197213506976303
+      },
+      "success": true,
+      "reconstructed": true,
+      "output_path": "reconstructions/flash/inference/3bb554e80e728f0b/seq_2_e17d44302154b68c/reconstructed_blog.md",
+      "time": 59.92988038063049
+    }
+  ]
+}

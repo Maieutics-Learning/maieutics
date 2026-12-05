@@ -1,0 +1,3 @@
+{"ts": 1796432412.6145644, "stage": "reconstruction", "model": "gemini/gemini-3.8-flash", "sample_id": "seq_0_3e4c191431f840b1", "cost_usd": 0.0112995, "prompt_tokens": 681, "completion_tokens": 2877, "total_tokens": 3558, "super_atom_count": 3}
+{"ts": 1796432461.0813203, "stage": "reconstruction", "model": "gemini/gemini-3.8-flash", "sample_id": "seq_1_fd553d77e4c761cb", "cost_usd": 0.008818500000000002, "prompt_tokens": 653, "completion_tokens": 2221, "total_tokens": 2874, "super_atom_count": 3}
+{"ts": 1796432521.0116389, "stage": "reconstruction", "model": "gemini/gemini-3.8-flash", "sample_id": "seq_2_e17d44302154b68c", "cost_usd": 0.01003125, "prompt_tokens": 645, "completion_tokens": 2546, "total_tokens": 3191, "super_atom_count": 3}
