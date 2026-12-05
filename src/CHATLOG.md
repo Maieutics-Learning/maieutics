@@ -5012,16 +5012,26 @@ PUSHED 70a50d58 (parent 85a0d4a4, chain intact): 7 files (Stage-2 results+note+c
 ## 2026-12-04 — N1 wave CLOSED (149671966 v1.1b COMPLETE 41/42; first attempt 149671681 ERRORed on kill-switch 403 — fail-closed worked, embedded-artifact fix, fresh slug)
 - Surprise: persist MAE 0.4211 wins; lin-vs-persist transient win-rate 0.3639 (CI below 0.5); lin-vs-mean 0.5252; port-bar FAIL filed honestly, surprise-halt=true (N2/N3 independent). Kill-switch green (embedded sha 5df603eb). Post-review single CHALLENGE (embedded=bypass?) → CONFIRM (hash is the gate). Filed results+note+countersign+twin; INDEX updated. NEXT: push N1 pile, then N2.
 
+PUSHED 2ee2035 (parent 70a50d5, chain verified live 2026-12-05): N1 results+note+countersign+twin+INDEX+CHATLOG. Commit msg: "N1 wave: surprise RUN (149671966, 41/42, honest no-beat)".
+
 ## 2026-12-05 — N2 wave CLOSED (149672709 COMPLETE 43/43, 0 fails)
 - Retention: A 12/12→10/12; B_after 1/6 vs scratch 6/6 (Fisher p=.015, proactive interference); contra 8/12; rosters exact. Post-review single CHALLENGE → CONFIRM (bar = measured curves). Filed results+note+countersign+twin; INDEX updated. NEXT: push N2 pile, then N3.
+
+PUSHED 3340225 (parent 2ee2035, chain verified live 2026-12-05): N2 results+note+countersign+twin+INDEX+CHATLOG. Commit msg: "N2 wave: retention RUN PASS (149672709, 43/43, asymmetric interference)".
 
 ## 2026-12-05 — N3 wave CLOSED (149675417 COMPLETE 46/46, 0 fails)
 - 60 fresh exams (window-disjoint green); 36-combo sweep; gate combo clean abst 0.97 but covered 4/24 → NOT met; anti-signal +0.30 (rule abstains right answers); capture curve flat (P-F holds fresh). Post-review single CHALLENGE → CONFIRM. Filed results+note+countersign+twin; INDEX updated. NEXT: push N3 pile, then Stage-3 prereg + A2 recon.
 
+PUSHED 4515db4 (parent 3340225, chain verified live 2026-12-05): N3 results+note+countersign+twin+INDEX+CHATLOG. Commit msg: "N3 wave: anytime calibration (149675417, 46/46, gate unmet filed)".
+
 ## 2026-12-05 — Stage-3 wave CLOSED (149677924 v2 COMPLETE 39/39, 0 fails; v1 ERRORed on splice SyntaxError, fixed, fresh slug)
 - Familiar gate met exactly (deterministic reproduction); H2/H6 4/5 parent-routed, position variants 2/5; M2==M3; memorization partially contained (gain yes, position no). Post-review single CHALLENGE → CONFIRM. Filed results+note+countersign+twin+prereg v1.1+pre-trio; INDEX updated. NEXT: push Stage-3 pile, then A2 reconstruction.
+
+PUSHED 2bf3a0e (parent 4515db4, chain verified live 2026-12-05): Stage-3 results+note+countersign+twin+prereg v1.1+pre-trio+INDEX+CHATLOG+transcript.
 
 ## 2026-12-05 — A2-recon wave CLOSED (149682889 v5 COMPLETE 10/10 PASS; v2 ERROR paren typo, v3 7/10 missing out-dir, v4 7/10 retired models, all filed honestly)
 - gemini-3.8-flash (provider-directed successor to retired 2.0-flash) 3/3 seq 56.7/48.5/59.9 s; proposals 9,085/9,396/8,346 B verbatim; metadata 3×success:true; usage $0.0301493 / 9,623 tokens; groq fallback unused (v5 try-loop unneeded). Post-review single CHALLENGE (model-drift/black-box/PROVISIONAL) → CONFIRM (frozen bar = filed artifacts, same CLI/inputs/params). Filed 3 proposals+metadata+usage+cli-log+results+note+post-countersign+v2-twin; INDEX updated. NEXT: push A2-recon pile = FULL-RUN COMPLETE.
 
 PUSHED 6b0bc78 (parent 2bf3a0e9, chain intact): 16 files (7 recon artifacts + results + note + post-countersign + 2 twins + prereg sync + INDEX + CHATLOG + transcript), 290 blobs reused, new-file secret-scan clean (1 pre-existing placeholder hit in reused ColabSecretsSimulator.tsx, not pushed), ref PATCH 200 + cache-busted MATCH. FULL-RUN COMPLETE: N + A2 + P0 + Stage-2 + N1 + N2 + N3 + Stage-3 + A2-recon, all pushed (dde2634b → ae3a3270 → 85a0d4a4 → 70a50d58 → 2ee20351 → 33402253 → 4515db4a → 2bf3a0e9 → 6b0bc78).
+
+PUSHED d97a9f5 (parent 6b0bc78, verified MATCH): receipt commit (1 file: CHATLOG). Chain re-verified live 2026-12-05 back to fd8c66e: d97a9f5 → 6b0bc78 → 2bf3a0e9 → 4515db4a → 33402253 → 2ee20351 → 70a50d58 → 85a0d4a4 → ae3a3270 → dde2634b. Repo clean.
