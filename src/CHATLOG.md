@@ -5118,3 +5118,7 @@ PUSHED 74a93e9 (parent abc49c1, verified MATCH=true): egress-blocked status pile
 - All 6 Kaggle slots: kernels/list auth ok (entries=1 each); quotas GPU 0/108000s, TPU 0/72000s (untouched).
 - K2 probe: forced-auth slot kaggle2 (danielzikuanli) egress-probe-cpu-16-k2 v1, COMPLETE polls=6: dns=1 Errno -3, curl 28 resolve-timeout 20s, Docker internal resolv.conf, /tmp writable. Same wall as slot-kaggle probes.
 - Verdict: account switch does NOT restore egress — platform-wide container network outage, not per-account. No further key-switch attempts. Filed src/evidence/next-steps/egress-probe-k2-2026-12-05.md. NEXT: keep probing ~20-30 min; refire encoding v4 + U69 v2 on green; then notes + post-reviews + push.
+
+## 2026-12-05 — Egress re-probe 17 STILL DOWN (dns=1, ~5h+ outage)
+- Probe egress-probe-cpu-17 (slot kaggle/maieuticsai, kernel 149834272) COMPLETE polls=1: dns=1 Errno -3, curl 28 resolve-timeout 20s, same Docker internal resolv.conf.
+- Standing unchanged: encoding v4 + U69 v2 refires stay queued on green. NEXT: keep probing ~20-30 min.
