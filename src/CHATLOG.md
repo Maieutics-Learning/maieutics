@@ -5105,3 +5105,8 @@ PUSHED 4dabe76 (parent b3cb434, verified MATCH): BLOCKED-on-infra pile (probe-4,
 
 ## 2026-12-05 — Egress watch: still down after ~1.5h (probes 5–10 all dns=1)
 - Probes egress-probe-cpu-5/7/8/9/10 COMPLETE with dns=1 (github.com unresolvable). Probe-6 title poisoned by an orphaned submit from a 500s-timeout eval (submit executed server-side, client timed out; resubmit errored) — skipped, used 7/8/9/10. CPU quota untouched in spirit (90s probes, GPU 0/108000s). Encoding v4 + U69 v2 refires stay queued on green. No science changes.
+
+PUSHED abc49c1 (parent 4dabe76, verified MATCH=true): egress-watch pile (probes 5-10). Backlog: this receipt line only.
+
+## 2026-12-05 — Egress BLOCKED durably (~4h, probes 5–15 all dns=1) — refires queued, pile pushed
+- No green probe in ~4h. Filed src/evidence/next-steps/egress-blocked-2026-12-05.md (evidence + standing + refire rule: encoding v4 / U69 v2, fresh slugs, byte-exact retry-equipped sources). INDEX encoding/U69 rows note ERRORED-infra + queued refires. This is a hard infra block: no script-side workaround (no DNS, no route). Remaining licensed work otherwise complete: H1 CLOSED, N-heldout-A CLOSED, F1 SUPERSEDED, E5 BLOCKED-on-material.
