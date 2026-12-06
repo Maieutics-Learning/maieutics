@@ -59,3 +59,10 @@ N3 wave CLOSED 2026-12-05: COMPLETE 46/46 (149675417), gate NOT met (filed), pos
 2026-12-06: E5 v1.1 fired (kernel big-monty-e5-calibration-v11-cpu). Polling. NEXT on COMPLETE: note+results → post-review → countersign → push.
 2026-12-06: E5 v1.1 VOID (builder bugs, filed), v1.2 fired. Polling v1.2.
 2026-12-06: E5 v1.2 COMPLETE, gate NOT met, post-review CONFIRM, E5 CLOSED. Unpushed pile: E5 v1.1/v1.2 notes+results+countersigns+prereg+kernel, INDEX, CHATLOG, record. NEXT: push (order + PAT).
+
+2026-12-06: PUSHED 6745602 (parent fc33552b, MATCH): 18-file E5/encoding/U69/egress pile. NEXT: A4 pre-review single → countersign → fire order (seq0 first, filed in a4-prereg-v1.md PROPOSED, execution NOT licensed). ELI5 + Monty answers owed in chat.
+2026-12-06: A4 prereg v1.0 drafted (src/evidence/alien/a4-prereg-v1.md, PROPOSED, seq0 conformal-forensics first, A3 guards, hardest flaw filed as void condition). Unpushed: A4 prereg + this record + CHATLOG. NEXT: pre-review single on A4, then await fire order.
+
+2026-12-06: A4 wave CLOSED (COMPLETE 52 checks 50/2-cosmetic; coverage 4/24 = perm; MECHANISM-WORKS/SIGNAL-ABSENT; post-review CONFIRM). Unpushed: A4 pile (11 files + INDEX + CHATLOG + record). NEXT: push (order + PAT); seq1/seq2 queued.
+
+2026-12-06: CodeGraph researched + pairing filed (next-steps/codegraph-alien-pairing-2026-12-06.md). Verdict: pair as tooling with judgment-boundary. Unpushed grows: pairing note + CHATLOG + record. NEXT: push all (A4 pile + pairing note; order given).
