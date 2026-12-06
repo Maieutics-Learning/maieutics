@@ -1,0 +1,61 @@
+{
+  "repro": {
+    "mine": {
+      "coverage": 0.16666666666666666,
+      "meanSize": 0.4167,
+      "empty": 19,
+      "multi": 5,
+      "qhat": 148.78789040674286
+    },
+    "filed": {
+      "coverage": 0.1667,
+      "mean_size": 0.417,
+      "empty_rate": 0.7917,
+      "multi_rate": 0.2083,
+      "qhat": 148.78789040674286
+    },
+    "match": true,
+    "matchNote": "coverage to filed 4dp, empty/multi exact, qhat exact, meanSize to filed 3dp (10/24=0.4167 filed as 0.417)"
+  },
+  "easy": {
+    "coverage": 0.625,
+    "meanSize": 0.667,
+    "qhat": 106.99
+  },
+  "hard": {
+    "coverage": 0.75,
+    "meanSize": 1.958
+  },
+  "noise": {
+    "coverage": 0.875,
+    "meanSize": 2.958
+  },
+  "sweep": [
+    {
+      "alpha": 0.1,
+      "coverage": 0.875,
+      "meanSize": 1.125
+    },
+    {
+      "alpha": 0.25,
+      "coverage": 0.625,
+      "meanSize": 0.667
+    },
+    {
+      "alpha": 0.4,
+      "coverage": 0.5417,
+      "meanSize": 0.583
+    }
+  ],
+  "skeleton": {
+    "coverage": 0.375,
+    "meanSize": 1.083,
+    "empty": 0,
+    "multi": 2,
+    "n": 24
+  },
+  "rosterPerm": {
+    "coverage": 0.1667,
+    "meanSize": 0.417
+  }
+}

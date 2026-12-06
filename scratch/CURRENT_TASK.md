@@ -66,3 +66,7 @@ N3 wave CLOSED 2026-12-05: COMPLETE 46/46 (149675417), gate NOT met (filed), pos
 2026-12-06: A4 wave CLOSED (COMPLETE 52 checks 50/2-cosmetic; coverage 4/24 = perm; MECHANISM-WORKS/SIGNAL-ABSENT; post-review CONFIRM). Unpushed: A4 pile (11 files + INDEX + CHATLOG + record). NEXT: push (order + PAT); seq1/seq2 queued.
 
 2026-12-06: CodeGraph researched + pairing filed (next-steps/codegraph-alien-pairing-2026-12-06.md). Verdict: pair as tooling with judgment-boundary. Unpushed grows: pairing note + CHATLOG + record. NEXT: push all (A4 pile + pairing note; order given).
+
+2026-12-06: MontyGraph filed (codegraph-for-Monty; cross-talk flat, edges 1-3 ranked, A5 candidate). Unpushed: MontyGraph note + CHATLOG + record (+ prior receipt line). NEXT: push on order; A5 mini-prereg on nod.
+
+2026-12-06: 'Do all four' COMPLETE (A5 CLOSED, A6 CLOSED, alien-graph KEPT, clean-teaching PROPOSED fire-held). Unpushed: 25 files + INDEX + CHATLOG + record. NEXT: push (order standing), then await orders (clean fire? seq2? K-sweep?).

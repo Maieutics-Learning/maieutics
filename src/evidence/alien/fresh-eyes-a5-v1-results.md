@@ -1,0 +1,3 @@
+# A5 pre-review twin (2026-12-06, on prereg v1.0; adjudicated into v1.1)
+
+Verdict: CHALLENGE. Points: (1) reproduction-gate circularity — PARTIAL (gate is port-fidelity, relabeled; validity rests on synthetic arms, no procedure change); (2) synthetic 10σ gap trivial — ACCEPT (EASY N(−100,20)/N(−160,25) ≈2σ + HARD N(−140,20) diagnostic arm, no bar); (3) noise-arm mismatch — ACCEPT (matched background N(−160,25), no planted kind); (4) α/n sensitivity — PARTIAL (α=0.25 inherited from A4; adoption: α-sweep {0.1,0.25,0.4} filed, no bar); (5) skeleton fishing — PARTIAL (exploratory but pre-registered either-way; kept, labeled); (6) roster-permutation baseline — ACCEPT (added as 3b). Disposition: CONFIRM-as-patched → v1.1 LICENSED to run locally.
