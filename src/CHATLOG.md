@@ -5192,3 +5192,13 @@ PUSHED de4c20d (parent 61a87fd, cache-busted MATCH 2026-12-06): do-all-four pile
 - Numbers: fetch_zip FAIL (Kaggle HTTP 403), unzip/pkgdir cascade FAIL, smoke_block ModuleNotFoundError. Browser HEAD same URL: 200/704144 (Observed) — copy live, Kaggle egress filtered. Filed src/evidence/next-steps/smoke-v11-results.json + smoke-v11-note.md + INDEX row + 2 edges.
 - Verdict: rehosted-uploads lane dead for kernels; fix = push trimmed copy to our repo, smoke v12 clones our repo (owner overlay lane). No Monty conclusion. NEXT: XF poll → XF results+note → push pile (needs PAT flow) → smoke v12.
 **Always read src/agents-augment.md first, every session.**
+
+## 2026-12-06 — Smoke v1.2 CLOSED 8/8 PASS (149989227; XF still RUNNING)
+- Numbers: fetch raw-github 704144B / unzip 582 / pkgdir / editable rc=0 / import / ctor / roster ['clean-e2000'] / infer pred clean dots 450 evvec 1. Filed smoke-v12-results.json + smoke-v12-note.md + INDEX row + 3 edges.
+- Verdict: repo lane live (commit e7153cf6 zip serves kernels). Scope owned: dense obs (450 dots) vs filed sparse (~111) — runnable integration proven, numerical parity queued (needs fire order). No science claim.
+**Always read src/agents-augment.md first, every session.**
+
+## 2026-12-06 — XF CLOSED (62/64, 149988122): LICENSED QUEUE COMPLETE
+- Numbers: R ramp/sine/rnd 12/12/12/12/1/12, S same; chess-late 4/12 both; coverage 0.6042; support -113.2/-113.3; distance R 265/354/364 S 777/790/851; qhat 148.7879 both. CIs: 12/12 [0.76,1.00], 1/12 [0.01,0.35]; within-vs-cross Newcombe [-0.24,+0.24] (null), struct-vs-random [+0.55,+0.99]. Filed xf-v11-results.json + xf-v11-note.md + INDEX + 3 edges.
+- Wrap VERIFIED by simulation (no-wrap 104.9 exact, wrap-uniform 488; observed ordering ramp<sim<sine = boundary-density, not learning). Verdict: transfer null-vacuous — tests cover regardless of teaching (with SC: coverage is a test property). Queue E3+KS+SC+XF done. NEXT: push pile -> full parity (fire order) -> nursery draft.
+**Always read src/agents-augment.md first, every session.**

@@ -43,3 +43,8 @@
 {"s":"next-steps/monty-overlay-lane-2026-12-06.md","r":"analyzes","o":"next-steps/tbp-monty-copy-2026-12-06.md"}
 {"s":"next-steps/smoke-v11-results.json","r":"measures","o":"tools/kernels/kaggle-monty-smoke-v11.py"}
 {"s":"next-steps/smoke-v11-note.md","r":"analyzes","o":"next-steps/smoke-v11-results.json"}
+{"s":"tools/kernels/kaggle-monty-smoke-v12.py","r":"fires-as","o":"next-steps/monty-overlay-lane-2026-12-06.md"}
+{"s":"next-steps/smoke-v12-results.json","r":"measures","o":"tools/kernels/kaggle-monty-smoke-v12.py"}
+{"s":"next-steps/smoke-v12-note.md","r":"analyzes","o":"next-steps/smoke-v12-results.json"}
+{"s":"next-steps/xf-v11-results.json","r":"measures","o":"tools/kernels/kaggle-crossfamily-v11.py"}
+{"s":"next-steps/xf-v11-note.md","r":"analyzes","o":"next-steps/xf-v11-results.json"}
