@@ -5122,3 +5122,18 @@ PUSHED 74a93e9 (parent abc49c1, verified MATCH=true): egress-blocked status pile
 ## 2026-12-05 — Egress re-probe 17 STILL DOWN (dns=1, ~5h+ outage)
 - Probe egress-probe-cpu-17 (slot kaggle/maieuticsai, kernel 149834272) COMPLETE polls=1: dns=1 Errno -3, curl 28 resolve-timeout 20s, same Docker internal resolv.conf.
 - Standing unchanged: encoding v4 + U69 v2 refires stay queued on green. NEXT: keep probing ~20-30 min.
+
+## 2026-12-06 — Egress resolved (no outage) + encoding v4 / U69 v2 refires green
+- Root cause: our lane's submit() never sent enableInternet, so kernels #1-#20 (CPU/TPU/GPU probes, encoding v1-v3, U69 v1) were created offline — filed ~6h as a Kaggle outage across 2 regions, 2 accounts, 3 hardware pools. Probe #21 (identical source + enableInternet:true): COMPLETE, dns=0, curl 200 in 1.5s. Phone verification not a factor (flag accepted, no error). Standing: ignore #19/#20 results; lane fix owed (always pass enableInternet:true).
+- Encoding v4 (big-monty-encoding-fix-cpu-v4, byte-exact 48,559 B, CPU/7200/private+flag): COMPLETE, results.json 143/143 checks, 0 fails — kill.family=DEAD, alive=[]. CLOSED descriptive, no refire. Filed bigmonty-port-encoding-fix-v4-note.md + results.json.
+- U69 v2 (big-monty-u69-probe-cpu-v2, byte-exact 87,620 B, same lane settings): COMPLETE, 44/44, 0 fails — kernel verdict NO-ADVANTAGE (DUAL==SINGLE; transfer d=-0.8333). CLOSED descriptive. Filed u69-probe-v2-note.md + results.json. A3 9-exam traces stand as filed.
+- INDEX encoding + U69 rows flipped to CLOSED. Quotas untouched (GPU 0/108000s, TPU 0/72000s; CPU only).
+- NEXT: post-review singles on both notes → countersigns → push (needs order + PAT; github PAT in vault).
+
+- Post-reviews 2026-12-06: fresh-eyes singles on encoding-v4 + u69-v2 notes, both CONFIRM (no adoptions). Countersigns filed. Unpushed pile: 3 notes, 2 results, 2 countersigns, INDEX, CHATLOG, working record. NEXT: push (needs order + PAT).
+
+- E5 v1.1 2026-12-06: Chennai material found+verified (20,009 B, 28 games, sha 151bc7cd); prereg drafted; pre-review single LICENSE (clean-overlap caveat adopted as e5_clean_disjoint); kernel built byte-exact (79,536 B, round-trip verified) and fired as big-monty-e5-calibration-v11-cpu (CPU/7200/private+flag). Unpushed grows: prereg, countersign, kernel, INDEX, CHATLOG.
+
+- E5 v1.1 2026-12-06: COMPLETE 47 checks / 5 fails — infra green (Chennai bytes+es work), VOID on 3 builder bugs (wwiki 16, readout 60, kind threshold). Descriptive: clean_abst 1.0, chess 4/24, echoing N3. Fixed as v1.2 (79,625 B) and fired as big-monty-e5-calibration-v12-cpu under the same license. NEXT: v1.2 note+results → post-review → push.
+
+- E5 v1.2 2026-12-06: COMPLETE 45/47 (2 fails = base-suite kind-bucket cosmetics, gate untouched): clean_abst 0.9167, chess_covered 4/24 → gate NOT met. Separability -0.1871 (no repeat of N3's +0.30 anti-signal, comparison thin). Post-review CONFIRM. E5 CLOSED descriptive; N3 residual stands on fresh material. Unpushed pile ready for push (order + PAT).

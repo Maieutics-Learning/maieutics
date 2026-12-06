@@ -53,3 +53,9 @@ PUSHED 70a50d58 (Stage-2 pile). FULL-RUN COMPLETE 2026-12-04: N (67/67) + A2 (11
 N1 wave CLOSED 2026-12-04: COMPLETE 41/42 (149671966), port-bar FAIL (honest no-beat), post-review CONFIRM. Unpushed: N1 pile. NEXT: push N1 pile, then N2.
 
 N3 wave CLOSED 2026-12-05: COMPLETE 46/46 (149675417), gate NOT met (filed), post-review CONFIRM. NEXT: push N3 pile, then Stage-3 prereg + A2 recon.
+
+2026-12-06: egress resolved (submit flag, not outage) + v4/u69-v2 green and filed (notes+results+INDEX+CHATLOG). NEXT: post-review singles → countersigns → push (order+PAT).
+2026-12-06: post-review singles CONFIRM x2, countersigns filed. Unpushed ~9 files. NEXT: push (order + PAT).
+2026-12-06: E5 v1.1 fired (kernel big-monty-e5-calibration-v11-cpu). Polling. NEXT on COMPLETE: note+results → post-review → countersign → push.
+2026-12-06: E5 v1.1 VOID (builder bugs, filed), v1.2 fired. Polling v1.2.
+2026-12-06: E5 v1.2 COMPLETE, gate NOT met, post-review CONFIRM, E5 CLOSED. Unpushed pile: E5 v1.1/v1.2 notes+results+countersigns+prereg+kernel, INDEX, CHATLOG, record. NEXT: push (order + PAT).
