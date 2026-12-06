@@ -1,0 +1,119 @@
+{
+ "roster": [
+  "chess-e600",
+  "chess-e601",
+  "chess-e602",
+  "chess-e603",
+  "chess-e604",
+  "chess-e605",
+  "wiki-e700",
+  "wiki-e701",
+  "wiki-e702",
+  "wiki-e703",
+  "wiki-e704",
+  "wiki-e705"
+ ],
+ "n_exams": 48,
+ "top5": [
+  {
+   "a": "chess-e600",
+   "b": "chess-e601",
+   "ka": "chess",
+   "kb": "chess",
+   "r": 1,
+   "same": true
+  },
+  {
+   "a": "chess-e600",
+   "b": "chess-e602",
+   "ka": "chess",
+   "kb": "chess",
+   "r": 1,
+   "same": true
+  },
+  {
+   "a": "chess-e600",
+   "b": "chess-e603",
+   "ka": "chess",
+   "kb": "chess",
+   "r": 1,
+   "same": true
+  },
+  {
+   "a": "chess-e600",
+   "b": "chess-e604",
+   "ka": "chess",
+   "kb": "chess",
+   "r": 1,
+   "same": true
+  },
+  {
+   "a": "chess-e600",
+   "b": "chess-e605",
+   "ka": "chess",
+   "kb": "chess",
+   "r": 1,
+   "same": true
+  }
+ ],
+ "bottom5": [
+  {
+   "a": "wiki-e702",
+   "b": "wiki-e704",
+   "ka": "wiki",
+   "kb": "wiki",
+   "r": 1,
+   "same": true
+  },
+  {
+   "a": "wiki-e702",
+   "b": "wiki-e705",
+   "ka": "wiki",
+   "kb": "wiki",
+   "r": 1,
+   "same": true
+  },
+  {
+   "a": "wiki-e703",
+   "b": "wiki-e704",
+   "ka": "wiki",
+   "kb": "wiki",
+   "r": 1,
+   "same": true
+  },
+  {
+   "a": "wiki-e703",
+   "b": "wiki-e705",
+   "ka": "wiki",
+   "kb": "wiki",
+   "r": 1,
+   "same": true
+  },
+  {
+   "a": "wiki-e704",
+   "b": "wiki-e705",
+   "ka": "wiki",
+   "kb": "wiki",
+   "r": 1,
+   "same": true
+  }
+ ],
+ "mean_same": 1,
+ "mean_diff": 1,
+ "n_same": 30,
+ "n_diff": 36,
+ "train_chain": [
+  "chess-e600",
+  "chess-e601",
+  "chess-e602",
+  "chess-e603",
+  "chess-e604",
+  "chess-e605",
+  "wiki-e700",
+  "wiki-e701",
+  "wiki-e702",
+  "wiki-e703",
+  "wiki-e704",
+  "wiki-e705"
+ ]
+}
