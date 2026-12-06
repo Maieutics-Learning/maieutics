@@ -5202,3 +5202,8 @@ PUSHED de4c20d (parent 61a87fd, cache-busted MATCH 2026-12-06): do-all-four pile
 - Numbers: R ramp/sine/rnd 12/12/12/12/1/12, S same; chess-late 4/12 both; coverage 0.6042; support -113.2/-113.3; distance R 265/354/364 S 777/790/851; qhat 148.7879 both. CIs: 12/12 [0.76,1.00], 1/12 [0.01,0.35]; within-vs-cross Newcombe [-0.24,+0.24] (null), struct-vs-random [+0.55,+0.99]. Filed xf-v11-results.json + xf-v11-note.md + INDEX + 3 edges.
 - Wrap VERIFIED by simulation (no-wrap 104.9 exact, wrap-uniform 488; observed ordering ramp<sim<sine = boundary-density, not learning). Verdict: transfer null-vacuous — tests cover regardless of teaching (with SC: coverage is a test property). Queue E3+KS+SC+XF done. NEXT: push pile -> full parity (fire order) -> nursery draft.
 **Always read src/agents-augment.md first, every session.**
+
+## 2026-12-06 — Q&A + push (no new compute)
+- Answered: past-experiments synthesis, ELI5 wave, Monty-as-memory vs self-directed goal, teacher/examiner not-old (P2-P6 live), nursery fits Monty (cabinet vs learner), Monty=memory-only (no decider, blocked-list gates hold), what-was-tested recap. No new MEASURED numbers; claim ceiling unchanged (computational demonstration).
+- History re-read: agents-augment + tools README + README + GAMEPLAN v23 + RESULTS_INDEX + CHATLOG head/tail + CURRENT_TASK + next-steps/ (29 files). Nursery timeline filed: introduced 2026-11-09, v0 11-10, parked 11-28 v0.18 §9.6, goal-reframe 11-24, reintroduced 12-06 working-record shorthand from README:199 Phase 5 + agents-augment:23.
+**Always read src/agents-augment.md first, every session.**
