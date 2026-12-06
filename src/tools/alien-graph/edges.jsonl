@@ -38,3 +38,8 @@
 {"s": "next-steps/clean-teaching-prereg-v1.md", "r": "analyzes", "o": "next-steps/montygraph-codegraph-for-monty-2026-12-06.md"}
 {"s": "next-steps/fresh-eyes-clean-teaching-v1-results.md", "r": "reviews", "o": "next-steps/clean-teaching-prereg-v1.md"}
 {"s": "next-steps/clean-teaching-countersign.md", "r": "countersigns", "o": "next-steps/fresh-eyes-clean-teaching-v1-results.md"}
+{"s":"tools/kernels/kaggle-crossfamily-v11.py","r":"fires-as","o":"next-steps/controls-portback-note.md"}
+{"s":"tools/kernels/kaggle-monty-smoke-v11.py","r":"fires-as","o":"next-steps/monty-overlay-lane-2026-12-06.md"}
+{"s":"next-steps/monty-overlay-lane-2026-12-06.md","r":"analyzes","o":"next-steps/tbp-monty-copy-2026-12-06.md"}
+{"s":"next-steps/smoke-v11-results.json","r":"measures","o":"tools/kernels/kaggle-monty-smoke-v11.py"}
+{"s":"next-steps/smoke-v11-note.md","r":"analyzes","o":"next-steps/smoke-v11-results.json"}

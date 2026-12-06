@@ -1,0 +1,30 @@
+# Monty overlay lane via our own repo + integration notes (2026-12-06, owner order "move our changes via our own repository + get better at integrating")
+
+## Vehicle (why overlay, not fork)
+- True fork BLOCKED: PAT fork-scope 403 (standing). All kernels clone clean upstream `thousandbrainsproject/tbp.monty` tag v0.58.0 (commit 11cc035d), adapter-side only, zero Monty edits. Forward path stays overlay.
+- Our repo: `Maieutics-Learning/maieutics` main (tip `aa48c6f9` at session start). Overlay dir (repo-root) `monty-maieutics/` holds adapters P0/N1/N2/N3/Idea2/W11/W12 + `README` + `UPSTREAM_PIN` (e077? no — v0.58.0 / 11cc035d) + `EVIDENCE` pointers. This workspace mirrors integration work under `src/port/monty-overlay/` (pushed via `src/**` scope); repo-root mirror path is recorded here for the next push scope (push operator: include `monty-maieutics/` alongside `src/**` when material exists there).
+- Pin-exact substitute for clone lane (no git needed): trimmed working copy 582 files / 704,144 B — `src/` + `benchmarks/` + packaging — rehosted 2026-12-06 at https://user.uploads.dev/file/1f970f73e8f45dc885386f1b0ab39967.zip (recipe in `src/evidence/next-steps/tbp-monty-copy-2026-12-06.md`). Full 145 MB zip (docs+tests) excluded by 100 MiB/file limit, regenerable from upstream tag.
+
+## What "our changes" are (adapter-side, no Monty edits to date)
+- Kernels (durable, `src/tools/kernels/`): `kaggle-a4-conformal-v11.py` (conformal sets), `kaggle-clean-teaching-v11.py` (CT), `kaggle-edge3-capture-v11.py` (E3 per-step evvec), `kaggle-ksweep-shuffle-v11.py` (K-sweep + shuffle), `kaggle-structured-clean-v11.py` (SC), `kaggle-crossfamily-v11.py` (XF, this wave) + P0/N1/N2/N3/Idea2/W11/W12 lineage. Each: kill-switch (P0 artifact hash), E0/learn/infer/controls identical, one variable per wave.
+- Evidence (durable, `src/evidence/`): A4/CT/E3/KS/SC/XF results+notes, MontyGraph skeleton, controls-portback, tbp copy pointer, INDEX/CHATLOG rows.
+- Tooling: `src/tools/alien-graph/` (KEPT), `src/tools/kernels/README.md` (durable copies), `src/port/mirror.py` (unrelated TinyNN mirror — NOT Monty; listed to avoid confusion).
+
+## Integration points (how our code touches Monty — filed patterns, do not improvise)
+- Import: `from tbp.monty.frameworks.models.evidence_matching.learning_module import EvidenceGraphLM` + `from tbp.monty.context import RuntimeContext` + `from tbp.monty.cmp import Message` + `from tbp.monty.geometry import SurfacePoseVectors` + `from tbp.monty.frameworks.experiments.mode import ExperimentMode`.
+- Ctor (frozen): `EvidenceGraphLM(max_match_distance=0.5, tolerances={'patch':{'hsv':[0.15,0.15,1],'principal_curvatures_log':[0.35,0.35]}}, feature_weights={'patch':{'hsv':np.array([1,1,0]),'principal_curvatures_log':np.array([1,1])}}, max_graph_size=20000, hypotheses_updater_args=dict(initial_possible_poses='informed'))`, fallback `EvidenceGraphLM(max_match_distance=0.5)` on exception (filed `lm_shape_weights` check).
+- Contexts: train `RuntimeContext(rng=np.random.RandomState(7))`; infer per-trial `RuntimeContext(rng=np.random.RandomState(seed))` (E5 9100+i, CT 9200+i+taghash).
+- Obs (frozen v2.0 mapping): `Message(location=[SX[sid], pt*0.10, 0], pose_vectors, on_object=1, non_morph hsv=[h0,h1,1] + curv [0,0], confidence 1, pass_message True, process_features_in_lm True)`. Sparse variant `trial_obs_sparse(nullBright=True,nullThresh=True)` → ~111 dots/450 (filed `s0_sparse_fewer`). Dials OFF+kept (null-T+null-B, raw-only h0=0.25 flat) — future use, never on.
+- Learn (per trial): for each Message `lm.exploratory_step(ctx,[m])`; then `detected_object='%s-e%d'`, `buffer.stats['detected_location_rel_body']=buffer.current_location()`, `update_ltm_from_stm()`, `reset_stm()`. Roster = `get_all_known_object_ids()` (filed `*_roster`, `*_frozen_roster`).
+- Infer (per trial): `lm.reset_stm()`; per Message `lm.matching_step(ctx,[m])`; capture points every 5th + last (`get_top_two_mlh_ids`, margin via `evidence_for_each_graph`, ev=max, dots). Final pred = top1 kind (`split('-e')[0]`, else `abstain`). Full evvec = `[(str(h),float(v)) for h,v in zip(*evidence_for_each_graph())]` (E3 keeps per-capture full evvec; others keep final only).
+- Readout (ours, not Monty's): per-kind margin/ev (Stage-1), Platt fam-fit ECE diagnostic-only (Stage-2), conformal sets over roster hypotheses (Stage-3, α=0.25, qhat from chess-fam+wiki cal), permutation arm (shuffled true kinds, same qhat+sets), fixed-scale support (raw true-kind ev, no recalibration), taught-vs-test byte distance (150-dim Euclidean quantiles).
+- Modes: `lm.mode=ExperimentMode.TRAIN` set once before training; inference uses `matching_step` without mode flip (filed pattern — do not "fix" without prereg; a mode change is a pipeline change = new prereg + fire order).
+
+## Parity plan (getting better at integration, step by step)
+1. SMOKE (this wave, queued next): tiny kernel fetches rehosted zip (not git clone), unzips, installs `--no-deps -e .`, imports EvidenceGraphLM, runs ctor + 1 train + 1 infer on a single synthetic trial, asserts roster==1 + evvec non-empty. Proves the rehosted copy is import-runnable and our obs/ctor pattern ports off clone lane. Cost: 1x CPU, minutes.
+2. FULL parity (queued, after smoke green): re-run one filed arm (e.g. XF-R or SC-A) with clone step replaced by zip fetch, same seeds, compare: roster equality, qhat equality, coverage equality, support means within 1e-9. Any mismatch = FILED as divergence with the exact diff (do not silently patch).
+3. THEN Monty-touching experiments (each needs fresh prereg + fire order, never under this note): capture hooks, readout helpers, nursery-loop draft (Phase 5). Upstream files stay pristine; our changes live as overlay patches with exact paths.
+
+## Status this session (Observed)
+- XF fired (clone lane) 2026-12-06: `big-monty-crossfamily-v11-cpu` (149988122). Overlay doc filed here. Smoke kernel NOT yet built/fired (queued next in this wave). No Monty edits made. No push yet (unpushed list in working record).
+- Claim ceiling stays computational demonstration. No pipeline/extraction claim.

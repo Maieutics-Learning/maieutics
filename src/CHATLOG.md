@@ -5177,3 +5177,18 @@ PUSHED de4c20d (parent 61a87fd, cache-busted MATCH 2026-12-06): do-all-four pile
 - KS K-sweep+shuffle FIRED+COMPLETE 2026-12-06 (pre-licensed): big-monty-ksweep-shuffle-v12-cpu 149957245 COMPLETE 62/64 (v11 teachW-type ERROR→v12 fresh). K4/K8/K16 all 1/12, shuffle 1/12 (FLAT/NULL). Filed ks results+note. NEXT: structured-clean (Task-3).
 - SC Structured-clean FIRED+COMPLETE 2026-12-06 (Task-3 pre-licensed): big-monty-structured-clean-v12-cpu 149964671 COMPLETE 61/63 (v11 arity ERROR→v12 fresh). Random 1/12 both arms; structured 12/12 both arms size-3 (richness, not teaching). Filed sc results+note. NEXT: Task-4 download/reupload.
 - Task-4 DONE 2026-12-06: tbp.monty v0.58.0 full zip 145MB fetched → trimmed src-only 582f/704KB → reuploaded https://user.uploads.dev/file/1f970f73e8f45dc885386f1b0ab39967.zip. Filed tbp-monty-copy note. NEXT: push all (order standing, PAT in vault).
+
+- PUSHED aa48c6f9 (parent f7f7abe7, MATCH): E3 (58/60) + KS (62/64) + SC (61/63) + tbp copy (12 files: 3 results + 4 notes + 3 kernels + CHATLOG + INDEX). Strict token-shape scan clean. Backlog: this receipt only.
+
+## 2026-12-06 — Licensed queue XF + Monty overlay smoke FIRED (owner orders 2026-12-06; no numbers yet)
+- XF fired: big-monty-crossfamily-v11-cpu (149988360? no — 149988122, v1, CPU, RUNNING). Design: filed12 + rampTeach12 es2000 + sineTeach12 es2100, tests E5-48 + ramp12 es2020 + sine12 es2120 =72, same ctor/seeds/pipeline, fail-closed (ramp vs sine vs blobs vs teach). Durable kernel src/tools/kernels/kaggle-crossfamily-v11.py (102745B). Spec: controls-portback-note queued cross-family (fresh families not in blobs).
+- Smoke fired: big-monty-overlay-smoke-v11-cpu (149988360, v1, CPU, RUNNING). Fetches rehosted trimmed zip (704KB URL filed) not git clone; ctor + 1 train + 1 infer. Durable kernel src/tools/kernels/kaggle-monty-smoke-v11.py (7317B).
+- Overlay doc filed: src/evidence/next-steps/monty-overlay-lane-2026-12-06.md (fork 403 stands; repo-room monty-maieutics/ + workspace mirror src/port/monty-overlay/; UPSTREAM_PIN v0.58.0/11cc035d; integration points ctor/seeds/pipeline/exploratory/matching/evvec; smoke->full parity plan). Edges appended (3). Pool quota 69s/108000 CPU lane. NEXT: poll both, file results+notes, push.
+**Always read src/agents-augment.md first, every session.**
+
+## 2026-12-06 — Correction (Observed, append-only): XF kernelId is 149988122, smoke kernelId is 149988360. Prior line's parenthetical "(149988360? no — 149988122" is struck: ~~XF (149988360~~ — correct: XF big-monty-crossfamily-v11-cpu = 149988122; smoke big-monty-overlay-smoke-v11-cpu = 149988360. Numbers sacred.
+
+## 2026-12-06 — Smoke v1.1 CLOSED infra (0/4 FETCH-BLOCKED, 149988360; XF still RUNNING)
+- Numbers: fetch_zip FAIL (Kaggle HTTP 403), unzip/pkgdir cascade FAIL, smoke_block ModuleNotFoundError. Browser HEAD same URL: 200/704144 (Observed) — copy live, Kaggle egress filtered. Filed src/evidence/next-steps/smoke-v11-results.json + smoke-v11-note.md + INDEX row + 2 edges.
+- Verdict: rehosted-uploads lane dead for kernels; fix = push trimmed copy to our repo, smoke v12 clones our repo (owner overlay lane). No Monty conclusion. NEXT: XF poll → XF results+note → push pile (needs PAT flow) → smoke v12.
+**Always read src/agents-augment.md first, every session.**
