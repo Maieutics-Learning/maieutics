@@ -5281,3 +5281,34 @@ PUSHED b4392b9d (parent 2f30b32e, MATCH, 4 files, ~997KB): deep-dive note + deep
 - 6 runs x 28 trials = 168 pooled: C 126/168 (.75) vs B 102/168 (.607), d=.143 CI [.043,.239], Fisher p=.0035; shuffled .744~=C (shift holds, no degradation — narrow pass, itself the finding); stale==fresh .75; null 50/50; per-run C identical .75x6 (near-identical runs on 8 recurring eids).
 - Verdict INCONCLUSIVE (below half-bar .125); base-rate reading: C~=always-predict-correct, eid content unproven; v1.2 owes base-rate fixed arm (owner nod first). Post-review CONFIRM. Zero kernels, zero pool spend. Files: analysis.js + results.json + note + countersign + transcript.
 **Always read src/agents-augment.md first, every session.**
+
+PUSHED 570b5c2b (parent b4392b9d, MATCH, 18 files, ~1.14MB): arc-1 + gameplan v1.1 pile (T1 prereg v1.1 + pre-review + analysis.js + results.json + note + post-countersign + licensing transcript + gameplan v1.1 + premise + fresh-eyes-10x + wave2-verify transcript + external-review vendored pair + adjudication + wave2-inspect + wave3-deepdive + external fresh-eyes + CHATLOG). Lesson: correct update endpoint is plural /git/refs (PATCH 200 authoritative); singular /git/ref GET lagged one probe (first verify stale, re-probe MATCH). Secret-scan strict-clean (0 hits), 486 blobs reused. PAT vault->worker memory only, summary-only return. Backlog: this receipt line only.
+**Always read src/agents-augment.md first, every session.**
+
+## 2026-12-08 — T1 v1.2 CLOSED (SIGNAL-ABSENT/decoration, post-review CONFIRM)
+- Pre-countersigned delta executed: B0a 48/168 (.286) + B0b 120/168 (.714) vs C 126/168 (.75): d=.036 CI [-.059,+.129], McNemar p=.38. Determinism check passed.
+- CORRECTION (mine, in prose): v1.1 note said base rate .75 — actually .286 correct-class; C ~= always-predict-incorrect + .036 n.s. Cause: equated accuracy with class rate. Lesson: count the classes. Track 7/8.
+- Verdict SIGNAL-ABSENT (decoration x3: stale/shuffled/base-rate parity); T1-confirmation VOID. Gameplan T4 +base-rate arms. Zero kernels/spend. Files: analysis-v12.js + results-v12.json + addendum + countersign v2 + transcript. Unpushed (no push order yet).
+**Always read src/agents-augment.md first, every session.**
+
+## 2026-12-08 — T1 v1.3 CLOSED (VOID: twin leak; post-review CONFIRM)
+- Monty-internal signature kNN: 168/168 mechanical SIGNAL — overruled same wave: neighborhoods 100% same-eid / 96.4% same-seqno twins, bit-identical rows across 6 runs; fixed no-store rules max .786. VOID (identity lookup).
+- Effective-n correction: v11/v12 pooled n=168 -> ~28 (resubstitution); INCONCLUSIVE + SIGNAL-ABSENT stand and strengthen. Redesign needs twin-exclusion + fresh seeds (relational battery already encodes it).
+- Post-review CONFIRM. Countersign v3 (8/9; misses mine, caught by next control). Files: prereg + analysis + results + note + countersign + transcript. Zero spend. Unpushed.
+**Always read src/agents-augment.md first, every session.**
+
+## 2026-12-08 — Relational FIRED (150208689 v1; battery-countersign CONFIRM-as-patched)
+- Pre-review LICENSE-WITH-CHANGES adjudicated (P1 stale-H0 + P2 separate-noise ACCEPTED in code; WEAK≠license constraint; half-bar removal REJECTED). Kernel: 990 lines, balanced, no es collisions. 4 trains + WITHHELD + H splits + B1-B4 + checkpoint. T2 process prereg LICENSED (rides wave). Pool spend authorized by order. NEXT: poll.
+**Always read src/agents-augment.md first, every session.**
+
+## 2026-12-08 — Relational wave CLOSED (COMPLETE, SIGNAL-ABSENT, T2 audit PASS)
+- 150208689 v1: 73/75 (2 known cosmetics); battery 4/4; H same 12/12 other 12/12 random 1/12; verdict SIGNAL-ABSENT (d=0 CI [-.24,+.24] p=1.0). Install verified, null earned; kind-sets can't test structure (pre-mortem confirmed); S-resub 11/12 vs 0/12 open.
+- T2: checkpoint filed in results+note; post-review CONFIRM; planted-flaw probe PASS (flagged 3/12 + SIGNAL decoys). Countersign post-v1. Unpushed: kernel + results + note + countersign + T2 prereg + battery-countersign + transcript + CHATLOG + record. Pool: this run only.
+**Always read src/agents-augment.md first, every session.**
+
+## 2026-12-08 — Arc-1 continue CLOSED (T2 standing + T3/T4/S-resub licensed-as-design, 4x pre-review PASS)
+- User order verbatim in transcript (arc1-continue): T2 standing, T3, T4, push pile; spawn experiments on learning; close-out = merge-ready / clarify-by-experiment / replace-if-dead; log verbatim; use tools. Step 0 done (agents-augment + tools + README; skills memory + fresh-eyes + eval-harness; research none — banked fetches reused, PRE-STEP CHECK filed).
+- Filed: t2-standing-convention-v1.md (LICENSED standing, pilot=relational wave) + t3-caged-allocator-prereg-v1.md + t4-headtohead-prereg-v1.md + s-resub-probe-prereg-v1.md (spawned from R 11/12 vs S 0/12 asymmetry; wrap-confound vs structure-loss) — all DESIGN/PROCESS ONLY, fire NOT licensed (T3 needs sandbox review, T4 needs Phase-7 check, S-resub needs battery-countersign; each needs its own fire order). Gate notes: T1 not green → all three proceed on fresh-seed bed with T1 lesson as mandatory arms.
+- 4x parallel pre-review singles (Promise.all, sealed, all on-brief): T2/T3/T4/S-resub all LICENSE-AS-IS → adjudicated ACCEPT x4, no changes (objections: zero-kernel verify / overrun attrition / control noise / gated-null — all rejected with reason). Raw + rulings: fresh-eyes-arc1-continue-pre-v1-results.md.
+- Zero pool spend this wave (no kernels). Close-out accounting: relational SIGNAL-ABSENT merge-ready; T1-confirmation dead → replaced by fresh-bed T3/T4 designs; S-resub open → clarified by spawned probe prereg. Queued fires: S-resub (1 CPU) → T3 → T4.
+**Always read src/agents-augment.md first, every session.**

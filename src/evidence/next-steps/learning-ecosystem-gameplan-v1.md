@@ -254,7 +254,9 @@ split reported separately everywhere a planner runs.
   (handoff §design, our T1–T3 as the C/D implementations), equal budget, held-out tasks,
   frozen final evaluator, hash/version ledger. Controls: T1 set + random-proposal arm +
   shuffled-mimic arm (fixed-strategy mimicking the planner output distribution with no
-  planning logic; planner must beat it by δ, CI lower ≥ δ — fresh-eyes v1 P2) + null HOLD.
+  planning logic; planner must beat it by δ, CI lower ≥ δ — fresh-eyes v1 P2) +
+  base-rate arms (always-modal + marginal-majority fixed rules, no store — T1 v1.2
+  lesson: memory must beat the marginal prior, not just train rules) + null HOLD.
   Sequencing firewall (fresh-eyes v1 P3): world-selector output frozen + ledgered BEFORE
   the planner runs; planner blind to selector internals; truth/final draw pre-seeded;
   auditor artifact-only. Metrics per §1.2 (WITHHELD/

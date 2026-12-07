@@ -146,3 +146,13 @@ Unpushed: src/evidence/next-steps/xf-v11-results.json, src/evidence/next-steps/x
 2026-12-08 Arc-1 licensing wave CLOSED (T1 v1.1 LICENSED local-only, pre-review CONFIRM-as-patched). Unpushed: transcript + T1 v1.1 + pre-review + CHATLOG + record (+ gameplan piles). NEXT: run T1-local analysis → post-review → countersign; relational battery-countersign on order; push on order+PAT. Pool open, zero spent.
 
 2026-12-08 T1-local CLOSED (INCONCLUSIVE, CONFIRM; base-rate arm owed v1.2). Unpushed: arc-1 pile (transcript + T1 v1.1 + pre-review + analysis.js + results.json + note + post-countersign + CHATLOG + record + gameplan piles). NEXT: T1 v1.2 delta on nod, or push on order+PAT. Pool open, zero spent.
+
+2026-12-08 PUSHED 570b5c2b (parent b4392b9d, MATCH, 18 files ~1.14MB). Backlog: receipt only. NEXT (pre-countersigned): T1 v1.2 base-rate arm — patch analysis, rerun, post-review, countersign.
+
+2026-12-08 T1 v1.2 CLOSED (SIGNAL-ABSENT decoration, CONFIRM; correction filed, 7/8). Unpushed: v12 pile (analysis + results + addendum + countersign + gameplan patch + CHATLOG + transcript + record). NEXT: T2 prereg / relational countersign / push — all need orders. Pool zero spent.
+
+2026-12-08 T1 v1.3 CLOSED (VOID twin-leak, CONFIRM; effective-n ~28 filed). Unpushed: v13 pile + all arc-1 piles. NEXT: T2 prereg / relational countersign / push — need orders. Pool zero spent.
+
+2026-12-08 Relational wave CLOSED (COMPLETE, SIGNAL-ABSENT, audit PASS). Unpushed: rel pile (kernel+results+note+countersign+T2 prereg+battery-countersign+transcript+CHATLOG+record). NEXT: T2-standing/T3/T4/push — all need orders. Pool spent: 1 CPU run.
+
+2026-12-08 Arc-1 continue CLOSED (user order: T2-standing + T3 + T4 + push pile + spawn-on-learning + close-out rule + log-verbatim + use-tools). Step 0 done (agents-augment + tools + README; memory/fresh-eyes/eval-harness; research none, PRE-STEP CHECK filed). Filed: t2-standing-convention-v1.md LICENSED standing + t3-caged-allocator-prereg-v1.md + t4-headtohead-prereg-v1.md + s-resub-probe-prereg-v1.md (spawned from R11/12 vs S0/12; wrap-confound vs structure-loss) LICENSED-as-design (4x pre-review singles all LICENSE-AS-IS, adjudicated ACCEPT x4, raw+ruling filed). All fire NOT licensed (S-resub needs battery-countersign; T3 sandbox review; T4 Phase-7 check; each own fire order). Zero pool spend this wave. Close-out: relational merge-ready; T1-confirmation dead → replaced by fresh-bed designs; S-resub open → probe prereg spawned. NEXT: push pile (ordered) — then queued fires on order.

@@ -1,0 +1,65 @@
+{
+ "v13": true,
+ "nRuns": 6,
+ "k": 5,
+ "holdRadius": 3,
+ "accRate": {
+  "Csig": 1,
+  "Ceid": 0.75,
+  "B0b": 0.7142857142857143
+ },
+ "counts": {
+  "Csig": [
+   168,
+   168
+  ],
+  "Ceid": [
+   126,
+   168
+  ],
+  "B0b": [
+   120,
+   168
+  ]
+ },
+ "newcombe": {
+  "CsminusB0b": {
+   "d": 0.2857142857142857,
+   "lo": 0.2189367767501238,
+   "hi": 0.3582195105534265,
+   "p1": 1,
+   "p2": 0.7142857142857143
+  },
+  "CsminusCe": {
+   "d": 0.25,
+   "lo": 0.18653727199312523,
+   "hi": 0.32057260708439583,
+   "p1": 1,
+   "p2": 0.75
+  }
+ },
+ "mcnemarTwoSided": {
+  "vsB0b": 7.105427357601022e-15,
+  "vsCe": 4.5474735088646407e-13
+ },
+ "discordant": {
+  "vsB0b": [
+   48,
+   0
+  ],
+  "vsCeid": [
+   42,
+   0
+  ]
+ },
+ "sameEidNeighborhoodMajorityFrac": 1,
+ "shuffledAcc": 0.6964285714285714,
+ "farOODhold": {
+  "hold": 150,
+  "n": 150
+ },
+ "verdict": "SIGNAL pilot (internal state beats base rate)",
+ "determinismCheck": {
+  "CeidMatchV11": true
+ }
+}

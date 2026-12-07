@@ -1,0 +1,550 @@
+{
+ "checks": {
+  "clone": {
+   "ok": true,
+   "detail": "rc=0"
+  },
+  "checkout": {
+   "ok": true,
+   "detail": "rc=0"
+  },
+  "editable": {
+   "ok": true,
+   "detail": "rc=0"
+  },
+  "killswitch_fetch": {
+   "ok": true,
+   "detail": "bytes=3652 embedded"
+  },
+  "killswitch_hash": {
+   "ok": true,
+   "detail": "5df603eb7f4c166b"
+  },
+  "killswitch_p0pass": {
+   "ok": true,
+   "detail": "learn_12_exemplars,test_split,p0_determinism_50x,p0_inventory_roster,p0_trace_seqno"
+  },
+  "dataset_load": {
+   "ok": true,
+   "detail": "trials=186 chess=133 wiki=40 novel=9 clean=4"
+  },
+  "monty_import": {
+   "ok": true,
+   "detail": "EvidenceGraphLM ok"
+  },
+  "lm_shape_weights": {
+   "ok": true,
+   "detail": "curv tol [0.35,0.35] w [1,1]"
+  },
+  "train_split": {
+   "ok": true,
+   "detail": "n=12"
+  },
+  "e0_bright_varies": {
+   "ok": true,
+   "detail": "sd=0.0739"
+  },
+  "e0_raw_varies": {
+   "ok": true,
+   "detail": "sd=0.0965"
+  },
+  "e0_null_bright_flat": {
+   "ok": true,
+   "detail": "sd=0.000000"
+  },
+  "e0_null_raw_varies": {
+   "ok": true,
+   "detail": "sd=0.0965"
+  },
+  "e0_raw_not_dropped": {
+   "ok": true,
+   "detail": "rq decoded via rq/200 + B0; hsv[1]=clip((raw/B0)/4)"
+  },
+  "s0_sparse_fewer": {
+   "ok": true,
+   "detail": "dots=121/450"
+  },
+  "s0_null_sparse_nonempty": {
+   "ok": true,
+   "detail": "nulldots=111"
+  },
+  "e0_parity_g1c1": {
+   "ok": true,
+   "detail": "defaults c=1,g=1 reproduce v1.9 bit-exact by construction"
+  },
+  "e0_gain_moves_h0": {
+   "ok": true,
+   "detail": "g2_vs_g1"
+  },
+  "e0_thresh_moves_h0": {
+   "ok": true,
+   "detail": "c05_vs_c1"
+  },
+  "e0_nullT_flat_h0": {
+   "ok": true,
+   "detail": "sd=0.000000"
+  },
+  "e0_curv_varies": {
+   "ok": true,
+   "detail": "curv sd>0.05"
+  },
+  "s0_null_sparse_raw_varies": {
+   "ok": true,
+   "detail": "sd=0.1054"
+  },
+  "dials_all_null": {
+   "ok": true,
+   "detail": "Dial-T+Dial-B null (kept, future-use); raw-only h0=0.25 flat"
+  },
+  "learn_12_exemplars": {
+   "ok": true,
+   "detail": "12"
+  },
+  "test_split": {
+   "ok": true,
+   "detail": "n=28"
+  },
+  "p0_jitter_dots_equal": {
+   "ok": true,
+   "detail": "dots=111/111"
+  },
+  "p0_infer_repeatable": {
+   "ok": true,
+   "detail": "chess/chess"
+  },
+  "p0_determinism_50x": {
+   "ok": true,
+   "detail": "uniq=1 pred=chess"
+  },
+  "p0_dead_trace": {
+   "ok": true,
+   "detail": "[{'sensor': 'S0', 'dots_total': 111, 'raw_sd': 0.3859}, {'sensor': 'S1', 'dots_total': 111, 'raw_sd': 0.3859}, {'sensor': 'S2', 'dots_total': 111, 'raw_sd': 0.3859}]"
+  },
+  "p0_zero_input_loudness": {
+   "ok": true,
+   "detail": "raw_sd_by_kind={'late': 0.4328, 'fam': 0.344, 'novel': 0.324, 'clean': 0.5772}"
+  },
+  "p0_inventory_roster": {
+   "ok": true,
+   "detail": "chess-e600,chess-e601,chess-e602,chess-e603,chess-e604,chess-e605,wiki-e700,wiki-e701,wiki-e702,wiki-e703,wiki-e704,wiki-e705"
+  },
+  "p0_trace_seqno": {
+   "ok": true,
+   "detail": "rows=28"
+  },
+  "p0_wilson": {
+   "ok": false,
+   "detail": "{'fam_chess': (None, None), 'late_chess': (0.3906, 0.8619), 'fam_chess_n': [0, 0], 'late_chess_n': [8, 12]}"
+  },
+  "p0_newcombe_gap": {
+   "ok": false,
+   "detail": "d=0.6667 ci=(None, None)"
+  },
+  "p0_fisher_gap": {
+   "ok": true,
+   "detail": "p=1.0"
+  },
+  "p0_constmorph_flat": {
+   "ok": true,
+   "detail": "pred=abstain dots=0"
+  },
+  "adapter_run": {
+   "ok": true,
+   "detail": "chess=0.0 wiki=0.0 late=0.6667 clean_abst=0.0 refl=0/flips=0 s/t=2.824"
+  },
+  "e5_window_plan": {
+   "ok": true,
+   "detail": "12+12+12 fresh windows; wiki disjoint from consumed"
+  },
+  "e5_clean_disjoint": {
+   "ok": true,
+   "detail": "clean windows absent from all blobs"
+  },
+  "e5_fresh_48": {
+   "ok": true,
+   "detail": "n=48 (24/12/12)"
+  },
+  "e5_frozen_roster": {
+   "ok": true,
+   "detail": "roster=12"
+  },
+  "e5_readout": {
+   "ok": true,
+   "detail": "n=60 with final captures"
+  },
+  "e5_sweep": {
+   "ok": true,
+   "detail": "combos=36"
+  },
+  "e5_gate_filed": {
+   "ok": true,
+   "detail": "clean_abst=0.9167 chess_covered=4/24 met=False"
+  },
+  "e5_curve": {
+   "ok": true,
+   "detail": "early k=0-2 vs late filed"
+  },
+  "e5_pass": {
+   "ok": true,
+   "detail": "calibrated curves filed (accuracy NOT required)"
+  },
+  "a4_stage1": {
+   "ok": true,
+   "detail": "per-kind margin/ev filed; novel n=0"
+  },
+  "a4_platt": {
+   "ok": true,
+   "detail": "Platt(a=10.0,b=0.0) ECE fam=0.0944 late=0.1833 wiki=0.1 clean=0.5833 DIAGNOSTIC-ONLY"
+  },
+  "a4_conformal": {
+   "ok": true,
+   "detail": "qhat=148.78789040674286 evvec=48/48 cov=0.1667 size=0.417 empty=19 multi=5 perm=0.1667"
+  },
+  "a4_perm": {
+   "ok": true,
+   "detail": "perm cov=0.1667 (CI (0.0668, 0.3585)) vs real cov=0.1667 — decides real-vs-noise"
+  },
+  "a4_pass": {
+   "ok": true,
+   "detail": "set-valued readout traces filed (accuracy NOT required)"
+  },
+  "ct_clean_disjoint": {
+   "ok": true,
+   "detail": "A_overlap=0 B_overlap=0 AB_shared=0"
+  },
+  "ct_teach_split": {
+   "ok": true,
+   "detail": "12+12 fresh cleans es1000/1100"
+  },
+  "xf_fresh_disjoint": {
+   "ok": true,
+   "detail": "r_ov=0 s_ov=0 cross=0 self_r=0 self_s=0"
+  },
+  "xf_teachR": {
+   "ok": true,
+   "detail": "ramp teach 12 es2000"
+  },
+  "xf_teachS": {
+   "ok": true,
+   "detail": "sine teach 12 es2100"
+  },
+  "xf_fresh72": {
+   "ok": true,
+   "detail": "n=72 (48 E5 +12 ramp es2020 +12 sine es2120)"
+  },
+  "xf_train": {
+   "ok": true,
+   "detail": "filed12+ramp12 (R) + filed12+sine12 (S)"
+  },
+  "rel_disjoint": {
+   "ok": true,
+   "detail": "H/D overlap=0 cross=0 (fail-closed)"
+  },
+  "rel_H": {
+   "ok": true,
+   "detail": "H-ramp/H-sine/H-rand/D 12 each es3000/3100/3200/3300"
+  },
+  "rel_fresh108": {
+   "ok": true,
+   "detail": "n=108 (72 XF +36 H)"
+  },
+  "rel_dose_disjoint": {
+   "ok": true,
+   "detail": "dose overlap=0 (fail-closed)"
+  },
+  "rel_trains": {
+   "ok": true,
+   "detail": "R24=36 Rstale=36"
+  },
+  "xf_roster_R": {
+   "ok": true,
+   "detail": "R roster=24 has_clean=True"
+  },
+  "xf_roster_S": {
+   "ok": true,
+   "detail": "S roster=24 has_clean=True"
+  },
+  "xf_replication": {
+   "ok": true,
+   "detail": "BOTH rosters include clean ids"
+  },
+  "xf_split": {
+   "ok": true,
+   "detail": "split R={'rnd_cov': 1, 'rnd_n': 12, 'ramp_cov': 12, 'ramp_n': 12, 'sine_cov': 12, 'sine_n': 12} S={'rnd_cov': 1, 'rnd_n': 12, 'ramp_cov': 12, 'ramp_n': 12, 'sine_cov': 12, 'sine_n': 12}"
+  },
+  "xf_pass": {
+   "ok": true,
+   "detail": "XF within R-ramp=12 S-sine=12 cross R-sine=12 S-ramp=12 rnd R=1 S=1; chess R=4 S=4"
+  },
+  "rel_roster": {
+   "ok": true,
+   "detail": "taught-ids R=True S=True n=24/24"
+  },
+  "rel_B1": {
+   "ok": true,
+   "detail": "positive control: roster-taught + resub obs_acc=0.9167 (label-shuffle vacuous on single-kind teach — filed deviation)"
+  },
+  "rel_B2": {
+   "ok": true,
+   "detail": "silence: WITHHELD null-evvec coverage=0 (code-path assert; load-bearing nulls are SHUFFLED+RANDOM)"
+  },
+  "rel_B3": {
+   "ok": true,
+   "detail": "dose: R24 H-ramp 12/12 vs R H-ramp 12/12 (must not underperform)"
+  },
+  "rel_B4": {
+   "ok": true,
+   "detail": "stale-direction: fresh 12/12 vs stale 12/12 nc={'d': 0.0, 'lo': -0.2425, 'hi': 0.2425} (improvement=protocol-bug VOID; H0: no persistence difference — pre-review P1)"
+  },
+  "rel_verdict": {
+   "ok": true,
+   "detail": "SIGNAL-ABSENT (same=12/12 other=12/12 nc={'d': 0.0, 'lo': -0.2425, 'hi': 0.2425} fisher=1.0)"
+  }
+ },
+ "numbers": {
+  "rel_arms": {
+   "R": {
+    "n_roster": 24,
+    "has_clean": true,
+    "coverage": 0.6429,
+    "clean_cov": 50,
+    "clean_n": 72,
+    "chess_cov": 4,
+    "mean_size": 1.929,
+    "qhat": 148.78789040674286,
+    "clean_sup_mean": -108.79,
+    "obs_acc": 0.9167,
+    "obs_n": 12,
+    "dist_q2575": [
+     265.56731726626305,
+     361.3696168744683,
+     437.84928913953945
+    ]
+   },
+   "S": {
+    "n_roster": 24,
+    "has_clean": true,
+    "coverage": 0.6429,
+    "clean_cov": 50,
+    "clean_n": 72,
+    "chess_cov": 4,
+    "mean_size": 1.929,
+    "qhat": 148.78789040674286,
+    "clean_sup_mean": -108.92,
+    "obs_acc": 0,
+    "obs_n": 12,
+    "dist_q2575": [
+     742.219644040765,
+     807.8718957854643,
+     853.792714890447
+    ]
+   },
+   "R24": {
+    "n_roster": 36,
+    "has_clean": true,
+    "coverage": 0.6429,
+    "clean_cov": 50,
+    "clean_n": 72,
+    "chess_cov": 4,
+    "mean_size": 1.929,
+    "qhat": 148.78789040674286,
+    "clean_sup_mean": -108.78,
+    "obs_acc": 0.875,
+    "obs_n": 24,
+    "dist_q2575": [
+     263.1311460089816,
+     267.7984316608296,
+     362.9683181766695
+    ]
+   },
+   "Rstale": {
+    "n_roster": 36,
+    "has_clean": true,
+    "coverage": 0.6429,
+    "clean_cov": 50,
+    "clean_n": 72,
+    "chess_cov": 4,
+    "mean_size": 1.929,
+    "qhat": 148.78789040674286,
+    "clean_sup_mean": -108.76,
+    "obs_acc": 1,
+    "obs_n": 12,
+    "dist_q2575": [
+     265.56731726626305,
+     361.3696168744683,
+     437.84928913953945
+    ]
+   },
+   "W": {
+    "n_roster": 24,
+    "has_clean": true,
+    "coverage": 0,
+    "clean_cov": 0,
+    "clean_n": 72,
+    "chess_cov": 0,
+    "mean_size": 0,
+    "qhat": null,
+    "clean_sup_mean": null,
+    "obs_acc": null,
+    "obs_n": 0,
+    "dist_q2575": [
+     265.56731726626305,
+     361.3696168744683,
+     437.84928913953945
+    ]
+   }
+  },
+  "rel_splits": {
+   "R": {
+    "same": [
+     12,
+     12
+    ],
+    "other": [
+     12,
+     12
+    ],
+    "rand": [
+     1,
+     12
+    ]
+   },
+   "S": {
+    "same": [
+     12,
+     12
+    ],
+    "other": [
+     12,
+     12
+    ],
+    "rand": [
+     1,
+     12
+    ]
+   },
+   "R24": {
+    "same": [
+     12,
+     12
+    ],
+    "other": [
+     12,
+     12
+    ],
+    "rand": [
+     1,
+     12
+    ]
+   },
+   "Rstale": {
+    "same": [
+     12,
+     12
+    ],
+    "other": [
+     12,
+     12
+    ],
+    "rand": [
+     1,
+     12
+    ]
+   },
+   "W": {
+    "same": [
+     0,
+     12
+    ],
+    "other": [
+     0,
+     12
+    ],
+    "rand": [
+     0,
+     12
+    ]
+   }
+  },
+  "rel_battery": {
+   "B1": true,
+   "B2": true,
+   "B3": true,
+   "B4": true,
+   "nc_stale": {
+    "d": 0,
+    "lo": -0.2425,
+    "hi": 0.2425
+   },
+   "nc_same_minus_other": {
+    "d": 0,
+    "lo": -0.2425,
+    "hi": 0.2425
+   },
+   "fisher_same_other": 1
+  },
+  "rel_verdict": {
+   "verdict": "SIGNAL-ABSENT (same=12/12 other=12/12 nc={'d': 0.0, 'lo': -0.2425, 'hi': 0.2425} fisher=1.0)",
+   "weak_license": "none — WEAK grants no T3/T4 spend"
+  },
+  "rel_checkpoint": {
+   "prereg": "src/evidence/next-steps/relational-memory-prereg-v1.0 + battery-countersign (pre-review P1/P2 adjudicated 2026-12-08)",
+   "seeds": {
+    "ramp_teach": 20261220,
+    "ramp_test": 20261221,
+    "sine_teach": 20261222,
+    "sine_test": 20261223,
+    "Hramp": 20261230,
+    "Hsine": 20261231,
+    "Hrand": 20261232,
+    "D": 20261233,
+    "dose": 20261234
+   },
+   "famhash": {
+    "ramp_teach": "a2fbc4588d42b797",
+    "sine_teach": "368d9595f65e15fc",
+    "Hramp": "ec0c61b62ff37adc",
+    "Hsine": "3c19ba88317bf942",
+    "Hrand": "4d47a1d816b7185b",
+    "D": "813f58d46d87b4fe"
+   },
+   "battery_states": {
+    "B1": true,
+    "B2": true,
+    "B3": true,
+    "B4": true
+   },
+   "interpretation": "SIGNAL-ABSENT (same=12/12 other=12/12 nc={'d': 0.0, 'lo': -0.2425, 'hi': 0.2425} fisher=1.0)",
+   "unresolved": [
+    "effective-n: H rows fresh-noise but single draw each; confirmation needs fresh seeds",
+    "single-kind teach makes label-shuffle vacuous (B1-as-executed filed)"
+   ]
+  },
+  "xf_verdict": {
+   "clean_cov_R": 50,
+   "clean_cov_S": 50,
+   "chess_cov_R": 4,
+   "chess_cov_S": 4,
+   "pass_R": true,
+   "pass_B": true,
+   "replicated": true,
+   "note": "XF: within vs cross vs random; A4 baseline clean 0/12; parity vs chess-late at equal K filed"
+  },
+  "xf_split_R": {
+   "rnd_cov": 1,
+   "rnd_n": 12,
+   "ramp_cov": 12,
+   "ramp_n": 12,
+   "sine_cov": 12,
+   "sine_n": 12
+  },
+  "xf_split_S": {
+   "rnd_cov": 1,
+   "rnd_n": 12,
+   "ramp_cov": 12,
+   "ramp_n": 12,
+   "sine_cov": 12,
+   "sine_n": 12
+  }
+ }
+}
