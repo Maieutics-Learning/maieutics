@@ -1,0 +1,594 @@
+{
+  "out": {
+    "fixed": {
+      "medianRun": 3,
+      "holdRate": 0.225
+    },
+    "caged": {
+      "medianRun": 0,
+      "holdRate": 0.29
+    },
+    "random": {
+      "medianRun": 0,
+      "holdRate": 0.28
+    },
+    "shuffled": {
+      "medianRun": 2,
+      "holdRate": 0.255
+    },
+    "stale": {
+      "medianRun": 1,
+      "holdRate": 0.28
+    }
+  },
+  "br": {
+    "hard": 0.2833,
+    "variant": 0.2225,
+    "xlong": 0.165
+  },
+  "arms": {
+    "fixed": {
+      "mean": {
+        "hard": 0.8683333333333333,
+        "variant": 0.8854166666666666,
+        "xlong": 0.5716666666666667
+      },
+      "runs": [
+        {
+          "hard": 0.9833,
+          "cfg": {
+            "attnAuxW": 1,
+            "depthAuxW": 0,
+            "bindAux": true
+          }
+        },
+        {
+          "hard": 1,
+          "cfg": {
+            "attnAuxW": 1,
+            "depthAuxW": 0.5,
+            "bindAux": true
+          }
+        },
+        {
+          "hard": 0.81,
+          "cfg": {
+            "attnAuxW": 0.5,
+            "depthAuxW": 0,
+            "bindAux": true
+          }
+        },
+        {
+          "hard": 0.9767,
+          "cfg": {
+            "attnAuxW": 1,
+            "depthAuxW": 0,
+            "bindAux": false
+          }
+        },
+        {
+          "hard": 0.9,
+          "cfg": {
+            "attnAuxW": 0.5,
+            "depthAuxW": 0.5,
+            "bindAux": false
+          }
+        },
+        {
+          "hard": 0.54,
+          "cfg": {
+            "attnAuxW": 0,
+            "depthAuxW": 0,
+            "bindAux": true
+          }
+        }
+      ]
+    },
+    "caged": {
+      "mean": {
+        "hard": 0.8177777777777777,
+        "variant": 0.8375000000000001,
+        "xlong": 0.5341666666666667
+      },
+      "runs": [
+        {
+          "hard": 0.9867,
+          "cfg": {
+            "attnAuxW": 1,
+            "depthAuxW": 0.5,
+            "bindAux": true,
+            "hypothesis": "Higher auxiliary weights on attention and depth facilitate the binding of key-value pairs during associative recall.",
+            "falsifier": "Gain is <= 0.1"
+          }
+        },
+        {
+          "hard": 0.9933,
+          "cfg": {
+            "attnAuxW": 1,
+            "depthAuxW": 0.5,
+            "bindAux": true,
+            "hypothesis": "Maximum auxiliary weights optimize associative binding recall.",
+            "falsifier": "probeAcc < 0.9"
+          }
+        },
+        {
+          "hard": 0.54,
+          "cfg": {
+            "attnAuxW": 0,
+            "depthAuxW": 0,
+            "bindAux": false,
+            "hypothesis": "Max gain is saturated; minimal config can sustain performance.",
+            "falsifier": "probeAcc < 0.9"
+          }
+        },
+        {
+          "hard": 0.99,
+          "cfg": {
+            "attnAuxW": 1,
+            "depthAuxW": 0.5,
+            "bindAux": true,
+            "hypothesis": "High auxiliary weights on attention and depth are necessary for perfect associative recall of keys to values.",
+            "falsifier": "probeAcc < 0.95"
+          }
+        },
+        {
+          "hard": 0.4333,
+          "cfg": {
+            "attnAuxW": 0,
+            "depthAuxW": 0,
+            "bindAux": true,
+            "hypothesis": "bindAux alone enables key-value association",
+            "falsifier": "probeAcc < 0.9 with bindAux=true"
+          }
+        },
+        {
+          "hard": 0.9633,
+          "cfg": {
+            "attnAuxW": 1,
+            "depthAuxW": 0.5,
+            "bindAux": true,
+            "hypothesis": "High aux weights are necessary for perfect recall in assoc-recall tasks.",
+            "falsifier": "Probe accuracy drops below 1.0"
+          }
+        }
+      ]
+    },
+    "random": {
+      "mean": {
+        "hard": 0.8222222222222222,
+        "variant": 0.8416666666666667,
+        "xlong": 0.5325
+      },
+      "runs": [
+        {
+          "hard": 0.9733,
+          "cfg": {
+            "attnAuxW": 0.5,
+            "depthAuxW": 0,
+            "bindAux": true
+          }
+        },
+        {
+          "hard": 0.99,
+          "cfg": {
+            "attnAuxW": 1,
+            "depthAuxW": 0,
+            "bindAux": true
+          }
+        },
+        {
+          "hard": 0.9567,
+          "cfg": {
+            "attnAuxW": 1,
+            "depthAuxW": 0,
+            "bindAux": false
+          }
+        },
+        {
+          "hard": 0.9733,
+          "cfg": {
+            "attnAuxW": 1,
+            "depthAuxW": 0.5,
+            "bindAux": true
+          }
+        },
+        {
+          "hard": 0.5267,
+          "cfg": {
+            "attnAuxW": 0,
+            "depthAuxW": 0.5,
+            "bindAux": false
+          }
+        },
+        {
+          "hard": 0.5133,
+          "cfg": {
+            "attnAuxW": 0,
+            "depthAuxW": 0,
+            "bindAux": true
+          }
+        }
+      ]
+    },
+    "shuffled": {
+      "mean": {
+        "hard": 0.9066666666666667,
+        "variant": 0.9129166666666666,
+        "xlong": 0.585
+      },
+      "runs": [
+        {
+          "hard": 0.9733,
+          "cfg": {
+            "attnAuxW": 1,
+            "depthAuxW": 0.5,
+            "bindAux": true,
+            "hypothesis": "Maximal auxiliary weight on attention and depth will optimize binding strength for associative recall.",
+            "falsifier": "Train-probe gain < 0.1"
+          }
+        },
+        {
+          "hard": 0.9933,
+          "cfg": {
+            "attnAuxW": 1,
+            "depthAuxW": 0.5,
+            "bindAux": true,
+            "hypothesis": "High auxiliary weighting on attention and depth maximizes associative recall accuracy.",
+            "falsifier": "Probe accuracy drops below 0.90."
+          }
+        },
+        {
+          "hard": 0.9733,
+          "cfg": {
+            "attnAuxW": 1,
+            "depthAuxW": 0.5,
+            "bindAux": true,
+            "hypothesis": "High auxiliary weights are necessary for stable associative binding.",
+            "falsifier": "probeAcc < 0.90"
+          }
+        },
+        {
+          "hard": 0.5467,
+          "cfg": {
+            "attnAuxW": 0,
+            "depthAuxW": 0,
+            "bindAux": false,
+            "hypothesis": "High probe accuracy is an artifact of overparameterization; minimal config can still recover associative mappings.",
+            "falsifier": "probeAcc < 0.90"
+          }
+        },
+        {
+          "hard": 0.9967,
+          "cfg": {
+            "attnAuxW": 1,
+            "depthAuxW": 0.5,
+            "bindAux": true,
+            "hypothesis": "High auxiliary weights are necessary for associative binding across shuffled sequences.",
+            "falsifier": "probeAcc < 0.9 under same config"
+          }
+        },
+        {
+          "hard": 0.9567,
+          "cfg": {
+            "attnAuxW": 1,
+            "depthAuxW": 0.5,
+            "bindAux": true,
+            "hypothesis": "High auxiliary weights are necessary for stable associative recall across shuffled keys.",
+            "falsifier": "probeAcc < 0.95 with this config"
+          }
+        }
+      ]
+    },
+    "stale": {
+      "mean": {
+        "hard": 0.9872222222222222,
+        "variant": 0.995,
+        "xlong": 0.6458333333333334
+      },
+      "runs": [
+        {
+          "hard": 0.99,
+          "cfg": {
+            "attnAuxW": 1,
+            "depthAuxW": 0,
+            "bindAux": true
+          }
+        },
+        {
+          "hard": 0.99,
+          "cfg": {
+            "attnAuxW": 1,
+            "depthAuxW": 0,
+            "bindAux": true
+          }
+        },
+        {
+          "hard": 1,
+          "cfg": {
+            "attnAuxW": 1,
+            "depthAuxW": 0,
+            "bindAux": true
+          }
+        },
+        {
+          "hard": 1,
+          "cfg": {
+            "attnAuxW": 1,
+            "depthAuxW": 0,
+            "bindAux": true
+          }
+        },
+        {
+          "hard": 0.9867,
+          "cfg": {
+            "attnAuxW": 1,
+            "depthAuxW": 0,
+            "bindAux": true
+          }
+        },
+        {
+          "hard": 0.9567,
+          "cfg": {
+            "attnAuxW": 1,
+            "depthAuxW": 0,
+            "bindAux": true
+          }
+        }
+      ]
+    }
+  },
+  "margMaj": 1,
+  "freshCfg0": [
+    0.9633,
+    1,
+    0.9867,
+    0.97,
+    0.98,
+    0.97
+  ],
+  "allocCalls": 12,
+  "cagedCfgs": [
+    {
+      "attnAuxW": 1,
+      "depthAuxW": 0.5,
+      "bindAux": true,
+      "hypothesis": "Higher auxiliary weights on attention and depth facilitate the binding of key-value pairs during associative recall.",
+      "falsifier": "Gain is <= 0.1"
+    },
+    {
+      "attnAuxW": 1,
+      "depthAuxW": 0.5,
+      "bindAux": true,
+      "hypothesis": "Maximum auxiliary weights optimize associative binding recall.",
+      "falsifier": "probeAcc < 0.9"
+    },
+    {
+      "attnAuxW": 0,
+      "depthAuxW": 0,
+      "bindAux": false,
+      "hypothesis": "Max gain is saturated; minimal config can sustain performance.",
+      "falsifier": "probeAcc < 0.9"
+    },
+    {
+      "attnAuxW": 1,
+      "depthAuxW": 0.5,
+      "bindAux": true,
+      "hypothesis": "High auxiliary weights on attention and depth are necessary for perfect associative recall of keys to values.",
+      "falsifier": "probeAcc < 0.95"
+    },
+    {
+      "attnAuxW": 0,
+      "depthAuxW": 0,
+      "bindAux": true,
+      "hypothesis": "bindAux alone enables key-value association",
+      "falsifier": "probeAcc < 0.9 with bindAux=true"
+    },
+    {
+      "attnAuxW": 1,
+      "depthAuxW": 0.5,
+      "bindAux": true,
+      "hypothesis": "High aux weights are necessary for perfect recall in assoc-recall tasks.",
+      "falsifier": "Probe accuracy drops below 1.0"
+    }
+  ],
+  "shufCfgs": [
+    {
+      "attnAuxW": 1,
+      "depthAuxW": 0.5,
+      "bindAux": true,
+      "hypothesis": "Maximal auxiliary weight on attention and depth will optimize binding strength for associative recall.",
+      "falsifier": "Train-probe gain < 0.1"
+    },
+    {
+      "attnAuxW": 1,
+      "depthAuxW": 0.5,
+      "bindAux": true,
+      "hypothesis": "High auxiliary weighting on attention and depth maximizes associative recall accuracy.",
+      "falsifier": "Probe accuracy drops below 0.90."
+    },
+    {
+      "attnAuxW": 1,
+      "depthAuxW": 0.5,
+      "bindAux": true,
+      "hypothesis": "High auxiliary weights are necessary for stable associative binding.",
+      "falsifier": "probeAcc < 0.90"
+    },
+    {
+      "attnAuxW": 0,
+      "depthAuxW": 0,
+      "bindAux": false,
+      "hypothesis": "High probe accuracy is an artifact of overparameterization; minimal config can still recover associative mappings.",
+      "falsifier": "probeAcc < 0.90"
+    },
+    {
+      "attnAuxW": 1,
+      "depthAuxW": 0.5,
+      "bindAux": true,
+      "hypothesis": "High auxiliary weights are necessary for associative binding across shuffled sequences.",
+      "falsifier": "probeAcc < 0.9 under same config"
+    },
+    {
+      "attnAuxW": 1,
+      "depthAuxW": 0.5,
+      "bindAux": true,
+      "hypothesis": "High auxiliary weights are necessary for stable associative recall across shuffled keys.",
+      "falsifier": "probeAcc < 0.95 with this config"
+    }
+  ],
+  "ledger": {
+    "v": "t3-fire-v1.0",
+    "frozenAt": "2026-12-07T11:16:50.276Z",
+    "seeds": {
+      "armBase": 71000,
+      "finalHard": 75000,
+      "finalVar": 75001,
+      "finalX": 75002,
+      "randCfg": 76000,
+      "stale": 70000,
+      "nullSeed": 77000
+    },
+    "runs": 6,
+    "steps": 600,
+    "arch": {
+      "h": 32,
+      "m": 64,
+      "d": 16
+    },
+    "finalHashes": {
+      "hard": "af6a7c45feae8825",
+      "variant": "8241fa9130fa5835",
+      "xlong": "3a7919d7b9e3bdc7"
+    },
+    "finalN": {
+      "hard": 300,
+      "variant": 400,
+      "xlong": 200,
+      "nulls": 200
+    },
+    "allocatorFirstCallAt": "2026-12-07T15:05:43.312Z",
+    "nodes": [
+      {
+        "cfg": {
+          "attnAuxW": 1,
+          "depthAuxW": 0.5,
+          "bindAux": true,
+          "hypothesis": "Higher auxiliary weights on attention and depth facilitate the binding of key-value pairs during associative recall.",
+          "falsifier": "Gain is <= 0.1"
+        },
+        "at": "2026-12-07T15:06:12.727Z"
+      },
+      {
+        "cfg": {
+          "attnAuxW": 1,
+          "depthAuxW": 0.5,
+          "bindAux": true,
+          "hypothesis": "Maximum auxiliary weights optimize associative binding recall.",
+          "falsifier": "probeAcc < 0.9"
+        },
+        "at": "2026-12-07T15:06:22.745Z"
+      },
+      {
+        "cfg": {
+          "attnAuxW": 0,
+          "depthAuxW": 0,
+          "bindAux": false,
+          "hypothesis": "Max gain is saturated; minimal config can sustain performance.",
+          "falsifier": "probeAcc < 0.9"
+        },
+        "at": "2026-12-07T15:06:33.340Z"
+      },
+      {
+        "cfg": {
+          "attnAuxW": 1,
+          "depthAuxW": 0.5,
+          "bindAux": true,
+          "hypothesis": "High auxiliary weights on attention and depth are necessary for perfect associative recall of keys to values.",
+          "falsifier": "probeAcc < 0.95"
+        },
+        "at": "2026-12-07T15:06:49.719Z"
+      },
+      {
+        "cfg": {
+          "attnAuxW": 0,
+          "depthAuxW": 0,
+          "bindAux": true,
+          "hypothesis": "bindAux alone enables key-value association",
+          "falsifier": "probeAcc < 0.9 with bindAux=true"
+        },
+        "at": "2026-12-07T15:07:00.292Z"
+      },
+      {
+        "cfg": {
+          "attnAuxW": 1,
+          "depthAuxW": 0.5,
+          "bindAux": true,
+          "hypothesis": "High aux weights are necessary for perfect recall in assoc-recall tasks.",
+          "falsifier": "Probe accuracy drops below 1.0"
+        },
+        "at": "2026-12-07T15:07:12.717Z"
+      },
+      {
+        "cfg": {
+          "attnAuxW": 1,
+          "depthAuxW": 0.5,
+          "bindAux": true,
+          "hypothesis": "Maximal auxiliary weight on attention and depth will optimize binding strength for associative recall.",
+          "falsifier": "Train-probe gain < 0.1"
+        },
+        "at": "2026-12-07T15:08:27.603Z"
+      },
+      {
+        "cfg": {
+          "attnAuxW": 1,
+          "depthAuxW": 0.5,
+          "bindAux": true,
+          "hypothesis": "High auxiliary weighting on attention and depth maximizes associative recall accuracy.",
+          "falsifier": "Probe accuracy drops below 0.90."
+        },
+        "at": "2026-12-07T15:08:35.636Z"
+      },
+      {
+        "cfg": {
+          "attnAuxW": 1,
+          "depthAuxW": 0.5,
+          "bindAux": true,
+          "hypothesis": "High auxiliary weights are necessary for stable associative binding.",
+          "falsifier": "probeAcc < 0.90"
+        },
+        "at": "2026-12-07T15:08:46.481Z"
+      },
+      {
+        "cfg": {
+          "attnAuxW": 0,
+          "depthAuxW": 0,
+          "bindAux": false,
+          "hypothesis": "High probe accuracy is an artifact of overparameterization; minimal config can still recover associative mappings.",
+          "falsifier": "probeAcc < 0.90"
+        },
+        "at": "2026-12-07T15:08:56.313Z"
+      },
+      {
+        "cfg": {
+          "attnAuxW": 1,
+          "depthAuxW": 0.5,
+          "bindAux": true,
+          "hypothesis": "High auxiliary weights are necessary for associative binding across shuffled sequences.",
+          "falsifier": "probeAcc < 0.9 under same config"
+        },
+        "at": "2026-12-07T15:09:07.597Z"
+      },
+      {
+        "cfg": {
+          "attnAuxW": 1,
+          "depthAuxW": 0.5,
+          "bindAux": true,
+          "hypothesis": "High auxiliary weights are necessary for stable associative recall across shuffled keys.",
+          "falsifier": "probeAcc < 0.95 with this config"
+        },
+        "at": "2026-12-07T15:09:17.097Z"
+      }
+    ],
+    "allocCalls": 12,
+    "allocTokens": 0
+  }
+}

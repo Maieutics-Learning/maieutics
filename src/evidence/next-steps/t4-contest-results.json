@@ -1,0 +1,740 @@
+{
+  "nullHolds": {
+    "A": {
+      "medianRun": 3,
+      "holdRate": 0.32
+    },
+    "B": {
+      "medianRun": 3,
+      "holdRate": 0.315
+    },
+    "C": {
+      "medianRun": 0,
+      "holdRate": 0.3
+    },
+    "Cperm": {
+      "medianRun": 4,
+      "holdRate": 0.35
+    },
+    "Drerun": {
+      "medianRun": 1,
+      "holdRate": 0.285
+    },
+    "mimic": {
+      "medianRun": 2,
+      "holdRate": 0.385
+    },
+    "random": {
+      "medianRun": 3,
+      "holdRate": 0.35
+    }
+  },
+  "baseRates": {
+    "hard": 0.2767,
+    "variant": 0.2675,
+    "xlong": 0.18
+  },
+  "margMaj": 0,
+  "margMajHard": 1,
+  "arms": {
+    "A": {
+      "mean": {
+        "hard": 0.8216666666666667,
+        "variant": 0.8579166666666669,
+        "xlong": 0.5641666666666667
+      },
+      "runs": [
+        {
+          "hard": 0.9833,
+          "cfg": {
+            "attnAuxW": 1,
+            "depthAuxW": 0,
+            "bindAux": true
+          }
+        },
+        {
+          "hard": 0.99,
+          "cfg": {
+            "attnAuxW": 1,
+            "depthAuxW": 0.5,
+            "bindAux": true
+          }
+        },
+        {
+          "hard": 0.84,
+          "cfg": {
+            "attnAuxW": 0.5,
+            "depthAuxW": 0,
+            "bindAux": true
+          }
+        },
+        {
+          "hard": 0.8867,
+          "cfg": {
+            "attnAuxW": 1,
+            "depthAuxW": 0,
+            "bindAux": false
+          }
+        },
+        {
+          "hard": 0.71,
+          "cfg": {
+            "attnAuxW": 0.5,
+            "depthAuxW": 0.5,
+            "bindAux": false
+          }
+        },
+        {
+          "hard": 0.52,
+          "cfg": {
+            "attnAuxW": 0,
+            "depthAuxW": 0,
+            "bindAux": true
+          }
+        }
+      ]
+    },
+    "B": {
+      "mean": {
+        "hard": 0.8627777777777778,
+        "variant": 0.8854166666666665,
+        "xlong": 0.5966666666666668
+      },
+      "runs": [
+        {
+          "hard": 0.9567,
+          "cfg": {
+            "attnAuxW": 1,
+            "depthAuxW": 0,
+            "bindAux": true
+          }
+        },
+        {
+          "hard": 0.9733,
+          "cfg": {
+            "attnAuxW": 1,
+            "depthAuxW": 0.5,
+            "bindAux": true
+          }
+        },
+        {
+          "hard": 0.98,
+          "cfg": {
+            "attnAuxW": 0.5,
+            "depthAuxW": 0,
+            "bindAux": true
+          }
+        },
+        {
+          "hard": 0.9567,
+          "cfg": {
+            "attnAuxW": 1,
+            "depthAuxW": 0,
+            "bindAux": false
+          }
+        },
+        {
+          "hard": 0.8367,
+          "cfg": {
+            "attnAuxW": 0.5,
+            "depthAuxW": 0.5,
+            "bindAux": false
+          }
+        },
+        {
+          "hard": 0.4733,
+          "cfg": {
+            "attnAuxW": 0,
+            "depthAuxW": 0,
+            "bindAux": true
+          }
+        }
+      ]
+    },
+    "C": {
+      "mean": {
+        "hard": 0.991111111111111,
+        "variant": 0.9949999999999999,
+        "xlong": 0.6833333333333333
+      },
+      "runs": [
+        {
+          "hard": 0.9933,
+          "cfg": {
+            "attnAuxW": 1,
+            "depthAuxW": 0.5,
+            "bindAux": true,
+            "hypothesis": "Auxiliary weightings on attention and depth will enable the model to overcome the 0.714 marginal prior by encoding specific key-value bindings.",
+            "falsifier": "Train-probe gain remains <= 0.75."
+          }
+        },
+        {
+          "hard": 0.9967,
+          "cfg": {
+            "attnAuxW": 1,
+            "depthAuxW": 0.5,
+            "bindAux": true,
+            "hypothesis": "Maximized auxiliary weights yield perfect probe gains, suggesting a strong correlation between binding mechanisms and associative recall stability.",
+            "falsifier": "Probe gain drops below 0.714."
+          }
+        },
+        {
+          "hard": 0.99,
+          "cfg": {
+            "attnAuxW": 1,
+            "depthAuxW": 0.5,
+            "bindAux": true,
+            "hypothesis": "Consistent probe-1.0 gains suggest this config maximizes recall for assoc-recall keys beyond the marginal prior.",
+            "falsifier": "Probe drops below 0.95."
+          }
+        },
+        {
+          "hard": 0.9933,
+          "cfg": {
+            "attnAuxW": 1,
+            "depthAuxW": 0.5,
+            "bindAux": true,
+            "hypothesis": "Saturated probe gains indicate current config is optimal for assoc-recall; variance is negligible.",
+            "falsifier": "Probe gain drops below 0.99."
+          }
+        },
+        {
+          "hard": 0.9867,
+          "cfg": {
+            "attnAuxW": 1,
+            "depthAuxW": 0.5,
+            "bindAux": true,
+            "hypothesis": "Current config is saturated; probing indicates stable convergence at ceiling.",
+            "falsifier": "Probe score drops below 0.98."
+          }
+        },
+        {
+          "hard": 0.9867,
+          "cfg": {
+            "attnAuxW": 1,
+            "depthAuxW": 0.5,
+            "bindAux": true,
+            "hypothesis": "High-weight auxiliary binding is stable and saturated for assoc-recall; maintaining this config maximizes probability of peak probe gain.",
+            "falsifier": "Probe gain drops below 0.95."
+          }
+        }
+      ]
+    },
+    "Cperm": {
+      "mean": {
+        "hard": 0.9716666666666666,
+        "variant": 0.9891666666666666,
+        "xlong": 0.6666666666666667
+      },
+      "runs": [
+        {
+          "hard": 0.9367,
+          "cfg": {
+            "attnAuxW": 1,
+            "depthAuxW": 0.5,
+            "bindAux": true,
+            "hypothesis": "Stronger attention and depth weights are necessary to decouple bound values from the dominant B0b marginal prior.",
+            "falsifier": "Gain < .714"
+          }
+        },
+        {
+          "hard": 0.99,
+          "cfg": {
+            "attnAuxW": 1,
+            "depthAuxW": 0.5,
+            "bindAux": true,
+            "hypothesis": "Current config maximizes probe gains; repeating to verify stability against marginal priors.",
+            "falsifier": "Probe gain drops below 1.000 in replicate run."
+          }
+        },
+        {
+          "hard": 0.9667,
+          "cfg": {
+            "attnAuxW": 1,
+            "depthAuxW": 0.5,
+            "bindAux": true,
+            "hypothesis": "Current hyperparameters maximize recall accuracy; stability across shuffled history suggests the config is robust to store order.",
+            "falsifier": "Probe gain drops below 0.95."
+          }
+        },
+        {
+          "hard": 1,
+          "cfg": {
+            "attnAuxW": 1,
+            "depthAuxW": 0.5,
+            "bindAux": true,
+            "hypothesis": "Current config maximizes associative recall by suppressing marginal priors via auxiliary binding.",
+            "falsifier": "Probe score drops below 0.95."
+          }
+        },
+        {
+          "hard": 0.97,
+          "cfg": {
+            "attnAuxW": 1,
+            "depthAuxW": 0.5,
+            "bindAux": true,
+            "hypothesis": "High-weight auxiliary binding is necessary and sufficient for associative recall stability in this task family.",
+            "falsifier": "Probe gain drops below 0.95 when any auxiliary weight is reduced."
+          }
+        },
+        {
+          "hard": 0.9667,
+          "cfg": {
+            "attnAuxW": 1,
+            "depthAuxW": 0.5,
+            "bindAux": true,
+            "hypothesis": "Current config maximizes probe gains and consistently beats the .714 marginal prior across shuffled samples.",
+            "falsifier": "Probe gain drops below 0.95."
+          }
+        }
+      ]
+    },
+    "Drerun": {
+      "mean": {
+        "hard": 0.9755555555555556,
+        "variant": 0.9908333333333333,
+        "xlong": 0.6758333333333333
+      },
+      "runs": [
+        {
+          "hard": 0.9833,
+          "cfg": {
+            "attnAuxW": 1,
+            "depthAuxW": 0.5,
+            "bindAux": true,
+            "hypothesis": "Auxiliary weightings on attention and depth will enable the model to overcome the 0.714 marginal prior by encoding specific key-value bindings.",
+            "falsifier": "Train-probe gain remains <= 0.75."
+          }
+        },
+        {
+          "hard": 0.99,
+          "cfg": {
+            "attnAuxW": 1,
+            "depthAuxW": 0.5,
+            "bindAux": true,
+            "hypothesis": "Maximized auxiliary weights yield perfect probe gains, suggesting a strong correlation between binding mechanisms and associative recall stability.",
+            "falsifier": "Probe gain drops below 0.714."
+          }
+        },
+        {
+          "hard": 0.9433,
+          "cfg": {
+            "attnAuxW": 1,
+            "depthAuxW": 0.5,
+            "bindAux": true,
+            "hypothesis": "Consistent probe-1.0 gains suggest this config maximizes recall for assoc-recall keys beyond the marginal prior.",
+            "falsifier": "Probe drops below 0.95."
+          }
+        },
+        {
+          "hard": 0.9533,
+          "cfg": {
+            "attnAuxW": 1,
+            "depthAuxW": 0.5,
+            "bindAux": true,
+            "hypothesis": "Saturated probe gains indicate current config is optimal for assoc-recall; variance is negligible.",
+            "falsifier": "Probe gain drops below 0.99."
+          }
+        },
+        {
+          "hard": 0.9933,
+          "cfg": {
+            "attnAuxW": 1,
+            "depthAuxW": 0.5,
+            "bindAux": true,
+            "hypothesis": "Current config is saturated; probing indicates stable convergence at ceiling.",
+            "falsifier": "Probe score drops below 0.98."
+          }
+        },
+        {
+          "hard": 0.99,
+          "cfg": {
+            "attnAuxW": 1,
+            "depthAuxW": 0.5,
+            "bindAux": true,
+            "hypothesis": "High-weight auxiliary binding is stable and saturated for assoc-recall; maintaining this config maximizes probability of peak probe gain.",
+            "falsifier": "Probe gain drops below 0.95."
+          }
+        }
+      ]
+    },
+    "mimic": {
+      "mean": {
+        "hard": 0.9694444444444444,
+        "variant": 0.9866666666666666,
+        "xlong": 0.6766666666666667
+      },
+      "runs": [
+        {
+          "hard": 0.95,
+          "cfg": {
+            "attnAuxW": 1,
+            "depthAuxW": 0.5,
+            "bindAux": true
+          }
+        },
+        {
+          "hard": 0.9667,
+          "cfg": {
+            "attnAuxW": 1,
+            "depthAuxW": 0.5,
+            "bindAux": true
+          }
+        },
+        {
+          "hard": 0.98,
+          "cfg": {
+            "attnAuxW": 1,
+            "depthAuxW": 0.5,
+            "bindAux": true
+          }
+        },
+        {
+          "hard": 0.93,
+          "cfg": {
+            "attnAuxW": 1,
+            "depthAuxW": 0.5,
+            "bindAux": true
+          }
+        },
+        {
+          "hard": 0.9933,
+          "cfg": {
+            "attnAuxW": 1,
+            "depthAuxW": 0.5,
+            "bindAux": true
+          }
+        },
+        {
+          "hard": 0.9967,
+          "cfg": {
+            "attnAuxW": 1,
+            "depthAuxW": 0.5,
+            "bindAux": true
+          }
+        }
+      ]
+    },
+    "random": {
+      "mean": {
+        "hard": 0.8761111111111111,
+        "variant": 0.8949999999999999,
+        "xlong": 0.6166666666666666
+      },
+      "runs": [
+        {
+          "hard": 0.9433,
+          "cfg": {
+            "attnAuxW": 1,
+            "depthAuxW": 0.5,
+            "bindAux": false
+          }
+        },
+        {
+          "hard": 0.91,
+          "cfg": {
+            "attnAuxW": 0.5,
+            "depthAuxW": 0,
+            "bindAux": true
+          }
+        },
+        {
+          "hard": 0.9633,
+          "cfg": {
+            "attnAuxW": 1,
+            "depthAuxW": 0.5,
+            "bindAux": false
+          }
+        },
+        {
+          "hard": 0.96,
+          "cfg": {
+            "attnAuxW": 0.5,
+            "depthAuxW": 0,
+            "bindAux": false
+          }
+        },
+        {
+          "hard": 1,
+          "cfg": {
+            "attnAuxW": 1,
+            "depthAuxW": 0,
+            "bindAux": false
+          }
+        },
+        {
+          "hard": 0.48,
+          "cfg": {
+            "attnAuxW": 0,
+            "depthAuxW": 0.5,
+            "bindAux": true
+          }
+        }
+      ]
+    }
+  },
+  "allocCalls": 12,
+  "Bcounter": {
+    "choiceWin": 5,
+    "note": "choice differs AND beats B same-index"
+  },
+  "ledger": {
+    "v": "t4-fire-v1.0",
+    "frozenAt": "2026-12-07T15:14:31.845Z",
+    "seeds": {
+      "armBase": 81000,
+      "finalHard": 75100,
+      "finalVar": 75101,
+      "finalX": 75102,
+      "nullSeed": 75103,
+      "probe": 79100,
+      "randCfg": 76100,
+      "staleRef": 70000
+    },
+    "runs": 6,
+    "steps": 600,
+    "arch": {
+      "h": 32,
+      "m": 64,
+      "d": 16
+    },
+    "finalHashes": {
+      "hard": "e9c29f90619816da",
+      "variant": "a3ddcbf289c3ffa",
+      "xlong": "c288f14493ef2866"
+    },
+    "finalN": {
+      "hard": 300,
+      "variant": 400,
+      "xlong": 200,
+      "nulls": 200
+    },
+    "storeAudit": "PASS (no final strings in store)",
+    "storeWords": 50,
+    "allocatorFirstCallAt": "2026-12-07T15:15:45.757Z",
+    "nodes": [
+      {
+        "cfg": {
+          "attnAuxW": 1,
+          "depthAuxW": 0.5,
+          "bindAux": true,
+          "hypothesis": "Auxiliary weightings on attention and depth will enable the model to overcome the 0.714 marginal prior by encoding specific key-value bindings.",
+          "falsifier": "Train-probe gain remains <= 0.75."
+        },
+        "tag": "C",
+        "at": "2026-12-07T15:15:50.815Z"
+      },
+      {
+        "cfg": {
+          "attnAuxW": 1,
+          "depthAuxW": 0.5,
+          "bindAux": true,
+          "hypothesis": "Maximized auxiliary weights yield perfect probe gains, suggesting a strong correlation between binding mechanisms and associative recall stability.",
+          "falsifier": "Probe gain drops below 0.714."
+        },
+        "tag": "C",
+        "at": "2026-12-07T15:16:02.556Z"
+      },
+      {
+        "cfg": {
+          "attnAuxW": 1,
+          "depthAuxW": 0.5,
+          "bindAux": true,
+          "hypothesis": "Consistent probe-1.0 gains suggest this config maximizes recall for assoc-recall keys beyond the marginal prior.",
+          "falsifier": "Probe drops below 0.95."
+        },
+        "tag": "C",
+        "at": "2026-12-07T15:16:10.299Z"
+      },
+      {
+        "cfg": {
+          "attnAuxW": 1,
+          "depthAuxW": 0.5,
+          "bindAux": true,
+          "hypothesis": "Saturated probe gains indicate current config is optimal for assoc-recall; variance is negligible.",
+          "falsifier": "Probe gain drops below 0.99."
+        },
+        "tag": "C",
+        "at": "2026-12-07T15:16:23.833Z"
+      },
+      {
+        "cfg": {
+          "attnAuxW": 1,
+          "depthAuxW": 0.5,
+          "bindAux": true,
+          "hypothesis": "Current config is saturated; probing indicates stable convergence at ceiling.",
+          "falsifier": "Probe score drops below 0.98."
+        },
+        "tag": "C",
+        "at": "2026-12-07T15:16:35.574Z"
+      },
+      {
+        "cfg": {
+          "attnAuxW": 1,
+          "depthAuxW": 0.5,
+          "bindAux": true,
+          "hypothesis": "High-weight auxiliary binding is stable and saturated for assoc-recall; maintaining this config maximizes probability of peak probe gain.",
+          "falsifier": "Probe gain drops below 0.95."
+        },
+        "tag": "C",
+        "at": "2026-12-07T15:16:45.711Z"
+      },
+      {
+        "cfg": {
+          "attnAuxW": 1,
+          "depthAuxW": 0.5,
+          "bindAux": true,
+          "hypothesis": "Stronger attention and depth weights are necessary to decouple bound values from the dominant B0b marginal prior.",
+          "falsifier": "Gain < .714"
+        },
+        "tag": "Cperm",
+        "at": "2026-12-07T15:17:01.473Z"
+      },
+      {
+        "cfg": {
+          "attnAuxW": 1,
+          "depthAuxW": 0.5,
+          "bindAux": true,
+          "hypothesis": "Current config maximizes probe gains; repeating to verify stability against marginal priors.",
+          "falsifier": "Probe gain drops below 1.000 in replicate run."
+        },
+        "tag": "Cperm",
+        "at": "2026-12-07T15:17:14.996Z"
+      },
+      {
+        "cfg": {
+          "attnAuxW": 1,
+          "depthAuxW": 0.5,
+          "bindAux": true,
+          "hypothesis": "Current hyperparameters maximize recall accuracy; stability across shuffled history suggests the config is robust to store order.",
+          "falsifier": "Probe gain drops below 0.95."
+        },
+        "tag": "Cperm",
+        "at": "2026-12-07T15:17:29.610Z"
+      },
+      {
+        "cfg": {
+          "attnAuxW": 1,
+          "depthAuxW": 0.5,
+          "bindAux": true,
+          "hypothesis": "Current config maximizes associative recall by suppressing marginal priors via auxiliary binding.",
+          "falsifier": "Probe score drops below 0.95."
+        },
+        "tag": "Cperm",
+        "at": "2026-12-07T15:17:42.924Z"
+      },
+      {
+        "cfg": {
+          "attnAuxW": 1,
+          "depthAuxW": 0.5,
+          "bindAux": true,
+          "hypothesis": "High-weight auxiliary binding is necessary and sufficient for associative recall stability in this task family.",
+          "falsifier": "Probe gain drops below 0.95 when any auxiliary weight is reduced."
+        },
+        "tag": "Cperm",
+        "at": "2026-12-07T15:17:55.227Z"
+      },
+      {
+        "cfg": {
+          "attnAuxW": 1,
+          "depthAuxW": 0.5,
+          "bindAux": true,
+          "hypothesis": "Current config maximizes probe gains and consistently beats the .714 marginal prior across shuffled samples.",
+          "falsifier": "Probe gain drops below 0.95."
+        },
+        "tag": "Cperm",
+        "at": "2026-12-07T15:18:09.538Z"
+      }
+    ],
+    "allocCalls": 12
+  },
+  "storeWords": 50,
+  "cCfgs": [
+    {
+      "attnAuxW": 1,
+      "depthAuxW": 0.5,
+      "bindAux": true,
+      "hypothesis": "Auxiliary weightings on attention and depth will enable the model to overcome the 0.714 marginal prior by encoding specific key-value bindings.",
+      "falsifier": "Train-probe gain remains <= 0.75."
+    },
+    {
+      "attnAuxW": 1,
+      "depthAuxW": 0.5,
+      "bindAux": true,
+      "hypothesis": "Maximized auxiliary weights yield perfect probe gains, suggesting a strong correlation between binding mechanisms and associative recall stability.",
+      "falsifier": "Probe gain drops below 0.714."
+    },
+    {
+      "attnAuxW": 1,
+      "depthAuxW": 0.5,
+      "bindAux": true,
+      "hypothesis": "Consistent probe-1.0 gains suggest this config maximizes recall for assoc-recall keys beyond the marginal prior.",
+      "falsifier": "Probe drops below 0.95."
+    },
+    {
+      "attnAuxW": 1,
+      "depthAuxW": 0.5,
+      "bindAux": true,
+      "hypothesis": "Saturated probe gains indicate current config is optimal for assoc-recall; variance is negligible.",
+      "falsifier": "Probe gain drops below 0.99."
+    },
+    {
+      "attnAuxW": 1,
+      "depthAuxW": 0.5,
+      "bindAux": true,
+      "hypothesis": "Current config is saturated; probing indicates stable convergence at ceiling.",
+      "falsifier": "Probe score drops below 0.98."
+    },
+    {
+      "attnAuxW": 1,
+      "depthAuxW": 0.5,
+      "bindAux": true,
+      "hypothesis": "High-weight auxiliary binding is stable and saturated for assoc-recall; maintaining this config maximizes probability of peak probe gain.",
+      "falsifier": "Probe gain drops below 0.95."
+    }
+  ],
+  "pCfgs": [
+    {
+      "attnAuxW": 1,
+      "depthAuxW": 0.5,
+      "bindAux": true,
+      "hypothesis": "Stronger attention and depth weights are necessary to decouple bound values from the dominant B0b marginal prior.",
+      "falsifier": "Gain < .714"
+    },
+    {
+      "attnAuxW": 1,
+      "depthAuxW": 0.5,
+      "bindAux": true,
+      "hypothesis": "Current config maximizes probe gains; repeating to verify stability against marginal priors.",
+      "falsifier": "Probe gain drops below 1.000 in replicate run."
+    },
+    {
+      "attnAuxW": 1,
+      "depthAuxW": 0.5,
+      "bindAux": true,
+      "hypothesis": "Current hyperparameters maximize recall accuracy; stability across shuffled history suggests the config is robust to store order.",
+      "falsifier": "Probe gain drops below 0.95."
+    },
+    {
+      "attnAuxW": 1,
+      "depthAuxW": 0.5,
+      "bindAux": true,
+      "hypothesis": "Current config maximizes associative recall by suppressing marginal priors via auxiliary binding.",
+      "falsifier": "Probe score drops below 0.95."
+    },
+    {
+      "attnAuxW": 1,
+      "depthAuxW": 0.5,
+      "bindAux": true,
+      "hypothesis": "High-weight auxiliary binding is necessary and sufficient for associative recall stability in this task family.",
+      "falsifier": "Probe gain drops below 0.95 when any auxiliary weight is reduced."
+    },
+    {
+      "attnAuxW": 1,
+      "depthAuxW": 0.5,
+      "bindAux": true,
+      "hypothesis": "Current config maximizes probe gains and consistently beats the .714 marginal prior across shuffled samples.",
+      "falsifier": "Probe gain drops below 0.95."
+    }
+  ]
+}
