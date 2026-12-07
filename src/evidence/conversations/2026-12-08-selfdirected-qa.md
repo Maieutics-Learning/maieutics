@@ -1,0 +1,32 @@
+# 2026-12-08 — Self-directed QA wave (user Q&A, no compute)
+
+Step 0 (blocking, done): listed `src/tools/` + read `src/tools/README.md` + read `src/agents-augment.md`. Skills: **memory** relevant (working record + CHATLOG + transcript); fresh-eyes relevant only if a new prereg is drafted; eval-harness/websearch/rabbithole none (no external fact, no compute).
+**Always read src/agents-augment.md first, every session.**
+
+## User questions (verbatim-in-spirit) + assistant verdicts
+1. "Which of these would slot well into our kaggle Monty as a decision maker?" → None slots as live decider under blocked (9)/(10) + P4-gate log-only. Rank: DiscoveryAgent round/audit/gate shape > EvoScientist rubric-grader > Baspinar E/I read-only comparator (unlicensed prereg needed); AI-Scientist v2/v3 poorest (blocked-10 breach); Borst/Eon/TVB no lane artifact.
+2. "Drop the nursery, just a self-directed self-learning model per agents-augment:23?" → Product becomes single learner; v23 wins over augment on conflict; needs new mini-prereg version + fresh license; blocked (9)/(10) still hold so first shape stays log-only proposer.
+3. "Decision mechanism is good right? ... can't teach without learning first? Push back hard." → Pushed back: nursery teaches via construction exhaust/checker-first, not student mastery; self-learner is HARDER (adds goal/budget/anti-deception/world-grounding); decision (pick A-vs-B) != direction (pick what to learn + verify).
+4. "Only input 'Learn competitive pokemon' → live competition; 'Learn quantum' → physics test. How teach without learning?" → World teaches, nursery selects: assigned topic+world+bars, checkable ground first, construction-hidden-param = label, engine/simulator = oracle, frozen rivals + examiner finals + transfer arm, provisional status until checker formalized.
+5. "Formative/exam/transfer made without knowledge of material — how?" → Hiding ≠ understanding; blueprint = format not content; seeded draw = sampling not expertise; formatives may start garbage (non-binding), binding final decides.
+6. "Where does the engine come from?" → Topic alone insufficient by design; input = topic+world+bars. World from human-assigned slice + harvest (STEAL Phase 2.5, verify+pin) + built checker ladder where no engine exists. Engine = "what happens if" oracle, not strategy teacher.
+7. "How know Spe is important without pokemon knowledge?" → Doesn't; discovers via harvest hints + perturb-and-measure (twin interventions, large delta = important) + world selector funding winners. Output, never input.
+8. "How is that different from nursery learning?" → It IS nursery learning — second-order (methods/allocator), not student mastery. Coach knowledge, not athlete knowledge.
+9. "How do Spe-lines transfer to quantum?" → Content dropped, operators kept: intervention-as-importance, order shapes (checkable→next-door, shorts-first, fade plateaus), allocator accounting (bids, VoI, teeth, transparency). Wipe weights, keep strategy (zero-knowledge 3-topic probe).
+10. ELI5 (coach must know more; neither-knows teaching?) → Stopwatch-coach not expert-coach; world fills subjects; try-many + world-tastes + keep-what-wins. School vs tryouts+referee.
+11. "Isn't that how self-directed AI learns anyway?" → Yes, same tryout logic; difference is separated roles (tutor/examiner/world) so it can't grade its own homework.
+12. "Nursery inside brain or machinery around it?" → Around, with small exported habits inside. Inside collapses scorer/ledger/final and voids the checks; self-directed ≠ self-contained.
+13. "World tells nursery what's wrong — why not tell brain directly?" → It does; nursery is impedance matcher: densifies sparse signal, credit-assigns, orders curriculum, polices gaming, enforces budget.
+14. ELI5 rebuttal (internet-only box, France-vs-Spe, referee same inside/outside?, changer/taster, kids→self) → Topic pointer allowed; France tried then dies by failing; holder-of-whistle matters; changer≠taster; self runs, locked drawer grades.
+15. "Referee was always losing — Monty should remember the F?" → Yes: scar inside (traces, desired) vs transcript outside (locked, uneditable). Feeling loss ≠ keeping honest score.
+16. "Whats to stop the nursery cheating?" → Nothing inside; stops live outside: separate scoring process, SHA ledger streaming to auditors, hidden seeded final + transfer arm, WITHHELD/SHUFFLED/direction/complexity tripwires, stochastic budget wall + mismatch = fail, red-team pay + judge demotion, version-bound approval. Detection-over-prevention.
+17. "Red team / fresh eyes — internal or external?" → Internal simulating external (same substrate, stateless/artifact-only = weak-external). True external needs different author/domain/time + family + frozen + disjoint.
+18. "Claude key external but validation decision internal — system internal or external?" → Hybrid, still internal-rooted: substrate external helps shared bias; operator/admission/ledger internal keeps verdict internal. Externally-assisted, not diploma-external.
+19. "Gain of nursery that is (A) not human intervention (self-to-tournament=internal) + (B) different from all-inside collective?" → (A) replaces human-nudge with own-bid + world-verdict (autonomy from humans, not physics); (B) league vs team: population + method memory + anti-collusion vs single fate.
+20. "Nursery picks topic too — difference between the two?" → Portfolio vs player: topic-choice faces wave-budget + world-selector + anti-trivial-topic guards + 3-topic proof; lesson-choice faces VoI only.
+21. "Entire system picks topic of choice (alien spaces + CodeGraph = curiosity) — rerank?" → Flip: Evo EM up to 1 (portfolio manager, alien/CodeGraph as bidder feed), AI-Sci-v2 tree-search up to 2 caged allocator, Discovery down to 3 audit-harness, Baspinar down to inner A-vs-B switch.
+22. "Using all of these in different ports/grafts to do different things?" → Yes: curiosity bids, Evo manages, AI-Sci allocates (caged), Discovery audits, Baspinar arbitrates, Monty+decider works, world grades, ledger locked. League+team in one ship, whistle in locked drawer.
+
+## Status
+- No compute fired, no kernels, no MEASURED numbers. Claim ceiling unchanged (tooling survey / integration logic, no capability claim).
+- Filed: this transcript. CHATLOG entry filed alongside. Unpushed pile: deep-dive note + deep-dive transcript + this transcript + CHATLOG delta (push on user order + PAT flow, PAT never in files/chat).
