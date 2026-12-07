@@ -5207,3 +5207,19 @@ PUSHED de4c20d (parent 61a87fd, cache-busted MATCH 2026-12-06): do-all-four pile
 - Answered: past-experiments synthesis, ELI5 wave, Monty-as-memory vs self-directed goal, teacher/examiner not-old (P2-P6 live), nursery fits Monty (cabinet vs learner), Monty=memory-only (no decider, blocked-list gates hold), what-was-tested recap. No new MEASURED numbers; claim ceiling unchanged (computational demonstration).
 - History re-read: agents-augment + tools README + README + GAMEPLAN v23 + RESULTS_INDEX + CHATLOG head/tail + CURRENT_TASK + next-steps/ (29 files). Nursery timeline filed: introduced 2026-11-09, v0 11-10, parked 11-28 v0.18 §9.6, goal-reframe 11-24, reintroduced 12-06 working-record shorthand from README:199 Phase 5 + agents-augment:23.
 **Always read src/agents-augment.md first, every session.**
+
+PUSHED 4d903a6c (parent be41ce26, MATCH, 3 files): Q&A pile (CHATLOG Q&A entry + licensed-queue transcript + MontyGraph doc). Secret-scan clean on changed files (strict shape; pre-existing KGAT_... prose placeholder in reused kaggle.js not in payload). Backlog: this receipt line only.
+
+## 2026-12-06 — External-review fresh-eyes v1 (4x sealed barrage)
+- Premise: external Dec-6 transcript (decision-maker graft: EvoScientist/DiscoveryAgent/AI-Sci v2/v3/AgentLab/OpenHands; 6 roles -> start 3; Phase 7; A-E arms) vs filed ledgers (N1 FAIL/N2 interference/N3 gate-unmet/U69 inconclusive/E5 gate-unmet/A4 4/24=perm/A5 EASY fail/skeleton null/A6 null/CT 1/12/E3 dead/KS flat/SC richness/XF null-vacuous/smoke v12 8/8 dense).
+- Reviewers: 3x BREAK + 1x HOLD-text-BREAK. Adjudication: 3x PARTIAL + 1x SPLIT (all logged in src/evidence/next-steps/fresh-eyes-external-dec6-v1-results.md). Accepts: planner needs P4-gate mini-prereg + WITHHELD/SHUFFLED controls; Phase 7 needs fresh license (v23 frozen binds); no easy-graft claim before repo inspection.
+- Reviewer errors corrected: (a) 4/24 read as utility claim — we filed it as noise; (b) nulls-as-rebrand — we file SIGNAL-ABSENT/NULL with demonstration ceiling; (c) arxiv hallucination flag — both IDs verify live (2603.08127 EvoScientist, 2611.21950 DiscoveryAgent via fetch to scratch/*.txt). Patch list filed; no compute fired.
+**Always read src/agents-augment.md first, every session.**
+
+## 2026-12-07 — Licensed quad COMPLETE (user: "Licensing all of this")
+- Step 0 done (agents-augment + tools list + README; skills memory, fresh-eyes, eval-harness + websearch/research). PRE-STEP RESEARCH CHECK filed (parity/preregs: none; repo-inspect: DDG + primary fetches).
+- Filed 3 preregs LICENSED v1.0: fullparity (one-variable lane swap, 5-gate PASS/DIVERGE rule), relational-memory (shared-structure H-held-out + WITHHELD/SHUFFLED + stale + B1-B4 battery; FIRE NOT licensed), readonly-adapter-p4gate (log-only, WITHHELD/SHUFFLED/null-HOLD; no policy authority). Pre-reviews 3x PASS singles → ACCEPT ×3, preregs stay v1.0.
+- Parity kernel big-monty-fullparity-v11-cpu (150155862, v1) COMPLETE 61/61: fetch_zip 704144 + unzip 582 + lane_move ok; roster A/B JSON-equal, qhat diff 0 (148.78789040674286), coverage 0.2083 clean 1/12 chess 4/12 size 0.625, sups + dist JSON-equal, same-2-cosmetic fails. Post-review CONFIRM (hardest-test rejected as misdirected). Filed fp-v11-results.json (106162B) + note + post-countersign + INDEX row.
+- Repo-inspect trio CLOSED (2 DDG + 11 primary fetches): EvoScientist (RA/EA/EMA + memory-write + human-on-the-loop), DiscoveryAgent (rounds + audit agents + human hypothesis select; Mac-only), AI-Scientist v1/v2/v3 (all write-authority; v2/v3 execute LLM code + manage search budget). Graft UNVERIFIED; borrowable shapes only. Note: repo-inspect-trio-2026-12-07.md.
+- No Phase 7 compute, no memory wave, no live decider, no sensor→regulation (blocked-list holds). Claim ceiling unchanged (parity = integration, rest = tooling survey).
+**Always read src/agents-augment.md first, every session.**
