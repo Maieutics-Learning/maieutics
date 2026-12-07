@@ -5236,3 +5236,48 @@ PUSHED 2f30b32e (parent 4d903a6c, MATCH, 12 files, 1.29MB): licensed-quad pile (
 - Answered 22 user Qs (decision-maker rank: none live under blocked 9/10 + P4-gate log-only, Discovery-shape > Evo-rubric > B-dynamics-comparator-unlicensed, AI-Sci-v2/v3 poorest; self-directed pivot needs new mini-prereg + license; teach-vs-learn pushback; pokemon/quantum without-first-learning via world-teaches/nursery-selects; construction/exam without knowledge via hidden-param/engine-oracle/seeded-draw; engine origin = assigned world + harvest + checker ladder; Spe discovered by perturb-and-measure; nursery learning = second-order methods; transfer = operators not content; ELI5 stopwatch-coach; self-loop = same logic separated roles; inner-vs-outer = machinery around with exported habits; world-tells-both + nursery as impedance matcher; France-by-failing; scar-inside/transcript-outside; anti-cheat = outside stops + detection-over-prevention; red/fresh = weak-external; Claude-key = internal-rooted hybrid; nursery gain = self-nudge + league-vs-team; topic-picker = portfolio-vs-player; autonomy rerank: Evo-EM 1 / AI-Sci-v2-caged 2 / Discovery-audit 3 / Baspinar-switch; all-ports map filed).
 - Filed src/evidence/conversations/2026-12-08-selfdirected-qa.md (full Q/A record). No MEASURED numbers; claim ceiling unchanged.
 **Always read src/agents-augment.md first, every session.**
+
+PUSHED b4392b9d (parent 2f30b32e, MATCH, 4 files, ~997KB): deep-dive note + deep-dive transcript + self-directed-QA transcript + CHATLOG. Secret-scan clean (strict token-shape, 0 hits; prose mentions only). PAT in page runtime only, ref PATCH 200 + verify MATCH. Backlog: this receipt line only.
+
+## 2026-12-08 — External review adjudicated (no compute, no new license)
+- Received user-supplied external review (transcript + research/handoff, 21 sources) vs tip b4392b9d. Vendored verbatim to src/evidence/external-review/ (secret-scan strict-clean, 0 hits) + filed adjudication.
+- Verdicts: AGREE bottom line (governance up, no new capability; narrow planner-vs-fixed-schedule equal-budget held-out test next, not whole nursery / graft-all), AGREE evidence list + first/second-order framing + P4-gate authority logic + shapes-not-loops, ADOPT critical hypothesis + A/B/C/D + proposal format + controls/metrics as design input (fresh prereg + countersign + fire order required).
+- Corrections: "all ports" map was org chart not fire order; priority labels are advice not licenses. UNVERIFIED: InternAgent/FOREST/AIDE/RD-Agent/SciAgentArena/FIRE-Bench/survey (wave-2 inspect on order). Licenses re-affirmed: relational NO fire, adapter log-only, blocked (9)/(10) hold. Claim ceiling unchanged.
+**Always read src/agents-augment.md first, every session.**
+
+## 2026-12-08 — Wave-2 verification CLOSED (literature only, 15 fetches / 0 searches)
+- W1 papers 8/8 live (IDs/titles/dates match): InternAgent 2602.08990, AI-Sci-v2 2504.08066, AI-Sci-v3 2610.18933, AIDE 2502.13138, RD-Agent 2505.14738, SciAgentArena 2606.12736, FIRE 2602.02905, survey 2608.05179.
+- W2 repos 4/4 live (SageAgent rename confirmed; licenses FOREST Apache-2.0 / AIDE MIT / RD-Agent MIT / SageAgent NOASSERTION-do-not-vendor) + memory_module.md (save/retrieve flags + read-only mode + SPM/IdeaGraph confirmed) + AIDE/FOREST READMEs + 3/3 project sites.
+- Borrow verdicts (shapes only, graft UNVERIFIED): memory schema + AIDE allocator + v2-manager-idea + FOREST graph + RD-Agent harness + benchmark anchors; efficacy NOT reviewed.
+- W3 fresh-eyes 3x sealed ADOPT-as-design-input (cold-start paradox / proxy gap / state explosion, each with prover + control answer). No authority granted.
+- Filed inspect note + transcript W3. No compute, no Monty contact; claim ceiling unchanged.
+**Always read src/agents-augment.md first, every session.**
+
+## 2026-12-08 — Wave-3 deep dive CLOSED (design only, +4 fetches)
+- Read deeper: memory_module verbatim (two subsystems, SPM off-by-default/graceful, silent-skip → ours fails LOUD), SageAgent tasks/ battery shape, aide/agent.py 440-line interface (Journal/Node + review specs; AIDE→v2 lineage confirmed), AIDE/FOREST capability sections.
+- Filed per-system deep dive (facts → useful shape → tests T1 memory retrieval keyword-only → T2 checkpoint+audit → T3 caged allocator → T4 head-to-head; each gated, T4 fail = value prop unproven). No compute; claim ceiling unchanged.
+**Always read src/agents-augment.md first, every session.**
+
+## 2026-12-08 — LearningEcosystem gameplan v1 filed (PROPOSED DRAFT, no compute, no license)
+- User order: pull everything into a new LearningEcosystem todo gameplan file (take-as-is / port / rewrite / test).
+- Filed src/evidence/next-steps/learning-ecosystem-gameplan-v1.md (PROPOSED v1.0 DRAFT, UNCOUNTERSIGNED, subordinate to GAMEPLAN v23; licenses nothing to fire). Take-as-is: v23 conventions + parity lane + battery/WITHHELD/SHUFFLED/HOLD shapes + FOREST vocab + survey columns + proposal format/metrics + benchmark mandates + AIDE/RD-Agent fields. Port: SageAgent memory schema + FOREST graph + AIDE allocator + v2 split + Discovery audit/gate + Evo rubric + RD harness + B-comparator (all caged, each needs mini-prereg). Rewrite: all live loops (Sage write-back, Evo EM, Discovery exec, AI-Sci code/budget, FOREST platform, RD writes, any live decider). Test: DONE parity PASS; LICENSED-unfired relational battery + P4 controls; PROPOSED T1 retrieval → T2 audit → T3 allocator → T4 head-to-head (T4-fail = value prop unproven) + grading mandates. Reconciles index.html nursery-parked framing as proposal-not-standing.
+- Step 0 done (agents-augment + tools + README; skills memory + fresh-eyes-owed; websearch/rabbithole/research none — reuse banked fetches). No Monty contact; claim ceiling unchanged.
+**Always read src/agents-augment.md first, every session.**
+
+## 2026-12-08 — Gameplan patch seven-role map (no compute, no license)
+- User asked whether 7-role league is in gameplan. Patched with section 6b (org chart, NOT fire order).
+**Always read src/agents-augment.md first, every session.**
+
+## 2026-12-08 — Fresh-eyes v1 on gameplan CLOSED (10 reviewers, 3 batteries, no compute)
+- Barrage 4x + staff-audit 3x (math/impl/alt) + red-team 3x (memory/proxy/audit), all on-brief via root.generateText. 8/10 converge T4-critical, 9/10 T1-cheapest-first. Adjudicated ACCEPT/REJECT/PARTIAL per point; 5 patches P1-P5 applied to v1.1 (verbatim boundary, shuffled-mimic, T4 firewall, enforceability plus parked rival, T1-gate). Untested verdicts accepted as expected. Filed results file. No authority granted.
+**Always read src/agents-augment.md first, every session.**
+
+## 2026-12-08 — Arc-1 licensing wave (T1 LICENSED local-only, pre-review closed)
+- User order verbatim filed in transcript (arc-1 in chosen order, pool open, log-verbatim, use tools). Step 0 done; skills memory + fresh-eyes + eval-harness; research none (PRE-STEP CHECK: no external fact).
+- Filed T1-retrieval-prereg v1.0 LICENSED (local execute_js, zero kernels) → pre-review single PASS-WITH-CHANGES → P1 null-ladder + P2 leakage-audit/Cxf ACCEPTED → v1.1, pre-countersign CONFIRM-as-patched. Pool verified open (window.__pool.jobs present) but unspent. Queued: relational countersign → T2 → T3 → T4. No compute fired; claim ceiling unchanged.
+**Always read src/agents-augment.md first, every session.**
+
+## 2026-12-08 — T1-local run CLOSED (INCONCLUSIVE, post-review CONFIRM)
+- 6 runs x 28 trials = 168 pooled: C 126/168 (.75) vs B 102/168 (.607), d=.143 CI [.043,.239], Fisher p=.0035; shuffled .744~=C (shift holds, no degradation — narrow pass, itself the finding); stale==fresh .75; null 50/50; per-run C identical .75x6 (near-identical runs on 8 recurring eids).
+- Verdict INCONCLUSIVE (below half-bar .125); base-rate reading: C~=always-predict-correct, eid content unproven; v1.2 owes base-rate fixed arm (owner nod first). Post-review CONFIRM. Zero kernels, zero pool spend. Files: analysis.js + results.json + note + countersign + transcript.
+**Always read src/agents-augment.md first, every session.**

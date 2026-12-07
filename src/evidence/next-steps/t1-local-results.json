@@ -1,0 +1,124 @@
+{
+ "runs": [
+  "src/evidence/next-steps/ct-v11-results.json",
+  "src/evidence/next-steps/xf-v11-results.json",
+  "src/evidence/next-steps/sc-v12-results.json",
+  "src/evidence/next-steps/e3-v12-results.json",
+  "src/evidence/next-steps/ks-v12-results.json",
+  "src/evidence/next-steps/fp-v11-results.json"
+ ],
+ "nRuns": 6,
+ "pooledTrials": {
+  "C": [
+   126,
+   168
+  ],
+  "B": [
+   102,
+   168
+  ],
+  "A": [
+   48,
+   168
+  ],
+  "Cxf": [
+   108,
+   168
+  ]
+ },
+ "acc": {
+  "C": 0.75,
+  "B": 0.6071428571428571,
+  "A": 0.2857142857142857,
+  "Cxf": 0.6428571428571429
+ },
+ "CminusB": {
+  "d": 0.1428571428571429,
+  "lo": 0.04298619831570934,
+  "hi": 0.23888557058778084,
+  "p1": 0.75,
+  "p2": 0.6071428571428571
+ },
+ "CminusA": {
+  "d": 0.4642857142857143,
+  "lo": 0.36310518009230885,
+  "hi": 0.5508144339863946,
+  "p1": 0.75,
+  "p2": 0.2857142857142857
+ },
+ "CxfminusB": {
+  "d": 0.03571428571428581,
+  "lo": -0.06726532133761774,
+  "hi": 0.13763919082885703,
+  "p1": 0.6428571428571429,
+  "p2": 0.6071428571428571
+ },
+ "fisherCvsB_oneSided": 0.0035369741713097537,
+ "shuffled": {
+  "acc": 0.7440476190476191,
+  "n": 168,
+  "hamFrac": 0.16071428571428573
+ },
+ "CminusShuf": {
+  "d": 0.005952380952380931,
+  "lo": -0.08669191265297312,
+  "hi": 0.09846793335547326,
+  "p1": 0.75,
+  "p2": 0.7440476190476191
+ },
+ "staleVsFresh": {
+  "staleAcc": 0.75,
+  "freshAcc": 0.75,
+  "diff": {
+   "d": 0,
+   "lo": -0.09224014098274078,
+   "hi": 0.09224014098274078,
+   "p1": 0.75,
+   "p2": 0.75
+  },
+  "caveat": "stale = first-file single-run store (ct-v11); timestamps untrusted — conservative minimal store, filed"
+ },
+ "nullHold": {
+  "hold": 50,
+  "n": 50
+ },
+ "perRun": [
+  {
+   "heldOut": "src/evidence/next-steps/ct-v11-results.json",
+   "n": 28,
+   "cAcc": 0.75
+  },
+  {
+   "heldOut": "src/evidence/next-steps/xf-v11-results.json",
+   "n": 28,
+   "cAcc": 0.75
+  },
+  {
+   "heldOut": "src/evidence/next-steps/sc-v12-results.json",
+   "n": 28,
+   "cAcc": 0.75
+  },
+  {
+   "heldOut": "src/evidence/next-steps/e3-v12-results.json",
+   "n": 28,
+   "cAcc": 0.75
+  },
+  {
+   "heldOut": "src/evidence/next-steps/ks-v12-results.json",
+   "n": 28,
+   "cAcc": 0.75
+  },
+  {
+   "heldOut": "src/evidence/next-steps/fp-v11-results.json",
+   "n": 28,
+   "cAcc": 0.75
+  }
+ ],
+ "verdict": "INCONCLUSIVE",
+ "caveats": [
+  "Pooled-trial CI optimistic: trials within a run share one brain (correlated). Run-level n=6 descriptive only.",
+  "Same-eid priors = the licensed repeated-task claim (not tautology: query eid only, never true/pred labels). Cxf = family-generalization secondary.",
+  "Tie-breaks seeded (eid|h); SHUFFLED seed 42+h; filed, frozen.",
+  "pred null counted as incorrect (filed rule)."
+ ]
+}
