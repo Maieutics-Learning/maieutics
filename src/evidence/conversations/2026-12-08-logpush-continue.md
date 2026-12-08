@@ -32,3 +32,10 @@ All of these are countersigned to continue. Remember the kaggle pool is open to 
 - Step 0 done: read src/tools + src/tools/README.md + src/agents-augment.md.
 - Skills: memory (log/transcript/record), fresh-eyes (pre-reviews on 3 new preregs), eval-harness (executor discipline for T3v2/T4-redesign local runs + Kaggle S-install); websearch/rabbithole/research none (no external fact needed; banked evidence only).
 - Plan: log (this file + CHATLOG + CURRENT_TASK) -> push attempt -> S-install prereg v1.0 + T3v2 prereg + T4-redesign prereg + 3x pre-review singles + battery/sandbox/Phase7 -> fires (S-install Kaggle CPU; T3v2/T4 local) on countersigned order + pool open.
+
+## Assistant — PUSHED 9caae967
+- 24 files, parent efc5609d, MATCH. Receipt filed in CHATLOG + working record. Next: three preregs.
+
+## Assistant — S-install FIRED 150292623 v1 (title-only). Polling next.
+
+## Assistant — S-install v12 RE-FIRED 150293111 (v11 IndentationError fixed). T3v2 CLOSED FAIL (72 trains + 22 calls metered TRUE, CONFIRM, probe PASS). T4r pilot CLOSED (24 trains: B 0.4167 / random 0.4104 / A 0.4313 / base 0.0867; best 0.4767, headroom +0.06 < 0.25 -> prereg v1.2 0.05 floor, pre-review LICENSE-AS-IS). T4r contest CLOSED UNPROVEN (64 trains + 21 calls metered TRUE: C 0.4342 vs B 0.4167 ns / random ns / mimic -0.0046 / Cperm -0.0325 shuffled-WINS; D-B +0.0408 sig-but-<floor; variation FAIL; seed variance dominates; post-review CHALLENGE->CONFIRM; probe 20/20 PASS). S-install v12 COMPLETE 89/92 CLOSED STILL-BROKEN (U 0 dots both bands, roster false; post-review CHALLENGE->CONFIRM; probe 8/8 PASS). ARC-1 spawn queue FULLY CLOSED. NEXT: push pile on order+PAT only.

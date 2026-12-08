@@ -67,4 +67,4 @@ Unpushed pile rides the ordered push; NO further push without explicit order + P
 - Zero pool spend this wave (no kernels fired). Queued fires: S-resub probe
   (1 CPU, needs battery-countersign) → T3 (needs sandbox review) → T4 (needs
   Phase-7 check). Each needs its own explicit fire order.
-- [push receipt — filled after push]
+- PUSHED efc5609d (parent 570b5c2b, MATCH, 26 files ~1.34MB) — see CHATLOG receipt.

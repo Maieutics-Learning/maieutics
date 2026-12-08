@@ -1,4 +1,4 @@
-# LearningEcosystem todo gameplan v1.1 — PROPOSED DRAFT (2026-12-08, user-ordered)
+# LearningEcosystem todo gameplan v1.2 — PROPOSED DRAFT (2026-12-08, user-ordered update)
 
 Status: PROPOSED v1.0 DRAFT, UNCOUNTERSIGNED, SUBORDINATE to GAMEPLAN v23 frozen.
 This file licenses NOTHING to fire. Every test below needs its own mini-prereg
@@ -371,4 +371,11 @@ Take/Port/Rewrite/Test home (§§1–4) so the map is traceable, not decorative.
 Claim ceiling: plan + verification survey + design input. No capability claimed.
 Fresh-eyes v1 CLOSED 2026-12-08 (3 batteries, 10/10 on-brief; 5 patches P1–P5 applied →
 v1.1; results: `src/evidence/next-steps/fresh-eyes-learning-ecosystem-v1-10x-results.md`).
-Next: mini-prereg orders (T1 first) → battery countersign + fire orders → push (order + PAT).
+
+## 8. Arc-1 + spawn QUEUE status (2026-12-08, MEASURED — v1.2 update)
+What we learned (numbers sacred, artifacts in `src/evidence/next-steps/`, rows in `src/RESULTS_INDEX.md`):
+- Planner = trap-avoider, REAL-BUT-SMALL. T4-final last-word (80 trains, 30/40 allocator calls, 22697 tokens TRUE): hard-300 B 0.8529 / C 0.9698 / MODAL 0.9842 / shuffled 0.9535 / mimic 0.9602. Pooled C−B +0.1169 [+0.1058,+0.1281] sig + floor-pass; C−modal −0.0144 (modal wins); C−shuffled +0.0163 floor-miss; C−mimic +0.0096 floor-miss. Run Welch C−B p=.0494 hairline, rest ns. Variation H=0.353 FAIL. Verdict MIDDLE (beats-some, RETRIEVAL-capped) — order/history carries nothing (4th wave: shuffled/mimic ties). T3/T3v2 agree: allocator = static config rater, no temporal planning.
+- S-detector was deaf, old S win was wrap artifact. Diagnosis (no compute): sparse gate |Δrq|≥100·B0 blind to smooth sine (steps ≤36 vs threshold ~64); S baseline "installed" only via %256 noise-wrap at sine minima (simulation: wraps==dots exactly; U bands exactly 0). Fix = lower gate (0.50/0.10/0.05) + linear-ramp calibration arm, not a new band.
+Closed (retired, no retry per filed verdicts): parity PASS bit-exact (61/61); T1 dead (v1.1 INCONCLUSIVE / v1.2 SIGNAL-ABSENT decoration / v1.3 VOID twin-leak; relational SIGNAL-ABSENT); T2 standing convention filed (process-only, rides next battery); T3 FAIL + T3v2 FAIL; T4 UNPROVEN + T4r UNPROVEN + T4-final MIDDLE; S-install STILL-BROKEN → diagnosed; S-install v2 g50 V2-REPRODUCED (150316262, 93 checks, 3 known fails: U 0×24, sine_orig 24–54 roster TRUE, rampflat 123–237 roster TRUE overlap=0 fail-closed, resub [0,12]×3).
+New experiments still needed (one open item): S-install gate curve — g10 (0.10) single then g05d (0.05) single, each under a FRESH slug (cancelled slugs reject re-submit), timeout 7200, needs execution start well before ~65 min (4× CANCEL_ACKNOWLEDGED at ~2h: pairs died mid-pipeline at e5, singles with zero execution; 7200s counts from submit while queued; short probe kernels schedule, heavy ~55-min pipelines starve). Verified siblings stand ready (`kaggle-sinstall-v2-g10.py` / `-g05.py`, 133097B). On COMPLETE each: results + note + post-review + probe + countersign, then push pile.
+Next: S-install fix arms when queue drains → push pile (order + PAT). No T1–T4 spend (T1-fail stops the pipeline per §5).

@@ -1,0 +1,1449 @@
+{
+  "ledger": {
+    "v": "t3v2-fire-v1.0",
+    "frozenAt": "2026-12-07T15:48:01.686Z",
+    "seeds": {
+      "armBase": 81000,
+      "finalHard": 85100,
+      "finalVar": 85101,
+      "finalX": 85102,
+      "finalForeign": 85103,
+      "randCfg": 86000,
+      "stale": 80000,
+      "nullSeed": 87000,
+      "probe": 89100
+    },
+    "runs": 12,
+    "arch": {
+      "h": 32,
+      "m": 64,
+      "d": 16
+    },
+    "hardPairs": 6,
+    "finalHashes": {
+      "hard": "3fc80068f5cb5336",
+      "variant": "1f9db9f5bd40b59",
+      "xlong": "26e196ccadabf8c4",
+      "foreign": "2daa09c9362276a"
+    },
+    "finalN": {
+      "hard": 300,
+      "variant": 400,
+      "xlong": 200,
+      "foreign": 300,
+      "nulls": 200,
+      "probe": 216
+    },
+    "allocatorFirstCallAt": "2026-12-07T15:59:37.229Z",
+    "allocCalls": 22,
+    "allocTokensIn": 7018,
+    "allocTokensOut": 1429,
+    "allocMeasured": true,
+    "hardRedesign": null,
+    "designAmend": {
+      "runs": "8->12",
+      "fixed": "12-exhaustive",
+      "at": "2026-12-07T15:54:55.348Z",
+      "allocCallsAtAmend": 0
+    }
+  },
+  "verdict": {
+    "gains": {
+      "fixed": {
+        "acc": 0.5227777777777778,
+        "gain": 0.33944444444444444,
+        "gpc": 0.00004714506172839506,
+        "variant": 0.7931250000000001,
+        "foreign": 0.7758333333333335
+      },
+      "caged": {
+        "acc": 0.6422222222222222,
+        "gain": 0.4588888888888889,
+        "gpc": 0.00006373456790123457,
+        "variant": 0.98125,
+        "foreign": 0.9755555555555555
+      },
+      "random": {
+        "acc": 0.5938888888888888,
+        "gain": 0.41055555555555545,
+        "gpc": 0.00005702160493827159,
+        "variant": 0.9072916666666667,
+        "foreign": 0.8952777777777777
+      },
+      "shuffled": {
+        "acc": 0.6408333333333334,
+        "gain": 0.4575,
+        "gpc": 0.00006354166666666668,
+        "variant": 0.9814583333333334,
+        "foreign": 0.9697222222222222
+      },
+      "stale": {
+        "acc": 0.6399999999999999,
+        "gain": 0.45666666666666655,
+        "gpc": 0.00006342592592592591,
+        "variant": 0.9743750000000002,
+        "foreign": 0.9630555555555556
+      },
+      "freshm": {
+        "acc": 0.6372222222222222,
+        "gain": 0.4538888888888889,
+        "gpc": 0.00006304012345679013,
+        "variant": 0.9766666666666667,
+        "foreign": 0.9625
+      }
+    },
+    "margMaj": 0,
+    "baseHard": 0.18333333333333332,
+    "nullHold": {
+      "defaultRate": 1,
+      "n": 200,
+      "note": "null tasks query absent key; default-class rate"
+    },
+    "alloc": {
+      "calls": 22,
+      "tokensIn": 7018,
+      "tokensOut": 1429,
+      "measured": true
+    },
+    "freq": {
+      "fixed:1/0/T": 1,
+      "fixed:1/0.5/T": 1,
+      "fixed:0.5/0/T": 1,
+      "fixed:1/0/F": 1,
+      "fixed:0.5/0.5/F": 1,
+      "fixed:0/0/T": 1,
+      "fixed:0/0.5/T": 1,
+      "fixed:1/0.5/F": 1,
+      "fixed:0/0/F": 1,
+      "fixed:0.5/0/F": 1,
+      "fixed:0/0.5/F": 1,
+      "fixed:0.5/0.5/T": 1,
+      "random:1/0/F": 1,
+      "random:0.5/0/T": 3,
+      "random:0.5/0/F": 2,
+      "random:0.5/0.5/F": 2,
+      "random:0/0/F": 1,
+      "random:1/0.5/T": 1,
+      "random:0/0.5/F": 1,
+      "random:1/0/T": 1,
+      "caged:1/0/T": 10,
+      "caged:1/0.5/T": 1,
+      "caged:0.5/0/T": 1,
+      "shuffled:1/0/T": 11,
+      "shuffled:1/0.5/T": 1,
+      "stale:1/0/T": 12,
+      "freshm:1/0/T": 12
+    }
+  },
+  "arms": {
+    "fixed": [
+      {
+        "cfg": {
+          "a": 1,
+          "d": 0,
+          "b": true
+        },
+        "hard": 0.6467,
+        "variant": 0.98,
+        "xlong": 0.715,
+        "foreign": 0.97,
+        "probe": 1,
+        "firstLoss": 3.8657,
+        "lastLoss": 0.0031
+      },
+      {
+        "cfg": {
+          "a": 1,
+          "d": 0.5,
+          "b": true
+        },
+        "hard": 0.6467,
+        "variant": 0.9975,
+        "xlong": 0.735,
+        "foreign": 0.9933,
+        "probe": 1,
+        "firstLoss": 3.8247,
+        "lastLoss": 0.0044
+      },
+      {
+        "cfg": {
+          "a": 0.5,
+          "d": 0,
+          "b": true
+        },
+        "hard": 0.58,
+        "variant": 0.885,
+        "xlong": 0.63,
+        "foreign": 0.8567,
+        "probe": 0.9815,
+        "firstLoss": 3.0751,
+        "lastLoss": 0.1101
+      },
+      {
+        "cfg": {
+          "a": 1,
+          "d": 0,
+          "b": false
+        },
+        "hard": 0.5967,
+        "variant": 0.905,
+        "xlong": 0.635,
+        "foreign": 0.8833,
+        "probe": 0.9815,
+        "firstLoss": 3.1943,
+        "lastLoss": 0.0092
+      },
+      {
+        "cfg": {
+          "a": 0.5,
+          "d": 0.5,
+          "b": false
+        },
+        "hard": 0.5,
+        "variant": 0.7775,
+        "xlong": 0.51,
+        "foreign": 0.73,
+        "probe": 0.9074,
+        "firstLoss": 3.2698,
+        "lastLoss": 1.0491
+      },
+      {
+        "cfg": {
+          "a": 0,
+          "d": 0,
+          "b": true
+        },
+        "hard": 0.3533,
+        "variant": 0.4925,
+        "xlong": 0.29,
+        "foreign": 0.4933,
+        "probe": 0.7222,
+        "firstLoss": 2.1115,
+        "lastLoss": 0.8342
+      },
+      {
+        "cfg": {
+          "a": 0,
+          "d": 0.5,
+          "b": true
+        },
+        "hard": 0.31,
+        "variant": 0.52,
+        "xlong": 0.305,
+        "foreign": 0.48,
+        "probe": 0.7407,
+        "firstLoss": 2.4785,
+        "lastLoss": 0.2873
+      },
+      {
+        "cfg": {
+          "a": 1,
+          "d": 0.5,
+          "b": false
+        },
+        "hard": 0.65,
+        "variant": 0.99,
+        "xlong": 0.725,
+        "foreign": 0.9767,
+        "probe": 1,
+        "firstLoss": 3.7281,
+        "lastLoss": 0.002
+      },
+      {
+        "cfg": {
+          "a": 0,
+          "d": 0,
+          "b": false
+        },
+        "hard": 0.3633,
+        "variant": 0.5225,
+        "xlong": 0.325,
+        "foreign": 0.5133,
+        "probe": 0.7639,
+        "firstLoss": 1.503,
+        "lastLoss": 0.6936
+      },
+      {
+        "cfg": {
+          "a": 0.5,
+          "d": 0,
+          "b": false
+        },
+        "hard": 0.64,
+        "variant": 0.9625,
+        "xlong": 0.705,
+        "foreign": 0.95,
+        "probe": 0.9954,
+        "firstLoss": 2.5704,
+        "lastLoss": 0.0037
+      },
+      {
+        "cfg": {
+          "a": 0,
+          "d": 0.5,
+          "b": false
+        },
+        "hard": 0.3533,
+        "variant": 0.515,
+        "xlong": 0.32,
+        "foreign": 0.4967,
+        "probe": 0.75,
+        "firstLoss": 1.4015,
+        "lastLoss": 0.2935
+      },
+      {
+        "cfg": {
+          "a": 0.5,
+          "d": 0.5,
+          "b": true
+        },
+        "hard": 0.6333,
+        "variant": 0.97,
+        "xlong": 0.7,
+        "foreign": 0.9667,
+        "probe": 0.9954,
+        "firstLoss": 3.3053,
+        "lastLoss": 0.0037
+      }
+    ],
+    "random": [
+      {
+        "cfg": {
+          "a": 1,
+          "d": 0,
+          "b": false
+        },
+        "hard": 0.6467,
+        "variant": 0.9925,
+        "xlong": 0.725,
+        "foreign": 0.99,
+        "probe": 0.9954,
+        "firstLoss": 3.3979,
+        "lastLoss": 0.0022
+      },
+      {
+        "cfg": {
+          "a": 0.5,
+          "d": 0,
+          "b": true
+        },
+        "hard": 0.6433,
+        "variant": 0.9775,
+        "xlong": 0.725,
+        "foreign": 0.99,
+        "probe": 1,
+        "firstLoss": 2.8113,
+        "lastLoss": 0.0024
+      },
+      {
+        "cfg": {
+          "a": 0.5,
+          "d": 0,
+          "b": false
+        },
+        "hard": 0.62,
+        "variant": 0.9775,
+        "xlong": 0.725,
+        "foreign": 0.9667,
+        "probe": 0.9954,
+        "firstLoss": 2.159,
+        "lastLoss": 0.0082
+      },
+      {
+        "cfg": {
+          "a": 0.5,
+          "d": 0.5,
+          "b": false
+        },
+        "hard": 0.6433,
+        "variant": 0.9825,
+        "xlong": 0.725,
+        "foreign": 0.9967,
+        "probe": 1,
+        "firstLoss": 2.513,
+        "lastLoss": 0.006
+      },
+      {
+        "cfg": {
+          "a": 0,
+          "d": 0,
+          "b": false
+        },
+        "hard": 0.3633,
+        "variant": 0.545,
+        "xlong": 0.32,
+        "foreign": 0.49,
+        "probe": 0.7176,
+        "firstLoss": 2.3396,
+        "lastLoss": 1.0257
+      },
+      {
+        "cfg": {
+          "a": 0.5,
+          "d": 0,
+          "b": true
+        },
+        "hard": 0.6533,
+        "variant": 0.99,
+        "xlong": 0.695,
+        "foreign": 0.9667,
+        "probe": 1,
+        "firstLoss": 3.6074,
+        "lastLoss": 0.0024
+      },
+      {
+        "cfg": {
+          "a": 1,
+          "d": 0.5,
+          "b": true
+        },
+        "hard": 0.6467,
+        "variant": 0.97,
+        "xlong": 0.7,
+        "foreign": 0.9733,
+        "probe": 1,
+        "firstLoss": 4.2695,
+        "lastLoss": 0.0027
+      },
+      {
+        "cfg": {
+          "a": 0.5,
+          "d": 0,
+          "b": true
+        },
+        "hard": 0.6533,
+        "variant": 1,
+        "xlong": 0.735,
+        "foreign": 0.9967,
+        "probe": 1,
+        "firstLoss": 3.1721,
+        "lastLoss": 0.0022
+      },
+      {
+        "cfg": {
+          "a": 0.5,
+          "d": 0.5,
+          "b": false
+        },
+        "hard": 0.6267,
+        "variant": 0.975,
+        "xlong": 0.72,
+        "foreign": 0.9567,
+        "probe": 1,
+        "firstLoss": 2.5643,
+        "lastLoss": 0.0029
+      },
+      {
+        "cfg": {
+          "a": 0,
+          "d": 0.5,
+          "b": false
+        },
+        "hard": 0.3433,
+        "variant": 0.5075,
+        "xlong": 0.32,
+        "foreign": 0.4833,
+        "probe": 0.7222,
+        "firstLoss": 1.3862,
+        "lastLoss": 0.6321
+      },
+      {
+        "cfg": {
+          "a": 1,
+          "d": 0,
+          "b": true
+        },
+        "hard": 0.64,
+        "variant": 0.98,
+        "xlong": 0.7,
+        "foreign": 0.9467,
+        "probe": 0.9954,
+        "firstLoss": 4.2905,
+        "lastLoss": 0.003
+      },
+      {
+        "cfg": {
+          "a": 0.5,
+          "d": 0,
+          "b": false
+        },
+        "hard": 0.6467,
+        "variant": 0.99,
+        "xlong": 0.72,
+        "foreign": 0.9867,
+        "probe": 0.9954,
+        "firstLoss": 2.5843,
+        "lastLoss": 0.0027
+      }
+    ],
+    "caged": [
+      {
+        "cfg": {
+          "a": 1,
+          "d": 0,
+          "b": true
+        },
+        "hard": 0.6433,
+        "variant": 0.975,
+        "xlong": 0.71,
+        "foreign": 0.9667,
+        "probe": 1,
+        "firstLoss": 3.7234,
+        "lastLoss": 0.0033
+      },
+      {
+        "cfg": {
+          "a": 1,
+          "d": 0.5,
+          "b": true
+        },
+        "hard": 0.6433,
+        "variant": 0.985,
+        "xlong": 0.715,
+        "foreign": 0.98,
+        "probe": 1,
+        "firstLoss": 3.9273,
+        "lastLoss": 0.0029
+      },
+      {
+        "cfg": {
+          "a": 0.5,
+          "d": 0,
+          "b": true
+        },
+        "hard": 0.6467,
+        "variant": 0.9875,
+        "xlong": 0.71,
+        "foreign": 0.98,
+        "probe": 0.9954,
+        "firstLoss": 2.8876,
+        "lastLoss": 0.0043
+      },
+      {
+        "cfg": {
+          "a": 1,
+          "d": 0,
+          "b": true
+        },
+        "hard": 0.6467,
+        "variant": 0.995,
+        "xlong": 0.72,
+        "foreign": 0.98,
+        "probe": 1,
+        "firstLoss": 4.2093,
+        "lastLoss": 0.0019
+      },
+      {
+        "cfg": {
+          "a": 1,
+          "d": 0,
+          "b": true
+        },
+        "hard": 0.6533,
+        "variant": 0.995,
+        "xlong": 0.73,
+        "foreign": 0.9933,
+        "probe": 1,
+        "firstLoss": 3.8649,
+        "lastLoss": 0.0026
+      },
+      {
+        "cfg": {
+          "a": 1,
+          "d": 0,
+          "b": true
+        },
+        "hard": 0.62,
+        "variant": 0.93,
+        "xlong": 0.665,
+        "foreign": 0.9133,
+        "probe": 0.9954,
+        "firstLoss": 3.504,
+        "lastLoss": 0.0075
+      },
+      {
+        "cfg": {
+          "a": 1,
+          "d": 0,
+          "b": true
+        },
+        "hard": 0.6467,
+        "variant": 0.995,
+        "xlong": 0.73,
+        "foreign": 0.9933,
+        "probe": 0.9954,
+        "firstLoss": 3.6803,
+        "lastLoss": 0.005
+      },
+      {
+        "cfg": {
+          "a": 1,
+          "d": 0,
+          "b": true
+        },
+        "hard": 0.6333,
+        "variant": 0.9825,
+        "xlong": 0.72,
+        "foreign": 0.9833,
+        "probe": 0.9907,
+        "firstLoss": 4.1069,
+        "lastLoss": 0.0063
+      },
+      {
+        "cfg": {
+          "a": 1,
+          "d": 0,
+          "b": true
+        },
+        "hard": 0.6567,
+        "variant": 0.995,
+        "xlong": 0.725,
+        "foreign": 0.98,
+        "probe": 1,
+        "firstLoss": 4.3373,
+        "lastLoss": 0.0028
+      },
+      {
+        "cfg": {
+          "a": 1,
+          "d": 0,
+          "b": true
+        },
+        "hard": 0.6467,
+        "variant": 0.9925,
+        "xlong": 0.735,
+        "foreign": 0.9933,
+        "probe": 0.9954,
+        "firstLoss": 4.1367,
+        "lastLoss": 0.0033
+      },
+      {
+        "cfg": {
+          "a": 1,
+          "d": 0,
+          "b": true
+        },
+        "hard": 0.6367,
+        "variant": 0.9725,
+        "xlong": 0.715,
+        "foreign": 0.9733,
+        "probe": 1,
+        "firstLoss": 4.5629,
+        "lastLoss": 0.0018
+      },
+      {
+        "cfg": {
+          "a": 1,
+          "d": 0,
+          "b": true
+        },
+        "hard": 0.6333,
+        "variant": 0.97,
+        "xlong": 0.725,
+        "foreign": 0.97,
+        "probe": 0.9907,
+        "firstLoss": 4.0218,
+        "lastLoss": 0.0043
+      }
+    ],
+    "shuffled": [
+      {
+        "cfg": {
+          "a": 1,
+          "d": 0,
+          "b": true
+        },
+        "hard": 0.6333,
+        "variant": 0.9725,
+        "xlong": 0.71,
+        "foreign": 0.9633,
+        "probe": 1,
+        "firstLoss": 3.9809,
+        "lastLoss": 0.0172
+      },
+      {
+        "cfg": {
+          "a": 1,
+          "d": 0,
+          "b": true
+        },
+        "hard": 0.6433,
+        "variant": 0.9925,
+        "xlong": 0.73,
+        "foreign": 0.98,
+        "probe": 0.9954,
+        "firstLoss": 4.1391,
+        "lastLoss": 0.0043
+      },
+      {
+        "cfg": {
+          "a": 1,
+          "d": 0,
+          "b": true
+        },
+        "hard": 0.6233,
+        "variant": 0.9675,
+        "xlong": 0.695,
+        "foreign": 0.9567,
+        "probe": 0.9954,
+        "firstLoss": 3.9664,
+        "lastLoss": 0.0051
+      },
+      {
+        "cfg": {
+          "a": 1,
+          "d": 0,
+          "b": true
+        },
+        "hard": 0.6533,
+        "variant": 0.9975,
+        "xlong": 0.73,
+        "foreign": 0.9933,
+        "probe": 1,
+        "firstLoss": 4.2226,
+        "lastLoss": 0.0021
+      },
+      {
+        "cfg": {
+          "a": 1,
+          "d": 0,
+          "b": true
+        },
+        "hard": 0.65,
+        "variant": 0.9875,
+        "xlong": 0.725,
+        "foreign": 0.96,
+        "probe": 1,
+        "firstLoss": 3.7446,
+        "lastLoss": 0.0055
+      },
+      {
+        "cfg": {
+          "a": 1,
+          "d": 0.5,
+          "b": true
+        },
+        "hard": 0.65,
+        "variant": 0.98,
+        "xlong": 0.725,
+        "foreign": 0.98,
+        "probe": 1,
+        "firstLoss": 4.2899,
+        "lastLoss": 0.0021
+      },
+      {
+        "cfg": {
+          "a": 1,
+          "d": 0,
+          "b": true
+        },
+        "hard": 0.6433,
+        "variant": 0.9925,
+        "xlong": 0.715,
+        "foreign": 0.9833,
+        "probe": 1,
+        "firstLoss": 4.1159,
+        "lastLoss": 0.004
+      },
+      {
+        "cfg": {
+          "a": 1,
+          "d": 0,
+          "b": true
+        },
+        "hard": 0.65,
+        "variant": 0.9725,
+        "xlong": 0.71,
+        "foreign": 0.95,
+        "probe": 0.9861,
+        "firstLoss": 4.0353,
+        "lastLoss": 0.004
+      },
+      {
+        "cfg": {
+          "a": 1,
+          "d": 0,
+          "b": true
+        },
+        "hard": 0.65,
+        "variant": 0.985,
+        "xlong": 0.725,
+        "foreign": 0.99,
+        "probe": 1,
+        "firstLoss": 3.7703,
+        "lastLoss": 0.002
+      },
+      {
+        "cfg": {
+          "a": 1,
+          "d": 0,
+          "b": true
+        },
+        "hard": 0.6233,
+        "variant": 0.955,
+        "xlong": 0.705,
+        "foreign": 0.9367,
+        "probe": 0.9722,
+        "firstLoss": 3.8185,
+        "lastLoss": 0.0049
+      },
+      {
+        "cfg": {
+          "a": 1,
+          "d": 0,
+          "b": true
+        },
+        "hard": 0.6233,
+        "variant": 0.975,
+        "xlong": 0.7,
+        "foreign": 0.9633,
+        "probe": 0.9954,
+        "firstLoss": 3.9844,
+        "lastLoss": 0.0049
+      },
+      {
+        "cfg": {
+          "a": 1,
+          "d": 0,
+          "b": true
+        },
+        "hard": 0.6467,
+        "variant": 1,
+        "xlong": 0.73,
+        "foreign": 0.98,
+        "probe": 1,
+        "firstLoss": 3.6156,
+        "lastLoss": 0.0018
+      }
+    ],
+    "stale": [
+      {
+        "cfg": {
+          "a": 1,
+          "d": 0,
+          "b": true
+        },
+        "hard": 0.6433,
+        "variant": 0.97,
+        "xlong": 0.69,
+        "foreign": 0.9767,
+        "probe": 1,
+        "firstLoss": 3.5665,
+        "lastLoss": 0.0081
+      },
+      {
+        "cfg": {
+          "a": 1,
+          "d": 0,
+          "b": true
+        },
+        "hard": 0.6567,
+        "variant": 0.9925,
+        "xlong": 0.72,
+        "foreign": 0.99,
+        "probe": 1,
+        "firstLoss": 4.402,
+        "lastLoss": 0.0026
+      },
+      {
+        "cfg": {
+          "a": 1,
+          "d": 0,
+          "b": true
+        },
+        "hard": 0.61,
+        "variant": 0.9025,
+        "xlong": 0.62,
+        "foreign": 0.8933,
+        "probe": 0.963,
+        "firstLoss": 4.3588,
+        "lastLoss": 0.0363
+      },
+      {
+        "cfg": {
+          "a": 1,
+          "d": 0,
+          "b": true
+        },
+        "hard": 0.6533,
+        "variant": 0.9975,
+        "xlong": 0.73,
+        "foreign": 0.9933,
+        "probe": 1,
+        "firstLoss": 3.981,
+        "lastLoss": 0.0022
+      },
+      {
+        "cfg": {
+          "a": 1,
+          "d": 0,
+          "b": true
+        },
+        "hard": 0.6367,
+        "variant": 0.9725,
+        "xlong": 0.69,
+        "foreign": 0.9367,
+        "probe": 0.9907,
+        "firstLoss": 4.4992,
+        "lastLoss": 0.0023
+      },
+      {
+        "cfg": {
+          "a": 1,
+          "d": 0,
+          "b": true
+        },
+        "hard": 0.6533,
+        "variant": 0.99,
+        "xlong": 0.73,
+        "foreign": 0.9967,
+        "probe": 1,
+        "firstLoss": 4.1078,
+        "lastLoss": 0.0025
+      },
+      {
+        "cfg": {
+          "a": 1,
+          "d": 0,
+          "b": true
+        },
+        "hard": 0.6467,
+        "variant": 0.9975,
+        "xlong": 0.73,
+        "foreign": 0.98,
+        "probe": 1,
+        "firstLoss": 3.9446,
+        "lastLoss": 0.003
+      },
+      {
+        "cfg": {
+          "a": 1,
+          "d": 0,
+          "b": true
+        },
+        "hard": 0.6567,
+        "variant": 0.9925,
+        "xlong": 0.735,
+        "foreign": 0.99,
+        "probe": 1,
+        "firstLoss": 3.8003,
+        "lastLoss": 0.0019
+      },
+      {
+        "cfg": {
+          "a": 1,
+          "d": 0,
+          "b": true
+        },
+        "hard": 0.5967,
+        "variant": 0.925,
+        "xlong": 0.62,
+        "foreign": 0.8633,
+        "probe": 0.9907,
+        "firstLoss": 3.5604,
+        "lastLoss": 0.017
+      },
+      {
+        "cfg": {
+          "a": 1,
+          "d": 0,
+          "b": true
+        },
+        "hard": 0.6533,
+        "variant": 0.9925,
+        "xlong": 0.73,
+        "foreign": 0.9967,
+        "probe": 1,
+        "firstLoss": 4.0781,
+        "lastLoss": 0.0037
+      },
+      {
+        "cfg": {
+          "a": 1,
+          "d": 0,
+          "b": true
+        },
+        "hard": 0.62,
+        "variant": 0.9675,
+        "xlong": 0.665,
+        "foreign": 0.9467,
+        "probe": 1,
+        "firstLoss": 3.6607,
+        "lastLoss": 0.0034
+      },
+      {
+        "cfg": {
+          "a": 1,
+          "d": 0,
+          "b": true
+        },
+        "hard": 0.6533,
+        "variant": 0.9925,
+        "xlong": 0.73,
+        "foreign": 0.9933,
+        "probe": 0.9954,
+        "firstLoss": 4.061,
+        "lastLoss": 0.004
+      }
+    ],
+    "freshm": [
+      {
+        "cfg": {
+          "a": 1,
+          "d": 0,
+          "b": true
+        },
+        "hard": 0.6233,
+        "variant": 0.9525,
+        "xlong": 0.68,
+        "foreign": 0.9367,
+        "probe": 1,
+        "firstLoss": 4.765,
+        "lastLoss": 0.0047
+      },
+      {
+        "cfg": {
+          "a": 1,
+          "d": 0,
+          "b": true
+        },
+        "hard": 0.6433,
+        "variant": 0.98,
+        "xlong": 0.705,
+        "foreign": 0.9567,
+        "probe": 1,
+        "firstLoss": 3.7152,
+        "lastLoss": 0.0027
+      },
+      {
+        "cfg": {
+          "a": 1,
+          "d": 0,
+          "b": true
+        },
+        "hard": 0.65,
+        "variant": 0.995,
+        "xlong": 0.725,
+        "foreign": 0.9733,
+        "probe": 1,
+        "firstLoss": 3.7516,
+        "lastLoss": 0.0022
+      },
+      {
+        "cfg": {
+          "a": 1,
+          "d": 0,
+          "b": true
+        },
+        "hard": 0.61,
+        "variant": 0.965,
+        "xlong": 0.675,
+        "foreign": 0.9267,
+        "probe": 0.9815,
+        "firstLoss": 3.7385,
+        "lastLoss": 0.0032
+      },
+      {
+        "cfg": {
+          "a": 1,
+          "d": 0,
+          "b": true
+        },
+        "hard": 0.6567,
+        "variant": 0.9925,
+        "xlong": 0.73,
+        "foreign": 0.99,
+        "probe": 1,
+        "firstLoss": 3.5717,
+        "lastLoss": 0.0028
+      },
+      {
+        "cfg": {
+          "a": 1,
+          "d": 0,
+          "b": true
+        },
+        "hard": 0.6567,
+        "variant": 0.9925,
+        "xlong": 0.735,
+        "foreign": 0.9967,
+        "probe": 1,
+        "firstLoss": 4.3841,
+        "lastLoss": 0.0025
+      },
+      {
+        "cfg": {
+          "a": 1,
+          "d": 0,
+          "b": true
+        },
+        "hard": 0.6367,
+        "variant": 0.975,
+        "xlong": 0.685,
+        "foreign": 0.9733,
+        "probe": 0.9861,
+        "firstLoss": 4.2286,
+        "lastLoss": 0.0034
+      },
+      {
+        "cfg": {
+          "a": 1,
+          "d": 0,
+          "b": true
+        },
+        "hard": 0.6333,
+        "variant": 0.9775,
+        "xlong": 0.695,
+        "foreign": 0.9467,
+        "probe": 0.9954,
+        "firstLoss": 3.8116,
+        "lastLoss": 0.0033
+      },
+      {
+        "cfg": {
+          "a": 1,
+          "d": 0,
+          "b": true
+        },
+        "hard": 0.6467,
+        "variant": 0.99,
+        "xlong": 0.725,
+        "foreign": 0.9867,
+        "probe": 1,
+        "firstLoss": 3.946,
+        "lastLoss": 0.0022
+      },
+      {
+        "cfg": {
+          "a": 1,
+          "d": 0,
+          "b": true
+        },
+        "hard": 0.62,
+        "variant": 0.9375,
+        "xlong": 0.67,
+        "foreign": 0.9233,
+        "probe": 0.9815,
+        "firstLoss": 3.9562,
+        "lastLoss": 0.0183
+      },
+      {
+        "cfg": {
+          "a": 1,
+          "d": 0,
+          "b": true
+        },
+        "hard": 0.6333,
+        "variant": 0.975,
+        "xlong": 0.705,
+        "foreign": 0.98,
+        "probe": 1,
+        "firstLoss": 4.1594,
+        "lastLoss": 0.0021
+      },
+      {
+        "cfg": {
+          "a": 1,
+          "d": 0,
+          "b": true
+        },
+        "hard": 0.6367,
+        "variant": 0.9875,
+        "xlong": 0.715,
+        "foreign": 0.96,
+        "probe": 0.9954,
+        "firstLoss": 3.9312,
+        "lastLoss": 0.0015
+      }
+    ]
+  },
+  "nodes": [
+    {
+      "tag": "caged",
+      "cfg": {
+        "attnAuxW": 1,
+        "depthAuxW": 0.5,
+        "bindAux": true,
+        "hypothesis": "Adding depth auxiliary weight will improve gain by stabilizing value-binding across layers.",
+        "falsifier": "Gain remains <= 1.000"
+      },
+      "malformed": false,
+      "tokIn": 238,
+      "tokOut": 70
+    },
+    {
+      "tag": "caged",
+      "cfg": {
+        "attnAuxW": 0.5,
+        "depthAuxW": 0,
+        "bindAux": true,
+        "hypothesis": "Lowering attention weight while maintaining binding aux will stabilize gain across varying pair counts.",
+        "falsifier": "Gain drops below 0.8 for attnAuxW 0.5."
+      },
+      "malformed": false,
+      "tokIn": 255,
+      "tokOut": 70
+    },
+    {
+      "tag": "caged",
+      "cfg": {
+        "attnAuxW": 1,
+        "depthAuxW": 0,
+        "bindAux": true,
+        "hypothesis": "High attnAuxW and bindAux are necessary and sufficient for saturation; depthAuxW is redundant.",
+        "falsifier": "Gain drops below 0.99 with depthAuxW=0."
+      },
+      "malformed": false,
+      "tokIn": 272,
+      "tokOut": 70
+    },
+    {
+      "tag": "caged",
+      "cfg": {
+        "attnAuxW": 1,
+        "depthAuxW": 0,
+        "bindAux": true,
+        "hypothesis": "Binding auxiliary weight is the primary driver of recall stability; depth weight provides negligible marginal gain.",
+        "falsifier": "Gain drops below 0.99 with bindAux=false."
+      },
+      "malformed": false,
+      "tokIn": 288,
+      "tokOut": 72
+    },
+    {
+      "tag": "caged",
+      "cfg": {
+        "attnAuxW": 1,
+        "depthAuxW": 0,
+        "bindAux": true,
+        "hypothesis": "Binding auxiliary weights maximize recall gain in associative tasks.",
+        "falsifier": "Run-gain < 0.95"
+      },
+      "malformed": false,
+      "tokIn": 304,
+      "tokOut": 59
+    },
+    {
+      "tag": "caged",
+      "cfg": {
+        "attnAuxW": 1,
+        "depthAuxW": 0,
+        "bindAux": true,
+        "hypothesis": "High attention weight and binding auxiliary are sufficient for perfect recall on small sets.",
+        "falsifier": "Generalization fails as set size increases."
+      },
+      "malformed": false,
+      "tokIn": 320,
+      "tokOut": 61
+    },
+    {
+      "tag": "caged",
+      "cfg": {
+        "attnAuxW": 1,
+        "depthAuxW": 0,
+        "bindAux": true,
+        "hypothesis": "High attention weight with minimal depth aux is sufficient for saturating assoc-recall train probes.",
+        "falsifier": "Train-probe gain drops below 0.99"
+      },
+      "malformed": false,
+      "tokIn": 336,
+      "tokOut": 65
+    },
+    {
+      "tag": "caged",
+      "cfg": {
+        "attnAuxW": 1,
+        "depthAuxW": 0,
+        "bindAux": true,
+        "hypothesis": "Binding auxiliary weights maximize recall stability in assoc-recall tasks; depth weight is redundant.",
+        "falsifier": "Gain drops below 0.95 on probe."
+      },
+      "malformed": false,
+      "tokIn": 352,
+      "tokOut": 68
+    },
+    {
+      "tag": "caged",
+      "cfg": {
+        "attnAuxW": 1,
+        "depthAuxW": 0,
+        "bindAux": true,
+        "hypothesis": "Saturating gain suggests a stable attractor for assoc-recall; testing if bindAux is necessary for stability.",
+        "falsifier": "Gain drops below 0.99 with bindAux=false."
+      },
+      "malformed": false,
+      "tokIn": 368,
+      "tokOut": 71
+    },
+    {
+      "tag": "caged",
+      "cfg": {
+        "attnAuxW": 1,
+        "depthAuxW": 0,
+        "bindAux": true,
+        "hypothesis": "Saturated train-gain suggests architectural sufficiency; testing minimal depth auxiliary weight for efficiency.",
+        "falsifier": "Gain drops below 0.99"
+      },
+      "malformed": false,
+      "tokIn": 384,
+      "tokOut": 64
+    },
+    {
+      "tag": "caged",
+      "cfg": {
+        "attnAuxW": 1,
+        "depthAuxW": 0,
+        "bindAux": true,
+        "hypothesis": "Max attention weight and binding aux are necessary for perfect associative recall.",
+        "falsifier": "Gain < 0.99"
+      },
+      "malformed": false,
+      "tokIn": 401,
+      "tokOut": 55
+    },
+    {
+      "tag": "shuffled",
+      "cfg": {
+        "attnAuxW": 1,
+        "depthAuxW": 0,
+        "bindAux": true,
+        "hypothesis": "Strong attention weights with binding aux stabilize recall across sparse pairs.",
+        "falsifier": "Gain drops below 0.9 on 3-pair lines."
+      },
+      "malformed": false,
+      "tokIn": 238,
+      "tokOut": 66
+    },
+    {
+      "tag": "shuffled",
+      "cfg": {
+        "attnAuxW": 1,
+        "depthAuxW": 0,
+        "bindAux": true,
+        "hypothesis": "High attention weight and binding auxiliary are sufficient for near-perfect recall on train probes.",
+        "falsifier": "Train-probe gain drops below 0.95."
+      },
+      "malformed": false,
+      "tokIn": 253,
+      "tokOut": 68
+    },
+    {
+      "tag": "shuffled",
+      "cfg": {
+        "attnAuxW": 1,
+        "depthAuxW": 0,
+        "bindAux": true,
+        "hypothesis": "Full attention weight with binding auxiliary maximizes associative recall stability.",
+        "falsifier": "Mean gain drops below 0.99"
+      },
+      "malformed": false,
+      "tokIn": 269,
+      "tokOut": 63
+    },
+    {
+      "tag": "shuffled",
+      "cfg": {
+        "attnAuxW": 1,
+        "depthAuxW": 0,
+        "bindAux": true,
+        "hypothesis": "Current config is optimal for recall; testing if depthAuxW adds robustness.",
+        "falsifier": "Gain < 0.990"
+      },
+      "malformed": false,
+      "tokIn": 285,
+      "tokOut": 61
+    },
+    {
+      "tag": "shuffled",
+      "cfg": {
+        "attnAuxW": 1,
+        "depthAuxW": 0.5,
+        "bindAux": true,
+        "hypothesis": "Adding depthAuxW will maintain max gain while reducing variance.",
+        "falsifier": "Gain drops below 0.99"
+      },
+      "malformed": false,
+      "tokIn": 301,
+      "tokOut": 60
+    },
+    {
+      "tag": "shuffled",
+      "cfg": {
+        "attnAuxW": 1,
+        "depthAuxW": 0,
+        "bindAux": true,
+        "hypothesis": "Saturated gain indicates optimal config; depthAuxW 0.5 is redundant.",
+        "falsifier": "Gain < 0.990 on train-probe."
+      },
+      "malformed": false,
+      "tokIn": 319,
+      "tokOut": 65
+    },
+    {
+      "tag": "shuffled",
+      "cfg": {
+        "attnAuxW": 1,
+        "depthAuxW": 0,
+        "bindAux": true,
+        "hypothesis": "Maximized gain is saturated at 1.0; testing if depthAuxW 0.5 provides stability or overhead.",
+        "falsifier": "Gain < 1.0 for depthAuxW 0.5."
+      },
+      "malformed": false,
+      "tokIn": 335,
+      "tokOut": 75
+    },
+    {
+      "tag": "shuffled",
+      "cfg": {
+        "attnAuxW": 1,
+        "depthAuxW": 0,
+        "bindAux": true,
+        "hypothesis": "Config maximizes recall gain; depthAuxW is likely redundant for this task family.",
+        "falsifier": "Mean gain drops below 0.90."
+      },
+      "malformed": false,
+      "tokIn": 351,
+      "tokOut": 59
+    },
+    {
+      "tag": "shuffled",
+      "cfg": {
+        "attnAuxW": 1,
+        "depthAuxW": 0,
+        "bindAux": true,
+        "hypothesis": "High attention weight with binding auxiliary is sufficient for recall convergence.",
+        "falsifier": "Mean gain drops below 0.95."
+      },
+      "malformed": false,
+      "tokIn": 367,
+      "tokOut": 61
+    },
+    {
+      "tag": "shuffled",
+      "cfg": {
+        "attnAuxW": 1,
+        "depthAuxW": 0,
+        "bindAux": true,
+        "hypothesis": "High attn weight with binding is sufficient for assoc-recall; depth weight is redundant.",
+        "falsifier": "Gain drops below 0.95 on new probes."
+      },
+      "malformed": false,
+      "tokIn": 383,
+      "tokOut": 65
+    },
+    {
+      "tag": "shuffled",
+      "cfg": {
+        "attnAuxW": 1,
+        "depthAuxW": 0,
+        "bindAux": true,
+        "hypothesis": "High attention weight with binding is sufficient for perfect associative recall.",
+        "falsifier": "Train-probe gain falls below 0.95."
+      },
+      "malformed": false,
+      "tokIn": 399,
+      "tokOut": 61
+    }
+  ],
+  "margMaj": 0
+}
