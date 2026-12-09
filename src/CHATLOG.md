@@ -5389,3 +5389,47 @@ PUSHED 570b5c2b (parent b4392b9d, MATCH, 18 files, ~1.14MB): arc-1 + gameplan v1
 - Answers filed (assistant gist, numbers sacred): (1) ELI5 — planner = trap-avoider +0.117 over default but loses to best-answer repeat, order carries nothing, variation fail -> retrieval-not-planning (REAL-BUT-SMALL); S-detector was deaf (gate blind to smooth sine), old S win = %256 wrap artifact, fix = lower gate, g50 reproduce PASS, fix arms await queue. (2) What-next — only open science is S-install gate curve (0.10/0.05 singles when queue drains); T4-final retired no retry; push pile on order+PAT. (3) License-agnostic path — gate calibration curve, modal+avoidance hybrid on fresh trap families, fewer-hards x more-seeds effective-n, world-as-teacher loop; then world+checker, memory layer, director (curiosity bids/allocator decides/auditor checks), anti-gaming split, topic autonomy last, outer harness not inner. (4) Gameplan status — v1.1 design-input; TEST: parity PASS, T1 dead (v1.1 INCONCLUSIVE/v1.2 SIGNAL-ABSENT/v1.3 VOID + relational SIGNAL-ABSENT), T2 convention filed not run, T3 FAIL x2 retired, T4 UNPROVEN x2 + final MIDDLE retired, S-install diagnosed + g50 REPRODUCED + g10/g05 blocked; only open = S gate curve.
 - This wave: CHATLOG entry (this) + transcript append (2026-12-08-t4final-sinstall-v2.md: g50 CLOSED + 4x CANCELLED + Q&A) + working record (scratch/CURRENT_TASK.md) + gameplan v1.2 (§8 Arc-1 close-out status) + vault github hasKey check (presence-only, page memory) + push via worker-side git-blobs overlay (PAT vault->worker only, summary return, secret-scan, ref PATCH + cache-busted MATCH). Pool: 13 submissions + 1 junk probe. T4-final CLOSED; g50 CLOSED; fix arms BLOCKED.
 **Always read src/agents-augment.md first, every session.**
+
+## 2026-12-08 — PUSHED 59af4136 (parent 9caae967, MATCH, 51 files ~2.0MB)
+- Driver: execute_js worker-side git-blobs overlay (PAT vault->worker memory only, summary return; live-token secret-scan clean; base_tree overlay preserves remote-only paths, no deletions). Scope 578 (main.pjs + index.html + src/**), 527 reused / 51 uploaded (~2.0MB: Q&A log wave + gameplan v1.2 §8 + transcript + INDEX rows + kernels + results/notes/countersigns + CHATLOG + record). Parent 9caae967 confirmed live before write; tip 59af41360692d626082395c85f12481462a768f8, ref PATCH + cache-busted re-read MATCH. PAT never left worker/page memory.
+- Backlog drained: zero unpushed src/ files at 59af4136 except this receipt (rides next push).
+
+## 2026-12-08 — g10e FIRED at raised timeout (user: "Go for it")
+- big-monty-sinstall-v2-g10e-cpu (150412985, v1, fresh slug, CPU, enableInternet, timeoutSeconds=14400): same verified gate-0.10 source (133097B, in-page fetch byte-equal, parens balanced). Lane audit: our code never sends cancel (TERMINAL_RE is status-match only) → all four 7200s deaths were Kaggle-side session expiry from submit, queue included; re-fire = back of queue, so the longer window rides the same session. Deviation 7200→14400 is fire-param only, user-authorized, filed in sinstall-v2-fire-request.md. Pool: 14 submissions. NEXT: poll across sessions → close → g05e alone → push on order+PAT.
+**Always read src/agents-augment.md first, every session.**
+
+## 2026-12-08 — g10e CLOSED (V2-FIXED-scoped, probe 10/10 PASS) + g05e FIRED
+- big-monty-sinstall-v2-g10e-cpu (150412985) COMPLETE: 95 checks, 89 pass, 6 fail (2 known P0 cosmetics + s0_sparse_fewer + sres_replicate/B2 + sinstall_B2). U_matched roster True 12/12 dots>0 (was 0x12 at 0.50); e0+p0core hold; rampflat overlap=0; sres R=7/12 S=0/12 U=3/12 W=12/12. Kernel v2_verdict V2-FIXED; inherited battery SINSTALL-VOID (R>=10 unmet, bar calibrated at 0.50). Session lived ~3h under 14400s window — first heavy to survive. Note: fix confirmed in direction, discrimination weakened (321/450 pass gate); mid-gate/recalibrated bar is new-version work.
+- Post-review single CHALLENGE (R=7/12 voids V2-FIXED as false positive) adjudicated PARTIAL: demotion REJECTED (R>=10 governs resub-replication, not install validity; differential S=0/12 + overlap=0 shows selectivity persists); wording caution already owned in note. CONFIRM-as-filed. Probe 10/10 PASS.
+- g05e FIRED: big-monty-sinstall-v2-g05e-cpu (150443478, v1, fresh slug, gate-0.05 source 133097B verified, timeoutSeconds=14400). Pool: 15 submissions. NEXT: poll g05e to COMPLETE -> close -> push pile on order+PAT.
+**Always read src/agents-augment.md first, every session.**
+
+## 2026-12-08 — g05e INFRA-KILLED at 4h (no science verdict)
+- RUNNING ~4h with zero execution (empty log/files), then CANCEL_ACKNOWLEDGED at the 14400s expiry. Fifth queue confirmation; g10e's survival was slot luck, not regime change. Filed sinstall-v2-g05e-note.md (infra record, no results/probe/review possible). Pool: 15 submissions. NEXT: user call on 0.05 (re-fire / alt-account / slim v2-only kernel as new version / read off trend); push pile on order+PAT.
+**Always read src/agents-augment.md first, every session.**
+
+## 2026-12-08 — g05f RE-FIRED on alt account (kaggle2)
+- User order "refire with alt account". Pinned lane to kaggle2 (vault.setStatus kaggle=dead, kaggle2=live; activeToken=kaggle2), submitted same verified gate-0.05 source (133097B, parens 0) title-only big-monty-sinstall-v2-g05f-cpu, CPU, enableInternet, timeoutSeconds=14400. Kernel 150532490 v1, ref /code/danielzikuanli/big-monty-sinstall-v2-g05f-cpu, RUNNING first poll. Pool: 16 submissions. NEXT: poll to COMPLETE -> close -> push pile on order+PAT.
+**Always read src/agents-augment.md first, every session.**
+
+## 2026-12-08 — g05f/g05g ALT-INFRA-FAIL (systematic no-egress)
+- g05f (150532490) + g05g retry (150533877) on kaggle2/danielzikuanli both ERROR: git clone github.com -> exit 128 Could not resolve host at ~34s despite enableInternet=true; embedded dataset_load PASS, then ModuleNotFoundError tbp; files=0. Verdict/probe/review impossible. Alt path BLOCKED (account-level). Notes filed. Pool: 17 submissions. NEXT: user call (primary re-fire / slim v2-only / read off trend); push pile on order+PAT.
+**Always read src/agents-augment.md first, every session.**
+
+## 2026-12-08 — g05h FIRED on primary (maieuticsai)
+- User order "Then do the main account?". activeToken=kaggle, submitted title-only big-monty-sinstall-v2-g05h-cpu, CPU, enableInternet, timeoutSeconds=14400, source 133097B (_SPARSE_GATE = 0.05, parens 0). Kernel 150558013 v1, ref /code/maieuticsai/big-monty-sinstall-v2-g05h-cpu. Pool: 18 submissions. NEXT: poll to COMPLETE -> close -> push pile on order+PAT.
+**Always read src/agents-augment.md first, every session.**
+
+## 2026-12-08 — g05h INFRA-KILLED after 3.7h execution (window too short)
+- big-monty-sinstall-v2-g05h-cpu (150558013) ran 3.7h (clone ok at t=9s, p0/xf/rel all PASS incl. rel_verdict SIGNAL-ABSENT) then CANCEL_ACKNOWLEDGED at 14400s expiry mid-sinstall-battery; 500 files repo-only, no results.json. Finding: 0.05 full pipeline >4h; 14400s insufficient even with prompt start. Salvaged log: scratch/sinstall-v2-g05h-log.json. Pool: 18. NEXT: user call (longer window / slim v2-only / read off trend); push on order+PAT.
+**Always read src/agents-augment.md first, every session.**
+
+## 2026-12-09 — g05i FIRED on primary, 6h window (maieuticsai)
+- User order "can we run again?". activeToken=kaggle, title-only big-monty-sinstall-v2-g05i-cpu, CPU, enableInternet, timeoutSeconds=21600 (4h proven insufficient by g05h's 3.7h-kill). Source 133097B (_SPARSE_GATE = 0.05, parens 0). Kernel 150738443 v1, ref /code/maieuticsai/big-monty-sinstall-v2-g05i-cpu. Pool: 19. NEXT: poll to COMPLETE -> close -> push pile on order+PAT.
+**Always read src/agents-augment.md first, every session.**
+
+## 2026-12-09 — g05i CLOSED (COMPLETE, V2-FIXED-scoped, probe 10/10 PASS)
+- big-monty-sinstall-v2-g05i-cpu (150738443) COMPLETE in 21600s window: 95 checks, 89 pass, 6 fail (2 known P0 cosmetics + s0_sparse_fewer dots=379/450 + sres_replicate/B2 + sinstall_B2). U_matched roster True 12/12 dots>0 min=198; rampflat overlap=0; e0+p0core hold. Kernel v2_verdict V2-FIXED; inherited battery SINSTALL-VOID (R=6/12<10, bar calibrated at 0.50 unmet); sres R=6/12 S=0/12 U=0/12 W=12/12. Gate curve complete: install 0x12->12/12 at both fix gates, R 11-12/12->7/12->6/12.
+- Post-review single CHALLENGE (dual verdicts need tie-break) adjudicated PARTIAL: scoping IS the tie-break (v2 criterion vs inherited battery, licensed pre-fire); demotion rejected with reason. CONFIRM-as-filed. Probe 10/10 PASS.
+- Filed results (163407B byte-exact) + note + countersign-post + INDEX. Pool: 19 submissions. NEXT: push pile on order+PAT.
+**Always read src/agents-augment.md first, every session.**

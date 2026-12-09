@@ -1,0 +1,340 @@
+[{"stream_name":"stdout","time":1.440488032,"data":"XFV11-START 2026-12-08T17:11:33.029871+00:00\n"}
+,{"stream_name":"stdout","time":1.440542075,"data":"sys_python=3.13.18\n"}
+,{"stream_name":"stdout","time":9.240834382,"data":"$ git clone --no-checkout https://github.com/thousandbrainsproject/tbp.monty.git /kaggle/working/tbp.monty -\u003e exit 0\n"}
+,{"stream_name":"stdout","time":9.240896462,"data":"  | Cloning into '/kaggle/working/tbp.monty'...\n"}
+,{"stream_name":"stdout","time":9.240906054,"data":"PASS clone | rc=0\n"}
+,{"stream_name":"stdout","time":10.963493035,"data":"$ git fetch --depth 1 origin tag v0.58.0 \u0026\u0026 git checkout v0.58.0 -\u003e exit 0\n"}
+,{"stream_name":"stdout","time":10.963531025,"data":"  | \n"}
+,{"stream_name":"stdout","time":10.963537645,"data":"  | HEAD is now at 11cc035d chore: version 0.58.0 (#1300)\n"}
+,{"stream_name":"stdout","time":10.963543225,"data":"PASS checkout | rc=0\n"}
+,{"stream_name":"stdout","time":27.195770546,"data":"$ timeout 1500 pip install --quiet hydra-core omegaconf pydantic pandas pillow matplotlib numpy numpy-quaternion -\u003e exit 0\n"}
+,{"stream_name":"stdout","time":27.195811553,"data":"  | RDEPS_EXIT=0\n"}
+,{"stream_name":"stdout","time":30.872283392,"data":"$ timeout 1500 pip install --quiet torch-scatter torch-sparse -f https://data.pyg.org/whl/torch-2.11.0+cpu.html  -\u003e exit 0\n"}
+,{"stream_name":"stdout","time":30.872333625,"data":"  | PYG_EXIT=0\n"}
+,{"stream_name":"stdout","time":36.756237216,"data":"$ timeout 600 pip install --quiet --no-deps -e . ; echo NODEPS_EXIT=$? -\u003e exit 0\n"}
+,{"stream_name":"stdout","time":36.756279538,"data":"  | NODEPS_EXIT=0\n"}
+,{"stream_name":"stdout","time":36.756287065,"data":"PASS editable | rc=0\n"}
+,{"stream_name":"stdout","time":36.75864259,"data":"PASS killswitch_fetch | bytes=3652 embedded\n"}
+,{"stream_name":"stdout","time":36.758731392,"data":"PASS killswitch_hash | 5df603eb7f4c166b\n"}
+,{"stream_name":"stdout","time":36.758768977,"data":"PASS killswitch_p0pass | learn_12_exemplars,test_split,p0_determinism_50x,p0_inventory_roster,p0_trace_seqno\n"}
+,{"stream_name":"stdout","time":36.758786795,"data":"== data (embedded compact) ==\n"}
+,{"stream_name":"stdout","time":36.815072185,"data":"PASS dataset_load | trials=186 chess=133 wiki=40 novel=9 clean=4\n"}
+,{"stream_name":"stdout","time":68.948515237,"data":"PASS monty_import | EvidenceGraphLM ok\n"}
+,{"stream_name":"stdout","time":68.952316202,"data":"PASS lm_shape_weights | curv tol [0.35,0.35] w [1,1]\n"}
+,{"stream_name":"stdout","time":68.952733935,"data":"PASS train_split | n=12\n"}
+,{"stream_name":"stdout","time":68.956693438,"data":"PASS e0_bright_varies | sd=0.0739\n"}
+,{"stream_name":"stdout","time":68.95786472099999,"data":"PASS e0_raw_varies | sd=0.0965\n"}
+,{"stream_name":"stdout","time":68.961396207,"data":"PASS e0_null_bright_flat | sd=0.000000\n"}
+,{"stream_name":"stdout","time":68.962574371,"data":"PASS e0_null_raw_varies | sd=0.0965\n"}
+,{"stream_name":"stdout","time":68.962592507,"data":"PASS e0_raw_not_dropped | rq decoded via rq/200 + B0; hsv[1]=clip((raw/B0)/4)\n"}
+,{"stream_name":"stdout","time":68.965083713,"data":"FAIL s0_sparse_fewer | dots=379/450\n"}
+,{"stream_name":"stdout","time":68.966955935,"data":"PASS s0_null_sparse_nonempty | nulldots=318\n"}
+,{"stream_name":"stdout","time":68.966972914,"data":"PASS e0_parity_g1c1 | defaults c=1,g=1 reproduce v1.9 bit-exact by construction\n"}
+,{"stream_name":"stdout","time":68.972382822,"data":"PASS e0_gain_moves_h0 | g2_vs_g1\n"}
+,{"stream_name":"stdout","time":68.972410684,"data":"PASS e0_thresh_moves_h0 | c05_vs_c1\n"}
+,{"stream_name":"stdout","time":68.978375183,"data":"PASS e0_nullT_flat_h0 | sd=0.000000\n"}
+,{"stream_name":"stdout","time":68.979468186,"data":"PASS e0_curv_varies | curv sd\u003e0.05\n"}
+,{"stream_name":"stdout","time":68.980448958,"data":"PASS s0_null_sparse_raw_varies | sd=0.0975\n"}
+,{"stream_name":"stdout","time":68.980465747,"data":"PASS dials_all_null | Dial-T+Dial-B null (kept, future-use); raw-only h0=0.25 flat\n"}
+,{"stream_name":"stderr","time":69.045474107,"data":"/kaggle/working/tbp.monty/src/tbp/monty/frameworks/models/object_model.py:772: UserWarning: Sparse invariant checks are implicitly disabled. Memory errors (e.g. SEGFAULT) will occur when operating on a sparse tensor which violates the invariants, but checks incur performance overhead. To silence this warning, explicitly opt in or out. See `torch.sparse.check_sparse_tensor_invariants.__doc__` for guidance.  (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:760.)\n"}
+,{"stream_name":"stderr","time":69.045509472,"data":"  sparse_tensor = torch.sparse_coo_tensor(\n"}
+,{"stream_name":"stdout","time":69.16697995,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":70.323346451,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":72.198281706,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":74.369530848,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":77.122626571,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":80.881019476,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":84.416468121,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":88.294405207,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":92.941083825,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":98.480959623,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":104.761905911,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":110.935304272,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":110.938681475,"data":"PASS learn_12_exemplars | 12\n"}
+,{"stream_name":"stdout","time":110.93872164,"data":"PASS test_split | n=28\n"}
+,{"stream_name":"stdout","time":306.063187656,"data":"PASS p0_jitter_dots_equal | dots=318/318\n"}
+,{"stream_name":"stdout","time":318.034114613,"data":"PASS p0_infer_repeatable | chess/chess\n"}
+,{"stream_name":"stdout","time":641.8957163,"data":"PASS p0_determinism_50x | uniq=1 pred=chess\n"}
+,{"stream_name":"stdout","time":641.90243186,"data":"PASS p0_dead_trace | [{'sensor': 'S0', 'dots_total': 318, 'raw_sd': 0.3859}, {'sensor': 'S1', 'dots_total': 318, 'raw_sd': 0.3859}, {'sensor': 'S2', 'dots_total': 318, 'raw_sd': 0.3\n"}
+,{"stream_name":"stdout","time":641.920973953,"data":"PASS p0_zero_input_loudness | raw_sd_by_kind={'late': 0.4328, 'fam': 0.344, 'novel': 0.324, 'clean': 0.5772}\n"}
+,{"stream_name":"stdout","time":641.921013279,"data":"PASS p0_inventory_roster | chess-e600,chess-e601,chess-e602,chess-e603,chess-e604,chess-e605,wiki-e700,wiki-e701,wiki-e702,wiki-e703,wiki-e704,wiki-e705\n"}
+,{"stream_name":"stdout","time":641.921021116,"data":"PASS p0_trace_seqno | rows=28\n"}
+,{"stream_name":"stdout","time":641.921027451,"data":"FAIL p0_wilson | {'fam_chess': (None, None), 'late_chess': (0.047, 0.448), 'fam_chess_n': [0, 0], 'late_chess_n': [2, 12]}\n"}
+,{"stream_name":"stdout","time":641.921031844,"data":"FAIL p0_newcombe_gap | d=0.1667 ci=(None, None)\n"}
+,{"stream_name":"stdout","time":641.921066784,"data":"PASS p0_fisher_gap | p=1.0\n"}
+,{"stream_name":"stdout","time":641.923217366,"data":"PASS p0_constmorph_flat | pred=abstain dots=0\n"}
+,{"stream_name":"stdout","time":641.92324783,"data":"PASS adapter_run | chess=0.0 wiki=0.6667 late=0.1667 clean_abst=0.0 refl=0/flips=0 s/t=6.969\n"}
+,{"stream_name":"stdout","time":641.923253967,"data":"PASS e5_window_plan | 12+12+12 fresh windows; wiki disjoint from consumed\n"}
+,{"stream_name":"stdout","time":641.924529711,"data":"PASS e5_clean_disjoint | clean windows absent from all blobs\n"}
+,{"stream_name":"stdout","time":641.977221662,"data":"PASS e5_fresh_48 | n=48 (24/12/12)\n"}
+,{"stream_name":"stdout","time":642.026621126,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":642.086959315,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":642.148307549,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":642.204638599,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":642.261241636,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":642.323269301,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":642.375810643,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":642.437587871,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":642.496695115,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":642.554352399,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":642.635125516,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":642.699194301,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":642.701635948,"data":"PASS e5_frozen_roster | roster=12\n"}
+,{"stream_name":"stdout","time":997.677627665,"data":"PASS e5_readout | n=60 with final captures\n"}
+,{"stream_name":"stdout","time":997.679840172,"data":"PASS e5_sweep | combos=36\n"}
+,{"stream_name":"stdout","time":997.679871746,"data":"PASS e5_gate_filed | clean_abst=1.0 chess_covered=0/24 met=False\n"}
+,{"stream_name":"stdout","time":997.68016356,"data":"PASS e5_curve | early k=0-2 vs late filed\n"}
+,{"stream_name":"stdout","time":997.680187925,"data":"PASS e5_pass | calibrated curves filed (accuracy NOT required)\n"}
+,{"stream_name":"stdout","time":997.680410098,"data":"PASS a4_stage1 | per-kind margin/ev filed; novel n=0\n"}
+,{"stream_name":"stdout","time":997.682467731,"data":"PASS a4_platt | Platt(a=50.0,b=-2.0) ECE fam=0.1167 late=0.4 wiki=0.2667 clean=0.3 DIAGNOSTIC-ONLY\n"}
+,{"stream_name":"stdout","time":997.683291642,"data":"PASS a4_conformal | qhat=391.4542246623943 evvec=48/48 cov=0.3333 size=0.833 empty=14 multi=10 perm=0.25\n"}
+,{"stream_name":"stdout","time":997.6833154,"data":"PASS a4_perm | perm cov=0.25 (CI (0.12, 0.449)) vs real cov=0.3333 — decides real-vs-noise\n"}
+,{"stream_name":"stdout","time":997.683323403,"data":"PASS a4_pass | set-valued readout traces filed (accuracy NOT required)\n"}
+,{"stream_name":"stdout","time":997.685761905,"data":"PASS ct_clean_disjoint | A_overlap=0 B_overlap=0 AB_shared=0\n"}
+,{"stream_name":"stdout","time":997.692522685,"data":"PASS ct_teach_split | 12+12 fresh cleans es1000/1100\n"}
+,{"stream_name":"stdout","time":997.698098046,"data":"PASS xf_fresh_disjoint | r_ov=0 s_ov=0 cross=0 self_r=0 self_s=0\n"}
+,{"stream_name":"stdout","time":997.70171743,"data":"PASS xf_teachR | ramp teach 12 es2000\n"}
+,{"stream_name":"stdout","time":997.705120517,"data":"PASS xf_teachS | sine teach 12 es2100\n"}
+,{"stream_name":"stdout","time":997.712231743,"data":"PASS xf_fresh72 | n=72 (48 E5 +12 ramp es2020 +12 sine es2120)\n"}
+,{"stream_name":"stdout","time":997.712267833,"data":"PASS xf_train | filed12+ramp12 (R) + filed12+sine12 (S)\n"}
+,{"stream_name":"stdout","time":997.71738235,"data":"PASS rel_disjoint | H/D overlap=0 cross=0 (fail-closed)\n"}
+,{"stream_name":"stdout","time":997.730537494,"data":"PASS rel_H | H-ramp/H-sine/H-rand/D 12 each es3000/3100/3200/3300\n"}
+,{"stream_name":"stdout","time":997.730575684,"data":"PASS rel_fresh108 | n=108 (72 XF +36 H)\n"}
+,{"stream_name":"stdout","time":997.732204157,"data":"PASS rel_dose_disjoint | dose overlap=0 (fail-closed)\n"}
+,{"stream_name":"stdout","time":997.735728364,"data":"PASS rel_trains | R24=36 Rstale=36\n"}
+,{"stream_name":"stdout","time":997.739936467,"data":"PASS sres_disjoint | unwrap/wrap overlap=0 cross=0 (fail-closed)\n"}
+,{"stream_name":"stdout","time":997.740220865,"data":"PASS sres_unwrap_wrapfree | unwrapped-sine bytes 54..201 wrapfree=True (band 64..192 +-10)\n"}
+,{"stream_name":"stdout","time":997.740276698,"data":"PASS sres_wrap_wraps | wrapped-ramp windows with \u003e=1 wrap crossing 12/12 (slope 23)\n"}
+,{"stream_name":"stdout","time":997.74064631,"data":"PASS sinstall_matched_wrapfree | matched-sine bytes 22..233 wrapfree=True (band 32..224 +-10)\n"}
+,{"stream_name":"stdout","time":997.75058663,"data":"PASS sinstall_teach | matched 12 es3340\n"}
+,{"stream_name":"stdout","time":997.75062542,"data":"PASS sres_teach | unwrap 12 es3320 + wrap 12 es3330\n"}
+,{"stream_name":"stdout","time":997.750631154,"data":"PASS sinstall_trains | matched-train 24\n"}
+,{"stream_name":"stdout","time":997.750636056,"data":"PASS sres_trains | unwrap-train 24 + wrap-train 24\n"}
+,{"stream_name":"stdout","time":997.798835865,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":997.859225777,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":997.92033269,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":997.975517496,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":998.030198234,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":998.091469728,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":998.142431509,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":998.19185143,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":998.246488136,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":998.304414898,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":998.364476723,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":998.416373341,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":998.477244359,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":998.534241232,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":998.587745278,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":998.647363927,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":998.705361579,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":998.760419048,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":998.820491793,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":998.881329412,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":998.940072709,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":998.99643859,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":999.055829387,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":999.115598551,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":2397.400468054,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":2397.461379488,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":2397.522320615,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":2397.58036239,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":2397.634680143,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":2397.695999994,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":2397.748461433,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":2397.799410274,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":2397.853327438,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":2397.912853174,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":2397.96847151,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":2398.018818793,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":2398.065552352,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":2398.108154452,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":2398.14753387,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":2398.195134281,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":2398.239485677,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":2398.2820868,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":2398.323804267,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":2398.367606813,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":2398.41326491,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":2398.456020144,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":2398.4982844,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":2398.540340927,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":3830.545681358,"data":"PASS xf_roster_R | R roster=24 has_clean=True\n"}
+,{"stream_name":"stdout","time":3830.545837318,"data":"PASS xf_roster_S | S roster=24 has_clean=True\n"}
+,{"stream_name":"stdout","time":3830.545870862,"data":"PASS xf_replication | BOTH rosters include clean ids\n"}
+,{"stream_name":"stdout","time":3830.545918309,"data":"PASS xf_split | split R={'rnd_cov': 2, 'rnd_n': 12, 'ramp_cov': 11, 'ramp_n': 12, 'sine_cov': 12, 'sine_n': 12} S={'rnd_cov': 2, 'rnd_n': 12, 'ramp_cov': 11, 'ramp_n': 12, 'sin\n"}
+,{"stream_name":"stdout","time":3830.545925202,"data":"PASS xf_pass | XF within R-ramp=11 S-sine=12 cross R-sine=12 S-ramp=11 rnd R=2 S=2; chess R=8 S=8\n"}
+,{"stream_name":"stdout","time":3830.594484804,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":3830.654185891,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":3830.714406046,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":3830.771567628,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":3830.829075349,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":3830.890846767,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":3830.94274182,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":3830.993235663,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":3831.048226627,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":3831.104663371,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":3831.161568028,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":3831.211220366,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":3831.270645643,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":3831.327940004,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":3831.38111587,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":3831.443994874,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":3831.503758671,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":3831.559674166,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":3831.623713393,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":3831.68323229,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":3831.744086021,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":3831.801005968,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":3831.860008444,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":3831.919110314,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":5397.724608604,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":5397.785095349,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":5397.846829367,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":5397.902079786,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":5397.958249727,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":5398.02121044,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":5398.073058476,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":5398.121767324,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":5398.176687461,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":5398.233525966,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":5398.289625531,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":5398.340352782,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":5398.383296649,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":5398.422773692,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":5398.46086416,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":5398.503162005,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":5398.548332693,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":5398.593026581,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":5398.635250444,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":5398.680696712,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":5398.72544634,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":5398.765101299,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":5398.807313046,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":5398.850364064,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":6907.922421179,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":6907.980809015,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":6908.041755135,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":6908.098059973,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":6908.153632269,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":6908.216465384,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":6908.267675979,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":6908.318742073,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":6908.373088913,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":6908.431160259,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":6908.488636875,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":6908.538628311,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":6908.598379767,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":6908.656570086,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":6908.713583046,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":6908.772290459,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":6908.833103812,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":6908.888077403,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":6908.951035448,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":6909.01125205,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":6909.070973691,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":6909.13077385,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":6909.1915002,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":6909.252454792,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":6909.318627168,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":6909.376950602,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":6909.44057824,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":6909.50690094,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":6909.573706999,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":6909.632992366,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":6909.690155206,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":6909.752658337,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":6909.811965466,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":6909.875413039,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":6909.931526472,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":6909.991696888,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":9413.847733317,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":9413.907315133,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":9413.967646623,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":9414.024025047,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":9414.079257688,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":9414.143388379,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":9414.194848681,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":9414.244241127,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":9414.297944978,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":9414.355955412,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":9414.414707428,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":9414.468051696,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":9414.528336206,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":9414.586557485,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":9414.642085472,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":9414.703221804,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":9414.760373875,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":9414.814585587,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":9414.875586327,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":9414.9341824,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":9414.99506686,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":9415.05276565,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":9415.115942867,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":9415.176635265,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":9415.242314657,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":9415.304728797,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":9415.373093395,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":9415.436468575,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":9415.501944721,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":9415.564953116,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":9415.628450095,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":9415.692358446,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":9415.755113932,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":9415.815832625,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":9415.880548044,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":9415.945139097,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":11687.693689865,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":11687.76498427,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":11687.830360869,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":11687.890385554,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":11687.949526088,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":11688.01387138,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":11688.06600425,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":11688.118668878,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":11688.178164494,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":11688.240643882,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":11688.298836172,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":11688.349071408,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":11688.408742263,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":11688.467938809,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":11688.522112402,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":11688.581821247,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":11688.639856887,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":11688.694080074,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":11688.760822156,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":11688.823439851,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":11688.883393742,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":11688.941834793,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":11689.00150179,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":11689.06163245,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":13197.442024799,"data":"PASS rel_roster | taught-ids R=True S=True n=24/24\n"}
+,{"stream_name":"stdout","time":13197.44209891,"data":"PASS rel_B1 | positive control: roster-taught + resub obs_acc=0.5 (label-shuffle vacuous on single-kind teach — filed deviation)\n"}
+,{"stream_name":"stdout","time":13197.442107817,"data":"PASS rel_B2 | silence: WITHHELD null-evvec coverage=0 (code-path assert; load-bearing nulls are SHUFFLED+RANDOM)\n"}
+,{"stream_name":"stdout","time":13197.442114397,"data":"PASS rel_B3 | dose: R24 H-ramp 12/12 vs R H-ramp 12/12 (must not underperform)\n"}
+,{"stream_name":"stdout","time":13197.442123452,"data":"PASS rel_B4 | stale-direction: fresh 12/12 vs stale 12/12 nc={'d': 0.0, 'lo': -0.2425, 'hi': 0.2425} (improvement=protocol-bug VOID; H0: no persistence difference — pre-revie\n"}
+,{"stream_name":"stdout","time":13197.442204675,"data":"PASS rel_verdict | SIGNAL-ABSENT (same=12/12 other=12/12 nc={'d': 0.0, 'lo': -0.2425, 'hi': 0.2425} fisher=1.0)\n"}
+,{"stream_name":"stdout","time":13197.49269759,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":13197.558044756,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":13197.621648754,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":13197.677523793,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":13197.736685194,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":13197.801818987,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":13197.854981515,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":13197.90386981,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":13197.958591662,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":13198.015809688,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":13198.075518079,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":13198.127999134,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":13198.171779333,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":13198.209579396,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":13198.250456425,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":13198.285673042,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":13198.320819117,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":13198.353331488,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":13198.38671405,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":13198.41894766,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":13198.454558263,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":13198.491734103,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":13198.528307055,"data":"There are less than max_nodes voxels with content.\n"}
+,{"stream_name":"stdout","time":13198.574094931,"data":"There are less than max_nodes voxels with content.\n"}
+]
