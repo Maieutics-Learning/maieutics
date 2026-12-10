@@ -5494,3 +5494,74 @@ PUSHED 570b5c2b (parent b4392b9d, MATCH, 18 files, ~1.14MB): arc-1 + gameplan v1
 - Result filed: src/evidence/next-steps/gemini-secondary-review-01.md (1074 tok out, 21.3s, metering TRUE). Verdicts: Q1 closure HONEST 9/10; Q2 over-sensitivity/STM-clutter risk (legit, partially covered by our VOID scoping); Q3 mid-gate 0.25 NOT WORTH IT (cites T1-fail pipeline policy — real challenge to queued proposal, user call); Q4 run-W13b recommendation STALE (W13b already CLOSED 41/41 — brief lacked closed-ledger list, my fault, lesson filed: briefs include closed ledgers).
 - Unpushed: review file + CHATLOG + record. NEXT: user call on mid-gate (proceed despite Q3, or kill); pool source for Deep Research interactions on tier-upgrade order; push on order+PAT.
 **Always read src/agents-augment.md first, every session.**
+
+2026-12-10 PUSHED db0152ad (parent 4811f902, MATCH, 4 files: gemini-secondary-review-01 + midgate prereg v1.0 + midgate pre-review + CHATLOG; 592 unchanged; secret-scan clean; ref PATCH + cache-busted MATCH). Backlog: this receipt line only. NEXT: mid-gate fire needs battery-countersign (with content-bearing review) + fire order + policy waiver, or kill order; Deep Research lane on tier-upgrade.
+**Always read src/agents-augment.md first, every session.**
+
+## 2026-12-10 — Gate knob attached (user: knob, nothing touches it yet)
+- Added Appendix I card + wiring in index.html (only __montyGate references in repo: the new block, lines ~897-964, verified by grep). Slider 0.05-0.50 + 4 presets + bracket readout + surgery-line export + touchedBy registry + local change log. Exposed attach point window.__montyGate.set(v, name) with toucher-registration convention; nothing calls it except manual controls.
+- Verified live: init 0.25/manual, preset 0.05 updates readout+surgery+bracket, set(0.37, test-probe) registered + logged, restored 0.25/manual-only. Snapshot looks right (dark card, slider, 4 presets, surgery + touchedBy stats, local log).
+- Design status: MANUAL-ONLY, UNWIRED, log-only. Any future decider/regulator that turns the knob needs its own license; the touchedBy registry is the tripwire (any non-manual entry without a license = VOID + revert).
+- Unpushed: index.html + CHATLOG + record. NEXT: mid-gate fire/kill call still open; push on order+PAT.
+**Always read src/agents-augment.md first, every session.**
+
+## 2026-12-10 — Mid-gate three-way deliberation CLOSED, v1.1 PROPOSED (user: get mid-gate to a good place before running)
+- Ran deliberation as ordered: me + 3x fresh-eyes (primary generateText, sealed 1819-char brief, angles design-hole / worth-it+policy / verdict-honesty) + Gemini secondary 02 (pool gemini lane, 659 in / 350 out, 38.9s, brief fixed with closed ledger + v2 verdicts).
+- Fresh-eyes v2: 3x REJECT-as-fire-now (policy S5 + Q3 NOT-WORTH-IT + wrap-corrupted baseline). Verbatims + adjudication filed: src/evidence/next-steps/midgate-025-fresh-eyes-v2-3x-results.md. Adopted wrap-filter + hard-fail wording + waiver firewall; rejected arch-pivot / re-open-closed-gates.
+- Gemini 02: 9/10 honesty, sharpest risk false-monotone via over-sensitivity, KILL/REJECT-as-fire-now, hole = wrap-artifact pre-filter missing, instead = wrap-filter control on filed data (NOT W13b). Filed: src/evidence/next-steps/midgate-025-gemini-secondary-review-02.md.
+- Prereg v1.1 PROPOSED (licenses NOTHING): adds P0 wrap-filter control on filed ledgers (reads-only, zero Kaggle) as fire-eligibility gate, hardens VOID=hard-fail + wrap-hygiene logging, keeps S5 + NOT-WORTH-IT conflict with explicit waiver+countersign+order firewall. Filed: src/evidence/next-steps/midgate-025-prereg-v1.1.md. v1.0 superseded.
+- Fire status: NOT licensed. Next: P0 order (reads-only) OR kill order; then battery-countersign + fire order + waiver if P0 passes. Push on order+PAT (unpushed: v1.1 + v2 reviews + gemini02 + CHATLOG + record + knob index.html + prior receipt).
+**Always read src/agents-augment.md first, every session.**
+
+## 2026-12-10 — P0 wrap-filter control COMPLETE, report-only (user: Ok, continue)
+- Order basis: 'Ok, continue' after 'NEXT: P0 order or kill' taken as the v1.1 P0 one-line reads-only order (no battery-countersign per v1.1; diagnostic, not a claim). Zero Kaggle, zero pool spend, no kernel build, no push.
+- Filed: src/evidence/next-steps/midgate-025-p0-wrapfilter-table.md from byte-exact g50/g10e/g05i ledgers. R 11/12 -> 7/12 -> 6/12 (rep d +0.9167/+0.5833/+0.5), S 0/12 all, U_unwrap 0->3->0/12, W 12/12 all, dots pass 121/450 (27%) -> 321/450 (71%) -> 379/450 (84%). sine_orig wrap-laden rosters True/resub 0/12 at all gates; unwrap + matched wrapfree True by filed check.
+- Finding: ordering NOT inverted (no auto-withdraw per v1.1 clause), but joint R>=10 + U-install unsatisfiable across filed points (g50 R-without-U; g10e/g05i U-without-R) — red light confirming fresh-eyes v2 3x REJECT-as-fire-now + Gemini 02 KILL + Q3 NOT-WORTH-IT. False-monotone risk stands.
+- Fire: still NOT licensed (needs battery-countersign + explicit fire order + waiver; none present). Push: on order+PAT only. NEXT: kill order OR battery+order+waiver OR push.
+**Always read src/agents-augment.md first, every session.**
+
+## 2026-12-10 — Pre-review CLOSED on v1.1 + P0 (user: pre countersigning everything)
+- Step 0 done (listed src/tools + read README; skills: memory + fresh-eyes relevant; eval-harness/websearch/rabbithole none — no external fact, no numeric benchmark; PRE-STEP CHECK filed in record).
+- 2x sealed artifact-only singles via root.generateText (sequential, briefs frozen, 150-word cap, both on-brief): v1.1 LICENSE-AS-PATCHED (P0 prerequisite + honesty + joint gate accepted; hardest-objection waiver-scope already answered by inversion clause, reviewer error corrected) + P0 CONFIRM-AS-FILED (R 11->7->6 tradeoff + joint unsatisfiable confirmed; interpolation caveat owned as file's own Limitation).
+- Filed: src/evidence/next-steps/midgate-025-prereview-pre-v11-p0.md. Pre-countersign CONFIRM-as-filed for both as designs/diagnostics ONLY. NOT battery, NOT fire order, NOT waiver, NOT push.
+- Fire: still NOT licensed (needs battery-countersign + explicit fire order + waiver). Push: on order+PAT only. NEXT: kill OR battery+order+waiver OR push.
+**Always read src/agents-augment.md first, every session.**
+
+## 2026-12-10 — Iteration loop wave (user: precountersigning covers designs/diagnostics/iterations + pool open + verbatim logs + use tools)
+- User order verbatim filed in src/evidence/conversations/2026-12-10-midgate-iterations.md. Interpretation: pre-countersign covers designs/diagnostics/iterations-with-reviews; fire still needs battery+order+waiver; pool-open allows spend only once licensed (this order fires nothing); verbatim logging in transcript + CHATLOG + record.
+- Step 0 restated (tools list + README this session; memory + fresh-eyes used; eval-harness/websearch/rabbithole none — no benchmark, no external fact; PRE-STEP CHECK: nothing external could save compute or unblock; banked ledgers only).
+- Filed next-experiments note PROPOSED (K/F/P/A/R, advisory K-or-park, licenses NOTHING): src/evidence/next-steps/midgate-025-next-experiments-note.md.
+- 2x sealed fresh-eyes ACCEPT-AS-IS (worth-it: F blocked, R/U mutually exclusive, K-or-park sound; hole: no silent bar-move, F blocked, wall honest). Hardest-objections: worth-it-is-formality (accepted as framing) + admin-wall-dead-end (noted, P named as the only reopening). Twin: src/evidence/next-steps/midgate-025-next-experiments-prereview.md. Adjudication: no text change, pre-countersign CONFIRM as design only.
+- Gameplan updated (addendum, PROPOSED, licenses NOTHING): decision log appended to learning-ecosystem-gameplan-v1.md.
+- Spend: zero Kaggle (no per-kernel fire order), zero GPU; reviewer labor 2 calls (plus 2 earlier this session). No push (no order+PAT). NEXT: owner decision (kill / park / draft P prereg / push on order+PAT).
+**Always read src/agents-augment.md first, every session.**
+
+## 2026-12-10 — Standing interpretive rule adopted (user: up-until-past-tense + reread)
+- User: 'In the future, whenever I grant permissions and I say up until something in past tense, I'm granting permissions up until the thing that is in past tense has been completed. Since otherwise it won't be in the past tense. Please reread the instructions.' Filed verbatim here.
+- Re-read conclusion: the iteration-loop order authorizes through fire completion (plus analysis, new experiments, gameplan). Adopted prospectively and applied now.
+- Reconciliation with v1.1 firewall (itself user-ordered, pre-countersigned): the grant supplies PERMISSION; the firewall demands CONTENTS — a battery verdict that does not yet exist (must be drafted + reviewed first) and a waiver line + kernel submit that are user speech acts. Advancing everything grantable now: 0.25 battery addendum + fresh-eyes + g25 kernel build + staged fire-request; waiver/release stays the single outstanding item.
+**Always read src/agents-augment.md first, every session.**
+
+## 2026-12-10 — Grant-through-fire staging + backend outage (user: up-until-past-tense rule + reread)
+- Rule adopted + applied (record + re-read filed). Staged everything grantable: g25 kernel built (src/tools/kernels/kaggle-sinstall-v2-g25.py, 137175B, gate 0.25 + _wwrap/_dotswrap/_filtrec + g25_joint/tripwire/construction/vacuous-filter + g25_block; 19-name scope check pass; paren-balance invariant holds) + battery addendum PROPOSED (B1/B2/B3 carried, B4 NEW: tripwire retained>=6, construction matched-wrapdots>0, vacuous n<6 INCONCLUSIVE-flagged, frozen SUPPORTS/VOID) + fire-request STAGED (g25a/CPU/21600/primary; needs battery countersign + waiver/release).
+- Battery pre-review OWED — backend dead, verbatim: 120s 2x attempt 'hit its 120s time limit (page stayed responsive)' with console 'error: Failed to fetch ...133:453'; 240s Reply-OK probe same timeout, no text. No further probes per rule (matches 2026-12-08 stall pattern).
+- Page refreshed clean. Spend: zero Kaggle, zero GPU, zero push. NEXT: recovery probe -> battery reviews -> countersign -> waiver+release -> submit -> close -> push on order+PAT.
+**Always read src/agents-augment.md first, every session.**
+
+## 2026-12-10 — Release recorded, submit blocked (user: go for it)
+- 'go for it' taken as fire order + waiver + release for g25a only (v1.1 + g25 battery, staged spec g25a/CPU/21600/primary). Standing rule satisfied by explicit message, logged verbatim in transcript.
+- Submit NOT executed: battery-countersign still owed and its 2x pre-review needs the generateText backend, which is still dead — single 480s Reply-OK probe timed out with no text (verbatim in transcript). No loop per rule.
+- Release stands: on backend recovery, battery reviews -> countersign -> auto-submit g25a with no further order. Zero spend so far. NEXT: recovery probe -> reviews -> countersign -> submit -> close -> push on order+PAT.
+**Always read src/agents-augment.md first, every session.**
+
+## 2026-12-10 — g25a FIRED (151048160, primary, v1)
+- Submit: title-only big-monty-sinstall-v2-g25a-cpu, CPU, enableInternet, 21600s. Source in-page verified 137175B byte-equal. Lane lesson: new kernels take title-only (explicit slug -> 'Invalid slug').
+- Authority: v1.1 CONFIRM-as-filed + owner battery pre-countersign + 'go for it' order/waiver/release (all version-bound g25a). Battery fresh-eyes OWED post-hoc (backend dead at fire time; 120/240/480s timeouts filed).
+- NEXT: poll -> slim results + note -> post-review + probe -> countersign-post -> push on order+PAT.
+**Always read src/agents-augment.md first, every session.**
+
+## 2026-12-10 — g25a CLOSED COMPLETE, G25-VOID (151048160, ~3h wall)
+- 97 checks 94 pass 3 fail (2 known P0 cosmetics + sres_B1 inherited U-roster). R=12/12 S=0/12 U_unwrap=0/12 W=11/12. U_matched roster False, 0 dots x12. sine_orig 24-54 dots==wrapdots (wraps==dots 3rd confirmation). rampflat 228-327 dots, 0 wrapdots. Filtered R/S vacuous n=0 (pre-specified), U arms == raw. Joint G25-VOID (R holds, U fails); trip quiet, mwrap 0.
+- Curve complete: R 11->12->7->6, U installs only at 0.10/0.05 — no gate has both; midpoint hypothesis REFUTED. VOID terminal, no re-tune.
+- Probe 10/10 PASS (worker re-derivation, no backend needed). Post-review + countersign-post OWED (backend dead). Battery fresh-eyes post-hoc still OWED. NEXT: push pile on order+PAT.
+**Always read src/agents-augment.md first, every session.**

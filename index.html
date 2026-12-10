@@ -892,6 +892,80 @@ window.TeachingLab.dict = {
 })();
 </script>
 
+<section class="card">
+  <h2>Appendix I · Gate knob (manual — nothing reads this yet)</h2>
+  <p>The sparse-gate threshold is the front door to Monty's memory: only raw sensor jumps bigger than <span class="mono">gate × baseline</span> get admitted as observed dots. Curve points 0.50 / 0.10 / 0.05 are closed, 0.25 is proposed. This knob turns nothing — readout only, plus the exact surgery line the next kernel would need. A future decider or self-regulation loop attaches at <span class="mono">window.__montyGate</span> (and must register its name in <span class="mono">touchedBy</span>); until then every entry there reads <span class="mono">manual</span>. <span class="tag t">UNWIRED</span></p>
+  <div class="controls">
+    <label for="gateRangeEl">sparse gate = <b id="gateValEl">0.25</b></label>
+    <input type="range" id="gateRangeEl" min="0.05" max="0.50" step="0.01" value="0.25">
+    <span class="hidden-note" id="gateBracketEl"></span>
+  </div>
+  <div class="controls">
+    <button id="gatePreset050Btn">0.50 (g50)</button>
+    <button id="gatePreset025Btn">0.25 (mid, proposed)</button>
+    <button id="gatePreset010Btn">0.10 (g10e)</button>
+    <button id="gatePreset005Btn">0.05 (g05i)</button>
+  </div>
+  <div class="grid2">
+    <div class="stat">surgery line<b class="mono" id="gateSurgeryEl">_SPARSE_GATE = 0.25</b><br><span class="hidden-note">paste into the next kernel's one-variable surgery; nothing applies it automatically</span></div>
+    <div class="stat">touched by<b id="gateTouchedEl">manual</b><br><span class="hidden-note">registry of everything that has ever set the knob</span></div>
+  </div>
+  <p class="hidden-note">local change log (this browser only, newest last):</p>
+  <div class="eq" id="gateLogEl" style="min-height:20px">—</div>
+</section>
+<script>
+// ---------- appendix I: gate knob (manual, unwired) ----------
+(function(){
+  // Attach point for a future decider/regulator: call window.__montyGate.set(v, name).
+  // Convention: every setter registers its name in touchedBy. Nothing in this
+  // generator calls set() except the manual controls below — verified by grep
+  // for __montyGate (only this block references it).
+  var range = document.getElementById("gateRangeEl");
+  var val = document.getElementById("gateValEl");
+  var bracket = document.getElementById("gateBracketEl");
+  var surgery = document.getElementById("gateSurgeryEl");
+  var touched = document.getElementById("gateTouchedEl");
+  var log = document.getElementById("gateLogEl");
+  function bracketFor(v){
+    if (v >= 0.50) return "at / above g50 (closed)";
+    if (v > 0.25) return "between mid-gate 0.25 (proposed) and g50";
+    if (v === 0.25) return "mid-gate 0.25 (proposed, not fired)";
+    if (v > 0.10) return "between g10e (0.10, closed) and mid-gate";
+    if (v === 0.10) return "g10e (closed)";
+    if (v > 0.05) return "between g05i (0.05, closed) and g10e";
+    return "g05i (closed)";
+  }
+  window.__montyGate = {
+    value: +range.value, source: "manual", touchedBy: ["manual"], history: [],
+    set: function(v, name){
+      v = Math.min(0.50, Math.max(0.05, +v));
+      this.value = Math.round(v * 100) / 100;
+      this.source = name || "manual";
+      if (this.touchedBy.indexOf(this.source) < 0) this.touchedBy.push(this.source);
+      this.history.push({ value: this.value, by: this.source, at: new Date().toISOString() });
+      render(this.source);
+      return this.value;
+    }
+  };
+  function render(by){
+    var v = window.__montyGate.value;
+    range.value = v;
+    val.textContent = v.toFixed(2);
+    bracket.textContent = bracketFor(v);
+    surgery.textContent = "_SPARSE_GATE = " + v.toFixed(2);
+    touched.textContent = window.__montyGate.touchedBy.join(" + ");
+    var h = window.__montyGate.history.slice(-6);
+    log.textContent = h.length ? h.map(function(e){ return e.at.slice(11, 19) + "Z " + e.value.toFixed(2) + " by " + e.by; }).join(" · ") : "—";
+  }
+  range.addEventListener("input", function(){ window.__montyGate.set(+range.value, "manual"); });
+  [["gatePreset050Btn", 0.50], ["gatePreset025Btn", 0.25], ["gatePreset010Btn", 0.10], ["gatePreset005Btn", 0.05]].forEach(function(pair){
+    document.getElementById(pair[0]).addEventListener("click", function(){ window.__montyGate.set(pair[1], "manual"); });
+  });
+  window.__montyGate.history.push({ value: window.__montyGate.value, by: "manual (init)", at: new Date().toISOString() });
+  render("manual");
+})();
+</script>
+
 <script src="src/offline-solver.js"></script>
 <script src="src/inference.js"></script>
 <script src="src/tinynn/nn.js"></script>
