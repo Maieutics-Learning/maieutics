@@ -1,0 +1,22 @@
+# P per-dot filtered rerun mini-prereg v1.0 — PROPOSED (2026-12-10, user blanket license order; pre-review + battery-countersign required before any fire)
+
+Why (one paragraph): the 4-point gate curve is VOID-terminal at gate level (0.50/0.25 R-without-U; 0.10/0.05 U-without-R; joint unsatisfiable; g25a G25-VOID). The one unanswered question: does raw R>=10 survive wrap-stripping at the detector, or did R ride on wrap-corrupted evaluations (Gemini 02 false-monotone risk)? P0 answered it report-only (filtered R vacuous n=0, INCONCLUSIVE-flagged by pre-spec). P re-executes with wrap-flagged dots stripped IN the detector, new compute. Only option that could reopen the joint-gate picture (options note 2026-12-10).
+
+## Design (surgery on verified g25 source 137175B kaggle-sinstall-v2-g25.py; one variable: detector strips wrap-flagged dots)
+- Arms (same ctor/seeds/pipeline, gate 0.25): R_teach raw (replication) + R_teach filtered (detector drops dots whose crossing step had raw-byte abs diff > 128, same 3-sensor semantics as B4 audit) + S_teach raw/filtered (symmetry) + W_wrap (sanity) + U_matched (descriptive only, no joint claim here).
+- Report per arm: raw dots/roster, wrapdot count, retained n, filtered dots/roster. Window-exclusion NOT used (dot-level strip only; windows intact).
+- Controls (in-kernel, carried): B1 report completeness (else VOID) / B2 raw replication R>=10 AND S<=2 (else VOID, curve moved) / B3 WITHHELD silence / B4 construction (any wrapdot in a wrap-free-certified band = VOID-construction).
+- Verdict rule (frozen): retained n < 6 → INCONCLUSIVE (vacuous rule carried; R-without-wraps untestable at this gate). Else filtered R >= 10/12 → REOPEN (R achievable without wraps; joint question legitimately reopens; next = U-install at a wrap-free operating point, fresh prereg). Else filtered R < 10 → VOID-confirmed (R rode on wraps; kill stands; P does not rerun).
+- Doubt instruments: agent expectation REOPEN 0.25 (P0 filtered vacuous n=0; slope-7 ramp wraps ~4x/window so retained n likely < 6 → INCONCLUSIVE is the modal outcome, filed). Pre-mortem strongest: dot-strip breaks detector calibration (retained dots a biased easy subset → inflated R; guarded by reporting retained fraction + wrap-ladenness); most likely: INCONCLUSIVE on n. Nearest-failure: P0 vacuous (this design differs: dot-level strip preserves windows, P0 dropped whole windows).
+- Cost/lane: ONE CPU kernel, fresh slug big-monty-sinstall-v2-p1a-cpu, title-only, enableInternet, timeout 21600 (queue-starvation precedent owned). Pool +1 on fire. Zero GPU. Version-bound v1.0 (re-fire/re-tune = new version).
+- Firewall: license covers DESIGN ONLY. Fire needs battery-countersign + explicit per-kernel fire order + waiver (v1.1 firewall carries). No push without push order + PAT. Claim ceiling: computational demonstration.
+
+## v1.1 patches (adjudicated 2026-12-10 from pre-review: FE1 + FE2 LICENSE-AS-PATCHED, gemini REJECT-ruled-too-strong)
+- P1 calibration-split control (adopts FE1 blind-split): teach windows split by seeded parity into calibration/eval halves IN-KERNEL before any strip. Strip rule (>128 sensor) verified neutral on calibration half (report strip fractions raw vs filtered); verdict reads EVAL half only. Kills post-hoc tuning of the strip.
+- P2 explicit raw-buffer logging (adopts FE2): raw crossings retained in a read-only buffer; BOTH tallies (raw + filtered) reported per arm; verdict reads the filtered tally only; B2 replication reads the raw tally only. No arm is pre-filtered at detection.
+- P-alt queued, NOT a patch (gemini u16-accumulator emission): cleaner question (R without wraps at all) but abandons curve comparability (different emission family). Needs its own mini-prereg + fire order; queue behind P v1.1 outcome. Gemini REJECT overruled with reason: the priced modal outcome (INCONCLUSIVE on n) is already in the verdict ladder, so the flaw degrades power, not validity.
+- Status: LICENSED v1.1 as design (user blanket order 2026-12-10). Fire still needs battery-countersign + per-kernel order + waiver. Claim ceiling: computational demonstration.
+
+## Build note (filed at build 2026-12-10)
+- Kernel src/tools/kernels/kaggle-sinstall-v2-p1a.py built by worker-side surgery on verified g25 (137175B to 142355B, +5180B P1A block, brackets balanced, no tabs, scope names present). Gate unchanged 0.25.
+- Implementation of P1 proportional-bar: eval half n=6, verdict bar at least 5/6 (10/12 ratio), floor below 3 gives INCONCLUSIVE; full-12 filtered count reported alongside eval-half verdict input.

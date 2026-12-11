@@ -5565,3 +5565,90 @@ PUSHED 570b5c2b (parent b4392b9d, MATCH, 18 files, ~1.14MB): arc-1 + gameplan v1
 - Curve complete: R 11->12->7->6, U installs only at 0.10/0.05 — no gate has both; midpoint hypothesis REFUTED. VOID terminal, no re-tune.
 - Probe 10/10 PASS (worker re-derivation, no backend needed). Post-review + countersign-post OWED (backend dead). Battery fresh-eyes post-hoc still OWED. NEXT: push pile on order+PAT.
 **Always read src/agents-augment.md first, every session.**
+
+## 2026-12-10 — PUSHED a1d401c0 (g25a VOID pile; user-ordered "go for it")
+- Parent db0152ad verified live before write (tip-guard match; abort-on-mismatch armed, not triggered). Scope 610 files (index.html + src/** + main.pjs); remote 610 blobs, 0 truncated. Delta: 18 uploaded (~1.69MB: index.html gate knob + g25 kernel 137215B + g25a results 148452B + note + battery + battery-countersign + fire-request + midgate v1.1/P0/pre-review/next-experiments pair + fresh-eyes v2 3x + gemini02 + iterations transcript + gameplan addendum + RESULTS_INDEX g25a row + CHATLOG), rest reused, 0 deleted (remote-only paths persist via base_tree), secret-scan clean.
+- Commit a1d401c0414d5147a930c45cefbcca86f526ee94, ref PATCH 200, cache-busted re-read refMatch true. PAT: page-vault github key -> worker memory only; summary-only return. No rotation owed (never touched chat/files).
+- Backlog drained: zero unpushed src/ files at a1d401c0 except this receipt (rides next push). Owed on backend recovery: g25a post-review + countersign-post + battery B4 post-hoc fresh-eyes.
+**Always read src/agents-augment.md first, every session.**
+
+## 2026-12-10 Gameplan QA wave (no compute, no fire, no push)
+- Step 0 done (tools list + README; memory relevant, others none; PRE-STEP CHECK nothing external).
+- Q gameplan position / ELI5 done-next / per-section done / gate location answered from gameplan v1.3 + CURRENT_TASK.
+- This turn: re-read src/agents-augment.md done; logging close-out via this entry + transcript + record.
+- Zero Kaggle/GPU/push. Unpushed: CHATLOG + transcript + record (needs order+PAT).
+
+## 2026-12-10 Monty-lane clarification (no compute, no fire, no push)
+- Step 0 done (tools list + README; memory relevant, others none).
+- Q: thought we were working on Monty right now? A: yes — S-install gate curve IS Monty-adapter work (tbp.monty v0.58.0, adapter-side, zero Monty edits); T1-T4 is the separate nursery pipeline (PROPOSED, unfired).
+- Zero Kaggle/GPU/push. Unpushed: CHATLOG + transcript + record (needs order+PAT).
+
+## 2026-12-10 Memory ship-review CLOSED (2x fresh-eyes + gemini, 3/3 NOT-READY)
+- Step 0 done (tools + README; skills memory + fresh-eyes relevant; research/websearch/rabbithole/eval-harness none — review-only, no external fact, no benchmark).
+- Premise: ship claim vs filed record (T1 v11 INCONCLUSIVE / v12 SIGNAL-ABSENT / v13 VOID twin-leak n~=28 / relational SIGNAL-ABSENT d=0 / T2 process-only / zero CONFIRM).
+- Verdicts: FE1 NOT-READY (hallucination via twin identity; mind-changer T1v14 twin-exclusion n>=168 beat 0.786 3sigma) + FE2 NOT-READY (corrupted index; mind-changer v14 beat fixed >=15% p<0.05) + gemini NOT-READY (zero gain; mind-changer v14 twin-exclusion fresh seeds p<0.05 n>=100). All on-brief.
+- Adjudication: ACCEPT x3 (matches filed record); mind-changer ACCEPT as specified next run (needs fresh prereg + fire order, not licensed). No ship. Filed results twin + this entry + transcript + record.
+- Zero Kaggle/GPU. Unpushed: results + CHATLOG + transcript + record (needs order+PAT).
+
+## 2026-12-10 Monty NOT-FINISHED + open-items review (2x fresh-eyes + gemini)
+- Step 0 done (tools + README; skills memory + fresh-eyes relevant; others none).
+- User correction adopted: gameplan now marks the Monty lane NOT FINISHED (new section 2026-12-10) instead of reading as Monty-complete. Curve closed does not equal lane closed.
+- Reviews: FE1 PARTIAL (order accepted, invented bars rejected) + FE2 ACCEPT-with-corrections + gemini PARTIAL (order accepted, license-audit + freeze rejected). Adjudicated list: curve VOID closed / XF closed / full-parity proposed / F1 closed-discovery F2-F3 need preregs / P only-reopen / A proposed / R denied.
+- Filed: results twin + gameplan section + this entry + record. Zero Kaggle/GPU. Unpushed: results + gameplan + CHATLOG + record (needs order+PAT).
+
+## 2026-12-10 Blanket-license wave CLOSED + p1a FIRED (151128694, RUNNING)
+- Step 0 done (tools + README; memory + fresh-eyes relevant; others none). Agents-augment re-read fully.
+- User order: licensing + pre-countersigning + authorizing everything; log everything; use skills; both reviewers when needed. Executed: P v1.1 LICENSED (P1 calibration-split + P2 raw-buffer) + battery v1.1 IMPLEMENTABLE (a-e clarifications) + pre-countersign CONFIRM-as-filed (gameplan NOT-FINISHED section, open-items twin, ship twin, P v1.1, battery v1.1).
+- Reviews: P pre 2x FE LICENSE-AS-PATCHED + gemini REJECT-overruled; battery pre 3x NEEDS-PATCH-to-clarifications (incl genuine Fisher-vs-Newcombe catch, corrected). 6/6 on-brief.
+- Kernel built worker-side (137175B to 142355B, balanced, no tabs, names present). Staged fire-request, submitted title-only primary CPU 21600: kernelId 151128694 v1, in-page byte-equal, first poll RUNNING. Pool +1 (28).
+- NOT covered: A/F2/F3/full-parity drafts (program-licensed, owed, P first); P-alt queued; push NOT authorized (needs order + PAT).
+- NEXT: poll p1a to COMPLETE, close, push pile on order+PAT.
+
+## 2026-12-11 What-did-we-learn Q ANSWERED (no compute, no fire, no push)
+- Synthesis from filed verdicts only (numbers sacred): S-install gate curve VOID-terminal (R 11->12->7->6, U only at .10/.05, joint R>=10+U unsatisfiable, g25a G25-VOID refuted midpoint); memory NOT-READY 3/3 (T1 v11 INCONCLUSIVE / v12 SIGNAL-ABSENT decoration / v13 VOID twin-leak n~28 + relational d=0 null-vacuous); nursery value-prop UNPROVEN (T3 FAIL, T4 UNPROVEN/MIDDLE-capped retired, T1-confirmation dead); holds (parity 61/61 bit-exact, smoke 8/8 repo lane, XF coverage=test property). Unpushed: this entry + record. NEXT: p1a poll -> close -> push on order+PAT.
+
+## 2026-12-11 ELI5 Q ANSWERED (no compute, no fire, no push)
+- Gave simple-English version of blanket wave + learnings + logging check. Unpushed: this entry + record. NEXT: p1a poll -> close -> push on order+PAT.
+
+## 2026-12-11 Memory-first full review CLOSED (4x fresh-eyes + gemini, no compute/fire/push)
+- Step 0 done (tools + README; skills memory + fresh-eyes relevant; websearch/rabbithole none — artifact-only review, no external fact; PRE-STEP CHECK filed in premise).
+- User order: memory-first, pause nursery, review EVERYTHING incl FULL Kaggle Monty. Agree: nursery parked per §5 T1-fail-stops-pipeline.
+- Premise: src/evidence/next-steps/memory-full-review-premise-v1.md (T1 v1.1/v1.2/v1.3 + relational + T2/T3/T4 + parity/XF/S-curve/infra/GPU + p1a RUNNING).
+- Verdicts 5/5 on-brief, unanimous: nursery-pause CORRECT; cheapest decisive = T1v14 twin-exclusion fresh-seed local (bar C beats B0b/fixed/shuffled d>=0.125 p<0.05 N>=100-150, (eid,seqno) never in pool); FULL Monty UNDERMINES memory (wrap-riding, coverage=test property, 1/12 cleans); one root cause (sample independence / leakage / degeneracy). Tone "kill project" noted not adopted.
+- Filed: premise + results twin (fresh-eyes-memory-full-v1-results.md) + this entry + record. Zero Kaggle/GPU. Unpushed grows. NEXT: draft T1v14 delta prereg on order, then local run.
+
+## 2026-12-11 Blanket-until-helpful T1v14 CLOSED VOID (method validated; gemini + fresh-eyes + full log)
+- Cover: user "pre-countersigning, authorizing and licensing everything up until it is actually helpful" + "don't forget to use gemini, fresh eyes, and log everything" = blanket license (T1v14 delta + execution + reviews + relational-v2 draft; Kaggle beyond p1a RUNNING NOT covered; push NOT covered). Step 0 done (tools + README + agents-augment; skills memory + fresh-eyes + eval-harness; PRE-STEP: nothing external).
+- Pre-reviews: 2x FE LICENSE-AS-PATCHED (dedup + per-track salt + gating wording) + gemini LICENSE-AS-IS (7303ms, power-dilution flaw declined with reason) → v1.1 pins, pre-countersign CONFIRM-as-patched. Filed pre twin.
+- Run (local execute_js, zero spend): SYN-POS C95/168 vs B0b68/168 d0.161 CI[0.054,0.263] p0.005 SIGNAL; SYN-NULL C92/168 vs B0b92/168 d0.0 p1.0 ABSENT; FILED-EXCL C88/156=0.564 vs B0b114/156=0.731 d-0.167 p3e-8 + SHUF111/156=0.712>C, 12/168 empty. Method holds.
+- Post-reviews: 2x FE CONFIRM + gemini REJECT-ruled-too-strong (cross-track B0b fallacy + empty-neighborhood finding, both rejected with derivation) → CONFIRM-as-filed. Filed note + post twin + countersign-post. Verdict: VOID (shuffled-gain; filed bed dead without twins); method VALIDATED.
+- Filed: prereg v1.0/v1.1 + analysis.js + results.json + note + pre/post twins + transcript + INDEX row + this entry + record. Zero Kaggle/GPU. Unpushed grows. NEXT: draft relational-v2 delta (fresh H draws) under same blanket; p1a poll → close separate lane; push on order+PAT.
+
+## 2026-12-11 Relational-v2 v1.0→v1.1 pre-review CLOSED (blanket design-only; NO fire)
+- Filed rel-v2-prereg.md v1.0 (fresh H es3000/3100, twin-exclusion, relation splits, Cxf primary, 1 CPU). Pre-reviews: FE1 PATCHED + FE2 REJECT (wrap/dot confound) + gemini REJECT (split leakage + baseline stationarity). Adjudicated LICENSE-AS-PATCHED → v1.1 pins (P1 dot-gate BOTH raw+matched, P2 hash dedup all sets, P3 stationarity asserts, P4 generator-disjoint else PILOT-only). Pre-countersign CONFIRM-as-patched (design only). FIRE needs battery-countersign on v1.1 EXACT + explicit per-kernel submit order (blanket does NOT auto-fire Kaggle). Nursery parked. Unpushed grows.
+
+## 2026-12-11 — Rel-v2 battery + fire (blanket go-ahead, pool used)
+- User: 'Please go ahead, and make sure you log, use fresh eyes and gemini and never be afraid to use your pool (including limited things like Kaggle)' taken as battery-countersign + per-kernel submit + pool grant (CPU, limited Kaggle explicitly allowed). Standing: nursery parked §5, push needs order+PAT.
+- Battery on v1.1 EXACT: 2x fresh-eyes (root.generateText) + gemini (pool gemini-3.6-flash, thinking off) all LICENSE-AS-PATCHED, unanimous dot-density/topology-overlap hole (FE1 proxy-correlation, FE2 post-hoc gate, gemini intra-bin perm killer). Adjudicated ACCEPT → v1.2 (P1 strict gate + P5 intra-bin perm descriptive). Filed rel-v2-battery-countersign.md + prereg v1.2 pin + kernel kaggle-relational-v2.py (121265B, balanced, no-tabs, fresh es4000 lineage 20264000+, twin hash-dedup fail-closed, generator-disjoint up/dn/p0/p1, wrap-audit, dot-matched gate, P5).
+- Fired big-monty-relational-v2-cpu (151353058 v1, primary, CPU, enableInternet, timeout 7200). Quota kaggle 292.014/108000s. First status RUNNING. Pool +1 (total CPU submissions +1). Zero GPU. Post-fire owed: poll → results+note → post-review+probe → countersign → INDEX/record/transcript. p1a 151128694 still owed poll. Unpushed grows (battery+prereg+kernel+fire-request+record).
+
+## 2026-12-11 — P1a CLOSED REOPEN + v2a VOID-builder + v2b FIRED
+- P1a (151128694) COMPLETE 102/105, results 150456B saved. Note REOPEN (eval filtered 6/6, battery 5/5, B5 p=0.166 neutral PASS). Post-review 3x CHALLENGE (n=6 thin, joint scope, selection bias) adjudicated CONFIRM-as-filed with caveats (B5 misread rejected, REOPEN scoped, selection bias owned for next). Filed note + post-review + countersign-post. P1a CLOSED. Next owed: U-install at wrap-free point (fresh prereg, NOT licensed).
+- Rel-v2a (151353058) ERROR in 1.3s: SyntaxError indent loss at rel_H (surgery sliced leading spaces) + es collision (up 4400 vs Hramp 4400) + _hsplit stale ranges + exams key. Filed as VOID-builder (no science verdict). Fixed v2b (121295B, indents restored, up 4440, _hsplit 4400/4410/4420, exams key). Fired v2b big-monty-relational-v2b-cpu (151353388 v1, CPU/7200/primary). Status RUNNING. Pool +1. Unpushed grows.
+
+## 2026-12-11 — V2b twin-VOID + V2c refire
+- V2b (151353388) ERROR: FAIL v2_twin_dedup n=72 uniq=66 → V2-BLOCKED. Root cause: es blocks overlapping (H 4400-4411/4410-4421/4420-4431/4430-4441, 6 collisions) + _hsplit ranges overlapping. No science verdict. Filed VOID-builder.
+- Fixed v2c (121295B): H 4400/4450/4500/4550, up 4600/dn 4650/p0 4700/p1 4750 (all 12-blocks disjoint), _hsplit same 4400/other 4450/rand 4500, dot-matched same/other aligned. Fired big-monty-relational-v2c-cpu (151355029 v1, CPU/7200/primary). Status RUNNING. Pool +1 CPU. Unpushed grows.
+
+## 2026-12-11 — Rel-v2 CLOSED SIGNAL-ABSENT (twin-clean, dot-matched null)
+- V2c (151355029) COMPLETE 79/82, results 130792B saved. Battery 4/4, twin 72/72, gen-disjoint 48/48. Same 12/12 other 12/12 rand 0/12 d0.0 p1.0; dot-matched 9/9 vs 12/12 d0.0 null; wraps up64/dn56/p0196/p1206/Hr60/Hs164; perm 0.5. Deviation: xf_split FAIL (stale 2020/2120 ranges vs 4020/4120 remap) ruled non-fatal (disjoint/roster PASS). Filed note.
+- Post-review 2x FE CONFIRM + gemini CHALLENGE (12/12 ceiling masks gradations, continuous-margin killer queued). Adjudicated CONFIRM-as-filed with ceiling caveat (coverage-null stands, margin-readout needs fresh prereg). Filed post-review + countersign-post. Rel-v2 CLOSED. Next owed: U-install wrap-free + margin-readout (both fresh prereg, NOT licensed). Nursery parked. Push needs order+PAT. Pool spent this wave: p1a + v2a ERROR + v2b ERROR + v2c COMPLETE (2 CPU COMPLETE, 2 ERROR-builder). Zero GPU.
+
+## 2026-12-11 — Log+push+three-preregs order (big-vs-small follow-up; Step 0 done: agents-augment + tools + README; skills memory + fresh-eyes + eval-harness; websearch/rabbithole none — no external fact)
+- User: "Can we run this all on kaggle Monty. See if the big implementation is more thorough than our small one?" → answered: all recent waves ALREADY big-Morty EvidenceGraphLM v0.58.0 on Kaggle (parity 61/61 bit-exact, XF, rel-v2c, S-install curve); small = TinyNN/local pilot (fast, toy). Big thorough on graph/LTM/margin/conformal, heavy (1-4h, queue kills); small wins iteration speed. Port of local-only pieces needs fresh preregs.
+- User: "log, push and draft and view with gemini and fresh eyes. Consider all three pre-license once you, gemini and fresh eyes agree" → taken as log + push (order granted, PAT vault→worker) + draft 3 v1.0 PROPOSED + joint review (FE singles + gemini pool, sealed) + unanimity-gated pre-license. Both lanes live (generateText 2.8s, gemini pool 15s).
+- Drafted: P1 montyport-t1v14-prereg-v1.md (twin-exclusion method → fresh H on Monty) + P2 uinstall-wrapfree-prereg-v1.md (frozen ladder [0.25,0.18,0.10,0.05], joint gate) + P3 margin-readout-prereg-v1.md (M=ev_top1-ev_top2 + rank D, Welch + MW). All DESIGN ONLY, 1 CPU each, kill-switch P0, nursery parked.
+- Round 1 (6 calls): 3x FE REJECT + 3x gemini REJECT. Real catches: N-vs-gate arithmetic (P1/P3), P3 alpha-inflation (M+D dependent, no FWER — accepted), P2 conditional-U shape (adopted without severing). Reviewer errors filed: B0b "undefined" (defined in arms), SHUFFLED-killer already in design, 0.10-killer = already-filed g10e data, "deadlock" (ladder descends by construction).
+- v1.1 patches: P1 12→17/arm (102 total, GE exact fix) + PILOT scope; P2 FAIL-descends + conditional-U + W-vacuity + banked-ledger non-severability; P3 Bonferroni hierarchy (Welch p<0.025 primary, D descriptive) + PILOT scope + MDE line.
+- Round 2 (5 calls): FE_P1v11 REJECT (goalpost → ≥60/arm confirmatory; its round-1 "or PILOT-only" adopted then rejected anyway — overruled with reason) + FE_P3v11 REJECT (power; "no formal gates at n=12" — ACCEPTED as v1.2 direction) + FE_P2 tie-break A-WINS (joint gate stands; wording fix accepted-minor) + GE_P1v11 LICENSE-AS-PATCHED (N answered YES; crossover patch declined — reset_stm per trial already implements independence) + GE_P2v11 REJECT (declined with derivations: no optimization loop to drift, vacuous-W cannot PASS, wraps-are-dots, barrier reintroduces tuning, proofs demanded of kill-protocol) + GE_P3v11 REJECT (alpha fixed YES; gates-at-n12 abandoned — ACCEPTED as v1.2 estimation-only).
+- Score vs unanimity: P1 2/3 HELD (me+GE; FE dissent overruled) + P2 2/3 HELD (me+FE-tiebreak; GE dissent declined) + P3 HELD (reviewers converge on estimation-only → v1.2 redraft owned, no round-3 per stop rule). NOTHING pre-licensed (condition precedent not met — faithfully held, not forced). Filed joint-review twin (11 verbatims + adjudication). Next: user call (override 2/3s / order P3 v1.2 redraft / kill-park) → battery-countersigns → submit orders. Push operator runs this wave (single push covering pile + drafts + reviews).

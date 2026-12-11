@@ -1,0 +1,75 @@
+{
+ "v14": true,
+ "nRuns": 6,
+ "nPerRun": 28,
+ "N": 168,
+ "bar": {
+  "delta": 0.25,
+  "half": 0.125
+ },
+ "seeds": {
+  "pos": 1000,
+  "null": 2000,
+  "shuf": "42+h"
+ },
+ "synPOS": {
+  "counts": {
+   "C": [
+    95,
+    168
+   ],
+   "B0b": [
+    68,
+    168
+   ]
+  },
+  "d": 0.1607142857142857,
+  "lo": 0.053839923682525256,
+  "hi": 0.2625122305494827,
+  "mc": 0.005013598900146549,
+  "verdict": "SIGNAL (method detects eid signal)"
+ },
+ "synNULL": {
+  "counts": {
+   "C": [
+    92,
+    168
+   ],
+   "B0b": [
+    92,
+    168
+   ]
+  },
+  "d": 0,
+  "lo": -0.10526577531069477,
+  "hi": 0.10526577531069477,
+  "mc": 1,
+  "verdict": "SIGNAL-ABSENT (null control holds)"
+ },
+ "filedExcl": {
+  "counts": {
+   "C": [
+    88,
+    156
+   ],
+   "B0b": [
+    114,
+    156
+   ],
+   "SH": [
+    111,
+    156
+   ]
+  },
+  "d": -0.16666666666666663,
+  "lo": -0.26754367859201034,
+  "hi": -0.060681614163236725,
+  "mc": 2.9802322387695564e-8,
+  "shAcc": 0.7115384615384616,
+  "ham": 0.16025641025641027,
+  "verdict": "VOID (shuffled-gain)"
+ },
+ "methodHolds": true,
+ "memoryVerdict": "VOID",
+ "controlsNote": "SHUFFLED-no-gain + WITHHELD-hold-by-construction + null-HOLD"
+}
