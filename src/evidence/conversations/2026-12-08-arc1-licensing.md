@@ -31,8 +31,8 @@ __pool keys incl. jobs/router/guard/vault). T1-local spends nothing; pool reserv
 relational battery + T3/T4 kernels on their own fire orders. No kernel fired this wave.
 
 ## Files this wave
-- `src/evidence/next-steps/t1-retrieval-prereg-v1.md` (LICENSED v1.0, local-only)
-- `src/evidence/next-steps/fresh-eyes-t1-pre-v1-results.md` (pre-review single + ruling)
+- `src/archive/2026-12-08/evidence/next-steps/t1-retrieval-prereg-v1.md` (LICENSED v1.0, local-only)
+- `src/archive/2026-12-08/evidence/next-steps/fresh-eyes-t1-pre-v1-results.md` (pre-review single + ruling)
 - This transcript + CHATLOG entry + working-record entry.
 Unpushed pile grows; NO push without explicit order + PAT (PAT never in files/chat).
 

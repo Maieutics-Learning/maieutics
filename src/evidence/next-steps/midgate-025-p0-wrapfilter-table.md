@@ -9,7 +9,7 @@ User "Ok, continue" after "NEXT: P0 order or kill" is taken as the one-line P0 r
 - src/evidence/next-steps/sinstall-v2-g50-results.json (136108B): gate 0.50, V2-REPRODUCED
 - src/evidence/next-steps/sinstall-v2-g10e-results.json (157553B): gate 0.10, V2-FIXED
 - src/evidence/next-steps/sinstall-v2-g05i-results.json (163407B): gate 0.05, V2-FIXED-scoped
-- src/evidence/next-steps/sinstall-diagnosis.md (wraps==dots proof, wrap-free U bands = 0 dots)
+- src/archive/2026-12-08/evidence/next-steps/sinstall-diagnosis.md (wraps==dots proof, wrap-free U bands = 0 dots)
 - Kernel audited (not run): src/tools/kernels/kaggle-sinstall-v2-g05.py (133097B, 1182 lines; wrap test = abs(b[i]-b[i-1])>128; unwrap band 64..192 +-10 wrapfree True; matched band 32..224 +-10 wrapfree True; wrap ramp slope 23, 12/12 windows with >=1 wrap)
 
 ## Limitation owned

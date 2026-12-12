@@ -26,14 +26,14 @@ below reuses banked fetches (wave-2: 15 fetches; wave-3: +4; neuroAI wave-1: 8; 
 ## 0. Where everything lives (source pins — read these, not this summary)
 - Standing authority: `src/gameplan/GAMEPLAN.md` (v23 frozen) +
   `src/evidence/next-steps/blocked-list-v1.md` ((9)/(10)/(11)) +
-  `src/evidence/next-steps/fullparity-prereg-v1.md` (parity DONE) +
-  `src/evidence/next-steps/relational-memory-prereg-v1.md` (LICENSED, NO fire) +
+  `src/archive/2026-12-07/evidence/next-steps/fullparity-prereg-v1.md` (parity DONE) +
+  `src/archive/2026-12-07/evidence/next-steps/relational-memory-prereg-v1.md` (LICENSED, NO fire) +
   `src/evidence/next-steps/readonly-adapter-p4gate-prereg-v1.md` (log-only).
 - Measured base: parity PASS bit-exact (kernel 150155862, 61/61, qhat diff 0;
-  push 2f30b32e, parent 4d903a6c, MATCH) — `src/evidence/next-steps/xf-v11-note.md`,
+  push 2f30b32e, parent 4d903a6c, MATCH) — `src/archive/2026-12-06/evidence/next-steps/xf-v11-note.md`,
   `ct-v11-*`, `fullparity-*`; `src/RESULTS_INDEX.md` (every MEASURED claim).
 - Repo-inspect trio (graft UNVERIFIED, shapes only):
-  `src/evidence/next-steps/repo-inspect-trio-2026-12-07.md`
+  `src/archive/2026-12-07/evidence/next-steps/repo-inspect-trio-2026-12-07.md`
   (EvoScientist / DiscoveryAgent / AI-Sci-v1-v3; arxiv 2603.08127 + 2611.21950 live).
 - External review (vendored verbatim + adjudication):
   `src/evidence/external-review/2026-12-08-review-transcript.md` +
@@ -42,12 +42,12 @@ below reuses banked fetches (wave-2: 15 fetches; wave-3: +4; neuroAI wave-1: 8; 
   ADOPT critical-hypothesis + A/B/C/D + controls/metrics as design input;
   CORRECT map≠order, priorities≠licenses).
 - Wave-2 verification (8/8 papers, 4/4 repos, memory/AIDE/FOREST docs, 3/3 sites;
-  3× fresh-eyes ADOPT-as-design-input): `src/evidence/external-review/2026-12-08-wave2-inspect.md`.
+  3× fresh-eyes ADOPT-as-design-input): `src/archive/2026-12-08/evidence/external-review/2026-12-08-wave2-inspect.md`.
 - Wave-3 deep dive (facts→useful→T1-T4; READ THIS FIRST when building preregs):
-  `src/evidence/external-review/2026-12-08-wave3-deepdive.md`.
+  `src/archive/2026-12-08/evidence/external-review/2026-12-08-wave3-deepdive.md`.
 - NeuroAI wave-1 (A CONFIRMED e1011427; B CONFIRMED strong e0340393; C CONFIRMED
   discounted; Eon CORRECTED to Nature Oct 2024; mapping = restraint + cousins-not-kin):
-  `src/evidence/next-steps/neuroai-deepdive-2026-12-08.md`.
+  `src/archive/2026-12-08/evidence/next-steps/neuroai-deepdive-2026-12-08.md`.
 - Self-directed QA (22 Qs; portfolio-vs-player; all-ports org chart, NOT fire order):
   `src/evidence/conversations/2026-12-08-selfdirected-qa.md`.
 - Unpushed backlog at filing: this file + CHATLOG + CURRENT_TASK record
@@ -376,7 +376,7 @@ Take/Port/Rewrite/Test home (§§1–4) so the map is traceable, not decorative.
 
 Claim ceiling: plan + verification survey + design input. No capability claimed.
 Fresh-eyes v1 CLOSED 2026-12-08 (3 batteries, 10/10 on-brief; 5 patches P1–P5 applied →
-v1.1; results: `src/evidence/next-steps/fresh-eyes-learning-ecosystem-v1-10x-results.md`).
+v1.1; results: `src/archive/2026-12-08/evidence/next-steps/fresh-eyes-learning-ecosystem-v1-10x-results.md`).
 
 ## 8. Arc-1 + spawn QUEUE status (2026-12-09, MEASURED — v1.3 update)
 What we learned (numbers sacred, artifacts in `src/evidence/next-steps/`, rows in `src/RESULTS_INDEX.md`):

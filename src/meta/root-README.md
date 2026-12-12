@@ -1,5 +1,9 @@
 # Teaching Small Models to Learn
 
+> STATUS 2026-12-12: SUPERSEDED as a statement of current state — do not cite as live.
+> Read `src/TIMELINE.md` first, then `src/gameplan/GAMEPLAN.md` (v23, CURRENT LAW).
+> Kept below as record.
+
 **Program question:** can small recurrent nets be *taught* genuine rule-learning — and can teaching compound across generations? **North star (the nursery):** a system that starts from a broad question plus the open world, discovers useful learning experiences on its own, trains a diverse portfolio of specialized models, and adapts/selects one *after* the downstream task is specified.
 
 **Current state (2026-11-16):** the paper draft (`index.html`, §§1–8, v0.15 + §4.4 doubt arc + §8.8 settlement) reports a closed loop on one bench task family: staged hint fading transmits addressable lookup to hint-free students (5/8 ignite), chains through five tutor→student generations (35/40, best perfect every generation), and survives three adversarial review batteries (10/10 steelman). All effect sizes are regime-bound (h48, one task family, n ≤ 8/condition) and all numbers below are **repository-reported** — reproduced from tracked code is still an open milestone, not a completed one.

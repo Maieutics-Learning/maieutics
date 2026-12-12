@@ -95,8 +95,8 @@ If this fails, the nursery’s central value proposition is not established. If 
 - Latest commit: https://github.com/Maieutics-Learning/maieutics/commit/b4392b9d2361a88bcd2f81a114f176e34b7c32df
 - Self-directed QA transcript: https://github.com/Maieutics-Learning/maieutics/blob/main/src/evidence/conversations/2026-12-08-selfdirected-qa.md
 - Read-only adapter P4-gate prereg: https://github.com/Maieutics-Learning/maieutics/blob/main/src/evidence/next-steps/readonly-adapter-p4gate-prereg-v1.md
-- Relational-memory prereg: https://github.com/Maieutics-Learning/maieutics/blob/main/src/evidence/next-steps/relational-memory-prereg-v1.md
-- Trio inspection: https://github.com/Maieutics-Learning/maieutics/blob/main/src/evidence/next-steps/repo-inspect-trio-2026-12-07.md
+- Relational-memory prereg: https://github.com/Maieutics-Learning/maieutics/blob/main/src/archive/2026-12-07/evidence/next-steps/relational-memory-prereg-v1.md
+- Trio inspection: https://github.com/Maieutics-Learning/maieutics/blob/main/src/archive/2026-12-07/evidence/next-steps/repo-inspect-trio-2026-12-07.md
 - MontyGraph/CodeGraph next steps: https://github.com/Maieutics-Learning/maieutics/blob/main/src/evidence/next-steps/montygraph-codegraph-for-monty-2026-12-06.md
 
 ## Unknowns

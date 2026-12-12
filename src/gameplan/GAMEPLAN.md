@@ -1,6 +1,7 @@
 # Gameplan v23 (2026-11-17, COUNTERSIGNED FROZEN) — the standing plan
-<!-- provenance (2026-11-18 reorganization, user-ordered): Conventions + Version-v23 section through Scoreboard extracted byte-verbatim from src/GAMEPLAN.md (pre-move snapshot src/gameplan-snapshots/2026-11-18-pre-gameplan-folder.md). Nothing reworded; only this header added. Superseded texts (v22, D1/D2 detours, v04, scratch drafts) live in archive/. Session history in src/CHATLOG.md.
-v24 DRAFT 2026-11-18 (UNCOUNTERSIGNED, user-ordered taxonomy: labels always tutor-origin, tests tutor-written+interpreted, examiner checkpoint exams + final, P6 world-grounded question/topic + data, never hard labels). Pre-edit snapshot: src/gameplan-snapshots/2026-11-18-pre-v24-p5p6.md. Frozen v23 text otherwise intact; P5 exam-authorship + P6 label-origin/grounding clauses amended, pending countersign. -->
+<!-- provenance (2026-11-18 reorganization, user-ordered): Conventions + Version-v23 section through Scoreboard extracted byte-verbatim from src/GAMEPLAN.md (pre-move snapshot src/archive/2026-11-18/gameplan-snapshots/2026-11-18-pre-gameplan-folder.md). Nothing reworded; only this header added. Superseded texts (v22,
+PATH AMENDMENT v23-path1 (2026-12-12, owner version order "Version order. Go for it"): 3 snapshot paths in this header/§v23 updated to src/archive/... locations after the repo archive wave. Substance unchanged — still v23. Map: src/archive/MAP.md. --> D1/D2 detours, v04, scratch drafts) live in archive/. Session history in src/CHATLOG.md.
+v24 DRAFT 2026-11-18 (UNCOUNTERSIGNED, user-ordered taxonomy: labels always tutor-origin, tests tutor-written+interpreted, examiner checkpoint exams + final, P6 world-grounded question/topic + data, never hard labels). Pre-edit snapshot: src/archive/2026-11-18/gameplan-snapshots/2026-11-18-pre-v24-p5p6.md. Frozen v23 text otherwise intact; P5 exam-authorship + P6 label-origin/grounding clauses amended, pending countersign. -->
 HOW TO FOLLOW: read top to bottom; Conventions bind every run; P1→P6 in order (P3 is where live compute happens; v0.8 twins spec needs a countersign before compute). No compute on uncountersigned text (version-bound approval). Snapshot before any rewrite. -->
 ## Conventions
 - Statistics: 95% Wilson intervals everywhere; thresholds are preregistered, not tuned.
@@ -13,7 +14,7 @@ HOW TO FOLLOW: read top to bottom; Conventions bind every run; P1→P6 in order 
 
 ## Version v23 (COUNTERSIGNED FROZEN 2026-11-17 — the standing plan.
   Review text = v7 (restructure + R9–R28 re-verify: 20 rounds, 60 reviewers, closed barren R28). Pre-edit
-  snapshot: src/gameplan-snapshots/2026-11-17-pre-v23.md. On countersign this section
+  snapshot: src/archive/2026-11-17/gameplan-snapshots/2026-11-17-pre-v23.md. On countersign this section
   becomes the standing plan; the amendments below execute: (a) D2 draft section marked
   SUPERSEDED (kept as reference); (b) frozen-first Convention replaced by parallel-arms
   rule (report frozen first, no sequencing dependency); (c) paper-track Phases 1–3 PARKED

@@ -81,7 +81,7 @@ User says one of:
 
 No root question given = default to the standing topic in the durable working
 record (authoritative record per handoff note — currently
-`scratch/CURRENT_TASK.md`; `src/CURRENT_TASK.md` is a retired pointer; NEVER
+`scratch/CURRENT_TASK.md`; `src/archive/2026-11-16/CURRENT_TASK.md` is the archived retired pointer; NEVER
 `scratch/` alone — scratch is a bin and
 may be wiped). If the standing record is empty, default to the most recent
 run's `state.json` root. Slug = short kebab-case of the root (lowercase the root,

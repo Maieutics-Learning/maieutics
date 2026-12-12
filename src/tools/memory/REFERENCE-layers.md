@@ -2,7 +2,7 @@
 
 ## The stack (five layers, cheapest first)
 
-1. **Working record** (`src/CURRENT_TASK.md`). The live notebook: what
+1. **Working record** (`scratch/CURRENT_TASK.md`). The live notebook: what
    the task is, what's done, what's queued, key decisions, pointers to
    run records. Rule: newest timestamped entry wins conflicts (newest =
    latest timestamp value, not file position). After any

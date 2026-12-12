@@ -20,8 +20,8 @@ REFERENCE file conflict, the REFERENCE file wins until this file is amended.
 5. After every compaction: read `REFERENCE-reconcile.md` IN FULL and run it (steps 0–4) before continuing work — re-list, re-read, reconcile, one wave per UNKNOWN, push check.
 6. The task working record (newest timestamped entry wins; keep short, link
    files). Which file is authoritative is named in the handoff note —
-   currently `scratch/CURRENT_TASK.md` (note: `src/CURRENT_TASK.md` is a
-   retired Track-A pointer, not a competitor).
+   currently `scratch/CURRENT_TASK.md` (note: `src/archive/2026-11-16/CURRENT_TASK.md` is the
+   archived retired Track-A pointer, not a competitor).
 7. `src/CHATLOG.md` tail (last ~10 entries): decisions + MEASURED numbers.
 8. Wording disputes only: newest `src/evidence/conversations/` tail, checked
    LAST — it decides what was said, never what was measured.
