@@ -1,0 +1,4 @@
+# A2 countersign — post-review single (2026-12-04): CONFIRM filing
+
+Challenge: "no causal link between top-20 scoring and 273-atom match without scoring metric / ground truth."
+Adjudication: CONFIRM, no patch. No causal link was claimed: the 273-atom check is a vocabulary-identity check (coherence mapping 273 keys ≡ availability mapping 273 keys, key-sets equal), independent of ranking. The scoring metric is filed verbatim from the released sampler: fusion = (1−β)·z_coh + β·z_avail with coherence = −mean per-token NLL over all k! permutations and availability = median of top-10 author cosine similarities (model card + results.json config). There is deliberately NO ground truth — prereg forbids novelty/quality judgments; the filing reports counts only (req 20 / prod 20 / scored 20). Descriptive RUN PASS stands.

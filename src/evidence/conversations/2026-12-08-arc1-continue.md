@@ -48,10 +48,10 @@ No kernel fired this wave.
 
 ## Files this wave
 - `src/evidence/next-steps/t2-standing-convention-v1.md` (LICENSED standing process)
-- `src/archive/2026-12-08/evidence/next-steps/t3-caged-allocator-prereg-v1.md` (LICENSED-as-design)
-- `src/archive/2026-12-08/evidence/next-steps/t4-headtohead-prereg-v1.md` (LICENSED-as-design)
-- `src/archive/2026-12-08/evidence/next-steps/s-resub-probe-prereg-v1.md` (LICENSED-as-design, spawned)
-- `src/archive/2026-12-08/evidence/next-steps/fresh-eyes-arc1-continue-pre-v1-results.md` (4 pre-review singles + rulings)
+- `src/evidence/next-steps/t3-caged-allocator-prereg-v1.md` (LICENSED-as-design)
+- `src/evidence/next-steps/t4-headtohead-prereg-v1.md` (LICENSED-as-design)
+- `src/evidence/next-steps/s-resub-probe-prereg-v1.md` (LICENSED-as-design, spawned)
+- `src/evidence/next-steps/fresh-eyes-arc1-continue-pre-v1-results.md` (4 pre-review singles + rulings)
 - This transcript + CHATLOG entry + working-record entry + RESULTS_INDEX rows.
 Unpushed pile rides the ordered push; NO further push without explicit order + PAT
 (PAT never in files/chat; vault->worker memory only).

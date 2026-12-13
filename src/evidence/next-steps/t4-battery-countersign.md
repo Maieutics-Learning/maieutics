@@ -1,0 +1,8 @@
+# T4 battery-countersign — CONFIRM-as-patched (2026-12-08, pre-fire)
+
+Pre-review single (fresh-eyes, before fire): LICENSE-WITH-CHANGES (hardest flaws: choice-vs-gain split not operationalized — need fixed-counterfactual in same state; shuffled-mimic insufficient for latent clustering — need shuffled-history/permutation test on Arm C; δ=0.25 needs effect-size/power basis).
+Adjudication:
+- Permuted-history / permutation test on Arm C: ACCEPT as already-present. Prereg battery already contains SHUFFLED-history (ranking shifts, selection must NOT improve) drawn from the T1 set. Reviewer missed it — execution clarifies: run C on shuffled retrieval-store timestamps (C_permuted), demotion rule filed here: if C_permuted ≈ C_actual (CI includes 0) the value prop is DEAD (not a pass). No prereg text change (v1.0 stands).
+- Fixed-counterfactual for choice: ACCEPT as reporting constraint. Kernel files per-decision B-counterfactual (what the fixed schedule would have picked in the exact same state) and reports choice-win rate vs gain-win rate separately; verdict needs both (choice without gain = FAIL per split rule).
+- δ=0.25 bar: REJECT as bar move (program-wide convention; tuning-to-reviewers). ADOPT as constraint: file power analysis with results (expected Cohen's d from T1/T3 priors + n required for CI-lower ≥0.25; report achieved power either way).
+Fire request must implement: C_permuted arm + demotion rule + per-decision B-counterfactual + power filing + proxy/selection-disclosure + overrun-instant-FAIL. Post-fire owed: results + note (T2 checkpoint) → post-review + probe → countersign → push on order. T4 fail = VALUE PROP UNPROVEN (filed, not retried, not re-tuned under this version).

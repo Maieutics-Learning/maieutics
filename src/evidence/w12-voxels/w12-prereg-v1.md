@@ -1,0 +1,6 @@
+# W12 prereg v1.0 (frozen 2026-12-04; user-ordered "lets have the new one")
+Scope: P0 real memory (12 exemplars chess-e100..105/wiki-e200..205 + 28 tests fam/late/wiki/novel/clean, 3-sensor null-dial adapter, S2 sparse, M3b shape) x voxel arms O(20000,50) + A(32,50) + B(32,200) + C(32,500). ONLY grid params change per arm (max_graph_size, num_model_voxels_per_dim); adapter/learn/infer/E0/P0-controls code-identical (P0 source recovered via kernels/pull 2026-12-04, 40307B/366 lines).
+Learn per arm: fresh LM, mode TRAIN, ctx_train seed 7, unique eids per arm-LM (1 trial/ID — N4d-safe), exploratory_step + detected_object + location anchor + update_ltm (P0 verbatim). Infer per arm: P0 matching_step verbatim (TRAIN mode), nullBright+nullThresh, per-5-dot streams, touch-before-file.
+Bars (frozen, record-only, no decisions): (1) census O med 1 + monotonic A<B<C (mechanism check); (2) E0 24/24 + P0-controls green on O arm (parity with P0 30/30); (3) evmean/margins reported per arm per kind, no directional bar (W11 lesson); (4) acc per kind with Wilson CIs, descriptive only (n=28). FAIL = O arm not green (parity broken) or census non-monotonic.
+Cost: CPU only, 0 GPU, ~4x P0 (~7-10 min). Standing per-submit order: user "lets have the new one" 2026-12-04 (this session).
+Isolation: grid-only delta; N4d Rotation fix + threading default kept as P0.

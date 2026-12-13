@@ -16,4 +16,4 @@ Unblock conditions (from the outside reviews, filed verbatim in `src/evidence/re
 
 Dependency map (auditor's organization): U64h-F1 (upstream signal) ∥ U69 (independent architecture) ∥ U71 (observational instrument). U67/U68 build on validated signals. (9) builds on F1-validated sensor. (10) builds on (9).
 
-Related: lawful-now counterparts live in `src/archive/2026-12-05/evidence/decomp/u64h-f1-prereg-v1.md`, `src/archive/2026-12-05/evidence/bigmonty-port-encoding-fix-prereg-v1.md`, `src/archive/2026-12-05/evidence/decomp/u69-probe-prereg-v1.md` (+A3 arm), `src/archive/2026-12-05/evidence/u71/h1-prereg-v1.md`, `src/archive/2026-12-05/evidence/bigmonty-port-nheldout-e5-prereg-v1.md` — all PROPOSED + pre-countersigned, UNLICENSED.
+Related: lawful-now counterparts live in `src/evidence/decomp/u64h-f1-prereg-v1.md`, `src/evidence/bigmonty-port-encoding-fix-prereg-v1.md`, `src/evidence/decomp/u69-probe-prereg-v1.md` (+A3 arm), `src/evidence/u71/h1-prereg-v1.md`, `src/evidence/bigmonty-port-nheldout-e5-prereg-v1.md` — all PROPOSED + pre-countersigned, UNLICENSED.

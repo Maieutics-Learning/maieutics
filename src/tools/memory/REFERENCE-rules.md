@@ -69,7 +69,7 @@
   Next steps — specific enough to continue with zero prior context ("Adjacent reality" = real
   things outside the active thread: other tracks, tools, pools, pending
   user interests, generator renames (storage partitions shift)). Name the authoritative working record for this task
-  (`scratch/CURRENT_TASK.md` unless the task keeps its own — two-record
+  (`src/CURRENT_TASK.md` unless the task keeps its own — two-record
   tasks name theirs; see U2).
   `Stand alone` = content complete enough to continue with zero prior
   context, assuming the live workspace (files present) but zero memory of the

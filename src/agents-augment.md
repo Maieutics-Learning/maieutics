@@ -12,14 +12,14 @@ file gets amended.
 
 - Step 0 — MANDATORY, every session, before any other reads or work (including status or read-only questions): `read src/tools` (list the folder) + `read src/tools/README.md` (index). A contextless agent that skips this has already failed. State in your first working note which skills are relevant (or "none relevant" with one-line why).
 - Start-gate (user-ordered 2026-11-18): Step 0 is BLOCKING. No status answers, no other reads, no work before it. First tool calls every session = list `src/tools` + read `src/tools/README.md`, then first working note states "Step 0 done" + which skills apply. A session that answers before Step 0 logs the miss in CHATLOG the same session.
-- Then start here: `src/README.md` (root map — results, layout, reproducibility),
-  `src/gameplan/GAMEPLAN.md` (the plan, currently v23 frozen), `src/RESULTS_INDEX.md`
-  (every MEASURED claim → artifact → status), `src/CHATLOG.md` (session log,
-  newest last).
+- Then start here: `src/README.md` (root map), `src/RETIRED.md` (do-not-revisit — check BEFORE proposing anything),
+  `src/RESULTS_INDEX.md` (every MEASURED claim → artifact → status), `src/CHATLOG.md` (session log,
+  newest last — record, never todo).
 - Reusable skills live under `src/tools/` (websearch, rabbithole, memory, fresh-eyes, eval-harness, paper-compile, and more). Forgetting that
   folder exists is a known, repeated failure mode — Step 0 exists because an agent
   given the README alone still used none of the tools and re-proposed a run sweep.
 - Helpers need an explicit invocation checklist, not assumed initiative.
+- Anti-drift (2026-12-12): newest proposal wins; history is not todo. Before proposing any run, wave, or gameplan revival: read `src/RETIRED.md` in full and name the line that licenses the work. A retired verdict re-opens only with a fresh countersigned mini-prereg. If this file and `src/RETIRED.md` conflict, `src/RETIRED.md` wins on what-not-to-do.
 - THE MAIN VISION OF THE PROJECT CURRENTLY IS A SELF-DIRECTED, SELF-LEARNING BRAIN, THAT CAN DIRECT ITS OWN LEARNING WITHOUT HUMAN INTERVENTION.
 
 ## 2. Workspace / durability rule (user-set 2026-11-11, from README l.12)

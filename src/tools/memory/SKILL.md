@@ -20,16 +20,16 @@ REFERENCE file conflict, the REFERENCE file wins until this file is amended.
 5. After every compaction: read `REFERENCE-reconcile.md` IN FULL and run it (steps 0–4) before continuing work — re-list, re-read, reconcile, one wave per UNKNOWN, push check.
 6. The task working record (newest timestamped entry wins; keep short, link
    files). Which file is authoritative is named in the handoff note —
-   currently `scratch/CURRENT_TASK.md` (note: `src/archive/2026-11-16/CURRENT_TASK.md` is the
-   archived retired Track-A pointer, not a competitor).
+   currently `scratch/CURRENT_TASK.md` (note: `src/CURRENT_TASK.md` is a
+   retired Track-A pointer, not a competitor).
 7. `src/CHATLOG.md` tail (last ~10 entries): decisions + MEASURED numbers.
 8. Wording disputes only: newest `src/evidence/conversations/` tail, checked
    LAST — it decides what was said, never what was measured.
 
 ## Core (the whole skill in a hurry)
 
-1. Working record: newest timestamped entry wins; keep short, link files.
-2. Snapshot `src/gameplan-snapshots/` BEFORE any gameplan rewrite or critique round.
+1. Working record: newest timestamped entry wins; keep short, link files. Before proposing any run: read `src/RETIRED.md` in full — history is not todo.
+2. Snapshot `src/gameplan/archive/snapshots-2026-11/` BEFORE any gameplan rewrite or critique round (moved 2026-12-12).
 3. Append to `src/CHATLOG.md` once per session (decisions + MEASURED numbers).
 4. Transcript: append the session's turns to `src/evidence/conversations/<YYYY-MM-DD>-<label>.md` every session (verbatim where available, marked reconstructed where not). A skipped transcript is a gap, not backlog.
 5. Retractions are struck through, never silently edited; UNKNOWN beats guessing.

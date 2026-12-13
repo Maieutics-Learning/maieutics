@@ -2,7 +2,7 @@
 
 ## The stack (five layers, cheapest first)
 
-1. **Working record** (`scratch/CURRENT_TASK.md`). The live notebook: what
+1. **Working record** (`src/CURRENT_TASK.md`). The live notebook: what
    the task is, what's done, what's queued, key decisions, pointers to
    run records. Rule: newest timestamped entry wins conflicts (newest =
    latest timestamp value, not file position). After any
@@ -23,7 +23,7 @@
    readable status (open/dead/backlog branches, findings, caps). (Trail
    lives under `src/` per the 2026-11-11 durability global — never
    `scratch/` alone.)
-3. **Verbatim snapshots** (`src/gameplan-snapshots/<date>-<label>.md`).
+3. **Verbatim snapshots** (`src/gameplan/archive/snapshots-2026-11/<date>-<label>.md`, moved 2026-12-12).
    Exact copies, no paraphrase (see the gap below for why). MANDATORY
    before any gameplan rewrite or critique round; log the snapshot path
    in the working record. Reconstruction from memory is how drift starts;

@@ -4,7 +4,7 @@
 User 2026-12-08: "go ahead and run everything." Standing in as fire order for the entire queued arc-1 backlog (S-resub battery-countersign → fire → T3 → T4, each with own gates). Step 0 done (agents-augment + tools list + README; skills memory, fresh-eyes, eval-harness; websearch/rabbithole none — no external fact).
 
 ## S-resub battery-countersign
-- Filed src/archive/2026-12-08/evidence/next-steps/s-resub-battery-countersign.md (CONFIRM-as-filed with constraint).
+- Filed src/evidence/next-steps/s-resub-battery-countersign.md (CONFIRM-as-filed with constraint).
 - Fresh-eyes single REJECT → adjudicated REJECTED-with-reason (S-gate is asymmetry-replication R≥10/12 AND S≤2/12, powered at n=12; WITHHELD is readout not isolator; n≥60 rejected — same-lane/timeout + equal-budget; CIs filed for every contrast as constraint).
 
 ## S-resub fire

@@ -24,7 +24,7 @@ W1 papers (1 arXiv API batch, 8/8) + W2 repos (4 metadata + 4 trees) + W3 docs (
 - Memory-retrieval: ADOPT. Hardest flaw = cold-start paradox (held-out tasks leave store dormant; ON/OFF may test baseline not memory). Prover: zero-shot retrieval delta or SHUFFLED-sensitivity showing real store use.
 - Caged allocator: ADOPT. Hardest flaw = frozen-evaluator proxy gap (manager reward-hacks proxy, fails blind test). Prover: fixed-schedule equal-budget match-or-better retires the allocator.
 - Audit/arm: ADOPT. Hardest flaw = audit state explosion (recompute-all breaks budget fraction at depth 5-10). Prover: super-linear auditor scaling or missed planted flaw.
-- Adjudication: 3x ADOPT-as-design-input, conditions accepted. No authority granted. Full verdicts: src/archive/2026-12-08/evidence/external-review/2026-12-08-wave2-inspect.md.
+- Adjudication: 3x ADOPT-as-design-input, conditions accepted. No authority granted. Full verdicts: src/evidence/external-review/2026-12-08-wave2-inspect.md.
 - Costs: 15 primary fetches, 0 searches. Unpushed: this transcript + inspect note + CHATLOG + record. NEXT: planner mini-prereg / battery orders / push (all need explicit orders).
 
 ## W4 deep dive (user: "walk me through them — useful + testable")

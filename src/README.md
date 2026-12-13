@@ -1,11 +1,11 @@
-> **Current plan: `src/gameplan/GAMEPLAN.md` (v23, 2026-11-17, COUNTERSIGNED FROZEN) — Phase 1 mechanism settlement. The Phase 0–5 block below is archived context: read it as history, not the plan.**
+> **Current plan: ARCHIVED 2026-12-12 — v23 retired to `src/gameplan/archive/v23-frozen-2026-11-17.md`. No standing plan. The Phase 0–5 block below is archived context: read it as history, not the plan.**
 
 # Teaching Small Models to Learn
 
 Long-term project: build our own AI inspired by Geiping et al. **arXiv:2502.05171**
 (Huginn 0125) — recurrent-depth latent reasoning ("thinking without tokens").
 
-Start here: `README.md` (root map — results, layout, reproducibility), `src/gameplan/GAMEPLAN.md` (plan, v23 frozen), `src/RESULTS_INDEX.md` (every MEASURED claim → artifact → status), `src/CHATLOG.md` (session log, newest last). The working record (`scratch/CURRENT_TASK.md`) is private scratch, never shipped — never cite it as durable state.
+Start here: `README.md` (root map), `src/RETIRED.md` (do-not-revisit — check first), `src/RESULTS_INDEX.md` (every MEASURED claim → artifact → status), `src/CHATLOG.md` (session log, newest last — record, never todo). The working record (`scratch/CURRENT_TASK.md`) is private scratch, never shipped — never cite it as durable state.
 
 AI orientation (read this first, every session): reusable skills live under `src/tools/` (index at `src/tools/README.md` — websearch, rabbithole, memory, fresh-eyes, eval-harness, paper-compile, and more). Check there BEFORE beginning anything. Forgetting that folder exists is a known, repeated failure mode — this line is the reminder. **Always read src/agents-augment.md first, every session** (standing instructions extracted there from this file).
 
@@ -184,8 +184,6 @@ Transit failure is the target; all three attack it from different sides.
     spontaneously (fresh-eyes NO, search NO, wanted the missing log) and
     re-proposed an already-run sweep. Lesson: helpers need an explicit
     invocation checklist, not assumed initiative.
-
-> STATUS 2026-12-12: SUPERSEDED — do not follow or cite as live. Read `src/TIMELINE.md` first, then `src/gameplan/GAMEPLAN.md` (v23, CURRENT LAW). Kept below as record.
 
 ## Gameplan (v5 — 2026-11-09; rebuilt from shared understanding; v4 archived in `src/GAMEPLAN_ARCHIVE.md`)
 **Program: Teaching Small Models to Learn** (generator URL: perchance.org/teaching-small-models-to-learn). Paper draft v0.1 lives in `index.html`: *Teaching Addressable Lookup to Small Recurrent Networks by Staged Hint Fading* — one validated transmission motion, not the whole program.

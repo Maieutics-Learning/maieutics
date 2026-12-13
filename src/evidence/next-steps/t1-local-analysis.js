@@ -1,5 +1,5 @@
 // T1-local retrieval analysis — durable source (run via execute_js: read + new Function).
-// Design: src/archive/2026-12-08/evidence/next-steps/t1-retrieval-prereg-v1.md v1.1 (LICENSED local-only).
+// Design: src/evidence/next-steps/t1-retrieval-prereg-v1.md v1.1 (LICENSED local-only).
 // Deterministic, seeded, zero deps. Writes t1-local-results.json beside itself.
 async function main() {
   const FILES = [

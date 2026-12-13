@@ -106,7 +106,7 @@ Deliberately NOT rebuilt bit-exact (honest scope limits):
 
 ## 4. Stage 0 — freeze & snapshot (before any rebuild compute)
 
-1. Snapshot: copy `src/gameplan/GAMEPLAN.md` → `src/gameplan-snapshots/<date>-pre-rebuild.md`,
+1. Snapshot: copy `src/gameplan/GAMEPLAN.md` → `src/gameplan/archive/snapshots-2026-11/<date>-pre-rebuild.md` (moved 2026-12-12),
    log path + bytes in the working record (snapshot rule — no exceptions for
    substance-changing rewrites).
 2. Baseline inventory: run `src/tools/rebuild.js` in `execute_js` (§9). It prints
@@ -372,7 +372,7 @@ frozen-missing). Re-run after every stage (§9).
   (2,975 lines, durable) · `src/evidence/conversations/2026-11-25-extras.md`
   (Turns 134–145) · `src/RESULTS_INDEX.md` (claim→artifact→status) ·
   `src/gameplan/GAMEPLAN.md` (v23 countersigned frozen) · snapshots in
-  `src/gameplan-snapshots/`.
+  `src/gameplan/archive/snapshots-2026-11/` (moved 2026-12-12).
 - Docs: `src/agents-augment.md` (standing orders) · `src/README.md` (root map) ·
   `README.md` (front door + license + credit) · `src/tools/README.md` (skill
   index) · this file (stranger path) · `src/evidence/decomp/REPRODUCIBILITY.md`
