@@ -1,6 +1,12 @@
 // Track B pool — Gemini source (own code, no steal).
 // Keyed call to the Generative Language API (AI Studio key). Default model is
-// gemini-3.6-flash (nearest WORKING pinned model — see NOTE below on 3.8);
+// gemini-flash-latest (measured answering 2026-12-13 — see CHATLOG that date).
+// Model status 2026-12-13 probe (key's own /models list + live generateContent):
+// WORKING: gemini-flash-latest ("ok", ~7s), gemma-4-26b-a4b-it (needs NO
+// thinkingConfig — wrapper omits it for gemma-*). DEAD NOW: gemini-3.6-flash
+// (503 overloaded then timeout), gemini-3.5/3.7/3.8-flash (stall, no bytes in
+// 30s), gemini-2.5-flash/lite/pro ("no longer available to new users").
+// Old note 2026-11-11 (3.8 stalls, 2.x 404s) still holds and got worse.
 // model is a parameter — switch freely. NOTE 2026-11-11: gemini-3.8-flash is
 // verified on the key's model list, but Google never answers it (generateContent, Interactions REST, and SSE
 // all stall with zero bytes; error paths return fast, so this is server-side).
@@ -15,7 +21,7 @@
 "use strict";
 
 var ENDPOINT_BASE = "https://generativelanguage.googleapis.com/v1beta/models/";
-var MODEL_DEFAULT = "gemini-3.6-flash";
+var MODEL_DEFAULT = "gemini-flash-latest"; // measured working 2026-12-13 (3.6-flash 503 Hungry; 3.5/3.7/3.8 stall; 2.5 retired)
 var PROVIDER_LINK = "https://aistudio.google.com/apikey";
 var CALL_TIMEOUT_MS = 60000;
 
@@ -42,6 +48,11 @@ function generate(opts) {
   // (verified 2026-11-11: thinkingBudget 0 + cap 3000 -> 909 tokens, STOP).
   // Default thinking OFF for speed + full answers; opts.thinkingBudget to opt in.
   var thinkBudget = opts.thinkingBudget == null ? 0 : Math.max(0, opts.thinkingBudget | 0);
+  // Gemma models reject thinkingConfig entirely ("Thinking budget is not
+  // supported for this model", measured 2026-12-13) — omit the block for them.
+  var isGemma = /^gemma-/i.test(model);
+  var genCfg = { maxOutputTokens: maxTokens, temperature: temperature };
+  if (!isGemma) genCfg.thinkingConfig = { thinkingBudget: thinkBudget };
   var t0 = nowFn()();
   function done(base) { base.wallMs = nowFn()() - t0; base.model = model; return base; }
   var V = window.__pool && window.__pool.vault;
@@ -66,8 +77,7 @@ function generate(opts) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }],
-          generationConfig: { maxOutputTokens: maxTokens, temperature: temperature,
-            thinkingConfig: { thinkingBudget: thinkBudget } } })
+          generationConfig: genCfg })
       })).then(function (r) {
         if (!r) { finish({ ok: false, reason: "no-response" }); return; }
         if (r.status === 401 || r.status === 403) { authFail(r.status); return; }
