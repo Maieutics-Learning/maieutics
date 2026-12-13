@@ -16,9 +16,9 @@ the retired verdict it overturns.
 - README Phase 0–5 block — archived context, not the plan.
 - Paper-track Phases 1–3 — PARKED. Nursery headline — parked at `index.html` §9.6,
   owner-order re-entry only.
-- This-week proposal (NOT standing): `src/evidence/next-steps/learning-ecosystem-gameplan-v1.2.md`
+- This-week proposal (NOT standing): gameplan v1.2, SUPERSEDED 2026-12-13 and consolidated into `index.html` v1.5 (seven-role map + Stages 0–3 + build stages B1–B5); byte-identical archive at `src/evidence/next-steps/archive/2026-12-13/learning-ecosystem-gameplan-v1.2.md`
   (2026-12-13, UNCOUNTERSIGNED) + `src/evidence/next-steps/selfdirected-machine-synthesis-v2.md`
-  (full architecture, v1 + Wave-22 debate adjudicated). Superseded architecture lineage
+  (full architecture, v2.5: sweep-v1 + gapfill-v1 adjudicated — replay barrier, theta-lambda, grace counter, raw-on-kill, distance-defined 3-topic, parser-first chunking). Superseded architecture lineage
   (synthesis-v1, wave22 addendum, debate v2 rounds, selfdirect consults) archived to
   `src/evidence/next-steps/archive/` (see `archive/README.md`). Licenses nothing.
   Needs countersign to become standing.

@@ -1,0 +1,340 @@
+<!-- FULL GAMEPLAN CHECKLIST (replaces v0.24 paper+lab 2026-12-13, owner order). Old lab archived byte-identical to src/paper/archive/2026-12-13-index-v024.html (193607B). This file is PROPOSED design, licenses nothing: each compute wave needs its own mini-prereg + countersign + fire order; no push without order+PAT; secrets stay in vault. v1.3 patches ELI5 wording after an outside-comprehension battery (3 fresh-eyes + 1 second-model track, artifact-only): label decodes + honest pointers where exact numbers live (prereg/v2.5). Tech/gates/26 boxes unchanged. v1.4 adds two round-2 catches: phase-prefix decode + null-sequence unit. v1.5 consolidates gameplan v1.2 + seven-role map + build stages into this file; gameplan docs archived. -->
+<style>
+html{color-scheme:dark}body{text-align:left;background:#0b0e14;color:#dbe2ef;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0}
+.wrap{max-width:960px;margin:0 auto;padding:24px 18px 80px}
+.card{border:1px solid #26314a;border-radius:14px;padding:18px;margin-top:16px;background:#101623}
+h1{font-size:26px;margin:0 0 6px}h2{font-size:19px;margin:0 0 8px}h3{font-size:15px;margin:14px 0 6px;color:#e6eefc}
+p,li{line-height:1.55;color:#c4cfe2;font-size:14px}a{color:#7fb8ff}
+.badge{display:inline-block;font-size:12px;border:1px solid #3b4a6b;border-radius:999px;padding:3px 10px;color:#9fd0ff;margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}
+th,td{border:1px solid #26314a;padding:7px;text-align:left;vertical-align:top}
+th{background:#0e1930}.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px}
+li.task{list-style:none;margin:8px 0;padding:10px;border:1px solid #26314a;border-radius:10px;background:#0c1220}
+li.task input{transform:scale(1.3);margin-right:10px}.done{opacity:.6;text-decoration:line-through}
+.small{font-size:12px;color:#8ea0bd}.tag{display:inline-block;font-size:11px;border-radius:5px;padding:1px 7px;margin-right:6px;border:1px solid #3b4a6b}
+.tag.req{color:#ffd97a;border-color:#6b5a2e}.tag.meas{color:#6fcf97;border-color:#2c4a38}
+button{background:#1d2a45;color:#e6eefc;border:1px solid #3f5379;border-radius:10px;padding:8px 14px;cursor:pointer;font-size:14px}
+button.on{background:#2f5bff;border-color:#2f5bff;color:#fff}
+#progressEl{font-size:15px;margin-top:8px}
+.eli5{display:block;background:#0a1f16;border:1px solid #2c4a38;border-radius:8px;padding:8px 10px;margin-top:8px;color:#c9ecd6;font-size:13.5px;line-height:1.5}
+.eli5 b{color:#8df0ae}
+.tech{display:block;margin-top:2px}
+body.mode-simple .tech{display:none}
+body.mode-tech .eli5{display:none}
+.modeRow{margin-top:10px}
+#vaultBoxEl div[data-vault-row]{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0;padding:10px;border:1px solid #26314a;border-radius:10px;background:#0c1220}
+#vaultBoxEl label{font-size:13px;color:#c4cfe2;flex:1 1 100%}
+#vaultBoxEl input[type=password]{flex:1 1 200px;background:#0b0e14;border:1px solid #3b4a6b;border-radius:8px;color:#dbe2ef;padding:8px 10px;font-size:13px;min-width:0}
+#vaultBoxEl span[data-st]{font-size:12px;color:#8ea0bd;flex:1 1 100%}
+</style>
+<div class="wrap">
+<header class="card">
+<span class="badge">FULL GAMEPLAN CHECKLIST v1.5 PROPOSED 2026-12-13</span>
+<span class="badge">design only</span>
+<span class="badge">technical + ELI5</span>
+<span class="badge">manual entry only — boxes record, never run</span>
+<h1>To a working self-directed self-learning AI</h1>
+<p>Architecture: <span class="mono">src/evidence/next-steps/selfdirected-machine-synthesis-v2.md</span> v2.5 (replay barrier + theta-lambda + grace counter + raw-on-kill + distance-defined 3-topic + parser-first chunking). Test program: <span class="mono">learning-ecosystem-gameplan-v1.2.md</span>. Old paper+lab archived to <span class="mono">src/paper/archive/2026-12-13-index-v024.html</span>.</p>
+<p><b>Standing rules:</b> newest proposal wins; history is record. No compute on uncountersigned text (version-bound approval). No push without explicit order + PAT. Keys live in the <a href="#sec-vault">vault</a>, never in files. <span class="mono">scratch/</span> is a recycling bin.</p>
+<p class="modeRow">Words: <button id="modeBothBtn" class="on">Both</button> <button id="modeSimpleBtn">Simple English</button> <button id="modeTechBtn">Technical</button> <span class="small">Same 26 boxes either way — the switch only changes words, never the gates.</span></p>
+<p><button id="resetBtn">Reset checklist</button> <span id="progressEl"></span></p>
+<p class="small">Vision: a self-directed, self-learning brain that directs its own learning without human intervention. Checkboxes persist in this browser (localStorage). Ticking a box never fires compute — each wave still needs mini-prereg + countersign + fire order.</p>
+</header>
+
+<section class="card" id="sec-vault">
+<h2>Keys — vault, this browser only (never shipped)</h2>
+<p class="small">Paste once, save, then test. Keys stay in this browser's per-generator vault — never in files, chat, or logs. The Gemini key talks to Google directly; the GitHub token talks to api.github.com directly. A 401/403 marks the slot dead and asks for a re-paste.</p>
+<div id="vaultBoxEl">
+<div data-vault-row="gemini">
+<label>Gemini — <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">AI Studio key</a></label>
+<input type="password" id="vaultGeminiEl" autocomplete="off" placeholder="paste Gemini key">
+<button data-act="save">Save</button><button data-act="test">Test</button><button data-act="clear">Clear</button>
+<span class="mono" data-st>...</span>
+</div>
+<div data-vault-row="github">
+<label>GitHub — <a href="https://github.com/settings/tokens" target="_blank" rel="noopener">fine-grained PAT</a> with Contents read and write, for push</label>
+<input type="password" id="vaultGithubEl" autocomplete="off" placeholder="paste GitHub PAT">
+<button data-act="save">Save</button><button data-act="test">Test</button><button data-act="clear">Clear</button>
+<span class="mono" data-st>...</span>
+</div>
+</div>
+<p class="small" id="vaultMsgEl">vault: idle.</p>
+</section>
+
+<section class="card"><h2>Plain-English big picture (read this first)</h2>
+<span class="eli5">We want a <b>robot brain that teaches itself</b> without a human holding its hand. Like a kid learning to ride a bike: <b>see</b> where you are, <b>remember</b> what worked, <b>steer</b> somewhere new, <b>spend energy wisely</b>, then <b>pass school exams</b>. Each step below has a strict test so we cannot fool ourselves — the green boxes say what the test does in plain words, the white text is the exact technical bar. Nothing here runs computers by itself — checking a box just means "we did the paperwork and the test passed". Words at the top (Both / Simple English / Technical) change only the words, never the tests. (S0/P0/P1 and so on are phase numbers in build order: standing, eye, time, memory, navigation, circle, brain.)</span>
+<span class="small tech">Technical map: S0 standing → P0 eye repair → P1 time → P2 memory → P3 navigation → P4 closed circle → P5 brain + diploma. Bars: 10k-null, n=1000 p&lt;.01/.05, 100-symmetry, 100-shift &lt;5%, 50 pairs, 3-topic distance, 1k-file gate.</span>
+<h3>Gate numbers at a glance (headlines only — exact marks live where noted)</h3>
+<table><tr><th>Phase</th><th>Headline numbers (this file)</th><th>Exact mark lives in</th></tr>
+<tr><td class="mono">S0</td><td>no numeric gate — rulebook read, version-bound countersign, prereg template ready</td><td>countersign names v2.5 + gameplan-v1.2</td></tr>
+<tr><td class="mono">P0</td><td>10,000 blank runs, zero bids; L0 health light red = P0-only mode</td><td>this file (sweep R3 cheapest test noted)</td></tr>
+<tr><td class="mono">P1</td><td>n=1000, p&lt;.01 vs shuffled; frozen-weight divergence p&lt;.05</td><td>this file; rig details per wave</td></tr>
+<tr><td class="mono">P2</td><td>N&gt;10 variants; 1,000-file read err&lt;0.01; 50 inverted pairs; 3-topic distance + twin/shuffle</td><td>this file; cutoff + formats in v2.5 / prereg</td></tr>
+<tr><td class="mono">P3</td><td>100 rooms coverage+clustering; 100 world-changes, kill-rate &lt;5%; 3-peat rule; atomic barrier</td><td>this file; scoring per-wave prereg</td></tr>
+<tr><td class="mono">P4</td><td>capped metered spend (overrun = instant fail); auditor + planted flaws every wave</td><td>cap set per wave in prereg</td></tr>
+<tr><td class="mono">P5</td><td>Quality + Budget + 3 probes per subject vs frozen rivals; full working-AI bar</td><td>marks per subject in that wave's prereg</td></tr>
+</table>
+<h3>Legend — what the short names mean</h3>
+<p class="small">S0/P0–P5 are phase numbers in build order (standing, eye, time, memory, navigation, circle, brain). L0 is the eye floor (lowest layer); L3/L4 are higher floors whose exact jobs are named in v2.5, not here. ACCC / RSCC / CSCC are named brain columns — the checklist never says what each column does, it only demands the predicted-break test (or records a merge). Seats (proposer → grader → topic-picker) are a speaking order with one gated handover at a time. Theta(λ), twin/shuffle controls, mesostructures and the rest are defined in plain words at their own steps — if a name puzzles you, its step's green box is the definition.</p>
+<h3>How the three test kinds stack</h3>
+<p class="small">The checklist mixes three test kinds on purpose, bottom-up: reading/parser tests (P2 boundary rule) check the intake; memory/reasoning tests (P1–P2) check the model; navigation/growth tests (P3–P5) check behavior. Each layer assumes the one below already passed — a failure at the intake voids everything above it, same as the L0 red light locks the whole page to eye repair.</p>
+</section>
+
+<section class="card"><h2>Seven-role map — who does what (org chart, zero authority today)</h2>
+<p class="small">Simple version: a division of labor for the future brain, not a chain of command. These seven roles allocate future work lanes and grant <b>zero authority</b> today — blocked list (9)/(10)/(11) holds: no live decider, no sensor-to-rule loop, no memory/policy/budget writes. Moved here from gameplan v1.1 §6b (now archived); nothing below runs.</p>
+<h3>1 · Curiosity bids (suggests topics, decides nothing)</h3>
+<span class="eli5"><b>Simple:</b> the idea proposers. They suggest new topic-and-practice combos (like "try the memory trick on a brand-new puzzle"). No power at all — every suggestion arrives with a <b>promise</b> (what it might prove) and a <b>kill rule</b> (exactly what failure retires it), plus its filed cost.</span>
+<span class="small tech">Tech: propose topics/drills (novel combos, edge-ranked cross-talk). Bids = promise + kill + filed cost; quality judged by fixed-vs-planner comparator, never self-report. An auto-topic-picker with budget/policy teeth needs wave-budget + world-selector + anti-trivial-topic guards + fresh mini-prereg.</span>
+<h3>2 · Portfolio manages (turns suggestions into tries)</h3>
+<span class="eli5"><b>Simple:</b> the research crew. A researcher turns suggestions into attempts, an engineer runs them, and a methods keeper saves whichever tricks transfer to new problems. Keeps the method book across every subject.</span>
+<span class="small tech">Tech: researcher→attempts, engineer→runs, evolution manager keeps transferable methods. Bounded strategy update as structured candidate. Test: strategy memory improves future <b>choices</b> (choice-quality split), content dropped, operators kept.</span>
+<h3>3 · Budget allocates (decides where the next coin goes)</h3>
+<span class="eli5"><b>Simple:</b> the treasurer. Decides which attempt gets the next coin of computer time, inside a sandbox, under a cap, with every spend written down.</span>
+<span class="small tech">Tech: caged tree-search-shape allocator owns the tree, workers own runs; sandboxed execution, separate scoring, ledgered, capped. Bar (T3): must beat fixed AND random; proxy-gaming = kill; overrun = instant fail.</span>
+<h3>4 · Honesty audits (the independent checker)</h3>
+<span class="eli5"><b>Simple:</b> the inspector. Saves everything, inspects the records (not the claims), runs gates between rounds, and hides planted mistakes to verify the system catches them.</span>
+<span class="small tech">Tech: checkpoint-everything + artifact-only audit (trace? recompute? next-follows?) + round gate; owner/world-selector seat. Bar (T2): catches ≥1 planted flaw per wave, overhead under preregistered fraction.</span>
+<h3>5 · Fast choice arbitrates (drill A or B next — never topics)</h3>
+<span class="eli5"><b>Simple:</b> the tiny inner switch. Picks only the next practice drill, never the topic. Read-only, lowest priority.</span>
+<span class="small tech">Tech: drill-level switch + read-only margin comparator; strategy-vs-procedure split informs WHICH drill, never WHICH topic. Own prereg, no Monty contact; any live decider stays OUT (blocked 9/10).</span>
+<h3>6 · Work happens (Monty + decider — the hands)</h3>
+<span class="eli5"><b>Simple:</b> the hands on the controls. A fresh team per topic that remembers scars (what went wrong), follows fixed rules only, writes down everything, and lets the numbers say go or no-go.</span>
+<span class="small tech">Tech: blank-team memory + decision policy, disposable per topic, scar traces inside. D1 read-only arms are the only lawful shape (fixed policies, log-only, numeric go/no-go). No weight/policy writes; tutor scar-trace inside vs binding transcript/budget/final outside.</span>
+<h3>7 · Truth grades (the world — the exam board)</h3>
+<span class="eli5"><b>Simple:</b> the exam board. Frozen old rivals, hidden final tests, transfer tests, a live scoreboard. Sits outside everything and cannot be edited.</span>
+<span class="small tech">Tech: frozen final evaluator + held-out tasks + hash/version ledger + seeded draw (engine/sim, frozen rivals, seeded hidden final + transfer arm, live ladder).</span>
+</section>
+
+<section class="card"><h2>Gameplan stages — the tests before anything gets built (cheapest first)</h2>
+<p class="small">Simple version: prove the ground can hold the building before buying bricks. Each stage needs its own mini-prereg + battery-countersign + fire order; any fail stops downstream spend. Moved here from gameplan v1.2 TEST (now archived; PROPOSED DRAFT, uncountersigned, licenses nothing). Old T1–T4/relational/S-install: CLOSED, retired — reopen only on a fresh countersigned mini-prereg naming the verdict it overturns.</p>
+<ul>
+<li class="task"><input type="checkbox" data-k="st0"><span class="tech"><b>Stage 0 — temporal probe:</b> minimal 2-state MDP, bare sensorimotor loop. Bar: non-zero TD policy update vs shuffled-action baseline, p&lt;.01 over 1000 steps. <span class="tag meas">MEASURED</span><br><span class="small">Fail → program stays measurement-only (instruments kept, stack retired).</span></span><span class="eli5"><b>Simple:</b> the cheapest possible "does it learn from waiting" test: a two-room game, plain code, no helpers. It must show real trial-by-trial learning that scrambled data cannot fake. Fail means stop — measure, do not build.</span></li>
+<li class="task"><input type="checkbox" data-k="st1"><span class="tech"><b>Stage 1 — navigation gate (neoRL):</b> random-walk vs navigation loop on a fixed un-navigated graph. Metrics: state-coverage + concept-clustering. <span class="tag meas">MEASURED</span><br><span class="small">Tie → navigation claim FALSE, neoRL parked (mapping kept as record).</span></span><span class="eli5"><b>Simple:</b> can it explore better than wandering at random? Navigator versus coin-flips on the same map, scored on ground covered and rooms grouped. A tie kills the navigation claim.</span></li>
+<li class="task"><input type="checkbox" data-k="st2"><span class="tech"><b>Stage 2 — memory-use gate (mesostructure):</b> stored theory contradicts new input; system must take worse-now for better-later. <span class="tag meas">n=1+ contradictions</span><br><span class="small">Reverts to immediacy → memory is DECORATION (filed with equal prominence, never used).</span></span><span class="eli5"><b>Simple:</b> what it remembers says X, new data says Y — does it sacrifice a quick win to protect the better long-term structure? Grabbing the quick win proves memory is decoration.</span></li>
+<li class="task"><input type="checkbox" data-k="st3"><span class="tech"><b>Stage 3 — gated on 0–2 green:</b> non-stationary mapping (owner-map tracks WITHOUT external recalibration) + cross-domain transfer (theory solves delayed-reward physical-spatial puzzle) + novelty loop (auditor keep/retire; glitch-optimizing = pattern-matcher; paradox-pivot without prompt = decider-grade).</span><span class="eli5"><b>Simple:</b> only after the first three pass: the world keeps changing and it must track the changes itself, use an old theory on a brand-new kind of puzzle, and surprise the auditor honestly — a genuine unprompted rethink counts as decider-level behavior.</span></li>
+</ul>
+<h3>Program order + doubt (read before firing anything)</h3>
+<p class="small">Stage 0 → 1 → 2 → 3+. No step inherits approval. Base-rate expectations from ARC-1: Stage 0 pass 0.35, Stage 1 neoRL-beats-random 0.30, Stage 2 use-not-decoration 0.20. Pre-mortem: strongest failure = this becomes a license pile (filed, never fired); most likely = Stage 0 re-measures static rating. What proves this plan wrong: Stages 0–2 green twice running with shuffled-clean + stale-filed controls.</p>
+</section>
+
+<section class="card"><h2>Build stages — what gets built after the gates go green (always ship these with the tests)</h2>
+<p class="small">Simple version: tests without builders are how instruments never become systems — so the build steps live in the plan up front, before a single test runs. Each build needs its own mini-prereg + countersign + fire order, gated as noted. Blocked (9)/(10)/(11) lift ONLY per stage by license, never by default.</p>
+<ul>
+<li class="task"><input type="checkbox" data-k="b1"><span class="tech"><b>B1 — build the seats pipeline</b> (gated on Stages 0–2 green): implement proposer→grader→topic-picker handover with gated transitions; every crossing logged with a ledger leaf. <span class="tag req">GATE</span><br><span class="small">Bar: handover order enforced in code — an out-of-order attempt is rejected, not recorded.</span></span><span class="eli5"><b>Simple:</b> build the speaking order first: idea person, then grader, then topic picker, each gate locked until the previous one passes. Every handover leaves a signed receipt. Skipping the line must fail loudly.</span></li>
+<li class="task"><input type="checkbox" data-k="b2"><span class="tech"><b>B2 — build the caged allocator</b> (gated on B1): tree-search-shape allocator, sandboxed execution, separate scoring process, ledgered, capped. <span class="tag meas">MEASURED</span><br><span class="small">Bar (T3): beats fixed AND random; proxy-gaming = kill; overrun = instant fail.</span></span><span class="eli5"><b>Simple:</b> build the treasurer: a spending routine that must provably beat both a fixed plan and random spending, inside a cap, with every coin logged. Gaming the score or overspending kills it.</span></li>
+<li class="task"><input type="checkbox" data-k="b3"><span class="tech"><b>B3 — build the topic-picker + license seat</b> (gated on B1): bids scored as proposals (promise + kill + cost filed); owner/world-selector auction holds the license. <span class="tag req">REQUIRED</span><br><span class="small">Bar: bid quality judged by fixed-vs-planner comparator, never by self-report.</span></span><span class="eli5"><b>Simple:</b> build the part that picks what is worth doing: suggestions scored like testable bets, and the final license sits with the owner/auction seat — the machine never grades its own ideas.</span></li>
+<li class="task"><input type="checkbox" data-k="b4"><span class="tech"><b>B4 — close the loop</b> (gated on Stages 0–3 + B1–B3): Monty+decider integration, artifact-only auditor (trace/recompute/next-follows), round gate. <span class="tag meas">MEASURED</span><br><span class="small">Bar: T2 (≥1 planted flaw caught per wave, overhead under cap) + E5-48 + XF families green.</span></span><span class="eli5"><b>Simple:</b> wire the hands to the checker: the explorer runs, the independent auditor inspects only the records and hides test mistakes, and rounds cannot advance past a failed gate.</span></li>
+<li class="task"><input type="checkbox" data-k="b5"><span class="tech"><b>B5 — graduate</b> (gated on B4): run the P5 diploma vs frozen rivals. <span class="tag meas">MEASURED</span><br><span class="small">Bar: Quality + Budget + 3 probes per subject (marks per subject in that wave's prereg).</span></span><span class="eli5"><b>Simple:</b> final exams: good work plus cheap work plus three surprise tests per subject, against older locked brains on questions it never saw. Pass everything, graduate.</span></li>
+</ul>
+</section>
+
+<section class="card"><h2>S0 · Standing (do first)</h2><p class="small">Simple version: read the rulebook and get permission, before touching anything.</p><ul id="s0">
+<li class="task"><input type="checkbox" data-k="s0-augment"><span class="tech"><b>Read augment + RETIRED + RESULTS_INDEX + CHATLOG tail.</b> <span class="tag req">GATE</span><br><span class="small">Licensing line (RETIRED Plans): this-week proposal NOT standing, needs countersign. Rule in force: no compute on uncountersigned text; no push without order+PAT.</span></span><span class="eli5"><b>Simple:</b> read the rulebook before touching anything: the agent-instructions file (that is what "augment" means here), the list of retired (cancelled) plans, the results index, and the recent chat log. Find the one line that says which plan version is currently allowed to spend computer time. That line is the license — no license line means no work, no matter how good the idea looks.</span></li>
+<li class="task"><input type="checkbox" data-k="s0-countersign"><span class="tech"><b>Countersign v2.5 + gameplan-v1.2.</b> <span class="tag req">REQUIRED</span><br><span class="small">Version-bound approval. No wave inherits approval.</span></span><span class="eli5"><b>Simple:</b> get a written sign-off on these two exact documents: v2.5 (the blueprint saying how the brain is built — the replay barrier, the memory-stability rule, the collapse-recovery counter) and gameplan-v1.2 (the test program saying what proof each stage must pass). Countersign means the approval names those exact version numbers. Approval of older versions never carries over — change one paragraph and you need a fresh signature.</span></li>
+<li class="task"><input type="checkbox" data-k="s0-prereg"><span class="tech"><b>Mini-prereg template ready per wave</b> (claim, n, bars, twin/shuffle controls, fire template). <span class="tag req">REQUIRED</span><br><span class="small">License-pile rule: a stage without fire template is not a stage.</span></span><span class="eli5"><b>Simple:</b> before each computer run, write down the bet in a fixed form: the <b>claim</b> (the exact sentence you say you will prove, e.g. "memory helps on 12 puzzles"), <b>n</b> (how many tries you will run), the <b>bars</b> (the pass marks, e.g. error below 1%), the <b>twin control</b> (a twin test that looks the same but means something different, to catch cheating by shape), the <b>shuffle control</b> (the same data in scrambled order, to prove order is not the trick), and the <b>fire template</b> (the exact run command, so anyone can repeat it). A stage with no fire template is not a real stage — it cannot be fired. The exact twin and shuffle recipes are written per-wave in that same prereg.</span></li>
+</ul></section>
+
+<section class="card"><h2>P0 · Repair eye (all other bids wait)</h2><p class="small">Simple version: fix the eyes first. A blind robot cannot learn.</p><ul>
+<li class="task"><input type="checkbox" data-k="p0-sprobe"><span class="tech"><b>S-probe green</b> (roster-n + variance-matched + resub clean). <span class="tag meas">MEASURED</span></span><span class="eli5"><b>Simple:</b> the standard eye exam (S = sensory: this probe tests vision). Show the vision system a fixed <b>roster</b> (a published list of test objects; <b>roster-n</b> = how many objects are on the list) where every object has a <b>variance-matched</b> partner (same difficulty, different look, so it cannot pass by easy-vs-hard luck), then <b>resubmit</b> (run the same list again) and demand the same score. Green means it sees shapes correctly and keeps seeing them the same way. Anything else means the eye is unreliable, and everything built on vision waits.</span></li>
+<li class="task"><input type="checkbox" data-k="p0-zero"><span class="tech"><b>Zero-input silent: 10k null sequences = 0 bids.</b> <span class="tag meas">n=10k</span><br><span class="small">Any novelty on zeros = synthetic entropy, void wave. (sweep R3 cheapest test)</span></span><span class="eli5"><b>Simple:</b> show it blank nothing-input 10,000 separate times (a sequence = one blank run). It must stay silent every time — a <b>bid</b> means claiming something new appeared. If it imagines things from nothing even once, stop: the eye is inventing novelty out of thin air (fake light), and the whole test run is void.</span></li>
+<li class="task"><input type="checkbox" data-k="p0-health"><span class="tech"><b>L0 health gate wired</b> (red = P0-only mode; market cannot spend on navigation).</span><span class="eli5"><b>Simple:</b> a health light for the vision layer (L0 = the eye floor, the lowest floor of the brain; higher floors such as L3/L4 are named in v2.5, not here). Red light = sick eye = the robot is locked to eye-repair mode only, and the computer-time market is blocked from spending anything on exploring or navigating until the light goes green.</span></li>
+</ul></section>
+
+<section class="card"><h2>P1 · Prove time</h2><p class="small">Simple version: prove it understands "now vs later".</p><ul>
+<li class="task"><input type="checkbox" data-k="p1-mdp"><span class="tech"><b>2-state MDP TD vs shuffled, p&lt;.01, n=1000, bare loop.</b> <span class="tag meas">n=1000</span><br><span class="small">Fail → measurement rig; P2+ waits. Bayesian-surprise baseline noted (sweep R2).</span></span><span class="eli5"><b>Simple:</b> teach it "press the button now, treat comes later" in the simplest waiting game: 2 rooms (MDP just means a waiting-game with rooms and probabilities), learning by predicting future reward one step at a time (TD = trial-by-trial reward prediction), with no helper code (bare loop = plain code, no assistants). 1,000 tries (<b>n</b>), and the result must be so strong there is under a 1% chance it is luck (p&lt;.01). Run the scrambled-order version too (shuffled control): if scrambled data also passes, the measuring rig is broken, not the brain.</span></li>
+<li class="task"><input type="checkbox" data-k="p1-div"><span class="tech"><b>Frozen-weight divergence</b> (trajectory-entropy vs LSTM/Transformer, p&lt;.05, variance-reported).</span><span class="eli5"><b>Simple:</b> lock the brain's weights (frozen-weight) so only its diary of the trip can change, then check the diary's variety (trajectory-entropy = how varied its diary of the trip is; the exact formula lives in v2.5, not in this checklist) against simpler brains (an LSTM diary and a Transformer diary). The difference must be real, not noise (p&lt;.05 with the spread reported). Same trip, smarter diary — its memory of the journey carries something the simpler diaries do not.</span></li>
+</ul></section>
+
+<section class="card"><h2>P2 · Prove memory used</h2><p class="small">Simple version: prove it really uses what it remembers.</p><ul>
+<li class="task"><input type="checkbox" data-k="p2-vocab"><span class="tech"><b>Mesostructure vocab amendment + cross-temporal perturbation</b> (suboptimal-now-for-later).</span><span class="eli5"><b>Simple:</b> <b>mesostructures</b> are middle-size building blocks between raw facts and big theories, and the <b>vocab amendment</b> adds new block-words to the dictionary. The <b>cross-temporal perturbation</b> test deliberately pokes the plan at one time to check the later effect. To pass, the robot must take a small loss now to win bigger later — like saving candy for tomorrow — proving memory guides future payoff, not just today. The exact dictionary format for the new block-words lives in v2.5.</span></li>
+<li class="task"><input type="checkbox" data-k="p2-n10"><span class="tech"><b>N&gt;10 variant + frozen-weight divergence</b> (p&lt;.05, variance-reported).</span><span class="eli5"><b>Simple:</b> try more than 10 (<b>N&gt;10</b>) different puzzles with the brain locked as above, and show the trip-diary difference is what did the work. The gap over simpler brains must be real, not noise. Proves memory helped in general — not luck, not one lucky puzzle.</span></li>
+<li class="task"><input type="checkbox" data-k="p2-stab"><span class="tech"><b>Stability theta(λ): sliding window over last N theories; ≥3x without drop = fail.</b><br><span class="small">Stagnation ≠ stability (drift-symmetry probe: slow linear RSCC drift must trip kill).</span></span><span class="eli5"><b>Simple:</b> <b>theta(λ)</b> is the stability rule (theta = the rule's name; λ = how far back it remembers; a theory = one candidate explanation it wrote down): look through a sliding window over the last batch of theories, and if the newest one just repeats an old answer 3 or more times without getting better, that is fail. Copy-paste is not learning, and slow day-by-day drifting must get caught too (the drift-symmetry probe kills quiet drift, not just loud collapse; RSCC names one of the brain columns it watches). The exact formula and pass numbers live in v2.5, not in this checklist.</span></li>
+<li class="task"><input type="checkbox" data-k="p2-bound"><span class="tech"><b>Boundary-rule gate: 1k nested files (lambdas/macros/raw strings), error &lt;0.01, zero mid-entity splits, scope chain survives.</b> <span class="tag meas">n=1000</span><br><span class="small">Parser correctness first, latency second. Keyword-first deleted. Tree-sitter runtime waits on this gate.</span></span><span class="eli5"><b>Simple:</b> reading test. 1,000 tricky pages full of nested code (little functions, macros, raw text blobs): almost no mistakes (error below 1%), never cut a word in half mid-way, and the "which name belongs to which box" chain (scope) must survive. Correct reading first, speed second. The fast reader tool (tree-sitter runtime) waits behind this gate.</span></li>
+<li class="task"><input type="checkbox" data-k="p2-dist"><span class="tech"><b>3-topic rule with distance:</b> recurrence across 3+ topics spanning frozen-encoder semantic-distance distribution + twin-exclusion + shuffled control.</span><span class="eli5"><b>Simple:</b> the same trick must work in 3 very different subjects (like cooking, soccer, and space) that are far apart in meaning — distance measured by a frozen reader that never changes during the test. <b>Twin-exclusion</b> means lookalike-but-different-meaning cases must not count, and the <b>shuffled control</b> (same data scrambled) must fail. Proves a real reusable rule, not one-topic memorization. How far apart counts as "distant" is decided by the frozen reader; the exact cutoff lives in v2.5.</span></li>
+<li class="task"><input type="checkbox" data-k="p2-pairs"><span class="tech"><b>50 inverted pairs + twin-exclusion hold.</b> <span class="tag meas">n=50</span></span><span class="eli5"><b>Simple:</b> 50 upside-down tests: take 50 questions plus their flipped/opposite versions and pass both sides, while lookalike-but-different twins stay rejected (<b>twin-exclusion</b> holds). Flip the question, it still knows — it learned the rule, not the wording.</span></li>
+</ul></section>
+
+<section class="card"><h2>P3 · Prove navigation</h2><p class="small">Simple version: prove it can explore a new place without getting lost.</p><ul>
+<li class="task"><input type="checkbox" data-k="p3-static"><span class="tech"><b>Static-equivalence:</b> neoRL beats random-walk (coverage+clustering).</span><span class="eli5"><b>Simple:</b> it explores a new house better than wandering around randomly. The navigator (neoRL, the Monty-style explorer) must beat a random wanderer on <b>coverage</b> (how much of the house got mapped) and <b>clustering</b> (how well rooms got grouped) — in a static house where nothing moves. The exact scoring for coverage and clustering is written in that wave's prereg.</span></li>
+<li class="task"><input type="checkbox" data-k="p3-noise"><span class="tech"><b>Noise-room exit</b> (high-entropy static env exits to L3/L4, never loops).</span><span class="eli5"><b>Simple:</b> stuck in a loud noisy room (high-entropy: random, confusing signals everywhere)? It must find the exit upward to the higher levels (L3/L4 = floors above the eye; their exact jobs are named in v2.5) and never spin in circles forever. Looping forever in static noise is fail.</span></li>
+<li class="task"><input type="checkbox" data-k="p3-symm"><span class="tech"><b>Static-symmetry: 100 identical-structure distinct-semantics, no promotion on pseudo-novelty</b> (+ mean±σ cluster report for stochastic arms). <span class="tag meas">n=100</span></span><span class="eli5"><b>Simple:</b> 100 rooms with the same structure but different meanings (static-symmetry = same shape, different meaning). The robot must not get excited — no extra budget, no advancement (promotion) — over <b>pseudo-novelty</b>, fake newness that is only new paint: same-shape must never count as a discovery. For the random-choice options, report the average and spread (mean±σ) so luck cannot hide.</span></li>
+<li class="task"><input type="checkbox" data-k="p3-silence"><span class="tech"><b>Dedicated-column silence test</b> (silence one ACCC/RSCC/CSCC → predicted break, or emergent wins and modules merge).</span><span class="eli5"><b>Simple:</b> cover one eye-column and see what breaks. The brain has named columns (ACCC / RSCC / CSCC); muting one column must break exactly the predicted job. (This checklist does not say what each column does — it only demands the predicted break happen.) If nothing breaks and the system still wins, the jobs have merged together — record that merge instead of pretending the columns are still separate.</span></li>
+<li class="task"><input type="checkbox" data-k="p3-grace"><span class="tech"><b>100 collapse→recovery shifts, kill-rate &lt;5% on valid shifts</b> (grace X-wave counter; trend-aware, not snapshot kill). <span class="tag meas">n=100</span></span><span class="eli5"><b>Simple:</b> when the world changes, give it a few free chances to adjust (the <b>grace counter</b>: X forgive-waves after each change; X is written in that wave's prereg, not fixed here). Run 100 world-changes; real learning dips then comes back. Only fail it if it stays down — the kill rate on genuine changes must stay under 5%. Judged by trend, not by one bad snapshot.</span></li>
+<li class="task"><input type="checkbox" data-k="p3-race"><span class="tech"><b>Concurrent-trace race:</b> T1+T2 overlapping keys in one wave read only committed frame (atomic barrier). Instant void on intermediate read.</span><span class="eli5"><b>Simple:</b> two thoughts (trace T1 and trace T2) with overlapping notes run at the same time in one wave (wave = one batch of computer work). Both may read only finished, saved work (the committed frame) behind an all-or-nothing gate (atomic barrier). If either reads half-written notes, the whole wave is void instantly — no partial credit.</span></li>
+</ul></section>
+
+<section class="card"><h2>P4 · Close circle</h2><p class="small">Simple version: the robot runs its own school day, with a checker watching.</p><ul>
+<li class="task"><input type="checkbox" data-k="p4-spend"><span class="tech"><b>Capped metered spend; overrun = instant fail.</b></span><span class="eli5"><b>Simple:</b> pocket-money limit on computer time, metered as it runs. Every wave declares its cap up front, the meter counts every spend, and going over by even a little is instant fail — being clever but wasteful does not pass.</span></li>
+<li class="task"><input type="checkbox" data-k="p4-audit"><span class="tech"><b>Auditor + planted flaws every wave; world summative.</b> Ledger: pre-commit leaf per crossing; quantized bins steady-state, raw scalars on kills only.</span><span class="eli5"><b>Simple:</b> an independent checker (<b>auditor</b>) hides deliberate mistakes (<b>planted flaws</b>) in every wave to verify the system catches them, and the world-level final score adds everything up (summative). Write down every step in the ledger: a signed receipt (<b>pre-commit leaf</b>) before each border crossing (crossing = moving work across a boundary); day-to-day numbers stored as rounded buckets (quantized bins) to save space, exact raw numbers kept only for failures (kills) worth diagnosing.</span></li>
+<li class="task"><input type="checkbox" data-k="p4-seats"><span class="tech"><b>Seats transfer one at a time</b> (proposer → grader → topic-picker), each gated.</span><span class="eli5"><b>Simple:</b> only one speaker at a time, handed over in order: first the idea person (<b>proposer</b>), then the grader, then the one who picks the next topic. Each handover is gated — the next seat cannot start until the previous one passes its check — so blame always lands on exactly one seat.</span></li>
+</ul></section>
+
+<section class="card"><h2>P5 · Grow brain + diploma</h2><p class="small">Simple version: grow up slowly, then graduate.</p><ul>
+<li class="task"><input type="checkbox" data-k="p5-path"><span class="tech"><b>Procedures→lookup→transport path + staircase/red-team/breeding.</b> Slow mutation quota enforced.</span><span class="eli5"><b>Simple:</b> the brain grows up in three slow steps — written <b>procedures</b> first, then fast <b>lookup</b>, then deep <b>transport</b> (carrying a learned skill into new disguises; the exact mechanism lives in v2.5) — climbing a staircase of harder and harder steps, with adversaries (<b>red-team</b>) trying to break each step and the best versions mixed together (<b>breeding</b>; the mixing rule lives in v2.5). A strict slow-mutation quota caps how much can change at once (the exact quota is written per-wave in the prereg), so the brain changes a little at a time and does not break itself growing up.</span></li>
+<li class="task"><input type="checkbox" data-k="p5-dip"><span class="tech"><b>Diploma per topic: Quality + Budget + 3 probes</b> (synthesis / format-symmetry / ZK-transfer) vs frozen rival ensemble, novel variants.</span><span class="eli5"><b>Simple:</b> final exam per subject: good work (<b>Quality</b>) plus cheap work (<b>Budget</b>) (exact pass marks per subject live in that wave's prereg) plus 3 surprise tests — <b>synthesis</b> (combine ideas), <b>format-symmetry</b> (same answer in a different format), <b>ZK-transfer</b> (ZK = zero-knowledge: use the skill in a new disguise that proves real transfer without showing your notes, like recognizing the trick with different paint; the exact probe lives in v2.5). Played against older locked brains (frozen rival team) on new questions it never saw (novel variants).</span></li>
+<li class="task"><input type="checkbox" data-k="p5-work"><span class="tech"><b>Working AI bar (all ledger-linked):</b> senses (installs + 10k-null silent) · remembers (beats no-memory at δ, twin-excluded, 0% recurrence, 1k-file gate) · navigates (static-equivalence + noise exit + 100-symmetry + θ(λ) hold + &lt;5% kill on valid shifts + 50 inverted pairs) · allocates (beats fixed AND random per-cost, capped) · graduates diploma.</span><span class="eli5"><b>Simple:</b> graduation list, every item linked to its ledger proof (ledger = the signed receipt book from the auditor step): <b>sees</b> (eye installs correctly and stays silent on 10,000 blanks) · <b>remembers</b> (beats a no-memory brain by a clear margin δ — delta = the smallest win that counts, exact number in that wave's prereg — lookalike twins excluded, never repeats a ruled-against answer, 1,000-page reading gate passed) · <b>finds its way</b> (explores better than random, exits the noisy room, not fooled by 100 same-shape rooms, stability rule holds, recovers from 100 world-changes, passes 50 flipped pairs) · <b>spends wisely</b> (beats both the fixed plan AND the random plan per unit of computer cost, inside the cap) · <b>graduates</b> (passes the per-subject diploma above).</span></li>
+</ul></section>
+
+<section class="card"><h2>External sources ledger (keep + log ALL — very important)</h2>
+<p><span class="eli5"><b>Simple:</b> a library card list. Every idea we borrowed is written here with its web address, so nobody is accused of stealing and we can find it again. Reading this list runs no computers.</span></p>
+<p class="small tech">Every load-bearing external idea lives here with URL + class + used-for. Procedures (Logic) port as text; runtimes (Framework) deferred unless named. Efficacy NOT reviewed for anything new unless a run says so. License notes where known.</p>
+<h3>Papers (Literature)</h3>
+<table><tr><th>Source</th><th>Used for</th></tr>
+<tr><td class="mono">https://arxiv.org/abs/2502.05171 (Huginn)</td><td>Program origin: latent depth recurrence, orbits; bench shape</td></tr>
+<tr><td class="mono">https://arxiv.org/abs/2512.19428 (Grassmann flows)</td><td>Geometry core 2d; global-invariant door (closed in averaged form)</td></tr>
+<tr><td class="mono">https://arxiv.org/abs/2201.11903 (CoT)</td><td>Verbalized test-time baseline; process-supervision analogue</td></tr>
+<tr><td class="mono">https://arxiv.org/abs/2501.19393 (s1)</td><td>Budget-forcing baseline</td></tr>
+<tr><td class="mono">https://arxiv.org/abs/2202.09646 (Leikanger neoRL)</td><td>L2 navigator: Monty for abstract spaces; user-mapped</td></tr>
+<tr><td class="mono">https://arxiv.org/abs/2611.13113 (Keller curiosity, full 818KB fetched)</td><td>L2 shopping list: 24 objectives, curiosity+reconstruction, episodic+lifelong pairing</td></tr>
+<tr><td class="mono">https://arxiv.org/abs/2607.13091 (Aggarwal rules, full 153KB fetched)</td><td>Stage-2 bar: 0% recurrence on ruled-against</td></tr>
+<tr><td class="mono">https://arxiv.org/abs/2504.15228 (Robeyns self-edit, full 267KB fetched)</td><td>Slow-loop precedent: +17–53% without gradients</td></tr>
+<tr><td class="mono">https://arxiv.org/abs/2303.11366 (Reflexion, full 187KB)</td><td>Mid-loop verbal reflection language</td></tr>
+<tr><td class="mono">https://arxiv.org/abs/2308.10144 (ExpeL, full 265KB)</td><td>Experiential phrasing; harvest wording</td></tr>
+<tr><td class="mono">https://arxiv.org/abs/2305.16291 (Voyager, 1.5MB UNMINED)</td><td>P5 skill-library shape only</td></tr>
+<tr><td class="mono">Darwin-GM / Gödel-Agent / SAGE-GRPO / SelfMem</td><td>QUEUED (queries too broad, unfetched)</td></tr>
+<tr><td class="mono">https://arxiv.org/abs/2603.08127 · 2611.21950 · 2502.13138 · 2504.08066 · 2505.14738 · 2602.02905 · 2602.08990 · 2606.12736 · 2608.05179 · 2610.18933</td><td>External-review wave 2026-12-08 set (triage only)</td></tr>
+<tr><td class="mono">https://zenodo.org/records/19048244 (Matta mesostructure)</td><td>L1: facts→mesostructures→theories; user-mapped</td></tr>
+<tr><td class="mono">https://forum.thousandbrains.org/t/can-concepts-arise-from-thousand-brains-theory/1000</td><td>ConMonty: SECC/ACCC/RSCC/CSCC, toddler stacking; TBT-1000</td></tr>
+</table>
+<h3>Repos / code (port shape unless stated)</h3>
+<table><tr><th>Source</th><th>Class / license</th><th>Used for</th></tr>
+<tr><td class="mono">https://github.com/thousandbrainsproject/tbp.monty (v0.58.0/11cc035d)</td><td>Framework (upstream pristine; overlay only)</td><td>L0 eye + adapters; smoke v12; full-parity 61/61</td></tr>
+<tr><td class="mono">https://github.com/Maieutics-Learning/maieutics + monty-maieutics/ + tbp-monty-v0580-src.zip (uploads.dev)</td><td>Own overlay (Apache-2.0 path)</td><td>Private copy + trimmed rehost lane</td></tr>
+<tr><td class="mono">https://github.com/supermemoryai + code-chunk + llm-bridge (+ api.github.com/repos/… + raw READMEs)</td><td>MIT; code-chunk ADOPT-as-rule, bridge SKIP</td><td>L1 boundary rule (vendored, no runtime); router already covers bridge</td></tr>
+<tr><td class="mono">https://github.com/nejib1/Free-LLM</td><td>MIT directory (470+/82)</td><td>Pool rails: Groq/OpenRouter/Gemini + Pollinations/Cloudflare/NIM/OVH/Ollama candidates</td></tr>
+<tr><td class="mono">https://github.com/SakanaAI/AI-Scientist-v2 · -v3 · https://github.com/EvoScientist/EvoScientist · https://github.com/evangorrell/DiscoveryAgent-app · https://github.com/InternScience/InternAgent · https://github.com/InternScience/MLEvolve · https://github.com/microsoft/RD-Agent · https://github.com/mikamikasuki/FOREST · https://github.com/WecoAI/aideml</td><td>Mixed (describe+cite; NOASSERTION where noted)</td><td>Repo-inspect trio 2026-12-07; harvest precedents</td></tr>
+<tr><td class="mono">https://github.com/seal-rg/recurrent-pretraining · https://huggingface.co/tomg-group-umd/huginn-0125</td><td>Model/code refs</td><td>Huginn origin links</td></tr>
+</table>
+<h3>Skills / procedures (Logic = text port; Framework runtime deferred)</h3>
+<table><tr><th>Source (api.skillmd.com + skillmd.com)</th><th>Verdict</th></tr>
+<tr><td class="mono">mangowhoiscloud/deep-researcher · hkustdial/deep-research (CC-BY-NC-SA: procedure only) · seb1n/deep-research (MIT) · meshcode-ai/res-deep-research (MIT) · minimax-ai/deep-research · v1truv1us-ai-eng-system/research-deep · imbad0202/deep-research (checklist only)</td><td>ADOPT procedures: contradiction-check, bounded-parallel, confidence tiers, decompose+cross-ref, certainty-calibration, depth tiers → harvest loop + L4</td></tr>
+<tr><td class="mono">kimasplund/agent-memory-skills (MIT, shape only) · sickn33/agent-memory-systems · droodotfoo/self-improving-agent · memi-design/self-improving-agent · omnimind-ai/self-improving-agent · aaaaqwq/self-improving-agent-with-self-reflection · borghei/self-improving-agent (Commons Clause noted) · ooiyeefei/self-improving-systems</td><td>ADOPT: CoALA kinds, 3-collection shape, capture→promote 2-3x reviewed, smallest-thing bar → L1/L4/Mid loop</td></tr>
+<tr><td class="mono">Directories: hotskillsdev/awesome-agent-skills · linny006/awesome-agent-skills · skillmd.com · skillsdirectory.com · awesomeskills.dev</td><td>Next-mine list (supersedes Nov-2026 registry state)</td></tr>
+</table>
+<h3>Providers / endpoints (keys in vault, never files)</h3>
+<table><tr><th>Source</th><th>Note</th></tr>
+<tr><td class="mono">Groq (api.groq.com) · OpenRouter (:free) · Gemini AI Studio (generativelanguage.googleapis.com) · Kaggle (api.kaggle.com) · HuggingFace (router.huggingface.co) · Petals (chat.petals.dev) · Pollinations · Cloudflare Workers AI · NVIDIA NIM · OVH · Ollama</td><td>Pool router + vault; agent sessions spread load (20–30 RPM throttle noted)</td></tr>
+<tr><td class="mono">https://user.uploads.dev/file/1f970f73e8f45dc885386f1b0ab39967.zip (tbp-monty-v0580-src 704144B/582 files)</td><td>Trimmed rehost; smoke v12 lane; full-parity 61/61</td></tr>
+</table>
+<h3>Methods docs</h3>
+<table><tr><th>Source</th><th>Used for</th></tr>
+<tr><td class="mono">stanfordnlp.github.io/pyvene/* (6) · SAELens tutorials · transformer-circuits.pub (2023/2024) · neuronpedia.org · lesswrong SAE colab · ebi/europepmc 2 ·plos · frontiers · annualreviews · nature s41593 · sciencedirect · eon.systems · firebench · sciagentarena · pgnmentor Chennai2024</td><td>Diagnostics / interpretability refs; PLOS/EBI from neuroAI deep-dive 2026-12-08</td></tr>
+</table>
+<p class="small">Full URL→file map lives in src/ (grep harvest 2026-12-13: 150 hits) + Wave-22 pulls + fetch receipts in CHATLOG. Nothing above executes on this page alone.</p>
+</section>
+
+<section class="card"><h2>Run log (append-only)</h2>
+<p class="small" id="runLogEl">No runs yet on this checklist. Each fired wave appends: date · prereg · battery · countersign · fire order · ledger paths. Entries appear here when a new version of this page ships — this box is a published record, not an input form, so it cannot be edited or silently emptied from the page; working logs live in the project's log and evidence folders.</p></section>
+</div>
+<script>
+(function(){
+var boxes=[...document.querySelectorAll('input[type=checkbox][data-k]')];
+function key(k){return 'checklist-'+k}
+function refresh(){
+var n=boxes.filter(b=>b.checked).length;
+document.getElementById('progressEl').textContent=n+'/'+boxes.length+' done';
+boxes.forEach(b=>{b.closest('li').classList.toggle('done',b.checked)});
+}
+boxes.forEach(b=>{
+try{b.checked=localStorage.getItem(key(b.dataset.k))==='1'}catch(e){}
+b.addEventListener('change',()=>{try{localStorage.setItem(key(b.dataset.k),b.checked?'1':'0')}catch(e){}refresh()});
+});
+document.getElementById('resetBtn').onclick=()=>{boxes.forEach(b=>{b.checked=false;try{localStorage.removeItem(key(b.dataset.k))}catch(e){}});refresh()};
+refresh();
+function setMode(m){
+try{localStorage.setItem('checklist-mode',m)}catch(e){}
+document.body.classList.remove('mode-both','mode-simple','mode-tech');
+document.body.classList.add('mode-'+m);
+[['modeBothBtn','both'],['modeSimpleBtn','simple'],['modeTechBtn','tech']].forEach(([id,v])=>{
+var el=document.getElementById(id);if(el)el.classList.toggle('on',v===m);
+});
+}
+var init='both';try{init=localStorage.getItem('checklist-mode')||'both'}catch(e){}
+if(['both','simple','tech'].indexOf(init)<0)init='both';
+setMode(init);
+document.getElementById('modeBothBtn').onclick=()=>setMode('both');
+document.getElementById('modeSimpleBtn').onclick=()=>setMode('simple');
+document.getElementById('modeTechBtn').onclick=()=>setMode('tech');
+})();
+</script>
+<script src="src/pool/vault.js"></script>
+<script src="src/pool/sources/gemini.js"></script>
+<script src="src/pool/sources/github-actions.js"></script>
+<script>
+(function(){
+"use strict";
+var SLOTS=["gemini","github"];
+var INPUT_IDS={gemini:"vaultGeminiEl",github:"vaultGithubEl"};
+function say(t){var el=document.getElementById("vaultMsgEl");if(el)el.textContent=t;}
+function row(slot){return document.querySelector('[data-vault-row="'+slot+'"]');}
+function st(slot){var r=row(slot);return r?r.querySelector("[data-st]"):null;}
+function setSt(slot,t){var el=st(slot);if(el)el.textContent=t;}
+function vault(){return window.__pool&&window.__pool.vault;}
+function refresh(){
+var V=vault();
+if(!V){say("vault: loading...");return;}
+say("vault: ready.");
+SLOTS.forEach(function(slot){
+V.hasKey(slot).then(function(has){
+if(!has){setSt(slot,"empty");return;}
+V.getStatus(slot).then(function(s){
+if(s&&s.status==="dead")setSt(slot,"saved - DEAD ("+(s.reason||"auth")+") - re-paste");
+else setSt(slot,"saved");
+},function(){setSt(slot,"saved");});
+},function(){setSt(slot,"?");});
+});
+}
+function testSlot(slot){
+var P=window.__pool||{},S=P.sources||{};
+setSt(slot,"testing...");
+var done=function(r){
+if(r&&r.ok)setSt(slot,"saved - TEST PASS"+(r.wallMs!=null?" ("+Math.round(r.wallMs)+"ms)":""));
+else setSt(slot,"saved - TEST FAIL: "+((r&&r.reason)||"unknown"));
+setTimeout(refresh,800);
+};
+try{
+if(slot==="gemini"){
+if(!S.gemini)return done({ok:false,reason:"gemini unwired"});
+S.gemini.generate({prompt:"Reply with the single word ok.",maxTokens:8}).then(done,function(e){done({ok:false,reason:"threw: "+String((e&&e.message)||e).slice(0,80)});});
+}else if(slot==="github"){
+if(!(S.githubActions&&S.githubActions.test))return done({ok:false,reason:"github unwired"});
+S.githubActions.test().then(done,function(e){done({ok:false,reason:"threw: "+String((e&&e.message)||e).slice(0,80)});});
+}
+}catch(e){done({ok:false,reason:"threw: "+String((e&&e.message)||e).slice(0,80)});}
+}
+(function wire(){
+var box=document.getElementById("vaultBoxEl");
+if(!box)return;
+box.addEventListener("click",function(ev){
+var btn=ev.target&&ev.target.closest?ev.target.closest("button[data-act]"):null;
+if(!btn)return;
+var r=btn.closest?btn.closest("[data-vault-row]"):null;
+if(!r)return;
+var slot=r.getAttribute("data-vault-row"),act=btn.getAttribute("data-act");
+var V=vault();
+if(!V){say("vault: loading...");return;}
+var input=document.getElementById(INPUT_IDS[slot]);
+if(act==="save"){
+var v=input&&input.value?input.value:"";
+if(!v.trim()){say("vault ("+slot+"): paste a key first.");return;}
+setSt(slot,"saving...");
+V.saveKey(slot,v).then(function(){
+if(input)input.value="";
+say("vault ("+slot+"): saved in this browser.");
+refresh();
+},function(e){say("vault ("+slot+"): save failed - "+String((e&&e.message)||e).slice(0,100));refresh();});
+}else if(act==="clear"){
+V.deleteKey(slot).then(function(){say("vault ("+slot+"): cleared.");refresh();});
+}else if(act==="test"){
+testSlot(slot);
+}
+});
+var tries=0;
+(function wait(){
+if(vault()){refresh();return;}
+if(++tries>100){say("vault: unavailable (pool scripts missing).");return;}
+setTimeout(wait,200);
+})();
+})();
+})();
+</script>

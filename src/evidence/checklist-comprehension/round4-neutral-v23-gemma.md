@@ -1,0 +1,1 @@
+GEMMA-FAIL: models/gemma-4-26b-a4-it is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available

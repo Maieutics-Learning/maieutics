@@ -1,0 +1,1 @@
+status=402 body={"status":402,"success":false,"error":{"code":"FREE_LIMIT","message":"Free limit reached: 100 replies a day per IP. It resets at 00:00 UTC, in 4 hours. Get unlimited replies with a Pollinations API key at https://enter.pollinations.ai/?ref=text","timestamp":"2026-12-13T20:08:31.309Z","fixUrl":"https://enter.pollinations.ai/?ref=text"}}

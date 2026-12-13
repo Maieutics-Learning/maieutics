@@ -69,3 +69,12 @@ Every handoff note this project writes must do two things, no exceptions:
    nothing else first:
 
 **Always read src/agents-augment.md first, every session.**
+
+## 7. Build follows test (user-ordered 2026-12-13)
+
+Every test program ships its build steps up front, in the same document, even if
+the tests haven't run. Testing without a committed build stage is how instruments
+never become systems: you will test and never build. The build stages name WHAT
+gets constructed after WHICH gates go green (seats pipeline, allocator,
+topic-picker, closed loop, graduation), each with its own mini-prereg +
+countersign + fire order. Blocked items lift per stage by license, never by default.
