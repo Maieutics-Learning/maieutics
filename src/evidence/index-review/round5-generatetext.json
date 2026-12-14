@@ -1,0 +1,12 @@
+{
+ "brief": "clarity check, changed excerpts",
+ "result": {
+  "ok": true,
+  "result": {
+   "ok": false,
+   "out": "VERDICT: NEEDS-PATCH\n\n1. **Contradiction (Technical vs. Simple):** In ST0 RUN LOG, the technical text specifies a \"non-zero TD policy update,\" but the Simple text describes it as \"does it learn from waiting.\" While related, \"waiting\" is too vague/narrow for the technical requirement of a \"TD policy update.\" \n   - *Fix:* Change \"does it learn from waiting\" $\\rightarrow$ \"does it learn from the sequence of events.\"\n\n2. **Clarity/Consistency (Prereg Template):** The phrase \"cannot be fired\" in the Simple section is jargon-heavy and confusing for a non-expert.\n   - *Fix:* Change \"it cannot be fired\" $\\rightarrow$ \"it cannot be officially executed.\"\n\n3. **Grammar/Formatting (Prereg Template):** The technical section uses a comma-splice list in parentheses: `(claim, n, bars, twin/shuffle controls, fire template)`. This is inconsistent with the detailed breakdown in the Simple section.\n   - *Fix:* Change `(claim, n, bars, twin/shuffle controls, fire template)` $\\rightarrow$ `(Claim, N, Bars, Twin/Shuffle Controls, Fire Template)`.\n\n4. **Terminology Gap (Agents-Augment):** The phrase \"seed-7-class artifact\" appears without explanation in the technical rules, making the \"bit-identical\" requirement opaque.\n   - *Fix:* Change `(seed-7-class artifact)` $\\rightarrow$ `(the specific seed-tracking file format)`."
+  },
+  "pageFreshnessUnknown": true,
+  "pendingSrcChanges": true
+ }
+}
