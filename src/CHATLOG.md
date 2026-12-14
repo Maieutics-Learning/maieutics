@@ -5543,3 +5543,68 @@ PUSHED 570b5c2b (parent b4392b9d, MATCH, 18 files, ~1.14MB): arc-1 + gameplan v1
 Done: frozen-index-v23.html 75579B stripped 43852. generateText ok, gemini-flash ok, gemma partial (a4b-it correct, truncated tail), pollinations blocked 402.
 Verdict: plan-design-only, rigor strong-on-paper, architecture blueprint-needs-contracts. Consolidated round4-neutral-v23-results.md.
 No push.
+
+## 2026-12-13 - PUSH b72b683 + Stage-0 countersign + prereg v1 (no fire yet)
+Push: user order, vault github PAT (auth Maieutics-Learning). Worker-side git-blobs overlay on Maieutics-Learning/maieutics main: parent 8628de7, commit b72b68307e1e2fe014e1b159b19c9435feb385d5, scope 607 files, 562 reused, 45 uploaded, ref verified match. Covers v2.3 world rail, round-4 neutral assessment, CHATLOG.
+Stage 0: user countersigned Stage 0 this date (bound to checklist v2.3 + prereg v1). Mini-prereg v1 written to src/evidence/stage0/stage0-mini-prereg-v1.md (claim/n/bars/controls/fire template). NOT FIRED - awaiting explicit fire order. Driver unwritten.
+Tests: live page 35 boxes, badge v2.3, progress 0/35, 0 console errors; evidence files present (index 76068B, frozen match, prereg 2429B, round4 10516B).
+
+## 2026-12-13 - Stage-0 wave 1 FIRED, verdict FAIL (3/4, control-design flaw)
+Fire order user go-for-it. Driver stage0-driver-v1.js frozen then fired verbatim via file-eval. Ledger stage0-wave1.json: 60 rows, wall 81ms.
+Bars: b1 PASS p=0.0001 (td 1.145607 vs shuf 0.932392, 20/20 wins); b2 FAIL shufCI [0.925429,0.939355]; b3 PASS zeroLR flat; b4 PASS seed7 hash 338948a2 identical.
+Diagnosis: Q-learning is off-policy - random-behavior control still learns true Q (shuf margin mean 2.02 vs td 2.62, same sign 20/20). Control broken by construction; v2 fix = reward-shuffle control (needs fresh prereg+countersign+fire, not fired). Stage 0 measurement-only; P1+ waits. Closeout stage0-closeout.md.
+Ledger+prereg+closeout local-only until push order.
+
+## 2026-12-14 - Stage-0 prereg v2 drafted + fresh-eyes checked (PROPOSED, no compute)
+Draft stage0-mini-prereg-v2.md: null control replaced (reward-shuffle two-pass, stream derivations frozen in text), randbeh kept as no-bar diagnostic, b2 re-expressed as separation bar (<20pct TD, disclosed heuristic), margins diagnostic only.
+Fresh-eyes single check (generateText, artifact-only, saved stage0-v2-fresh-eyes.md): (1) control sound, destroys contingency regardless of off-policy updates; (2) b2 is heuristic not mathematical null - matches draft disclosure, kept; (3) killer test ADOPTED as bar b0: in-driver constant-reward (r=1) self-test must read exactly 0 or wave voids.
+Search skipped by rule (nothing: permutation-null is textbook, failure mode already in-ledger). Status: PROPOSED, needs countersign, then driver v2, then fire order. No compute burned.
+
+## 2026-12-14 - v2 countersigned, then b0 STRUCK before driver (threshold probe)
+User countersigned prereg v2. Before freezing driver, validated b0 threshold with throwaway probe (no ledger, seeds 7-9, r=1): stats 1.013139/0.292205/0.970026 vs real-TD 1.158509. Visitation imbalance alone diverges prefs; exact-zero gate would void a healthy wave. Adjudication flipped ACCEPT->REJECT as gate; b0 struck in v2 text with reason (strike visible, not silent). Exact instrument check remains b3 (zero-LR). Status: v2-as-amended needs re-countersign; no driver, no fire. No wave compute burned.
+
+## 2026-12-14 - v2 re-countersigned; driver v2 written, validated, NOT fired
+User re-countersigned v2-as-amended. Driver stage0-driver-v2.js written (8320B): 4 arms td/rewshuf/randbeh/zerolr, two-pass reward-shuffle, stream derivations verbatim, bars b1-b4, ledger stage0-wave2.json.
+Self-caught pre-freeze: permutation loop wrote back `tmp` instead of `tp` (ReferenceError at fire) - fixed while unfired. Parse check ok (async-constructor, no execution); all prereg tokens present. No wave compute burned. Awaiting explicit fire order.
+
+## 2026-12-14 - Stage-0 wave 2 FIRED, verdict FAIL 3/4 (b2 25.9pct vs 20pct bar)
+Fire order + pre-countersign user. Re-check caught prereg self-contradiction (pass-1 updates sentence) - struck visibly pre-fire. Driver v2 fired verbatim. Ledger stage0-wave2.json: 80 rows, 102ms.
+Bars: b1 PASS p=0.0001 (1.145607 vs 0.296492, 20/20 wins); b2 FAIL separation 0.258808; b3 PASS; b4 PASS.
+Findings: control works directionally (0.296 vs v1 0.932); TD mean bit-identical across waves; randbeh replicates 0.932392. Null meter has nonzero floor (finite-sample + uneven update counts); signed null margin systematically +0.60 CI [0.489,0.708]. Absolute-level bars unworkable here - my error twice running. V3 proposal: sign-test bar (>=16/20, p~0.006) + permutation b1, effect size reported-not-gated. Needs fresh prereg+countersign+fire. Stage 0 measurement-only; P1+ waits.
+Ledger+closeout local-only until push order.
+
+## 2026-12-14 - Stage-0 wave 3 FIRED, verdict PASS 4/4 -> STAGE 0 GREEN
+User: check v3 then run (countersign-by-reference + fire). Checks: self re-check clean; fresh-eyes (no contradictions, sign test principled, N=20 objection rejected as blocking - sign test skew-robust, N fixed since v1). Driver v3 = v2 transcription + b2 swap (diff-verified, computation untouched), parse ok.
+Wave 3 ledger stage0-wave3.json: b1 PASS p=0.0001, b2 PASS 20/20 wins, b3/b4 PASS. tdMean 1.145607 identical waves 1-3; rewshuf 0.296492; separation 0.258808 reported-only.
+Consequence: Stage 0 gate GREEN, P1 licensed as phase (each wave still needs own prereg+countersign+fire). Closeout v3 filed. Everything local-only until push order.
+
+## 2026-12-14 - Stage 0 run log filed in index.html st0 (user-ordered, no compute)
+- Step 0 done (listed src/tools + read README; skills: memory only — record-only task, no research/review/eval needed). **Always read src/agents-augment.md first, every session.**
+- Added collapsible <details> run log inside the Stage 0 checkbox (index.html st0): simple 4-step (v1 control-design fail -> v2 miscalibrated-bar fail -> v3 PASS 4/4 -> scope limit) + tech numbers (v1 1.145607 vs 0.932392 CI [0.925429,0.939355]; v2 1.145607 vs 0.296492 sep 0.258808, null margin +0.598 CI [0.489,0.708], b0 struck; v3 p=0.0001, 20/20, tdMean identical x3) + forward (Stage 0 GREEN, P1 licensed as phase, per-wave paperwork, blocked 9/10/11 unchanged, ticking records never runs) + sources (prereg v3, ledger wave3, closeouts v1/v2/v3).
+- Unpushed: index.html edit + this entry (+ working record update). No push (no order + PAT still with user). No compute burned.
+
+## 2026-12-14 - Cold-read probe: Stage 0 4-step text to Gemini, zero context (user-ordered)
+- Sent ONLY the st0 simple 4-step text verbatim + "What happened?" via pool gemini (flash-latest, 147 prompt / 431 completion tokens, 52s). No background, no files.
+- Verbatim reply paraphrased: RL sanity-check passed after two flawed eval setups — (1) random-actions baseline still learned, no true zero; (2) scrambled-reward control showed real 4x/20-20 effect but absolute-zero threshold unrealistic; (3) same algorithm, statistical bar (beat control in most seeds), 4/4 with 20/20; (4) proves only the core learning loop in a toy two-room setup, not navigation/memory/scale.
+- Verdict: cold reader reconstructed all four beats correctly, including the off-policy-trap moral and the scope limit. Owner's jargon worry NOT confirmed by this probe — the text carried.
+
+## 2026-12-14 - st0 run log: ELI5 rewritten in Gemini's cold-read words (user-ordered)
+- index.html st0 <details> .eli5 span rewritten using Gemini's verbatim framing from the zero-context probe: "sanity check on the learning loop", "flawed control baseline" (random actions never established a true zero), "flawed passing threshold" (scrambled rewards broke action→outcome link, real 4x/20-20 effect, but exact-zero bar ignores baseline noise), "proper methodology" (same computation, majority-of-seeds bar, 20/20 in 4/4), "reality check" (core loop works in toy two-room setup — a debugging step, NOT navigation/memory/scale). Provenance: wording courtesy of Gemini cold read, not a new measurement.
+- Tech span untouched (byte-faithful numbers: 1.145607, 0.296492, CIs, 60/80/80 rows). Forward paragraph + 5 source links untouched.
+- Verified live: details/summary present, 5/5 links, 35 boxes, Both/Simple/Technical toggles hold (simple→eli only, tech→tech only, both→both), no console/perchance errors.
+
+## 2026-12-14 - Formatted the inline lists (user: "a lot of these lists would be better formatted")
+- index.html: st0 run-log ELI5 4 steps "1) 2) 3) 4)" -> <ol> (words unchanged, step labels bolded); st0 tech waves -> <ul> (Wave 1/2/3 + Scope; "wave" capitalized to "Wave" at list starts, numbers byte-identical); p5-work tech 5-part bar + ELI5 graduation list ("·"-joined) -> <ul> each. Outer <span> -> <div> (block content needs it; all .eli5/.tech selectors are class-only so styling + Both/Simple/Technical toggles unaffected).
+- CSS: one rule added for lists inside .eli5/.tech (margin/padding/spacing). Left other items alone: surveyed all 35, only st0 + p5-work had true inline enumerations; the rest use single "·" separators inside prose, not lists.
+- Verified live: st0 4+4 items, p5-work 5+5, tech numbers intact, 35 boxes, 5/5 sources links, all three mode toggles hold, no errors; screenshots scratch/shots/st0-lists.png + p5-work-list.png both read clean.
+
+## 2026-12-14 - Owner Q&A: Stage 0 sufficiency / downstream consequences (no state change)
+- Q1 all we need? Yes for its own gate: contingency-dependence proven (p=0.0001, 20/20, x3 waves bit-identical) + zero-LR meter check + two methods yields (reward-shuffle null, comparison-only bars). Next owed item is P1 (Prove time) paperwork, not more Stage 0. No P1 mini-prereg exists yet (src/lab/run-p1a.js is the older tinynn lineage, unrelated).
+- Q2 downstream change? Methods only: future preregs must use reward-shuffle (not action-shuffle) nulls and comparison-only bars; bit-identical rerun + seed-7 trace is now house standard. Science direction unchanged.
+- Q3 anything downstream ruled out? No. Stage 0 is a necessary-condition floor check; navigation/memory/scale untouched, downstream bets exactly as live and as unproven as before. Only casualties were two bad measurement designs, both already replaced.
+
+## 2026-12-14 - Stage 0 methods propagated downstream (user: "not just in stage 0, but where the methods change down the line?")
+- Audit: lessons lived ONLY in src/evidence/stage0/* + st0 run log. s0-prereg template item mentioned "shuffle control" generically; agents-augment.md had no methods section; GAMEPLAN.md is archived (live plan = index.html). So: no, they had not been noted downstream. Fixed:
+- index.html s0-prereg item: tech span gains binding house rules (reward-shuffle / comparison-only / bit-identical+trace) + links to all three closeouts; eli5 gains plain-English house-rules line. Words of existing text untouched.
+- src/agents-augment.md: new §8 house methods rules (user-ordered 2026-12-14, per §5 same-session update rule) with provenance pointers; every future session reads it first.
+- Verified live: new text present in both modes, 3 closeout links in item, 35 boxes, all mode toggles hold, no errors.
