@@ -78,3 +78,16 @@ never become systems: you will test and never build. The build stages name WHAT
 gets constructed after WHICH gates go green (seats pipeline, allocator,
 topic-picker, closed loop, graduation), each with its own mini-prereg +
 countersign + fire order. Blocked items lift per stage by license, never by default.
+
+## 8. House methods rules from Stage 0 (user-ordered 2026-12-14, binding on all future preregs)
+
+Provenance: `src/evidence/stage0/stage0-closeout.md` (v1: action-shuffle null
+invalid by construction), `src/evidence/stage0/stage0-closeout-v2.md` (v2:
+absolute bars miscalibrated, null has a nonzero floor), `src/evidence/stage0/stage0-closeout-v3.md`
+(v3: PASS on comparison-only bars). Every future mini-prereg must:
+- Shuffle REWARDS (destroy contingency, keep marginals), never just
+  behavior/actions — action-shuffle nulls are invalid for off-policy learners.
+- Gate on COMPARISONS only (permutation p + sign test over seeds), never
+  absolute meter levels; report effect sizes, never gate them.
+- File bit-identical reruns + a full seed trace (seed-7-class artifact) with
+  the ledger.
