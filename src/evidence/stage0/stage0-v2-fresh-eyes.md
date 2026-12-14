@@ -1,0 +1,5 @@
+1. **Effectiveness:** Yes. By decoupling the reward from the state-action pair via permutation *after* the trajectory is fixed, the agent experiences the correct marginal distribution of rewards but zero correlation between specific actions and outcomes. This destroys the contingency regardless of the update rule's off-policy nature, solving the v1 flaw.
+
+2. **Bar b2:** This is a **tuned bar**, not a mathematical null. A true null would be $\mu_{shuf} \approx 0$. Setting a threshold at 20% of the TD mean is a heuristic to ensure "sufficient" separation while allowing for noise. It is a pragmatic choice for a mini-prereg, but it is an empirical benchmark, not a theoretical null.
+
+3. **Killer Test:** **Reward-Invariant State Check.** Run a seed where all rewards in the MDP are set to a constant $C$. The L1 distance of the final preferences should be exactly 0 (or within floating-point epsilon). If the learner shows any preference shift under constant rewards, the "learning" is an artifact of the initialization or the softmax implementation, and the v2 proposal will fail to isolate contingency.
