@@ -1,0 +1,8 @@
+{
+ "brief": "adjudication check",
+ "result": {
+  "ok": false,
+  "reason": "no-text finish=length",
+  "out": null
+ }
+}

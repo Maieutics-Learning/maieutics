@@ -89,5 +89,5 @@ absolute bars miscalibrated, null has a nonzero floor), `src/evidence/stage0/sta
   behavior/actions — action-shuffle nulls are invalid for off-policy learners.
 - Gate on COMPARISONS only (permutation p + sign test over seeds), never
   absolute meter levels; report effect sizes, never gate them.
-- File bit-identical reruns + a full seed trace (seed-7-class artifact) with
-  the ledger.
+- File bit-identical reruns + a full seed trace (seed-7-class = the filed per-seed
+  trace file, e.g. the seed-7 1000-step trace) with the ledger.

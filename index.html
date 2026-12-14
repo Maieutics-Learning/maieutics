@@ -45,7 +45,7 @@ body.mode-tech .eli5{display:none}
 
 <section class="card" id="sec-vault">
 <h2>Keys — vault, this browser only (never shipped)</h2>
-<p class="small">Paste once, save, then test. Keys stay in this browser's per-generator vault — never in files, chat, or logs. A generator is this page/app itself (its name sits in the address bar); each generator gets its own vault. The Gemini key talks to Google directly; the GitHub token talks to api.github.com directly. A 401/403 marks the slot dead and asks for a re-paste.</p>
+<p class="small">Paste once, save, then test. Keys stay in this browser's per-generator vault — never in files, chat, or logs. A generator is this page/app itself (its name sits in the address bar); each generator gets its own vault. The Gemini key talks to Google directly; the GitHub token talks to api.github.com directly. Groq, OpenRouter, and Hugging Face rows widen the reviewer battery — paste a key in each to unlock that family. (A reviewer battery = one round of independent AI checks on this page; results filed under src/evidence/index-review/.) A 401/403 marks the slot dead and asks for a re-paste.</p>
 <div id="vaultBoxEl">
 <div data-vault-row="gemini">
 <label>Gemini — <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">AI Studio key</a></label>
@@ -56,6 +56,24 @@ body.mode-tech .eli5{display:none}
 <div data-vault-row="github">
 <label>GitHub — <a href="https://github.com/settings/tokens" target="_blank" rel="noopener">fine-grained PAT</a> with Contents read and write, for push</label>
 <input type="password" id="vaultGithubEl" autocomplete="off" placeholder="paste GitHub PAT">
+<button data-act="save">Save</button><button data-act="test">Test</button><button data-act="clear">Clear</button>
+<span class="mono" data-st>...</span>
+</div>
+<div data-vault-row="groq">
+<label>Groq — <a href="https://console.groq.com/keys" target="_blank" rel="noopener">API key</a> (reviewer battery)</label>
+<input type="password" id="vaultGroqEl" autocomplete="off" placeholder="paste Groq key">
+<button data-act="save">Save</button><button data-act="test">Test</button><button data-act="clear">Clear</button>
+<span class="mono" data-st>...</span>
+</div>
+<div data-vault-row="openrouter">
+<label>OpenRouter — <a href="https://openrouter.ai/keys" target="_blank" rel="noopener">API key</a> (reviewer battery; free :free models work)</label>
+<input type="password" id="vaultOpenrouterEl" autocomplete="off" placeholder="paste OpenRouter key">
+<button data-act="save">Save</button><button data-act="test">Test</button><button data-act="clear">Clear</button>
+<span class="mono" data-st>...</span>
+</div>
+<div data-vault-row="huggingface">
+<label>Hugging Face — <a href="https://huggingface.co/settings/tokens" target="_blank" rel="noopener">token</a> (reviewer battery; inference may need credits)</label>
+<input type="password" id="vaultHfEl" autocomplete="off" placeholder="paste Hugging Face token">
 <button data-act="save">Save</button><button data-act="test">Test</button><button data-act="clear">Clear</button>
 <span class="mono" data-st>...</span>
 </div>
@@ -104,7 +122,7 @@ body.mode-tech .eli5{display:none}
 <span class="small tech">Technical map: S0 standing → P0 eye repair → P1 time → P2 memory → P3 navigation → P4 closed circle → P5 brain + diploma. Bars: 10k-null, n=1000 p&lt;.01/.05, 100-symmetry, 100-shift &lt;5%, 50 pairs, 3-topic distance, 1k-file gate.</span>
 <h3>Gate numbers at a glance (headlines only — exact marks live where noted)</h3>
 <table><tr><th>Phase</th><th>Headline numbers (this file)</th><th>Exact mark lives in</th></tr>
-<tr><td class="mono">S0</td><td>no numeric gate — rulebook read, version-bound countersign, prereg template ready</td><td>countersign names v2.5 + gameplan-v1.2</td></tr>
+<tr><td class="mono">S0</td><td>no numeric gate — rulebook read, version-bound countersign, prereg template ready</td><td>countersign names v2.5 + gameplan-v1.2 (v1.2 superseded 2026-12-13; see box)</td></tr>
 <tr><td class="mono">P0</td><td>10,000 blank runs, zero bids; L0 health light red = P0-only mode</td><td>this file (sweep R3 cheapest test noted)</td></tr>
 <tr><td class="mono">P1</td><td>n=1000, p&lt;.01 vs shuffled; frozen-weight divergence p&lt;.05</td><td>this file; rig details per wave</td></tr>
 <tr><td class="mono">P2</td><td>N&gt;10 variants; 1,000-file read err&lt;0.01; 50 inverted pairs; 3-topic distance + twin/shuffle</td><td>this file; cutoff + formats in v2.5 / prereg</td></tr>
@@ -153,12 +171,12 @@ body.mode-tech .eli5{display:none}
 <section class="card"><h2>Gameplan stages — the tests before anything gets built (cheapest first)</h2>
 <p class="small">Simple version: prove the ground can hold the building before buying bricks. Each stage needs its own mini-prereg + battery-countersign + fire order; any fail stops downstream spend. Moved here from gameplan v1.2 TEST (now archived; PROPOSED DRAFT, uncountersigned, licenses nothing). Old T1–T4/relational/S-install: CLOSED, retired — reopen only on a fresh countersigned mini-prereg naming the verdict it overturns.</p>
 <ul>
-<li class="task"><input type="checkbox" data-k="st0"><span class="tech"><b>Stage 0 — temporal probe:</b> minimal 2-state MDP, bare sensorimotor loop. Bar: non-zero TD policy update vs shuffled-action baseline, p&lt;.01 over 1000 steps. <span class="tag meas">MEASURED</span><br><span class="small">Fail → program stays measurement-only (instruments kept, stack retired).</span></span><span class="eli5"><b>Simple:</b> the cheapest possible "does it learn from waiting" test: a two-room game, plain code, no helpers. It must show real trial-by-trial learning that scrambled data cannot fake. Fail means stop — measure, do not build.</span>
-<span class="small">Sources: <a href="src/evidence/next-steps/archive/2026-12-13/gemini-selfdirect-v1-results.md">gemini consult</a></span>
+<li class="task"><input type="checkbox" data-k="st0"><span class="tech"><b>Stage 0 — temporal probe:</b> minimal 2-state MDP, bare sensorimotor loop. Bar: non-zero TD policy update vs shuffled-reward baseline, p&lt;.01 over 1000 steps. (Wave 1's action-shuffle null was invalid by construction — shuffle rewards, not actions.) <span class="tag meas">MEASURED</span><br><span class="small">Fail → program stays measurement-only (instruments kept, stack retired).</span></span><span class="eli5"><b>Simple:</b> the cheapest possible "does it learn from waiting" test: a two-room game, plain code, no helpers. It must show real trial-by-trial learning that scrambled data cannot fake. Fail means stop — measure, do not build.</span>
+<span class="small">Sources: <a href="src/evidence/next-steps/archive/2026-12-13/gemini-selfdirect-v1-results.md">gemini consult</a> · <a href="src/evidence/stage0/stage0-closeout-v3.md">closeout v3 (PASS)</a> · <a href="src/evidence/stage0/stage0-closeout.md">closeout v1 (FAIL)</a></span>
 <details class="small"><summary>Stage 0 run log — 2026-12-14, gate GREEN (wave 3 PASS 4/4)</summary>
 <div class="eli5"><b>Simple, step by step</b> — a sanity check on the learning loop, after two flawed setups:
 <ol>
-<li><b>Flawed control baseline:</b> we compared the learner against "random actions," but the random baseline still picked up rewards, so it never established a true zero.</li>
+<li><b>Flawed control baseline:</b> we compared the learner against "random actions," but the random baseline still picked up rewards, so it never established a true zero. (Q-learning learns under any exploratory behavior, so even random actions teach it the contingency.)</li>
 <li><b>Flawed passing threshold:</b> we fixed the control (scrambled rewards, breaking the action→outcome link) and the effect was real — 4x gap, won all 20 seeds — but the pass mark demanded an exact numerical zero from the control, which ignores baseline noise.</li>
 <li><b>Proper methodology:</b> same computation, corrected bar — does the real learner beat the control in a significant majority of seeds? Passed cleanly, 20/20 wins in 4/4 runs.</li>
 <li><b>Reality check:</b> this proves only that the core learning loop works in the simplest toy two-room setup (waiting pays off) — a debugging step, NOT navigation, memory, or scale.</li>
@@ -202,9 +220,9 @@ body.mode-tech .eli5{display:none}
 <section class="card"><h2>S0 · Standing (do first)</h2><p class="small">Simple version: read the rulebook and get permission, before touching anything.</p><ul id="s0">
 <li class="task"><input type="checkbox" data-k="s0-augment"><span class="tech"><b>Read augment + RETIRED + RESULTS_INDEX + CHATLOG tail.</b> <span class="tag req">GATE</span><br><span class="small">Licensing line (RETIRED Plans): this-week proposal NOT standing, needs countersign. Rule in force: no compute on uncountersigned text; no push without order+PAT.</span></span><span class="eli5"><b>Simple:</b> read the rulebook before touching anything: the agent-instructions file (that is what "augment" means here), the list of retired (cancelled) plans, the results index, and the recent chat log. Find the one line that says which plan version is currently allowed to spend computer time. That line is the license — no license line means no work, no matter how good the idea looks.</span>
 <span class="small">Sources: <a href="src/agents-augment.md">augment</a> · <a href="src/RETIRED.md">RETIRED</a> · <a href="src/RESULTS_INDEX.md">RESULTS_INDEX</a> · <a href="src/CHATLOG.md">CHATLOG</a></span></li>
-<li class="task"><input type="checkbox" data-k="s0-countersign"><span class="tech"><b>Countersign v2.5 + gameplan-v1.2.</b> <span class="tag req">REQUIRED</span><br><span class="small">Version-bound approval. No wave inherits approval.</span></span><span class="eli5"><b>Simple:</b> get a written sign-off on these two exact documents: v2.5 (the blueprint saying how the brain is built — the replay barrier, the memory-stability rule, the collapse-recovery counter) and gameplan-v1.2 (the test program saying what proof each stage must pass). Countersign means the approval names those exact version numbers. Approval of older versions never carries over — change one paragraph and you need a fresh signature.</span>
+<li class="task"><input type="checkbox" data-k="s0-countersign"><span class="tech"><b>Countersign v2.5 + gameplan-v1.2.</b> <span class="tag req">REQUIRED</span><br><span class="small">Version-bound approval. No wave inherits approval. Note: gameplan-v1.2 was superseded 2026-12-13 and consolidated into this page — a countersign today names v2.5 plus the live sections here.</span></span><span class="eli5"><b>Simple:</b> get a written sign-off on these two exact documents: v2.5 (the blueprint saying how the brain is built — the replay barrier, the memory-stability rule, the collapse-recovery counter) and gameplan-v1.2 (the test program saying what proof each stage must pass). Countersign means the approval names those exact version numbers. Approval of older versions never carries over — change one paragraph and you need a fresh signature.</span>
 <span class="small">Sources: <a href="src/evidence/next-steps/selfdirected-machine-synthesis-v2.md">v2.5 synthesis</a> · <a href="src/evidence/next-steps/archive/2026-12-13/learning-ecosystem-gameplan-v1.2.md">gameplan v1.2</a></span></li>
-<li class="task"><input type="checkbox" data-k="s0-prereg"><span class="tech"><b>Mini-prereg template ready per wave</b> (claim, n, bars, twin/shuffle controls, fire template). <span class="tag req">REQUIRED</span><br><span class="small">License-pile rule: a stage without fire template is not a stage.</span><br><span class="small">House rules from Stage 0 (binding on all waves): shuffle <b>rewards</b> (destroy contingency, keep marginals), never just behavior — action-shuffle nulls are invalid for off-policy learners by construction; gate on <b>comparisons only</b> (permutation p + sign test over seeds), never absolute meter levels — the null has a nonzero floor, effect sizes reported-only; reruns bit-identical + full seed trace filed. Sources: <a href="src/evidence/stage0/stage0-closeout.md">closeout v1</a> · <a href="src/evidence/stage0/stage0-closeout-v2.md">closeout v2</a> · <a href="src/evidence/stage0/stage0-closeout-v3.md">closeout v3</a>.</span></span><span class="eli5"><b>Simple:</b> before each computer run, write down the bet in a fixed form: the <b>claim</b> (the exact sentence you say you will prove, e.g. "memory helps on 12 puzzles"), <b>n</b> (how many tries you will run), the <b>bars</b> (the pass marks, e.g. error below 1%), the <b>twin control</b> (a twin test that looks the same but means something different, to catch cheating by shape), the <b>shuffle control</b> (the same data in scrambled order, to prove order is not the trick), and the <b>fire template</b> (the exact run command, so anyone can repeat it). A stage with no fire template is not a real stage — it cannot be fired. The exact twin and shuffle recipes are written per-wave in that same prereg. House rules from the waiting test, binding on every future run: scramble the <b>rewards</b> (not just the actions), judge by <b>comparison</b> (learner vs control, most seeds win), never by an exact zero — and every run must repeat bit-exactly with its seed trace filed.</span></li>
+<li class="task"><input type="checkbox" data-k="s0-prereg"><span class="tech"><b>Mini-prereg template ready per wave</b> (claim, n, bars, twin/shuffle controls, fire template). <span class="tag req">REQUIRED</span><br><span class="small">License-pile rule (license-pile = prereg + countersign + fire order): a stage without fire template is not a stage.</span><br><span class="small">House rules from Stage 0 (binding on all waves): shuffle <b>rewards</b> (destroy contingency, keep marginals), never just behavior — action-shuffle nulls are invalid for off-policy learners by construction; gate on <b>comparisons only</b> (permutation p + sign test over seeds), never absolute meter levels — the null has a nonzero floor, effect sizes reported-only; reruns bit-identical + full seed trace filed. Sources: <a href="src/evidence/stage0/stage0-closeout.md">closeout v1</a> · <a href="src/evidence/stage0/stage0-closeout-v2.md">closeout v2</a> · <a href="src/evidence/stage0/stage0-closeout-v3.md">closeout v3</a>.</span></span><span class="eli5"><b>Simple:</b> before each computer run, write down the bet in a fixed form: the <b>claim</b> (the exact sentence you say you will prove, e.g. "memory helps on 12 puzzles"), <b>n</b> (how many tries you will run), the <b>bars</b> (the pass marks, e.g. error below 1%), the <b>twin control</b> (a twin test that looks the same but means something different, to catch cheating by shape), the <b>shuffle control</b> (the same data in scrambled order, to prove order is not the trick), and the <b>fire template</b> (the exact run command, so anyone can repeat it). A stage with no fire template is not a real stage — it cannot be fired. (The bet, the sign-off, and the run command together are the license pile.) The exact twin and shuffle recipes are written per-wave in that same prereg. House rules from the waiting test, binding on every future run: scramble the <b>rewards</b> (not just the actions), judge by <b>comparison</b> (learner vs control, most seeds win), never by an exact zero — and every run must repeat bit-exactly with its seed trace filed.</span></li>
 </ul></section>
 
 <section class="card"><h2>P0 · Repair eye (all other bids wait)</h2><p class="small">Simple version: fix the eyes first. A blind robot cannot learn.</p><ul>
@@ -322,7 +340,7 @@ body.mode-tech .eli5{display:none}
 </section>
 
 <section class="card"><h2>Run log (append-only)</h2>
-<p class="small" id="runLogEl">No runs yet on this checklist. Each fired wave appends: date · prereg · battery · countersign · fire order · ledger paths. Entries appear here when a new version of this page ships — this box is a published record, not an input form, so it cannot be edited or silently emptied from the page; working logs live in the project's log and evidence folders. This log is the project's published history of fired waves (a build record); the product's own runtime history lives in its ledger (diagram above), not here.</p></section>
+<p class="small" id="runLogEl">No checklist-version entries yet (Stage 0 waves log inside the Stage 0 box above). Each fired wave appends: date · prereg · battery · countersign · fire order · ledger paths. Entries appear here when a new version of this page ships — this box is a published record, not an input form, so it cannot be edited or silently emptied from the page; working logs live in the project's log and evidence folders. This log is the project's published history of fired waves (a build record); the product's own runtime history lives in its ledger (diagram above), not here.</p></section>
 </div>
 <script>
 (function(){
@@ -357,12 +375,12 @@ document.getElementById('modeTechBtn').onclick=()=>setMode('tech');
 </script>
 <script src="src/pool/vault.js"></script>
 <script src="src/pool/sources/gemini.js"></script>
-<script src="src/pool/sources/github-actions.js"></script>
+<script src="src/pool/sources/github-actions.js"></script> <script src="src/pool/sources/groq.js"></script> <script src="src/pool/sources/openrouter.js"></script> <script src="src/pool/sources/huggingface.js"></script>
 <script>
 (function(){
 "use strict";
-var SLOTS=["gemini","github"];
-var INPUT_IDS={gemini:"vaultGeminiEl",github:"vaultGithubEl"};
+var SLOTS=["gemini","github","groq","openrouter","huggingface"];
+var INPUT_IDS={gemini:"vaultGeminiEl",github:"vaultGithubEl",groq:"vaultGroqEl",openrouter:"vaultOpenrouterEl",huggingface:"vaultHfEl"};
 function say(t){var el=document.getElementById("vaultMsgEl");if(el)el.textContent=t;}
 function row(slot){return document.querySelector('[data-vault-row="'+slot+'"]');}
 function st(slot){var r=row(slot);return r?r.querySelector("[data-st]"):null;}
@@ -397,6 +415,15 @@ S.gemini.generate({prompt:"Reply with the single word ok.",maxTokens:8}).then(do
 }else if(slot==="github"){
 if(!(S.githubActions&&S.githubActions.test))return done({ok:false,reason:"github unwired"});
 S.githubActions.test().then(done,function(e){done({ok:false,reason:"threw: "+String((e&&e.message)||e).slice(0,80)});});
+}else if(slot==="groq"){
+if(!(S.groq&&S.groq.generate))return done({ok:false,reason:"groq unwired"});
+S.groq.generate({prompt:"Reply with the single word ok.",maxTokens:256}).then(done,function(e){done({ok:false,reason:"threw: "+String((e&&e.message)||e).slice(0,80)});});
+}else if(slot==="openrouter"){
+if(!(S.openrouter&&S.openrouter.generate))return done({ok:false,reason:"openrouter unwired"});
+S.openrouter.generate({prompt:"Reply with the single word ok.",maxTokens:32}).then(done,function(e){done({ok:false,reason:"threw: "+String((e&&e.message)||e).slice(0,80)});});
+}else if(slot==="huggingface"){
+if(!(S.huggingface&&S.huggingface.test))return done({ok:false,reason:"huggingface unwired"});
+S.huggingface.test().then(done,function(e){done({ok:false,reason:"threw: "+String((e&&e.message)||e).slice(0,80)});});
 }
 }catch(e){done({ok:false,reason:"threw: "+String((e&&e.message)||e).slice(0,80)});}
 }
