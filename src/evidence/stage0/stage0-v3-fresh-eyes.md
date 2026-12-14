@@ -1,0 +1,5 @@
+1. **Sign-test validity**: The bar is not smuggled. By setting the threshold at $\ge 16/20$ ($p \approx 0.006$), the proposal adheres to a standard $\alpha < 0.01$ criterion for a binomial test. It correctly decouples the *success criterion* (16/20) from the *observed result* (20/20), fixing the absolute-bar flaw by testing for directional consistency rather than an arbitrary magnitude.
+
+2. **Internal contradictions**: None. The stream derivations (mulberry32) are deterministic and seed-isolated. The "zero-lr" instrument provides a necessary negative control to ensure the L1 distance isn't a fluke of the softmax initialization. The "rewshuf" baseline correctly controls for visitation bias by preserving the trajectory while destroying reward contingency. The logic is computationally sound.
+
+3. **Cheapest remaining objection**: **Sample size ($N=20$)**. While $p < 0.01$ is achieved, the power to detect a nuanced difference between TD and a reward-shuffled baseline in a stochastic environment (due to $\epsilon=0.2$) is low. A single seed's divergence could disproportionately skew the mean, making the "20/20" result feel fragile despite the sign-test.
