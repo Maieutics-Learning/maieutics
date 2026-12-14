@@ -1,0 +1,15 @@
+{
+ "brief": "single-check correctness, full index.html",
+ "result": {
+  "ok": true,
+  "result": {
+   "ok": true,
+   "reason": null,
+   "model": "gemini-flash-latest",
+   "wallMs": 9057,
+   "out": "VERDICT: FAIL\n\n### 1. Internal Inconsistencies\n* **Direct Contradiction on Execution:** The bottom `<section>` states: `\"No runs yet on this checklist.\"` Yet Stage 0 explicitly logs: `\"Stage 0 run log — 2026-12-14, gate GREEN (wave 3 PASS 4/4)\"`. You cannot claim zero runs while logging completed waves.\n* **Hacked Null Hypothesis:** Stage 0 Wave 2 failed because separation was only 0.258 vs. the 20% bar. In Wave 3, you report `PASS 4/4` solely by downgrading separation to `\"reported-only\"` and relying on a 20/20 sign test. That is post-hoc threshold shopping to manufacture a pass.\n* **Frozen Divergence Arbitrage:** P1 sets frozen-weight divergence at $p < .05$ over $n=1000$ steps; P2 reuses the identical metric/threshold across $N > 10$ variants. If the metric operates on trajectory entropy against baselines, running it across multiple variants without correcting for multiple comparisons (FWER/FDR) guarantees false positives.\n\n### 2. House-Rules Overreach & Invalid Claims\n* **Overgeneralized House Rule:** Stage 0 states: *\"shuffle rewards (destroy contingency, keep marginals), never just behavior — action-shuffle nulls are invalid for off-policy learners by construction.\"* This is factually overbroad. Shuffling actions breaks policy-environment covariance; it remains a valid baseline for testing whether an active exploratory policy gathers better data than passive random walk. \n* **Tautological 2-State Probe:** A 2-state MDP with stationary transitions trivially yields higher expected return under non-shuffled rewards for *any* tabular TD learner. Passing this proves tabular Bellman convergence under trivial ergonomics; it does not validate a generalized \"temporal loop\" architecture for continuous spaces or POMDPs.\n* **Separation Floor Ignored:** Retiring the absolute separation bar in favor of a sign test conceals marginal effect sizes. Beating a shuffled-reward baseline 20/20 times with $\\epsilon \\approx 0$ separation is statistically significant but practically zero (noise exploitation).\n\n### 3. Missing Controls & Confounds\n* **Stationary Reward Confound:** Shuffling rewards tests against an i.i.d. noise floor, not against pseudo-contingency or auto-correlated rewards (e.g., random walk rewards). \n* **Missing Baseline:** Lacks an untrained agent with static policies (e.g., constant action $a_0$) to confirm the MDP transition kernel lacks a structural drift bias independent of TD updates.\n\n### 4. Cheapest Next Experiment\nRun Stage 0 Wave 4 using an **AR(1) auto-correlated reward control** (matching empirical mean, variance, and autocorrelation of the true environment) over the same 20 seeds with a enforced minimum separation bar ($\\ge 20\\%$). If the sign test fails or separation collapses, the TD probe is fitting reward persistence, not policy contingency."
+  },
+  "pageFreshnessUnknown": true,
+  "pendingSrcChanges": true
+ }
+}
