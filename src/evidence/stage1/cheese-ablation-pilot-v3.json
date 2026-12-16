@@ -1,0 +1,3969 @@
+{
+ "pilot": "cheese-ablation-pilot-v3 EXPLORATORY reconstruction-2 (random+targeted half-book; owner fragments 2026-12-16; not gated)",
+ "grid": {
+  "rows": 30,
+  "cols": 30,
+  "nodes": 900
+ },
+ "nCheese": 5,
+ "capSteps": 5000,
+ "seeds": [
+  301,
+  302,
+  303,
+  304,
+  305,
+  306,
+  307,
+  308,
+  309,
+  310,
+  311,
+  312,
+  313,
+  314,
+  315,
+  316,
+  317,
+  318,
+  319,
+  320
+ ],
+ "deletionRules": {
+  "randStatic": "per-seed seeded shuffle (mulberry32(seed*5557+71)), book stores first 450 rooms only",
+  "target2": "rooms with Chebyshev distance <=2 of ANY cheese never stored",
+  "island": "cheese[0] island: rooms Chebyshev 4..8 of cheese[0] never stored (ring); interior <=3 + exterior stored",
+  "purge": "every 250 steps reset seeded-shuffled half of recorded rooms (as v2)"
+ },
+ "rows": [
+  {
+   "seed": 301,
+   "arm": "nav",
+   "mode": "full",
+   "start": 45,
+   "cheeses": [
+    90,
+    729,
+    258,
+    680,
+    821
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 1451,
+   "distinctVisited": 836,
+   "revisits": 616,
+   "stallMax": 668
+  },
+  {
+   "seed": 301,
+   "arm": "euclid",
+   "mode": "full",
+   "start": 45,
+   "cheeses": [
+    90,
+    729,
+    258,
+    680,
+    821
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 804,
+   "distinctVisited": 724,
+   "revisits": 81,
+   "stallMax": 394
+  },
+  {
+   "seed": 301,
+   "arm": "navRandStatic",
+   "mode": "randStatic",
+   "start": 45,
+   "cheeses": [
+    90,
+    729,
+    258,
+    680,
+    821
+   ],
+   "collected": 0,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 154,
+   "revisits": 4847,
+   "stallMax": 5000
+  },
+  {
+   "seed": 301,
+   "arm": "euclidRandStatic",
+   "mode": "randStatic",
+   "start": 45,
+   "cheeses": [
+    90,
+    729,
+    258,
+    680,
+    821
+   ],
+   "collected": 1,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 58,
+   "revisits": 4943,
+   "stallMax": 4974
+  },
+  {
+   "seed": 301,
+   "arm": "navTarget2",
+   "mode": "target2",
+   "start": 45,
+   "cheeses": [
+    90,
+    729,
+    258,
+    680,
+    821
+   ],
+   "collected": 3,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 259,
+   "revisits": 4742,
+   "stallMax": 4724
+  },
+  {
+   "seed": 301,
+   "arm": "euclidTarget2",
+   "mode": "target2",
+   "start": 45,
+   "cheeses": [
+    90,
+    729,
+    258,
+    680,
+    821
+   ],
+   "collected": 4,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 594,
+   "revisits": 4407,
+   "stallMax": 4270
+  },
+  {
+   "seed": 301,
+   "arm": "navIsland",
+   "mode": "island",
+   "start": 45,
+   "cheeses": [
+    90,
+    729,
+    258,
+    680,
+    821
+   ],
+   "collected": 3,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 528,
+   "revisits": 4473,
+   "stallMax": 4477
+  },
+  {
+   "seed": 301,
+   "arm": "euclidIsland",
+   "mode": "island",
+   "start": 45,
+   "cheeses": [
+    90,
+    729,
+    258,
+    680,
+    821
+   ],
+   "collected": 0,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 243,
+   "revisits": 4758,
+   "stallMax": 5000
+  },
+  {
+   "seed": 301,
+   "arm": "navPurge",
+   "mode": "purge",
+   "start": 45,
+   "cheeses": [
+    90,
+    729,
+    258,
+    680,
+    821
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 2815,
+   "distinctVisited": 885,
+   "revisits": 1931,
+   "stallMax": 1391
+  },
+  {
+   "seed": 301,
+   "arm": "euclidPurge",
+   "mode": "purge",
+   "start": 45,
+   "cheeses": [
+    90,
+    729,
+    258,
+    680,
+    821
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 2397,
+   "distinctVisited": 880,
+   "revisits": 1518,
+   "stallMax": 1237
+  },
+  {
+   "seed": 302,
+   "arm": "nav",
+   "mode": "full",
+   "start": 567,
+   "cheeses": [
+    269,
+    21,
+    659,
+    47,
+    416
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 1053,
+   "distinctVisited": 747,
+   "revisits": 307,
+   "stallMax": 361
+  },
+  {
+   "seed": 302,
+   "arm": "euclid",
+   "mode": "full",
+   "start": 567,
+   "cheeses": [
+    269,
+    21,
+    659,
+    47,
+    416
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 1070,
+   "distinctVisited": 867,
+   "revisits": 204,
+   "stallMax": 759
+  },
+  {
+   "seed": 302,
+   "arm": "navRandStatic",
+   "mode": "randStatic",
+   "start": 567,
+   "cheeses": [
+    269,
+    21,
+    659,
+    47,
+    416
+   ],
+   "collected": 1,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 38,
+   "revisits": 4963,
+   "stallMax": 4985
+  },
+  {
+   "seed": 302,
+   "arm": "euclidRandStatic",
+   "mode": "randStatic",
+   "start": 567,
+   "cheeses": [
+    269,
+    21,
+    659,
+    47,
+    416
+   ],
+   "collected": 1,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 105,
+   "revisits": 4896,
+   "stallMax": 4955
+  },
+  {
+   "seed": 302,
+   "arm": "navTarget2",
+   "mode": "target2",
+   "start": 567,
+   "cheeses": [
+    269,
+    21,
+    659,
+    47,
+    416
+   ],
+   "collected": 3,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 255,
+   "revisits": 4746,
+   "stallMax": 4670
+  },
+  {
+   "seed": 302,
+   "arm": "euclidTarget2",
+   "mode": "target2",
+   "start": 567,
+   "cheeses": [
+    269,
+    21,
+    659,
+    47,
+    416
+   ],
+   "collected": 1,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 113,
+   "revisits": 4888,
+   "stallMax": 4869
+  },
+  {
+   "seed": 302,
+   "arm": "navIsland",
+   "mode": "island",
+   "start": 567,
+   "cheeses": [
+    269,
+    21,
+    659,
+    47,
+    416
+   ],
+   "collected": 3,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 699,
+   "revisits": 4302,
+   "stallMax": 2406
+  },
+  {
+   "seed": 302,
+   "arm": "euclidIsland",
+   "mode": "island",
+   "start": 567,
+   "cheeses": [
+    269,
+    21,
+    659,
+    47,
+    416
+   ],
+   "collected": 4,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 630,
+   "revisits": 4371,
+   "stallMax": 3898
+  },
+  {
+   "seed": 302,
+   "arm": "navPurge",
+   "mode": "purge",
+   "start": 567,
+   "cheeses": [
+    269,
+    21,
+    659,
+    47,
+    416
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 953,
+   "distinctVisited": 604,
+   "revisits": 350,
+   "stallMax": 333
+  },
+  {
+   "seed": 302,
+   "arm": "euclidPurge",
+   "mode": "purge",
+   "start": 567,
+   "cheeses": [
+    269,
+    21,
+    659,
+    47,
+    416
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 2489,
+   "distinctVisited": 888,
+   "revisits": 1602,
+   "stallMax": 1163
+  },
+  {
+   "seed": 303,
+   "arm": "nav",
+   "mode": "full",
+   "start": 386,
+   "cheeses": [
+    520,
+    393,
+    538,
+    644,
+    336
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 1035,
+   "distinctVisited": 750,
+   "revisits": 286,
+   "stallMax": 691
+  },
+  {
+   "seed": 303,
+   "arm": "euclid",
+   "mode": "full",
+   "start": 386,
+   "cheeses": [
+    520,
+    393,
+    538,
+    644,
+    336
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 939,
+   "distinctVisited": 764,
+   "revisits": 176,
+   "stallMax": 336
+  },
+  {
+   "seed": 303,
+   "arm": "navRandStatic",
+   "mode": "randStatic",
+   "start": 386,
+   "cheeses": [
+    520,
+    393,
+    538,
+    644,
+    336
+   ],
+   "collected": 1,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 204,
+   "revisits": 4797,
+   "stallMax": 4639
+  },
+  {
+   "seed": 303,
+   "arm": "euclidRandStatic",
+   "mode": "randStatic",
+   "start": 386,
+   "cheeses": [
+    520,
+    393,
+    538,
+    644,
+    336
+   ],
+   "collected": 0,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 132,
+   "revisits": 4869,
+   "stallMax": 5000
+  },
+  {
+   "seed": 303,
+   "arm": "navTarget2",
+   "mode": "target2",
+   "start": 386,
+   "cheeses": [
+    520,
+    393,
+    538,
+    644,
+    336
+   ],
+   "collected": 1,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 156,
+   "revisits": 4845,
+   "stallMax": 4795
+  },
+  {
+   "seed": 303,
+   "arm": "euclidTarget2",
+   "mode": "target2",
+   "start": 386,
+   "cheeses": [
+    520,
+    393,
+    538,
+    644,
+    336
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 1017,
+   "distinctVisited": 430,
+   "revisits": 588,
+   "stallMax": 518
+  },
+  {
+   "seed": 303,
+   "arm": "navIsland",
+   "mode": "island",
+   "start": 386,
+   "cheeses": [
+    520,
+    393,
+    538,
+    644,
+    336
+   ],
+   "collected": 4,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 824,
+   "revisits": 4177,
+   "stallMax": 3104
+  },
+  {
+   "seed": 303,
+   "arm": "euclidIsland",
+   "mode": "island",
+   "start": 386,
+   "cheeses": [
+    520,
+    393,
+    538,
+    644,
+    336
+   ],
+   "collected": 4,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 676,
+   "revisits": 4325,
+   "stallMax": 4041
+  },
+  {
+   "seed": 303,
+   "arm": "navPurge",
+   "mode": "purge",
+   "start": 386,
+   "cheeses": [
+    520,
+    393,
+    538,
+    644,
+    336
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 1640,
+   "distinctVisited": 826,
+   "revisits": 815,
+   "stallMax": 733
+  },
+  {
+   "seed": 303,
+   "arm": "euclidPurge",
+   "mode": "purge",
+   "start": 386,
+   "cheeses": [
+    520,
+    393,
+    538,
+    644,
+    336
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 731,
+   "distinctVisited": 609,
+   "revisits": 123,
+   "stallMax": 238
+  },
+  {
+   "seed": 304,
+   "arm": "nav",
+   "mode": "full",
+   "start": 784,
+   "cheeses": [
+    325,
+    840,
+    422,
+    629,
+    189
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 772,
+   "distinctVisited": 605,
+   "revisits": 168,
+   "stallMax": 461
+  },
+  {
+   "seed": 304,
+   "arm": "euclid",
+   "mode": "full",
+   "start": 784,
+   "cheeses": [
+    325,
+    840,
+    422,
+    629,
+    189
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 524,
+   "distinctVisited": 494,
+   "revisits": 31,
+   "stallMax": 159
+  },
+  {
+   "seed": 304,
+   "arm": "navRandStatic",
+   "mode": "randStatic",
+   "start": 784,
+   "cheeses": [
+    325,
+    840,
+    422,
+    629,
+    189
+   ],
+   "collected": 1,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 297,
+   "revisits": 4704,
+   "stallMax": 4806
+  },
+  {
+   "seed": 304,
+   "arm": "euclidRandStatic",
+   "mode": "randStatic",
+   "start": 784,
+   "cheeses": [
+    325,
+    840,
+    422,
+    629,
+    189
+   ],
+   "collected": 1,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 155,
+   "revisits": 4846,
+   "stallMax": 4692
+  },
+  {
+   "seed": 304,
+   "arm": "navTarget2",
+   "mode": "target2",
+   "start": 784,
+   "cheeses": [
+    325,
+    840,
+    422,
+    629,
+    189
+   ],
+   "collected": 3,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 480,
+   "revisits": 4521,
+   "stallMax": 4435
+  },
+  {
+   "seed": 304,
+   "arm": "euclidTarget2",
+   "mode": "target2",
+   "start": 784,
+   "cheeses": [
+    325,
+    840,
+    422,
+    629,
+    189
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 1063,
+   "distinctVisited": 615,
+   "revisits": 449,
+   "stallMax": 558
+  },
+  {
+   "seed": 304,
+   "arm": "navIsland",
+   "mode": "island",
+   "start": 784,
+   "cheeses": [
+    325,
+    840,
+    422,
+    629,
+    189
+   ],
+   "collected": 3,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 624,
+   "revisits": 4377,
+   "stallMax": 4493
+  },
+  {
+   "seed": 304,
+   "arm": "euclidIsland",
+   "mode": "island",
+   "start": 784,
+   "cheeses": [
+    325,
+    840,
+    422,
+    629,
+    189
+   ],
+   "collected": 2,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 619,
+   "revisits": 4382,
+   "stallMax": 4849
+  },
+  {
+   "seed": 304,
+   "arm": "navPurge",
+   "mode": "purge",
+   "start": 784,
+   "cheeses": [
+    325,
+    840,
+    422,
+    629,
+    189
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 1797,
+   "distinctVisited": 826,
+   "revisits": 972,
+   "stallMax": 658
+  },
+  {
+   "seed": 304,
+   "arm": "euclidPurge",
+   "mode": "purge",
+   "start": 784,
+   "cheeses": [
+    325,
+    840,
+    422,
+    629,
+    189
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 940,
+   "distinctVisited": 679,
+   "revisits": 262,
+   "stallMax": 440
+  },
+  {
+   "seed": 305,
+   "arm": "nav",
+   "mode": "full",
+   "start": 164,
+   "cheeses": [
+    80,
+    429,
+    852,
+    825,
+    631
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 1221,
+   "distinctVisited": 749,
+   "revisits": 473,
+   "stallMax": 533
+  },
+  {
+   "seed": 305,
+   "arm": "euclid",
+   "mode": "full",
+   "start": 164,
+   "cheeses": [
+    80,
+    429,
+    852,
+    825,
+    631
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 1105,
+   "distinctVisited": 878,
+   "revisits": 228,
+   "stallMax": 627
+  },
+  {
+   "seed": 305,
+   "arm": "navRandStatic",
+   "mode": "randStatic",
+   "start": 164,
+   "cheeses": [
+    80,
+    429,
+    852,
+    825,
+    631
+   ],
+   "collected": 2,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 428,
+   "revisits": 4573,
+   "stallMax": 3790
+  },
+  {
+   "seed": 305,
+   "arm": "euclidRandStatic",
+   "mode": "randStatic",
+   "start": 164,
+   "cheeses": [
+    80,
+    429,
+    852,
+    825,
+    631
+   ],
+   "collected": 0,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 145,
+   "revisits": 4856,
+   "stallMax": 5000
+  },
+  {
+   "seed": 305,
+   "arm": "navTarget2",
+   "mode": "target2",
+   "start": 164,
+   "cheeses": [
+    80,
+    429,
+    852,
+    825,
+    631
+   ],
+   "collected": 4,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 525,
+   "revisits": 4476,
+   "stallMax": 4049
+  },
+  {
+   "seed": 305,
+   "arm": "euclidTarget2",
+   "mode": "target2",
+   "start": 164,
+   "cheeses": [
+    80,
+    429,
+    852,
+    825,
+    631
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 936,
+   "distinctVisited": 650,
+   "revisits": 287,
+   "stallMax": 299
+  },
+  {
+   "seed": 305,
+   "arm": "navIsland",
+   "mode": "island",
+   "start": 164,
+   "cheeses": [
+    80,
+    429,
+    852,
+    825,
+    631
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 2501,
+   "distinctVisited": 704,
+   "revisits": 1798,
+   "stallMax": 1868
+  },
+  {
+   "seed": 305,
+   "arm": "euclidIsland",
+   "mode": "island",
+   "start": 164,
+   "cheeses": [
+    80,
+    429,
+    852,
+    825,
+    631
+   ],
+   "collected": 4,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 873,
+   "revisits": 4128,
+   "stallMax": 2829
+  },
+  {
+   "seed": 305,
+   "arm": "navPurge",
+   "mode": "purge",
+   "start": 164,
+   "cheeses": [
+    80,
+    429,
+    852,
+    825,
+    631
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 3177,
+   "distinctVisited": 896,
+   "revisits": 2282,
+   "stallMax": 1800
+  },
+  {
+   "seed": 305,
+   "arm": "euclidPurge",
+   "mode": "purge",
+   "start": 164,
+   "cheeses": [
+    80,
+    429,
+    852,
+    825,
+    631
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 2457,
+   "distinctVisited": 893,
+   "revisits": 1565,
+   "stallMax": 1472
+  },
+  {
+   "seed": 306,
+   "arm": "nav",
+   "mode": "full",
+   "start": 822,
+   "cheeses": [
+    765,
+    352,
+    61,
+    405,
+    74
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 1676,
+   "distinctVisited": 863,
+   "revisits": 814,
+   "stallMax": 1171
+  },
+  {
+   "seed": 306,
+   "arm": "euclid",
+   "mode": "full",
+   "start": 822,
+   "cheeses": [
+    765,
+    352,
+    61,
+    405,
+    74
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 861,
+   "distinctVisited": 783,
+   "revisits": 79,
+   "stallMax": 382
+  },
+  {
+   "seed": 306,
+   "arm": "navRandStatic",
+   "mode": "randStatic",
+   "start": 822,
+   "cheeses": [
+    765,
+    352,
+    61,
+    405,
+    74
+   ],
+   "collected": 1,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 41,
+   "revisits": 4960,
+   "stallMax": 4983
+  },
+  {
+   "seed": 306,
+   "arm": "euclidRandStatic",
+   "mode": "randStatic",
+   "start": 822,
+   "cheeses": [
+    765,
+    352,
+    61,
+    405,
+    74
+   ],
+   "collected": 1,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 86,
+   "revisits": 4915,
+   "stallMax": 4899
+  },
+  {
+   "seed": 306,
+   "arm": "navTarget2",
+   "mode": "target2",
+   "start": 822,
+   "cheeses": [
+    765,
+    352,
+    61,
+    405,
+    74
+   ],
+   "collected": 4,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 420,
+   "revisits": 4581,
+   "stallMax": 4360
+  },
+  {
+   "seed": 306,
+   "arm": "euclidTarget2",
+   "mode": "target2",
+   "start": 822,
+   "cheeses": [
+    765,
+    352,
+    61,
+    405,
+    74
+   ],
+   "collected": 1,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 295,
+   "revisits": 4706,
+   "stallMax": 4773
+  },
+  {
+   "seed": 306,
+   "arm": "navIsland",
+   "mode": "island",
+   "start": 822,
+   "cheeses": [
+    765,
+    352,
+    61,
+    405,
+    74
+   ],
+   "collected": 3,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 658,
+   "revisits": 4343,
+   "stallMax": 4221
+  },
+  {
+   "seed": 306,
+   "arm": "euclidIsland",
+   "mode": "island",
+   "start": 822,
+   "cheeses": [
+    765,
+    352,
+    61,
+    405,
+    74
+   ],
+   "collected": 3,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 481,
+   "revisits": 4520,
+   "stallMax": 4108
+  },
+  {
+   "seed": 306,
+   "arm": "navPurge",
+   "mode": "purge",
+   "start": 822,
+   "cheeses": [
+    765,
+    352,
+    61,
+    405,
+    74
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 2428,
+   "distinctVisited": 845,
+   "revisits": 1584,
+   "stallMax": 1887
+  },
+  {
+   "seed": 306,
+   "arm": "euclidPurge",
+   "mode": "purge",
+   "start": 822,
+   "cheeses": [
+    765,
+    352,
+    61,
+    405,
+    74
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 719,
+   "distinctVisited": 603,
+   "revisits": 117,
+   "stallMax": 347
+  },
+  {
+   "seed": 307,
+   "arm": "nav",
+   "mode": "full",
+   "start": 437,
+   "cheeses": [
+    879,
+    500,
+    452,
+    281,
+    36
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 1494,
+   "distinctVisited": 863,
+   "revisits": 632,
+   "stallMax": 553
+  },
+  {
+   "seed": 307,
+   "arm": "euclid",
+   "mode": "full",
+   "start": 437,
+   "cheeses": [
+    879,
+    500,
+    452,
+    281,
+    36
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 1143,
+   "distinctVisited": 892,
+   "revisits": 252,
+   "stallMax": 823
+  },
+  {
+   "seed": 307,
+   "arm": "navRandStatic",
+   "mode": "randStatic",
+   "start": 437,
+   "cheeses": [
+    879,
+    500,
+    452,
+    281,
+    36
+   ],
+   "collected": 0,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 302,
+   "revisits": 4699,
+   "stallMax": 5000
+  },
+  {
+   "seed": 307,
+   "arm": "euclidRandStatic",
+   "mode": "randStatic",
+   "start": 437,
+   "cheeses": [
+    879,
+    500,
+    452,
+    281,
+    36
+   ],
+   "collected": 1,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 297,
+   "revisits": 4704,
+   "stallMax": 4240
+  },
+  {
+   "seed": 307,
+   "arm": "navTarget2",
+   "mode": "target2",
+   "start": 437,
+   "cheeses": [
+    879,
+    500,
+    452,
+    281,
+    36
+   ],
+   "collected": 3,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 342,
+   "revisits": 4659,
+   "stallMax": 4610
+  },
+  {
+   "seed": 307,
+   "arm": "euclidTarget2",
+   "mode": "target2",
+   "start": 437,
+   "cheeses": [
+    879,
+    500,
+    452,
+    281,
+    36
+   ],
+   "collected": 1,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 161,
+   "revisits": 4840,
+   "stallMax": 4942
+  },
+  {
+   "seed": 307,
+   "arm": "navIsland",
+   "mode": "island",
+   "start": 437,
+   "cheeses": [
+    879,
+    500,
+    452,
+    281,
+    36
+   ],
+   "collected": 4,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 828,
+   "revisits": 4173,
+   "stallMax": 3469
+  },
+  {
+   "seed": 307,
+   "arm": "euclidIsland",
+   "mode": "island",
+   "start": 437,
+   "cheeses": [
+    879,
+    500,
+    452,
+    281,
+    36
+   ],
+   "collected": 3,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 547,
+   "revisits": 4454,
+   "stallMax": 3658
+  },
+  {
+   "seed": 307,
+   "arm": "navPurge",
+   "mode": "purge",
+   "start": 437,
+   "cheeses": [
+    879,
+    500,
+    452,
+    281,
+    36
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 1066,
+   "distinctVisited": 667,
+   "revisits": 400,
+   "stallMax": 484
+  },
+  {
+   "seed": 307,
+   "arm": "euclidPurge",
+   "mode": "purge",
+   "start": 437,
+   "cheeses": [
+    879,
+    500,
+    452,
+    281,
+    36
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 814,
+   "distinctVisited": 655,
+   "revisits": 160,
+   "stallMax": 263
+  },
+  {
+   "seed": 308,
+   "arm": "nav",
+   "mode": "full",
+   "start": 245,
+   "cheeses": [
+    523,
+    555,
+    613,
+    107,
+    344
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 1100,
+   "distinctVisited": 721,
+   "revisits": 380,
+   "stallMax": 685
+  },
+  {
+   "seed": 308,
+   "arm": "euclid",
+   "mode": "full",
+   "start": 245,
+   "cheeses": [
+    523,
+    555,
+    613,
+    107,
+    344
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 889,
+   "distinctVisited": 774,
+   "revisits": 116,
+   "stallMax": 639
+  },
+  {
+   "seed": 308,
+   "arm": "navRandStatic",
+   "mode": "randStatic",
+   "start": 245,
+   "cheeses": [
+    523,
+    555,
+    613,
+    107,
+    344
+   ],
+   "collected": 2,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 291,
+   "revisits": 4710,
+   "stallMax": 4668
+  },
+  {
+   "seed": 308,
+   "arm": "euclidRandStatic",
+   "mode": "randStatic",
+   "start": 245,
+   "cheeses": [
+    523,
+    555,
+    613,
+    107,
+    344
+   ],
+   "collected": 0,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 20,
+   "revisits": 4981,
+   "stallMax": 5000
+  },
+  {
+   "seed": 308,
+   "arm": "navTarget2",
+   "mode": "target2",
+   "start": 245,
+   "cheeses": [
+    523,
+    555,
+    613,
+    107,
+    344
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 1213,
+   "distinctVisited": 674,
+   "revisits": 540,
+   "stallMax": 705
+  },
+  {
+   "seed": 308,
+   "arm": "euclidTarget2",
+   "mode": "target2",
+   "start": 245,
+   "cheeses": [
+    523,
+    555,
+    613,
+    107,
+    344
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 707,
+   "distinctVisited": 551,
+   "revisits": 157,
+   "stallMax": 285
+  },
+  {
+   "seed": 308,
+   "arm": "navIsland",
+   "mode": "island",
+   "start": 245,
+   "cheeses": [
+    523,
+    555,
+    613,
+    107,
+    344
+   ],
+   "collected": 4,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 675,
+   "revisits": 4326,
+   "stallMax": 2848
+  },
+  {
+   "seed": 308,
+   "arm": "euclidIsland",
+   "mode": "island",
+   "start": 245,
+   "cheeses": [
+    523,
+    555,
+    613,
+    107,
+    344
+   ],
+   "collected": 3,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 584,
+   "revisits": 4417,
+   "stallMax": 3707
+  },
+  {
+   "seed": 308,
+   "arm": "navPurge",
+   "mode": "purge",
+   "start": 245,
+   "cheeses": [
+    523,
+    555,
+    613,
+    107,
+    344
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 1436,
+   "distinctVisited": 757,
+   "revisits": 680,
+   "stallMax": 499
+  },
+  {
+   "seed": 308,
+   "arm": "euclidPurge",
+   "mode": "purge",
+   "start": 245,
+   "cheeses": [
+    523,
+    555,
+    613,
+    107,
+    344
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 1367,
+   "distinctVisited": 830,
+   "revisits": 538,
+   "stallMax": 508
+  },
+  {
+   "seed": 309,
+   "arm": "nav",
+   "mode": "full",
+   "start": 13,
+   "cheeses": [
+    838,
+    710,
+    636,
+    123,
+    103
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 1208,
+   "distinctVisited": 781,
+   "revisits": 428,
+   "stallMax": 450
+  },
+  {
+   "seed": 309,
+   "arm": "euclid",
+   "mode": "full",
+   "start": 13,
+   "cheeses": [
+    838,
+    710,
+    636,
+    123,
+    103
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 716,
+   "distinctVisited": 654,
+   "revisits": 63,
+   "stallMax": 234
+  },
+  {
+   "seed": 309,
+   "arm": "navRandStatic",
+   "mode": "randStatic",
+   "start": 13,
+   "cheeses": [
+    838,
+    710,
+    636,
+    123,
+    103
+   ],
+   "collected": 3,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 354,
+   "revisits": 4647,
+   "stallMax": 4074
+  },
+  {
+   "seed": 309,
+   "arm": "euclidRandStatic",
+   "mode": "randStatic",
+   "start": 13,
+   "cheeses": [
+    838,
+    710,
+    636,
+    123,
+    103
+   ],
+   "collected": 0,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 79,
+   "revisits": 4922,
+   "stallMax": 5000
+  },
+  {
+   "seed": 309,
+   "arm": "navTarget2",
+   "mode": "target2",
+   "start": 13,
+   "cheeses": [
+    838,
+    710,
+    636,
+    123,
+    103
+   ],
+   "collected": 2,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 322,
+   "revisits": 4679,
+   "stallMax": 4660
+  },
+  {
+   "seed": 309,
+   "arm": "euclidTarget2",
+   "mode": "target2",
+   "start": 13,
+   "cheeses": [
+    838,
+    710,
+    636,
+    123,
+    103
+   ],
+   "collected": 3,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 399,
+   "revisits": 4602,
+   "stallMax": 4644
+  },
+  {
+   "seed": 309,
+   "arm": "navIsland",
+   "mode": "island",
+   "start": 13,
+   "cheeses": [
+    838,
+    710,
+    636,
+    123,
+    103
+   ],
+   "collected": 3,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 430,
+   "revisits": 4571,
+   "stallMax": 2740
+  },
+  {
+   "seed": 309,
+   "arm": "euclidIsland",
+   "mode": "island",
+   "start": 13,
+   "cheeses": [
+    838,
+    710,
+    636,
+    123,
+    103
+   ],
+   "collected": 4,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 554,
+   "revisits": 4447,
+   "stallMax": 4410
+  },
+  {
+   "seed": 309,
+   "arm": "navPurge",
+   "mode": "purge",
+   "start": 13,
+   "cheeses": [
+    838,
+    710,
+    636,
+    123,
+    103
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 1136,
+   "distinctVisited": 730,
+   "revisits": 407,
+   "stallMax": 430
+  },
+  {
+   "seed": 309,
+   "arm": "euclidPurge",
+   "mode": "purge",
+   "start": 13,
+   "cheeses": [
+    838,
+    710,
+    636,
+    123,
+    103
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 728,
+   "distinctVisited": 566,
+   "revisits": 163,
+   "stallMax": 210
+  },
+  {
+   "seed": 310,
+   "arm": "nav",
+   "mode": "full",
+   "start": 630,
+   "cheeses": [
+    413,
+    249,
+    33,
+    144,
+    589
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 1193,
+   "distinctVisited": 763,
+   "revisits": 431,
+   "stallMax": 421
+  },
+  {
+   "seed": 310,
+   "arm": "euclid",
+   "mode": "full",
+   "start": 630,
+   "cheeses": [
+    413,
+    249,
+    33,
+    144,
+    589
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 759,
+   "distinctVisited": 709,
+   "revisits": 51,
+   "stallMax": 455
+  },
+  {
+   "seed": 310,
+   "arm": "navRandStatic",
+   "mode": "randStatic",
+   "start": 630,
+   "cheeses": [
+    413,
+    249,
+    33,
+    144,
+    589
+   ],
+   "collected": 1,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 243,
+   "revisits": 4758,
+   "stallMax": 4747
+  },
+  {
+   "seed": 310,
+   "arm": "euclidRandStatic",
+   "mode": "randStatic",
+   "start": 630,
+   "cheeses": [
+    413,
+    249,
+    33,
+    144,
+    589
+   ],
+   "collected": 3,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 330,
+   "revisits": 4671,
+   "stallMax": 3791
+  },
+  {
+   "seed": 310,
+   "arm": "navTarget2",
+   "mode": "target2",
+   "start": 630,
+   "cheeses": [
+    413,
+    249,
+    33,
+    144,
+    589
+   ],
+   "collected": 3,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 513,
+   "revisits": 4488,
+   "stallMax": 4292
+  },
+  {
+   "seed": 310,
+   "arm": "euclidTarget2",
+   "mode": "target2",
+   "start": 630,
+   "cheeses": [
+    413,
+    249,
+    33,
+    144,
+    589
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 1046,
+   "distinctVisited": 656,
+   "revisits": 391,
+   "stallMax": 407
+  },
+  {
+   "seed": 310,
+   "arm": "navIsland",
+   "mode": "island",
+   "start": 630,
+   "cheeses": [
+    413,
+    249,
+    33,
+    144,
+    589
+   ],
+   "collected": 4,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 475,
+   "revisits": 4526,
+   "stallMax": 4083
+  },
+  {
+   "seed": 310,
+   "arm": "euclidIsland",
+   "mode": "island",
+   "start": 630,
+   "cheeses": [
+    413,
+    249,
+    33,
+    144,
+    589
+   ],
+   "collected": 4,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 693,
+   "revisits": 4308,
+   "stallMax": 3347
+  },
+  {
+   "seed": 310,
+   "arm": "navPurge",
+   "mode": "purge",
+   "start": 630,
+   "cheeses": [
+    413,
+    249,
+    33,
+    144,
+    589
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 1179,
+   "distinctVisited": 780,
+   "revisits": 400,
+   "stallMax": 414
+  },
+  {
+   "seed": 310,
+   "arm": "euclidPurge",
+   "mode": "purge",
+   "start": 630,
+   "cheeses": [
+    413,
+    249,
+    33,
+    144,
+    589
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 2337,
+   "distinctVisited": 861,
+   "revisits": 1477,
+   "stallMax": 1298
+  },
+  {
+   "seed": 311,
+   "arm": "nav",
+   "mode": "full",
+   "start": 607,
+   "cheeses": [
+    63,
+    459,
+    323,
+    36,
+    603
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 1365,
+   "distinctVisited": 813,
+   "revisits": 553,
+   "stallMax": 718
+  },
+  {
+   "seed": 311,
+   "arm": "euclid",
+   "mode": "full",
+   "start": 607,
+   "cheeses": [
+    63,
+    459,
+    323,
+    36,
+    603
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 896,
+   "distinctVisited": 792,
+   "revisits": 105,
+   "stallMax": 477
+  },
+  {
+   "seed": 311,
+   "arm": "navRandStatic",
+   "mode": "randStatic",
+   "start": 607,
+   "cheeses": [
+    63,
+    459,
+    323,
+    36,
+    603
+   ],
+   "collected": 0,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 69,
+   "revisits": 4932,
+   "stallMax": 5000
+  },
+  {
+   "seed": 311,
+   "arm": "euclidRandStatic",
+   "mode": "randStatic",
+   "start": 607,
+   "cheeses": [
+    63,
+    459,
+    323,
+    36,
+    603
+   ],
+   "collected": 4,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 304,
+   "revisits": 4697,
+   "stallMax": 4604
+  },
+  {
+   "seed": 311,
+   "arm": "navTarget2",
+   "mode": "target2",
+   "start": 607,
+   "cheeses": [
+    63,
+    459,
+    323,
+    36,
+    603
+   ],
+   "collected": 2,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 347,
+   "revisits": 4654,
+   "stallMax": 4711
+  },
+  {
+   "seed": 311,
+   "arm": "euclidTarget2",
+   "mode": "target2",
+   "start": 607,
+   "cheeses": [
+    63,
+    459,
+    323,
+    36,
+    603
+   ],
+   "collected": 1,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 177,
+   "revisits": 4824,
+   "stallMax": 4926
+  },
+  {
+   "seed": 311,
+   "arm": "navIsland",
+   "mode": "island",
+   "start": 607,
+   "cheeses": [
+    63,
+    459,
+    323,
+    36,
+    603
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 2250,
+   "distinctVisited": 877,
+   "revisits": 1374,
+   "stallMax": 787
+  },
+  {
+   "seed": 311,
+   "arm": "euclidIsland",
+   "mode": "island",
+   "start": 607,
+   "cheeses": [
+    63,
+    459,
+    323,
+    36,
+    603
+   ],
+   "collected": 2,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 608,
+   "revisits": 4393,
+   "stallMax": 4870
+  },
+  {
+   "seed": 311,
+   "arm": "navPurge",
+   "mode": "purge",
+   "start": 607,
+   "cheeses": [
+    63,
+    459,
+    323,
+    36,
+    603
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 1934,
+   "distinctVisited": 834,
+   "revisits": 1101,
+   "stallMax": 844
+  },
+  {
+   "seed": 311,
+   "arm": "euclidPurge",
+   "mode": "purge",
+   "start": 607,
+   "cheeses": [
+    63,
+    459,
+    323,
+    36,
+    603
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 1114,
+   "distinctVisited": 745,
+   "revisits": 370,
+   "stallMax": 479
+  },
+  {
+   "seed": 312,
+   "arm": "nav",
+   "mode": "full",
+   "start": 747,
+   "cheeses": [
+    113,
+    726,
+    650,
+    560,
+    562
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 1107,
+   "distinctVisited": 777,
+   "revisits": 331,
+   "stallMax": 779
+  },
+  {
+   "seed": 312,
+   "arm": "euclid",
+   "mode": "full",
+   "start": 747,
+   "cheeses": [
+    113,
+    726,
+    650,
+    560,
+    562
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 701,
+   "distinctVisited": 618,
+   "revisits": 84,
+   "stallMax": 398
+  },
+  {
+   "seed": 312,
+   "arm": "navRandStatic",
+   "mode": "randStatic",
+   "start": 747,
+   "cheeses": [
+    113,
+    726,
+    650,
+    560,
+    562
+   ],
+   "collected": 0,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 89,
+   "revisits": 4912,
+   "stallMax": 5000
+  },
+  {
+   "seed": 312,
+   "arm": "euclidRandStatic",
+   "mode": "randStatic",
+   "start": 747,
+   "cheeses": [
+    113,
+    726,
+    650,
+    560,
+    562
+   ],
+   "collected": 0,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 31,
+   "revisits": 4970,
+   "stallMax": 5000
+  },
+  {
+   "seed": 312,
+   "arm": "navTarget2",
+   "mode": "target2",
+   "start": 747,
+   "cheeses": [
+    113,
+    726,
+    650,
+    560,
+    562
+   ],
+   "collected": 1,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 270,
+   "revisits": 4731,
+   "stallMax": 4837
+  },
+  {
+   "seed": 312,
+   "arm": "euclidTarget2",
+   "mode": "target2",
+   "start": 747,
+   "cheeses": [
+    113,
+    726,
+    650,
+    560,
+    562
+   ],
+   "collected": 3,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 231,
+   "revisits": 4770,
+   "stallMax": 4787
+  },
+  {
+   "seed": 312,
+   "arm": "navIsland",
+   "mode": "island",
+   "start": 747,
+   "cheeses": [
+    113,
+    726,
+    650,
+    560,
+    562
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 1498,
+   "distinctVisited": 633,
+   "revisits": 866,
+   "stallMax": 512
+  },
+  {
+   "seed": 312,
+   "arm": "euclidIsland",
+   "mode": "island",
+   "start": 747,
+   "cheeses": [
+    113,
+    726,
+    650,
+    560,
+    562
+   ],
+   "collected": 4,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 711,
+   "revisits": 4290,
+   "stallMax": 4649
+  },
+  {
+   "seed": 312,
+   "arm": "navPurge",
+   "mode": "purge",
+   "start": 747,
+   "cheeses": [
+    113,
+    726,
+    650,
+    560,
+    562
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 1212,
+   "distinctVisited": 755,
+   "revisits": 458,
+   "stallMax": 837
+  },
+  {
+   "seed": 312,
+   "arm": "euclidPurge",
+   "mode": "purge",
+   "start": 747,
+   "cheeses": [
+    113,
+    726,
+    650,
+    560,
+    562
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 865,
+   "distinctVisited": 689,
+   "revisits": 177,
+   "stallMax": 400
+  },
+  {
+   "seed": 313,
+   "arm": "nav",
+   "mode": "full",
+   "start": 445,
+   "cheeses": [
+    618,
+    249,
+    162,
+    857,
+    834
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 1558,
+   "distinctVisited": 839,
+   "revisits": 720,
+   "stallMax": 626
+  },
+  {
+   "seed": 313,
+   "arm": "euclid",
+   "mode": "full",
+   "start": 445,
+   "cheeses": [
+    618,
+    249,
+    162,
+    857,
+    834
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 867,
+   "distinctVisited": 774,
+   "revisits": 94,
+   "stallMax": 242
+  },
+  {
+   "seed": 313,
+   "arm": "navRandStatic",
+   "mode": "randStatic",
+   "start": 445,
+   "cheeses": [
+    618,
+    249,
+    162,
+    857,
+    834
+   ],
+   "collected": 0,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 154,
+   "revisits": 4847,
+   "stallMax": 5000
+  },
+  {
+   "seed": 313,
+   "arm": "euclidRandStatic",
+   "mode": "randStatic",
+   "start": 445,
+   "cheeses": [
+    618,
+    249,
+    162,
+    857,
+    834
+   ],
+   "collected": 1,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 195,
+   "revisits": 4806,
+   "stallMax": 4846
+  },
+  {
+   "seed": 313,
+   "arm": "navTarget2",
+   "mode": "target2",
+   "start": 445,
+   "cheeses": [
+    618,
+    249,
+    162,
+    857,
+    834
+   ],
+   "collected": 2,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 258,
+   "revisits": 4743,
+   "stallMax": 4627
+  },
+  {
+   "seed": 313,
+   "arm": "euclidTarget2",
+   "mode": "target2",
+   "start": 445,
+   "cheeses": [
+    618,
+    249,
+    162,
+    857,
+    834
+   ],
+   "collected": 2,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 236,
+   "revisits": 4765,
+   "stallMax": 4736
+  },
+  {
+   "seed": 313,
+   "arm": "navIsland",
+   "mode": "island",
+   "start": 445,
+   "cheeses": [
+    618,
+    249,
+    162,
+    857,
+    834
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 1490,
+   "distinctVisited": 572,
+   "revisits": 919,
+   "stallMax": 449
+  },
+  {
+   "seed": 313,
+   "arm": "euclidIsland",
+   "mode": "island",
+   "start": 445,
+   "cheeses": [
+    618,
+    249,
+    162,
+    857,
+    834
+   ],
+   "collected": 4,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 748,
+   "revisits": 4253,
+   "stallMax": 2518
+  },
+  {
+   "seed": 313,
+   "arm": "navPurge",
+   "mode": "purge",
+   "start": 445,
+   "cheeses": [
+    618,
+    249,
+    162,
+    857,
+    834
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 1776,
+   "distinctVisited": 821,
+   "revisits": 956,
+   "stallMax": 828
+  },
+  {
+   "seed": 313,
+   "arm": "euclidPurge",
+   "mode": "purge",
+   "start": 445,
+   "cheeses": [
+    618,
+    249,
+    162,
+    857,
+    834
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 2097,
+   "distinctVisited": 871,
+   "revisits": 1227,
+   "stallMax": 1037
+  },
+  {
+   "seed": 314,
+   "arm": "nav",
+   "mode": "full",
+   "start": 279,
+   "cheeses": [
+    247,
+    453,
+    432,
+    616,
+    574
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 1222,
+   "distinctVisited": 769,
+   "revisits": 454,
+   "stallMax": 985
+  },
+  {
+   "seed": 314,
+   "arm": "euclid",
+   "mode": "full",
+   "start": 279,
+   "cheeses": [
+    247,
+    453,
+    432,
+    616,
+    574
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 1102,
+   "distinctVisited": 896,
+   "revisits": 207,
+   "stallMax": 565
+  },
+  {
+   "seed": 314,
+   "arm": "navRandStatic",
+   "mode": "randStatic",
+   "start": 279,
+   "cheeses": [
+    247,
+    453,
+    432,
+    616,
+    574
+   ],
+   "collected": 0,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 97,
+   "revisits": 4904,
+   "stallMax": 5000
+  },
+  {
+   "seed": 314,
+   "arm": "euclidRandStatic",
+   "mode": "randStatic",
+   "start": 279,
+   "cheeses": [
+    247,
+    453,
+    432,
+    616,
+    574
+   ],
+   "collected": 0,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 251,
+   "revisits": 4750,
+   "stallMax": 5000
+  },
+  {
+   "seed": 314,
+   "arm": "navTarget2",
+   "mode": "target2",
+   "start": 279,
+   "cheeses": [
+    247,
+    453,
+    432,
+    616,
+    574
+   ],
+   "collected": 4,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 413,
+   "revisits": 4588,
+   "stallMax": 4236
+  },
+  {
+   "seed": 314,
+   "arm": "euclidTarget2",
+   "mode": "target2",
+   "start": 279,
+   "cheeses": [
+    247,
+    453,
+    432,
+    616,
+    574
+   ],
+   "collected": 4,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 494,
+   "revisits": 4507,
+   "stallMax": 4092
+  },
+  {
+   "seed": 314,
+   "arm": "navIsland",
+   "mode": "island",
+   "start": 279,
+   "cheeses": [
+    247,
+    453,
+    432,
+    616,
+    574
+   ],
+   "collected": 3,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 731,
+   "revisits": 4270,
+   "stallMax": 4082
+  },
+  {
+   "seed": 314,
+   "arm": "euclidIsland",
+   "mode": "island",
+   "start": 279,
+   "cheeses": [
+    247,
+    453,
+    432,
+    616,
+    574
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 958,
+   "distinctVisited": 456,
+   "revisits": 503,
+   "stallMax": 765
+  },
+  {
+   "seed": 314,
+   "arm": "navPurge",
+   "mode": "purge",
+   "start": 279,
+   "cheeses": [
+    247,
+    453,
+    432,
+    616,
+    574
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 1842,
+   "distinctVisited": 848,
+   "revisits": 995,
+   "stallMax": 1145
+  },
+  {
+   "seed": 314,
+   "arm": "euclidPurge",
+   "mode": "purge",
+   "start": 279,
+   "cheeses": [
+    247,
+    453,
+    432,
+    616,
+    574
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 1678,
+   "distinctVisited": 755,
+   "revisits": 924,
+   "stallMax": 895
+  },
+  {
+   "seed": 315,
+   "arm": "nav",
+   "mode": "full",
+   "start": 190,
+   "cheeses": [
+    690,
+    560,
+    170,
+    656,
+    77
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 1567,
+   "distinctVisited": 867,
+   "revisits": 701,
+   "stallMax": 534
+  },
+  {
+   "seed": 315,
+   "arm": "euclid",
+   "mode": "full",
+   "start": 190,
+   "cheeses": [
+    690,
+    560,
+    170,
+    656,
+    77
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 947,
+   "distinctVisited": 805,
+   "revisits": 143,
+   "stallMax": 417
+  },
+  {
+   "seed": 315,
+   "arm": "navRandStatic",
+   "mode": "randStatic",
+   "start": 190,
+   "cheeses": [
+    690,
+    560,
+    170,
+    656,
+    77
+   ],
+   "collected": 1,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 85,
+   "revisits": 4916,
+   "stallMax": 4889
+  },
+  {
+   "seed": 315,
+   "arm": "euclidRandStatic",
+   "mode": "randStatic",
+   "start": 190,
+   "cheeses": [
+    690,
+    560,
+    170,
+    656,
+    77
+   ],
+   "collected": 0,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 89,
+   "revisits": 4912,
+   "stallMax": 5000
+  },
+  {
+   "seed": 315,
+   "arm": "navTarget2",
+   "mode": "target2",
+   "start": 190,
+   "cheeses": [
+    690,
+    560,
+    170,
+    656,
+    77
+   ],
+   "collected": 4,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 549,
+   "revisits": 4452,
+   "stallMax": 4137
+  },
+  {
+   "seed": 315,
+   "arm": "euclidTarget2",
+   "mode": "target2",
+   "start": 190,
+   "cheeses": [
+    690,
+    560,
+    170,
+    656,
+    77
+   ],
+   "collected": 4,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 523,
+   "revisits": 4478,
+   "stallMax": 4313
+  },
+  {
+   "seed": 315,
+   "arm": "navIsland",
+   "mode": "island",
+   "start": 190,
+   "cheeses": [
+    690,
+    560,
+    170,
+    656,
+    77
+   ],
+   "collected": 4,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 452,
+   "revisits": 4549,
+   "stallMax": 3803
+  },
+  {
+   "seed": 315,
+   "arm": "euclidIsland",
+   "mode": "island",
+   "start": 190,
+   "cheeses": [
+    690,
+    560,
+    170,
+    656,
+    77
+   ],
+   "collected": 1,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 400,
+   "revisits": 4601,
+   "stallMax": 4409
+  },
+  {
+   "seed": 315,
+   "arm": "navPurge",
+   "mode": "purge",
+   "start": 190,
+   "cheeses": [
+    690,
+    560,
+    170,
+    656,
+    77
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 3071,
+   "distinctVisited": 867,
+   "revisits": 2205,
+   "stallMax": 829
+  },
+  {
+   "seed": 315,
+   "arm": "euclidPurge",
+   "mode": "purge",
+   "start": 190,
+   "cheeses": [
+    690,
+    560,
+    170,
+    656,
+    77
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 2345,
+   "distinctVisited": 887,
+   "revisits": 1459,
+   "stallMax": 1132
+  },
+  {
+   "seed": 316,
+   "arm": "nav",
+   "mode": "full",
+   "start": 632,
+   "cheeses": [
+    303,
+    264,
+    462,
+    23,
+    472
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 1370,
+   "distinctVisited": 816,
+   "revisits": 555,
+   "stallMax": 872
+  },
+  {
+   "seed": 316,
+   "arm": "euclid",
+   "mode": "full",
+   "start": 632,
+   "cheeses": [
+    303,
+    264,
+    462,
+    23,
+    472
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 1006,
+   "distinctVisited": 862,
+   "revisits": 145,
+   "stallMax": 454
+  },
+  {
+   "seed": 316,
+   "arm": "navRandStatic",
+   "mode": "randStatic",
+   "start": 632,
+   "cheeses": [
+    303,
+    264,
+    462,
+    23,
+    472
+   ],
+   "collected": 1,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 306,
+   "revisits": 4695,
+   "stallMax": 4807
+  },
+  {
+   "seed": 316,
+   "arm": "euclidRandStatic",
+   "mode": "randStatic",
+   "start": 632,
+   "cheeses": [
+    303,
+    264,
+    462,
+    23,
+    472
+   ],
+   "collected": 2,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 410,
+   "revisits": 4591,
+   "stallMax": 4112
+  },
+  {
+   "seed": 316,
+   "arm": "navTarget2",
+   "mode": "target2",
+   "start": 632,
+   "cheeses": [
+    303,
+    264,
+    462,
+    23,
+    472
+   ],
+   "collected": 1,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 301,
+   "revisits": 4700,
+   "stallMax": 4714
+  },
+  {
+   "seed": 316,
+   "arm": "euclidTarget2",
+   "mode": "target2",
+   "start": 632,
+   "cheeses": [
+    303,
+    264,
+    462,
+    23,
+    472
+   ],
+   "collected": 3,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 556,
+   "revisits": 4445,
+   "stallMax": 4256
+  },
+  {
+   "seed": 316,
+   "arm": "navIsland",
+   "mode": "island",
+   "start": 632,
+   "cheeses": [
+    303,
+    264,
+    462,
+    23,
+    472
+   ],
+   "collected": 2,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 430,
+   "revisits": 4571,
+   "stallMax": 3856
+  },
+  {
+   "seed": 316,
+   "arm": "euclidIsland",
+   "mode": "island",
+   "start": 632,
+   "cheeses": [
+    303,
+    264,
+    462,
+    23,
+    472
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 4316,
+   "distinctVisited": 843,
+   "revisits": 3474,
+   "stallMax": 3146
+  },
+  {
+   "seed": 316,
+   "arm": "navPurge",
+   "mode": "purge",
+   "start": 632,
+   "cheeses": [
+    303,
+    264,
+    462,
+    23,
+    472
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 2242,
+   "distinctVisited": 877,
+   "revisits": 1366,
+   "stallMax": 1632
+  },
+  {
+   "seed": 316,
+   "arm": "euclidPurge",
+   "mode": "purge",
+   "start": 632,
+   "cheeses": [
+    303,
+    264,
+    462,
+    23,
+    472
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 1886,
+   "distinctVisited": 854,
+   "revisits": 1033,
+   "stallMax": 1222
+  },
+  {
+   "seed": 317,
+   "arm": "nav",
+   "mode": "full",
+   "start": 51,
+   "cheeses": [
+    96,
+    678,
+    132,
+    609,
+    155
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 787,
+   "distinctVisited": 638,
+   "revisits": 150,
+   "stallMax": 283
+  },
+  {
+   "seed": 317,
+   "arm": "euclid",
+   "mode": "full",
+   "start": 51,
+   "cheeses": [
+    96,
+    678,
+    132,
+    609,
+    155
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 648,
+   "distinctVisited": 586,
+   "revisits": 63,
+   "stallMax": 351
+  },
+  {
+   "seed": 317,
+   "arm": "navRandStatic",
+   "mode": "randStatic",
+   "start": 51,
+   "cheeses": [
+    96,
+    678,
+    132,
+    609,
+    155
+   ],
+   "collected": 0,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 283,
+   "revisits": 4718,
+   "stallMax": 5000
+  },
+  {
+   "seed": 317,
+   "arm": "euclidRandStatic",
+   "mode": "randStatic",
+   "start": 51,
+   "cheeses": [
+    96,
+    678,
+    132,
+    609,
+    155
+   ],
+   "collected": 3,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 333,
+   "revisits": 4668,
+   "stallMax": 4548
+  },
+  {
+   "seed": 317,
+   "arm": "navTarget2",
+   "mode": "target2",
+   "start": 51,
+   "cheeses": [
+    96,
+    678,
+    132,
+    609,
+    155
+   ],
+   "collected": 1,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 345,
+   "revisits": 4656,
+   "stallMax": 4616
+  },
+  {
+   "seed": 317,
+   "arm": "euclidTarget2",
+   "mode": "target2",
+   "start": 51,
+   "cheeses": [
+    96,
+    678,
+    132,
+    609,
+    155
+   ],
+   "collected": 2,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 343,
+   "revisits": 4658,
+   "stallMax": 4583
+  },
+  {
+   "seed": 317,
+   "arm": "navIsland",
+   "mode": "island",
+   "start": 51,
+   "cheeses": [
+    96,
+    678,
+    132,
+    609,
+    155
+   ],
+   "collected": 4,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 814,
+   "revisits": 4187,
+   "stallMax": 2225
+  },
+  {
+   "seed": 317,
+   "arm": "euclidIsland",
+   "mode": "island",
+   "start": 51,
+   "cheeses": [
+    96,
+    678,
+    132,
+    609,
+    155
+   ],
+   "collected": 3,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 750,
+   "revisits": 4251,
+   "stallMax": 4384
+  },
+  {
+   "seed": 317,
+   "arm": "navPurge",
+   "mode": "purge",
+   "start": 51,
+   "cheeses": [
+    96,
+    678,
+    132,
+    609,
+    155
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 1573,
+   "distinctVisited": 834,
+   "revisits": 740,
+   "stallMax": 1069
+  },
+  {
+   "seed": 317,
+   "arm": "euclidPurge",
+   "mode": "purge",
+   "start": 51,
+   "cheeses": [
+    96,
+    678,
+    132,
+    609,
+    155
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 1153,
+   "distinctVisited": 713,
+   "revisits": 441,
+   "stallMax": 533
+  },
+  {
+   "seed": 318,
+   "arm": "nav",
+   "mode": "full",
+   "start": 374,
+   "cheeses": [
+    686,
+    872,
+    692,
+    362,
+    334
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 2192,
+   "distinctVisited": 892,
+   "revisits": 1301,
+   "stallMax": 1770
+  },
+  {
+   "seed": 318,
+   "arm": "euclid",
+   "mode": "full",
+   "start": 374,
+   "cheeses": [
+    686,
+    872,
+    692,
+    362,
+    334
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 895,
+   "distinctVisited": 774,
+   "revisits": 122,
+   "stallMax": 396
+  },
+  {
+   "seed": 318,
+   "arm": "navRandStatic",
+   "mode": "randStatic",
+   "start": 374,
+   "cheeses": [
+    686,
+    872,
+    692,
+    362,
+    334
+   ],
+   "collected": 0,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 129,
+   "revisits": 4872,
+   "stallMax": 5000
+  },
+  {
+   "seed": 318,
+   "arm": "euclidRandStatic",
+   "mode": "randStatic",
+   "start": 374,
+   "cheeses": [
+    686,
+    872,
+    692,
+    362,
+    334
+   ],
+   "collected": 1,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 413,
+   "revisits": 4588,
+   "stallMax": 4334
+  },
+  {
+   "seed": 318,
+   "arm": "navTarget2",
+   "mode": "target2",
+   "start": 374,
+   "cheeses": [
+    686,
+    872,
+    692,
+    362,
+    334
+   ],
+   "collected": 4,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 699,
+   "revisits": 4302,
+   "stallMax": 3958
+  },
+  {
+   "seed": 318,
+   "arm": "euclidTarget2",
+   "mode": "target2",
+   "start": 374,
+   "cheeses": [
+    686,
+    872,
+    692,
+    362,
+    334
+   ],
+   "collected": 4,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 175,
+   "revisits": 4826,
+   "stallMax": 4675
+  },
+  {
+   "seed": 318,
+   "arm": "navIsland",
+   "mode": "island",
+   "start": 374,
+   "cheeses": [
+    686,
+    872,
+    692,
+    362,
+    334
+   ],
+   "collected": 2,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 694,
+   "revisits": 4307,
+   "stallMax": 4816
+  },
+  {
+   "seed": 318,
+   "arm": "euclidIsland",
+   "mode": "island",
+   "start": 374,
+   "cheeses": [
+    686,
+    872,
+    692,
+    362,
+    334
+   ],
+   "collected": 1,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 460,
+   "revisits": 4541,
+   "stallMax": 4768
+  },
+  {
+   "seed": 318,
+   "arm": "navPurge",
+   "mode": "purge",
+   "start": 374,
+   "cheeses": [
+    686,
+    872,
+    692,
+    362,
+    334
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 735,
+   "distinctVisited": 492,
+   "revisits": 244,
+   "stallMax": 319
+  },
+  {
+   "seed": 318,
+   "arm": "euclidPurge",
+   "mode": "purge",
+   "start": 374,
+   "cheeses": [
+    686,
+    872,
+    692,
+    362,
+    334
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 1684,
+   "distinctVisited": 842,
+   "revisits": 843,
+   "stallMax": 1082
+  },
+  {
+   "seed": 319,
+   "arm": "nav",
+   "mode": "full",
+   "start": 263,
+   "cheeses": [
+    227,
+    389,
+    857,
+    428,
+    886
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 1057,
+   "distinctVisited": 780,
+   "revisits": 278,
+   "stallMax": 566
+  },
+  {
+   "seed": 319,
+   "arm": "euclid",
+   "mode": "full",
+   "start": 263,
+   "cheeses": [
+    227,
+    389,
+    857,
+    428,
+    886
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 818,
+   "distinctVisited": 742,
+   "revisits": 77,
+   "stallMax": 300
+  },
+  {
+   "seed": 319,
+   "arm": "navRandStatic",
+   "mode": "randStatic",
+   "start": 263,
+   "cheeses": [
+    227,
+    389,
+    857,
+    428,
+    886
+   ],
+   "collected": 0,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 10,
+   "revisits": 4991,
+   "stallMax": 5000
+  },
+  {
+   "seed": 319,
+   "arm": "euclidRandStatic",
+   "mode": "randStatic",
+   "start": 263,
+   "cheeses": [
+    227,
+    389,
+    857,
+    428,
+    886
+   ],
+   "collected": 1,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 135,
+   "revisits": 4866,
+   "stallMax": 4801
+  },
+  {
+   "seed": 319,
+   "arm": "navTarget2",
+   "mode": "target2",
+   "start": 263,
+   "cheeses": [
+    227,
+    389,
+    857,
+    428,
+    886
+   ],
+   "collected": 3,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 418,
+   "revisits": 4583,
+   "stallMax": 4468
+  },
+  {
+   "seed": 319,
+   "arm": "euclidTarget2",
+   "mode": "target2",
+   "start": 263,
+   "cheeses": [
+    227,
+    389,
+    857,
+    428,
+    886
+   ],
+   "collected": 3,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 446,
+   "revisits": 4555,
+   "stallMax": 4539
+  },
+  {
+   "seed": 319,
+   "arm": "navIsland",
+   "mode": "island",
+   "start": 263,
+   "cheeses": [
+    227,
+    389,
+    857,
+    428,
+    886
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 3038,
+   "distinctVisited": 677,
+   "revisits": 2362,
+   "stallMax": 2073
+  },
+  {
+   "seed": 319,
+   "arm": "euclidIsland",
+   "mode": "island",
+   "start": 263,
+   "cheeses": [
+    227,
+    389,
+    857,
+    428,
+    886
+   ],
+   "collected": 3,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 638,
+   "revisits": 4363,
+   "stallMax": 2985
+  },
+  {
+   "seed": 319,
+   "arm": "navPurge",
+   "mode": "purge",
+   "start": 263,
+   "cheeses": [
+    227,
+    389,
+    857,
+    428,
+    886
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 1412,
+   "distinctVisited": 714,
+   "revisits": 699,
+   "stallMax": 613
+  },
+  {
+   "seed": 319,
+   "arm": "euclidPurge",
+   "mode": "purge",
+   "start": 263,
+   "cheeses": [
+    227,
+    389,
+    857,
+    428,
+    886
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 1437,
+   "distinctVisited": 777,
+   "revisits": 661,
+   "stallMax": 817
+  },
+  {
+   "seed": 320,
+   "arm": "nav",
+   "mode": "full",
+   "start": 588,
+   "cheeses": [
+    338,
+    575,
+    292,
+    249,
+    673
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 924,
+   "distinctVisited": 759,
+   "revisits": 166,
+   "stallMax": 354
+  },
+  {
+   "seed": 320,
+   "arm": "euclid",
+   "mode": "full",
+   "start": 588,
+   "cheeses": [
+    338,
+    575,
+    292,
+    249,
+    673
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 721,
+   "distinctVisited": 630,
+   "revisits": 92,
+   "stallMax": 599
+  },
+  {
+   "seed": 320,
+   "arm": "navRandStatic",
+   "mode": "randStatic",
+   "start": 588,
+   "cheeses": [
+    338,
+    575,
+    292,
+    249,
+    673
+   ],
+   "collected": 0,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 123,
+   "revisits": 4878,
+   "stallMax": 5000
+  },
+  {
+   "seed": 320,
+   "arm": "euclidRandStatic",
+   "mode": "randStatic",
+   "start": 588,
+   "cheeses": [
+    338,
+    575,
+    292,
+    249,
+    673
+   ],
+   "collected": 1,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 92,
+   "revisits": 4909,
+   "stallMax": 4988
+  },
+  {
+   "seed": 320,
+   "arm": "navTarget2",
+   "mode": "target2",
+   "start": 588,
+   "cheeses": [
+    338,
+    575,
+    292,
+    249,
+    673
+   ],
+   "collected": 2,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 310,
+   "revisits": 4691,
+   "stallMax": 4650
+  },
+  {
+   "seed": 320,
+   "arm": "euclidTarget2",
+   "mode": "target2",
+   "start": 588,
+   "cheeses": [
+    338,
+    575,
+    292,
+    249,
+    673
+   ],
+   "collected": 3,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 595,
+   "revisits": 4406,
+   "stallMax": 4465
+  },
+  {
+   "seed": 320,
+   "arm": "navIsland",
+   "mode": "island",
+   "start": 588,
+   "cheeses": [
+    338,
+    575,
+    292,
+    249,
+    673
+   ],
+   "collected": 4,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 684,
+   "revisits": 4317,
+   "stallMax": 2508
+  },
+  {
+   "seed": 320,
+   "arm": "euclidIsland",
+   "mode": "island",
+   "start": 588,
+   "cheeses": [
+    338,
+    575,
+    292,
+    249,
+    673
+   ],
+   "collected": 3,
+   "allCollected": false,
+   "stepsToAll": null,
+   "distinctVisited": 654,
+   "revisits": 4347,
+   "stallMax": 3592
+  },
+  {
+   "seed": 320,
+   "arm": "navPurge",
+   "mode": "purge",
+   "start": 588,
+   "cheeses": [
+    338,
+    575,
+    292,
+    249,
+    673
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 1862,
+   "distinctVisited": 879,
+   "revisits": 984,
+   "stallMax": 756
+  },
+  {
+   "seed": 320,
+   "arm": "euclidPurge",
+   "mode": "purge",
+   "start": 588,
+   "cheeses": [
+    338,
+    575,
+    292,
+    249,
+    673
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 725,
+   "distinctVisited": 569,
+   "revisits": 157,
+   "stallMax": 603
+  }
+ ],
+ "byArm": {
+  "nav": {
+   "completed": "20/20",
+   "medianStepsToAll": 1214.5,
+   "meanStepsToAll": 1267.6,
+   "meanCollected": 5,
+   "medianStallMax": 596,
+   "meanRevisits": 487.2,
+   "pairedVsNavFull": null
+  },
+  "euclid": {
+   "completed": "20/20",
+   "medianStepsToAll": 878,
+   "meanStepsToAll": 870.5,
+   "meanCollected": 5,
+   "medianStallMax": 407.5,
+   "meanRevisits": 120.7,
+   "pairedVsNavFull": {
+    "winsVsRef": 19,
+    "lossesVsRef": 1,
+    "tiesVsRef": 0
+   }
+  },
+  "navRandStatic": {
+   "completed": "0/20",
+   "medianStepsToAll": null,
+   "meanStepsToAll": null,
+   "meanCollected": 0.7,
+   "medianStallMax": 4992.5,
+   "meanRevisits": 4816.1,
+   "pairedVsNavFull": {
+    "winsVsRef": 0,
+    "lossesVsRef": 20,
+    "tiesVsRef": 0
+   }
+  },
+  "euclidRandStatic": {
+   "completed": "0/20",
+   "medianStepsToAll": null,
+   "meanStepsToAll": null,
+   "meanCollected": 1.05,
+   "medianStallMax": 4927,
+   "meanRevisits": 4818,
+   "pairedVsNavFull": {
+    "winsVsRef": 0,
+    "lossesVsRef": 20,
+    "tiesVsRef": 0
+   }
+  },
+  "navTarget2": {
+   "completed": "1/20",
+   "medianStepsToAll": 1213,
+   "meanStepsToAll": 1213,
+   "meanCollected": 2.75,
+   "medianStallMax": 4613,
+   "meanRevisits": 4418.9,
+   "pairedVsNavFull": {
+    "winsVsRef": 0,
+    "lossesVsRef": 20,
+    "tiesVsRef": 0
+   }
+  },
+  "euclidTarget2": {
+   "completed": "5/20",
+   "medianStepsToAll": 1017,
+   "meanStepsToAll": 953.8,
+   "meanCollected": 3.2,
+   "medianStallMax": 4502,
+   "meanRevisits": 3577.4,
+   "pairedVsNavFull": {
+    "winsVsRef": 4,
+    "lossesVsRef": 16,
+    "tiesVsRef": 0
+   }
+  },
+  "navIsland": {
+   "completed": "5/20",
+   "medianStepsToAll": 2250,
+   "meanStepsToAll": 2155.4,
+   "meanCollected": 3.75,
+   "medianStallMax": 2976,
+   "meanRevisits": 3639.4,
+   "pairedVsNavFull": {
+    "winsVsRef": 1,
+    "lossesVsRef": 19,
+    "tiesVsRef": 0
+   }
+  },
+  "euclidIsland": {
+   "completed": "2/20",
+   "medianStepsToAll": 2637,
+   "meanStepsToAll": 2637,
+   "meanCollected": 3.1,
+   "medianStallMax": 3969.5,
+   "meanRevisits": 4156.3,
+   "pairedVsNavFull": {
+    "winsVsRef": 1,
+    "lossesVsRef": 19,
+    "tiesVsRef": 0
+   }
+  },
+  "navPurge": {
+   "completed": "20/20",
+   "medianStepsToAll": 1708,
+   "meanStepsToAll": 1764.3,
+   "meanCollected": 5,
+   "medianStallMax": 792,
+   "meanRevisits": 978.5,
+   "pairedVsNavFull": {
+    "winsVsRef": 5,
+    "lossesVsRef": 15,
+    "tiesVsRef": 0
+   }
+  },
+  "euclidPurge": {
+   "completed": "20/20",
+   "medianStepsToAll": 1402,
+   "meanStepsToAll": 1498.2,
+   "meanCollected": 5,
+   "medianStallMax": 710,
+   "meanRevisits": 740.9,
+   "pairedVsNavFull": {
+    "winsVsRef": 8,
+    "lossesVsRef": 12,
+    "tiesVsRef": 0
+   }
+  }
+ },
+ "wallMs": 3700
+}

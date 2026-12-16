@@ -1,0 +1,94 @@
+{
+ "prereg": "stage1-mini-prereg-v1.3",
+ "step": "Step 0b calibration (pre-driver v1.3)",
+ "graphAdjHash": "068a7f88",
+ "masterSeedUsed": 20261214,
+ "degMean": 4,
+ "edges": 96,
+ "probeSeeds": [
+  2001,
+  2002,
+  2003,
+  2004,
+  2005,
+  2006,
+  2007,
+  2008,
+  2009,
+  2010
+ ],
+ "rows": [
+  {
+   "seed": 2001,
+   "start": 42,
+   "navCover": 59,
+   "randCover": 496
+  },
+  {
+   "seed": 2002,
+   "start": 18,
+   "navCover": 104,
+   "randCover": 497
+  },
+  {
+   "seed": 2003,
+   "start": 9,
+   "navCover": 110,
+   "randCover": 494
+  },
+  {
+   "seed": 2004,
+   "start": 2,
+   "navCover": 109,
+   "randCover": 2235
+  },
+  {
+   "seed": 2005,
+   "start": 6,
+   "navCover": 90,
+   "randCover": 482
+  },
+  {
+   "seed": 2006,
+   "start": 40,
+   "navCover": 85,
+   "randCover": 632
+  },
+  {
+   "seed": 2007,
+   "start": 12,
+   "navCover": 86,
+   "randCover": 302
+  },
+  {
+   "seed": 2008,
+   "start": 19,
+   "navCover": 104,
+   "randCover": 1319
+  },
+  {
+   "seed": 2009,
+   "start": 44,
+   "navCover": 83,
+   "randCover": 1093
+  },
+  {
+   "seed": 2010,
+   "start": 44,
+   "navCover": 105,
+   "randCover": 975
+  }
+ ],
+ "medianNavCover": 97,
+ "medianRandCover": 564.5,
+ "TstarRule": "floor(0.5 * medianNavCover)",
+ "Tstar": 48,
+ "stopMedianNavLt80": false,
+ "descriptiveCoverageAtTstarProbeSeeds": {
+  "navMean": 0.827083,
+  "nbMean": 0.63125,
+  "randMean": 0.50625,
+  "navAllFull": false
+ },
+ "wallMs": 3
+}

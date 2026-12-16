@@ -1,0 +1,1453 @@
+{
+ "pilot": "cheese-pilot-v1 EXPLORATORY (owner-ordered 2026-12-16, not a gated Stage-1 verdict)",
+ "grid": {
+  "rows": 30,
+  "cols": 30,
+  "nodes": 900
+ },
+ "nCheese": 5,
+ "capSteps": 5000,
+ "seeds": [
+  301,
+  302,
+  303,
+  304,
+  305,
+  306,
+  307,
+  308,
+  309,
+  310,
+  311,
+  312,
+  313,
+  314,
+  315,
+  316,
+  317,
+  318,
+  319,
+  320
+ ],
+ "arms": [
+  "nav (least-visited map)",
+  "nb (non-backtracking)",
+  "rand (uniform)"
+ ],
+ "oracle": "exact shortest tour start->all cheeses (BFS distances, 5! permutations), full knowledge reference",
+ "rows": [
+  {
+   "seed": 301,
+   "arm": "nav",
+   "start": 45,
+   "cheeses": [
+    90,
+    729,
+    258,
+    680,
+    821
+   ],
+   "oracleSteps": 74,
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 1451,
+   "gotAtStep": {
+    "90": 783,
+    "258": 92,
+    "680": 498,
+    "729": 1451,
+    "821": 162
+   }
+  },
+  {
+   "seed": 301,
+   "arm": "nb",
+   "start": 45,
+   "cheeses": [
+    90,
+    729,
+    258,
+    680,
+    821
+   ],
+   "oracleSteps": 74,
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 3212,
+   "gotAtStep": {
+    "90": 375,
+    "258": 2822,
+    "680": 3212,
+    "729": 281,
+    "821": 3136
+   }
+  },
+  {
+   "seed": 301,
+   "arm": "rand",
+   "start": 45,
+   "cheeses": [
+    90,
+    729,
+    258,
+    680,
+    821
+   ],
+   "oracleSteps": 74,
+   "collected": 4,
+   "allCollected": false,
+   "stepsToAll": null,
+   "gotAtStep": {
+    "258": 152,
+    "680": 4900,
+    "729": 1703,
+    "821": 1488
+   }
+  },
+  {
+   "seed": 302,
+   "arm": "nav",
+   "start": 567,
+   "cheeses": [
+    269,
+    21,
+    659,
+    47,
+    416
+   ],
+   "oracleSteps": 45,
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 1053,
+   "gotAtStep": {
+    "21": 100,
+    "47": 1053,
+    "269": 692,
+    "416": 656,
+    "659": 453
+   }
+  },
+  {
+   "seed": 302,
+   "arm": "nb",
+   "start": 567,
+   "cheeses": [
+    269,
+    21,
+    659,
+    47,
+    416
+   ],
+   "oracleSteps": 45,
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 2871,
+   "gotAtStep": {
+    "21": 898,
+    "47": 2871,
+    "269": 710,
+    "416": 692,
+    "659": 407
+   }
+  },
+  {
+   "seed": 302,
+   "arm": "rand",
+   "start": 567,
+   "cheeses": [
+    269,
+    21,
+    659,
+    47,
+    416
+   ],
+   "oracleSteps": 45,
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 4879,
+   "gotAtStep": {
+    "21": 292,
+    "47": 393,
+    "269": 1522,
+    "416": 2586,
+    "659": 4879
+   }
+  },
+  {
+   "seed": 303,
+   "arm": "nav",
+   "start": 386,
+   "cheeses": [
+    520,
+    393,
+    538,
+    644,
+    336
+   ],
+   "oracleSteps": 48,
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 1035,
+   "gotAtStep": {
+    "336": 869,
+    "393": 862,
+    "520": 1035,
+    "538": 137,
+    "644": 171
+   }
+  },
+  {
+   "seed": 303,
+   "arm": "nb",
+   "start": 386,
+   "cheeses": [
+    520,
+    393,
+    538,
+    644,
+    336
+   ],
+   "oracleSteps": 48,
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 1893,
+   "gotAtStep": {
+    "336": 349,
+    "393": 416,
+    "520": 197,
+    "538": 1893,
+    "644": 87
+   }
+  },
+  {
+   "seed": 303,
+   "arm": "rand",
+   "start": 386,
+   "cheeses": [
+    520,
+    393,
+    538,
+    644,
+    336
+   ],
+   "oracleSteps": 48,
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 4101,
+   "gotAtStep": {
+    "336": 4101,
+    "393": 3576,
+    "520": 2533,
+    "538": 395,
+    "644": 797
+   }
+  },
+  {
+   "seed": 304,
+   "arm": "nav",
+   "start": 784,
+   "cheeses": [
+    325,
+    840,
+    422,
+    629,
+    189
+   ],
+   "oracleSteps": 71,
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 772,
+   "gotAtStep": {
+    "189": 687,
+    "325": 475,
+    "422": 772,
+    "629": 601,
+    "840": 14
+   }
+  },
+  {
+   "seed": 304,
+   "arm": "nb",
+   "start": 784,
+   "cheeses": [
+    325,
+    840,
+    422,
+    629,
+    189
+   ],
+   "oracleSteps": 71,
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 3005,
+   "gotAtStep": {
+    "189": 2587,
+    "325": 3005,
+    "422": 546,
+    "629": 347,
+    "840": 638
+   }
+  },
+  {
+   "seed": 304,
+   "arm": "rand",
+   "start": 784,
+   "cheeses": [
+    325,
+    840,
+    422,
+    629,
+    189
+   ],
+   "oracleSteps": 71,
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 4393,
+   "gotAtStep": {
+    "189": 2419,
+    "325": 4393,
+    "422": 2568,
+    "629": 1547,
+    "840": 30
+   }
+  },
+  {
+   "seed": 305,
+   "arm": "nav",
+   "start": 164,
+   "cheeses": [
+    80,
+    429,
+    852,
+    825,
+    631
+   ],
+   "oracleSteps": 69,
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 1221,
+   "gotAtStep": {
+    "80": 393,
+    "429": 926,
+    "631": 1221,
+    "825": 167,
+    "852": 163
+   }
+  },
+  {
+   "seed": 305,
+   "arm": "nb",
+   "start": 164,
+   "cheeses": [
+    80,
+    429,
+    852,
+    825,
+    631
+   ],
+   "oracleSteps": 69,
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 1049,
+   "gotAtStep": {
+    "80": 93,
+    "429": 286,
+    "631": 943,
+    "825": 1043,
+    "852": 1049
+   }
+  },
+  {
+   "seed": 305,
+   "arm": "rand",
+   "start": 164,
+   "cheeses": [
+    80,
+    429,
+    852,
+    825,
+    631
+   ],
+   "oracleSteps": 69,
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 2809,
+   "gotAtStep": {
+    "80": 2809,
+    "429": 172,
+    "631": 1527,
+    "825": 255,
+    "852": 335
+   }
+  },
+  {
+   "seed": 306,
+   "arm": "nav",
+   "start": 822,
+   "cheeses": [
+    765,
+    352,
+    61,
+    405,
+    74
+   ],
+   "oracleSteps": 56,
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 1676,
+   "gotAtStep": {
+    "61": 1676,
+    "74": 505,
+    "352": 268,
+    "405": 185,
+    "765": 19
+   }
+  },
+  {
+   "seed": 306,
+   "arm": "nb",
+   "start": 822,
+   "cheeses": [
+    765,
+    352,
+    61,
+    405,
+    74
+   ],
+   "oracleSteps": 56,
+   "collected": 4,
+   "allCollected": false,
+   "stepsToAll": null,
+   "gotAtStep": {
+    "74": 403,
+    "352": 286,
+    "405": 1301,
+    "765": 1359
+   }
+  },
+  {
+   "seed": 306,
+   "arm": "rand",
+   "start": 822,
+   "cheeses": [
+    765,
+    352,
+    61,
+    405,
+    74
+   ],
+   "oracleSteps": 56,
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 4785,
+   "gotAtStep": {
+    "61": 2940,
+    "74": 4785,
+    "352": 950,
+    "405": 1541,
+    "765": 147
+   }
+  },
+  {
+   "seed": 307,
+   "arm": "nav",
+   "start": 437,
+   "cheeses": [
+    879,
+    500,
+    452,
+    281,
+    36
+   ],
+   "oracleSteps": 73,
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 1494,
+   "gotAtStep": {
+    "36": 1494,
+    "281": 93,
+    "452": 1218,
+    "500": 665,
+    "879": 391
+   }
+  },
+  {
+   "seed": 307,
+   "arm": "nb",
+   "start": 437,
+   "cheeses": [
+    879,
+    500,
+    452,
+    281,
+    36
+   ],
+   "oracleSteps": 73,
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 2071,
+   "gotAtStep": {
+    "36": 1474,
+    "281": 2071,
+    "452": 1196,
+    "500": 699,
+    "879": 913
+   }
+  },
+  {
+   "seed": 307,
+   "arm": "rand",
+   "start": 437,
+   "cheeses": [
+    879,
+    500,
+    452,
+    281,
+    36
+   ],
+   "oracleSteps": 73,
+   "collected": 4,
+   "allCollected": false,
+   "stepsToAll": null,
+   "gotAtStep": {
+    "281": 1077,
+    "452": 364,
+    "500": 4353,
+    "879": 99
+   }
+  },
+  {
+   "seed": 308,
+   "arm": "nav",
+   "start": 245,
+   "cheeses": [
+    523,
+    555,
+    613,
+    107,
+    344
+   ],
+   "oracleSteps": 42,
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 1100,
+   "gotAtStep": {
+    "107": 685,
+    "344": 848,
+    "523": 1045,
+    "555": 1100,
+    "613": 1094
+   }
+  },
+  {
+   "seed": 308,
+   "arm": "nb",
+   "start": 245,
+   "cheeses": [
+    523,
+    555,
+    613,
+    107,
+    344
+   ],
+   "oracleSteps": 42,
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 4738,
+   "gotAtStep": {
+    "107": 317,
+    "344": 460,
+    "523": 1805,
+    "555": 2152,
+    "613": 4738
+   }
+  },
+  {
+   "seed": 308,
+   "arm": "rand",
+   "start": 245,
+   "cheeses": [
+    523,
+    555,
+    613,
+    107,
+    344
+   ],
+   "oracleSteps": 42,
+   "collected": 4,
+   "allCollected": false,
+   "stepsToAll": null,
+   "gotAtStep": {
+    "107": 491,
+    "344": 112,
+    "555": 1280,
+    "613": 650
+   }
+  },
+  {
+   "seed": 309,
+   "arm": "nav",
+   "start": 13,
+   "cheeses": [
+    838,
+    710,
+    636,
+    123,
+    103
+   ],
+   "oracleSteps": 62,
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 1208,
+   "gotAtStep": {
+    "103": 697,
+    "123": 758,
+    "636": 528,
+    "710": 408,
+    "838": 1208
+   }
+  },
+  {
+   "seed": 309,
+   "arm": "nb",
+   "start": 13,
+   "cheeses": [
+    838,
+    710,
+    636,
+    123,
+    103
+   ],
+   "oracleSteps": 62,
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 4862,
+   "gotAtStep": {
+    "103": 39,
+    "123": 92,
+    "636": 464,
+    "710": 4862,
+    "838": 1672
+   }
+  },
+  {
+   "seed": 309,
+   "arm": "rand",
+   "start": 13,
+   "cheeses": [
+    838,
+    710,
+    636,
+    123,
+    103
+   ],
+   "oracleSteps": 62,
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 4578,
+   "gotAtStep": {
+    "103": 3835,
+    "123": 4578,
+    "636": 2804,
+    "710": 1966,
+    "838": 1080
+   }
+  },
+  {
+   "seed": 310,
+   "arm": "nav",
+   "start": 630,
+   "cheeses": [
+    413,
+    249,
+    33,
+    144,
+    589
+   ],
+   "oracleSteps": 73,
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 1193,
+   "gotAtStep": {
+    "33": 655,
+    "144": 1193,
+    "249": 718,
+    "413": 1139,
+    "589": 405
+   }
+  },
+  {
+   "seed": 310,
+   "arm": "nb",
+   "start": 630,
+   "cheeses": [
+    413,
+    249,
+    33,
+    144,
+    589
+   ],
+   "oracleSteps": 73,
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 4965,
+   "gotAtStep": {
+    "33": 4965,
+    "144": 691,
+    "249": 2818,
+    "413": 1417,
+    "589": 623
+   }
+  },
+  {
+   "seed": 310,
+   "arm": "rand",
+   "start": 630,
+   "cheeses": [
+    413,
+    249,
+    33,
+    144,
+    589
+   ],
+   "oracleSteps": 73,
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 2317,
+   "gotAtStep": {
+    "33": 2317,
+    "144": 1991,
+    "249": 1126,
+    "413": 1709,
+    "589": 1257
+   }
+  },
+  {
+   "seed": 311,
+   "arm": "nav",
+   "start": 607,
+   "cheeses": [
+    63,
+    459,
+    323,
+    36,
+    603
+   ],
+   "oracleSteps": 62,
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 1365,
+   "gotAtStep": {
+    "36": 756,
+    "63": 748,
+    "323": 1158,
+    "459": 1365,
+    "603": 30
+   }
+  },
+  {
+   "seed": 311,
+   "arm": "nb",
+   "start": 607,
+   "cheeses": [
+    63,
+    459,
+    323,
+    36,
+    603
+   ],
+   "oracleSteps": 62,
+   "collected": 4,
+   "allCollected": false,
+   "stepsToAll": null,
+   "gotAtStep": {
+    "63": 2972,
+    "323": 1636,
+    "459": 21,
+    "603": 198
+   }
+  },
+  {
+   "seed": 311,
+   "arm": "rand",
+   "start": 607,
+   "cheeses": [
+    63,
+    459,
+    323,
+    36,
+    603
+   ],
+   "oracleSteps": 62,
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 2934,
+   "gotAtStep": {
+    "36": 496,
+    "63": 686,
+    "323": 2934,
+    "459": 361,
+    "603": 1522
+   }
+  },
+  {
+   "seed": 312,
+   "arm": "nav",
+   "start": 747,
+   "cheeses": [
+    113,
+    726,
+    650,
+    560,
+    562
+   ],
+   "oracleSteps": 59,
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 1107,
+   "gotAtStep": {
+    "113": 125,
+    "560": 245,
+    "562": 253,
+    "650": 1032,
+    "726": 1107
+   }
+  },
+  {
+   "seed": 312,
+   "arm": "nb",
+   "start": 747,
+   "cheeses": [
+    113,
+    726,
+    650,
+    560,
+    562
+   ],
+   "oracleSteps": 59,
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 2992,
+   "gotAtStep": {
+    "113": 693,
+    "560": 161,
+    "562": 159,
+    "650": 2992,
+    "726": 947
+   }
+  },
+  {
+   "seed": 312,
+   "arm": "rand",
+   "start": 747,
+   "cheeses": [
+    113,
+    726,
+    650,
+    560,
+    562
+   ],
+   "oracleSteps": 59,
+   "collected": 2,
+   "allCollected": false,
+   "stepsToAll": null,
+   "gotAtStep": {
+    "562": 781,
+    "726": 3505
+   }
+  },
+  {
+   "seed": 313,
+   "arm": "nav",
+   "start": 445,
+   "cheeses": [
+    618,
+    249,
+    162,
+    857,
+    834
+   ],
+   "oracleSteps": 58,
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 1558,
+   "gotAtStep": {
+    "162": 278,
+    "249": 320,
+    "618": 1335,
+    "834": 946,
+    "857": 1558
+   }
+  },
+  {
+   "seed": 313,
+   "arm": "nb",
+   "start": 445,
+   "cheeses": [
+    618,
+    249,
+    162,
+    857,
+    834
+   ],
+   "oracleSteps": 58,
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 4734,
+   "gotAtStep": {
+    "162": 910,
+    "249": 1682,
+    "618": 4161,
+    "834": 110,
+    "857": 4734
+   }
+  },
+  {
+   "seed": 313,
+   "arm": "rand",
+   "start": 445,
+   "cheeses": [
+    618,
+    249,
+    162,
+    857,
+    834
+   ],
+   "oracleSteps": 58,
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 2674,
+   "gotAtStep": {
+    "162": 2622,
+    "249": 2674,
+    "618": 983,
+    "834": 210,
+    "857": 1054
+   }
+  },
+  {
+   "seed": 314,
+   "arm": "nav",
+   "start": 279,
+   "cheeses": [
+    247,
+    453,
+    432,
+    616,
+    574
+   ],
+   "oracleSteps": 42,
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 1222,
+   "gotAtStep": {
+    "247": 33,
+    "432": 1018,
+    "453": 1068,
+    "574": 1111,
+    "616": 1222
+   }
+  },
+  {
+   "seed": 314,
+   "arm": "nb",
+   "start": 279,
+   "cheeses": [
+    247,
+    453,
+    432,
+    616,
+    574
+   ],
+   "oracleSteps": 42,
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 592,
+   "gotAtStep": {
+    "247": 7,
+    "432": 390,
+    "453": 592,
+    "574": 551,
+    "616": 408
+   }
+  },
+  {
+   "seed": 314,
+   "arm": "rand",
+   "start": 279,
+   "cheeses": [
+    247,
+    453,
+    432,
+    616,
+    574
+   ],
+   "oracleSteps": 42,
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 2944,
+   "gotAtStep": {
+    "247": 11,
+    "432": 2944,
+    "453": 2192,
+    "574": 1965,
+    "616": 104
+   }
+  },
+  {
+   "seed": 315,
+   "arm": "nav",
+   "start": 190,
+   "cheeses": [
+    690,
+    560,
+    170,
+    656,
+    77
+   ],
+   "oracleSteps": 67,
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 1567,
+   "gotAtStep": {
+    "77": 335,
+    "170": 345,
+    "560": 628,
+    "656": 1567,
+    "690": 1033
+   }
+  },
+  {
+   "seed": 315,
+   "arm": "nb",
+   "start": 190,
+   "cheeses": [
+    690,
+    560,
+    170,
+    656,
+    77
+   ],
+   "oracleSteps": 67,
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 2907,
+   "gotAtStep": {
+    "77": 2907,
+    "170": 333,
+    "560": 1034,
+    "656": 953,
+    "690": 1249
+   }
+  },
+  {
+   "seed": 315,
+   "arm": "rand",
+   "start": 190,
+   "cheeses": [
+    690,
+    560,
+    170,
+    656,
+    77
+   ],
+   "oracleSteps": 67,
+   "collected": 4,
+   "allCollected": false,
+   "stepsToAll": null,
+   "gotAtStep": {
+    "77": 2397,
+    "170": 3073,
+    "656": 4685,
+    "690": 1651
+   }
+  },
+  {
+   "seed": 316,
+   "arm": "nav",
+   "start": 632,
+   "cheeses": [
+    303,
+    264,
+    462,
+    23,
+    472
+   ],
+   "oracleSteps": 54,
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 1370,
+   "gotAtStep": {
+    "23": 448,
+    "264": 465,
+    "303": 1370,
+    "462": 64,
+    "472": 498
+   }
+  },
+  {
+   "seed": 316,
+   "arm": "nb",
+   "start": 632,
+   "cheeses": [
+    303,
+    264,
+    462,
+    23,
+    472
+   ],
+   "oracleSteps": 54,
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 1334,
+   "gotAtStep": {
+    "23": 1266,
+    "264": 697,
+    "303": 1334,
+    "462": 262,
+    "472": 500
+   }
+  },
+  {
+   "seed": 316,
+   "arm": "rand",
+   "start": 632,
+   "cheeses": [
+    303,
+    264,
+    462,
+    23,
+    472
+   ],
+   "oracleSteps": 54,
+   "collected": 4,
+   "allCollected": false,
+   "stepsToAll": null,
+   "gotAtStep": {
+    "23": 1770,
+    "264": 947,
+    "303": 632,
+    "462": 254
+   }
+  },
+  {
+   "seed": 317,
+   "arm": "nav",
+   "start": 51,
+   "cheeses": [
+    96,
+    678,
+    132,
+    609,
+    155
+   ],
+   "oracleSteps": 52,
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 787,
+   "gotAtStep": {
+    "96": 265,
+    "132": 230,
+    "155": 274,
+    "609": 787,
+    "678": 504
+   }
+  },
+  {
+   "seed": 317,
+   "arm": "nb",
+   "start": 51,
+   "cheeses": [
+    96,
+    678,
+    132,
+    609,
+    155
+   ],
+   "oracleSteps": 52,
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 1210,
+   "gotAtStep": {
+    "96": 45,
+    "132": 420,
+    "155": 1210,
+    "609": 495,
+    "678": 726
+   }
+  },
+  {
+   "seed": 317,
+   "arm": "rand",
+   "start": 51,
+   "cheeses": [
+    96,
+    678,
+    132,
+    609,
+    155
+   ],
+   "oracleSteps": 52,
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 3382,
+   "gotAtStep": {
+    "96": 2687,
+    "132": 2286,
+    "155": 2520,
+    "609": 1029,
+    "678": 3382
+   }
+  },
+  {
+   "seed": 318,
+   "arm": "nav",
+   "start": 374,
+   "cheeses": [
+    686,
+    872,
+    692,
+    362,
+    334
+   ],
+   "oracleSteps": 62,
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 2192,
+   "gotAtStep": {
+    "334": 381,
+    "362": 422,
+    "686": 2192,
+    "692": 85,
+    "872": 325
+   }
+  },
+  {
+   "seed": 318,
+   "arm": "nb",
+   "start": 374,
+   "cheeses": [
+    686,
+    872,
+    692,
+    362,
+    334
+   ],
+   "oracleSteps": 62,
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 4797,
+   "gotAtStep": {
+    "334": 2709,
+    "362": 2924,
+    "686": 296,
+    "692": 4797,
+    "872": 4733
+   }
+  },
+  {
+   "seed": 318,
+   "arm": "rand",
+   "start": 374,
+   "cheeses": [
+    686,
+    872,
+    692,
+    362,
+    334
+   ],
+   "oracleSteps": 62,
+   "collected": 4,
+   "allCollected": false,
+   "stepsToAll": null,
+   "gotAtStep": {
+    "334": 2695,
+    "362": 2902,
+    "686": 1780,
+    "692": 2993
+   }
+  },
+  {
+   "seed": 319,
+   "arm": "nav",
+   "start": 263,
+   "cheeses": [
+    227,
+    389,
+    857,
+    428,
+    886
+   ],
+   "oracleSteps": 68,
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 1057,
+   "gotAtStep": {
+    "227": 107,
+    "389": 210,
+    "428": 1057,
+    "857": 776,
+    "886": 778
+   }
+  },
+  {
+   "seed": 319,
+   "arm": "nb",
+   "start": 263,
+   "cheeses": [
+    227,
+    389,
+    857,
+    428,
+    886
+   ],
+   "oracleSteps": 68,
+   "collected": 4,
+   "allCollected": false,
+   "stepsToAll": null,
+   "gotAtStep": {
+    "227": 41,
+    "389": 3046,
+    "428": 289,
+    "857": 1688
+   }
+  },
+  {
+   "seed": 319,
+   "arm": "rand",
+   "start": 263,
+   "cheeses": [
+    227,
+    389,
+    857,
+    428,
+    886
+   ],
+   "oracleSteps": 68,
+   "collected": 3,
+   "allCollected": false,
+   "stepsToAll": null,
+   "gotAtStep": {
+    "428": 4551,
+    "857": 568,
+    "886": 138
+   }
+  },
+  {
+   "seed": 320,
+   "arm": "nav",
+   "start": 588,
+   "cheeses": [
+    338,
+    575,
+    292,
+    249,
+    673
+   ],
+   "oracleSteps": 48,
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 924,
+   "gotAtStep": {
+    "249": 354,
+    "292": 924,
+    "338": 550,
+    "575": 513,
+    "673": 790
+   }
+  },
+  {
+   "seed": 320,
+   "arm": "nb",
+   "start": 588,
+   "cheeses": [
+    338,
+    575,
+    292,
+    249,
+    673
+   ],
+   "oracleSteps": 48,
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 2752,
+   "gotAtStep": {
+    "249": 1322,
+    "292": 2752,
+    "338": 1328,
+    "575": 483,
+    "673": 718
+   }
+  },
+  {
+   "seed": 320,
+   "arm": "rand",
+   "start": 588,
+   "cheeses": [
+    338,
+    575,
+    292,
+    249,
+    673
+   ],
+   "oracleSteps": 48,
+   "collected": 5,
+   "allCollected": true,
+   "stepsToAll": 3872,
+   "gotAtStep": {
+    "249": 2492,
+    "292": 3872,
+    "338": 2286,
+    "575": 1191,
+    "673": 1440
+   }
+  }
+ ],
+ "byArm": {
+  "nav": {
+   "completed": "20/20",
+   "medianStepsToAll": 1214.5,
+   "meanStepsToAll": 1267.6,
+   "minStepsToAll": 772,
+   "maxStepsToAll": 2192,
+   "medianRatioVsOracle": 21.014,
+   "meanCollected": 5
+  },
+  "nb": {
+   "completed": "17/20",
+   "medianStepsToAll": 2907,
+   "meanStepsToAll": 2940.2,
+   "minStepsToAll": 592,
+   "maxStepsToAll": 4965,
+   "medianRatioVsOracle": 43.405,
+   "meanCollected": 4.85
+  },
+  "rand": {
+   "completed": "12/20",
+   "medianStepsToAll": 3627,
+   "meanStepsToAll": 3639,
+   "minStepsToAll": 2317,
+   "maxStepsToAll": 4879,
+   "medianRatioVsOracle": 67.567,
+   "meanCollected": 4.45
+  }
+ },
+ "paired": {
+  "navVsNb": {
+   "wins": 17,
+   "losses": 3,
+   "ties": 0
+  },
+  "navVsRand": {
+   "wins": 20,
+   "losses": 0,
+   "ties": 0
+  },
+  "nbVsRand": {
+   "wins": 14,
+   "losses": 5,
+   "ties": 1
+  }
+ },
+ "wallMs": 18
+}
