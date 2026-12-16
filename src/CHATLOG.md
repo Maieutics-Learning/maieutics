@@ -5833,3 +5833,9 @@ Consequence: Stage 0 gate GREEN, P1 licensed as phase (each wave still needs own
 - NEXT unfired: v2 evenness prereg (gated track) / v9b TD-GVF / count-normalized field at 20000 / ablation on rescued arm. Final push of v10+index+logs follows this entry (see next commit in git log).
 
 - CONFIRMATION: the v10+index push above landed as commit 330d1892341cf7e66abb4f6ca55e0a19928e1842 (tree b2a85666dd45318bc67f9f3e35fcb51447150eac, 7 changed paths, verified 711 local paths 0 mismatches; first attempt interrupted before any ref move — tip re-read unchanged at 8972548f — then rerun clean). This confirmation entry is pushed by the immediately following CHATLOG-only commit.
+
+## 2026-12-16 — GitLab mirror push requested; vault slot added, token pending (post-compaction)
+- Owner order: "Go ahead and push to gitlab" + ELI5 why neoRL breaks with more steps (answered in chat: evenly-worn tallies flatten the gradient, deterministic follower ping-pongs; measured backtracks/distinct rooms cited).
+- Discovery: vault slots before = gemini/github/groq/openrouter/huggingface/kaggle* (NO gitlab). GitLab public API search: projects?search=maieutics = [], groups?search=maieutics = [] (no public project/group). GitHub repo Maieutics-Learning/maieutics is public, main.
+- Action taken: added GitLab row to index vault (data-vault-row="gitlab", INPUT_IDS/SLOTS wired, Test button calls GET gitlab.com/api/v4/user) + intro sentence. Prepared src/tools/gitlab-push-body.js (overlay chunked-commit push via GitLab API, token in-page from vault only, parse-checked, NOT run: no token). GitLab push is BLOCKED on owner pasting a GitLab PAT (api scope) into the new row + confirming target (create under token owner as public/private, or existing namespace/path). Secrets never via chat/files.
+- This index+log change pushed to GitHub by the following commit (see git log after fb329160).
