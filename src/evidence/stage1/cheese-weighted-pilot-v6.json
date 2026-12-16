@@ -1,0 +1,2992 @@
+{
+ "pilot": "cheese-weighted-pilot-v6 EXPLORATORY (reconstruction 2026-12-16 from owner description, not a gated Stage-1 verdict)",
+ "protocol": "900 rooms 30x30; edge weights uniform int 1..10 seeded per seed; phase1 learn 5000 moves cheese absent; drop 5 cheeses; phase2 blind collect cap 5000 moves from phase1 final room; primary metric total weighted cost to all 5",
+ "grid": {
+  "rows": 30,
+  "cols": 30,
+  "nodes": 900
+ },
+ "nCheese": 5,
+ "capLearnMoves": 5000,
+ "capTestMoves": 5000,
+ "seeds": [
+  301,
+  302,
+  303,
+  304,
+  305,
+  306,
+  307,
+  308,
+  309,
+  310,
+  311,
+  312,
+  313,
+  314,
+  315,
+  316,
+  317,
+  318,
+  319,
+  320
+ ],
+ "arms": [
+  "nav (least-visited, ignores weights)",
+  "navCost (least-visited, cheapest-edge tie-break)",
+  "nb (non-backtracking)",
+  "rand (uniform)"
+ ],
+ "oracle": "exact min-cost tour from each arm-seed test-start room (Dijkstra segment costs, 5! permutations), full knowledge reference",
+ "rows": [
+  {
+   "seed": 301,
+   "arm": "nav",
+   "start": 45,
+   "testStartRoom": 374,
+   "cheeses": [
+    90,
+    729,
+    258,
+    680,
+    821
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "learnCost": 27711,
+   "learnDistinctRooms": 900,
+   "testStepsToAll": 1671,
+   "testCostToAll": 9379,
+   "oracleCost": 271,
+   "oracleSteps": 79,
+   "costRatio": 34.609,
+   "gotAtStep": {
+    "90": 1671,
+    "258": 1006,
+    "680": 92,
+    "729": 1079,
+    "821": 1184
+   },
+   "gotAtCost": {
+    "90": 9379,
+    "258": 5601,
+    "680": 506,
+    "729": 6029,
+    "821": 6613
+   }
+  },
+  {
+   "seed": 301,
+   "arm": "navCost",
+   "start": 45,
+   "testStartRoom": 248,
+   "cheeses": [
+    90,
+    729,
+    258,
+    680,
+    821
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "learnCost": 27709,
+   "learnDistinctRooms": 900,
+   "testStepsToAll": 1490,
+   "testCostToAll": 8296,
+   "oracleCost": 270,
+   "oracleSteps": 72,
+   "costRatio": 30.726,
+   "gotAtStep": {
+    "90": 65,
+    "258": 1060,
+    "680": 598,
+    "729": 183,
+    "821": 1490
+   },
+   "gotAtCost": {
+    "90": 354,
+    "258": 5940,
+    "680": 3420,
+    "729": 1001,
+    "821": 8296
+   }
+  },
+  {
+   "seed": 301,
+   "arm": "nb",
+   "start": 45,
+   "testStartRoom": 858,
+   "cheeses": [
+    90,
+    729,
+    258,
+    680,
+    821
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "learnCost": 27835,
+   "learnDistinctRooms": 887,
+   "testStepsToAll": 1873,
+   "testCostToAll": 10418,
+   "oracleCost": 255,
+   "oracleSteps": 69,
+   "costRatio": 40.855,
+   "gotAtStep": {
+    "90": 1873,
+    "258": 1100,
+    "680": 162,
+    "729": 519,
+    "821": 498
+   },
+   "gotAtCost": {
+    "90": 10418,
+    "258": 6085,
+    "680": 854,
+    "729": 2811,
+    "821": 2721
+   }
+  },
+  {
+   "seed": 301,
+   "arm": "rand",
+   "start": 45,
+   "testStartRoom": 688,
+   "cheeses": [
+    90,
+    729,
+    258,
+    680,
+    821
+   ],
+   "collected": 3,
+   "allCollected": false,
+   "learnCost": 27292,
+   "learnDistinctRooms": 833,
+   "testStepsToAll": null,
+   "testCostToAll": null,
+   "oracleCost": 281,
+   "oracleSteps": 79,
+   "costRatio": null,
+   "gotAtStep": {
+    "90": 1567,
+    "258": 1700,
+    "680": 4466
+   },
+   "gotAtCost": {
+    "90": 8630,
+    "258": 9409,
+    "680": 24745
+   }
+  },
+  {
+   "seed": 302,
+   "arm": "nav",
+   "start": 567,
+   "testStartRoom": 584,
+   "cheeses": [
+    269,
+    21,
+    659,
+    47,
+    416
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "learnCost": 27390,
+   "learnDistinctRooms": 900,
+   "testStepsToAll": 1888,
+   "testCostToAll": 10374,
+   "oracleCost": 208,
+   "oracleSteps": 67,
+   "costRatio": 49.875,
+   "gotAtStep": {
+    "21": 1888,
+    "47": 567,
+    "269": 322,
+    "416": 368,
+    "659": 389
+   },
+   "gotAtCost": {
+    "21": 10374,
+    "47": 3064,
+    "269": 1732,
+    "416": 1989,
+    "659": 2103
+   }
+  },
+  {
+   "seed": 302,
+   "arm": "navCost",
+   "start": 567,
+   "testStartRoom": 443,
+   "cheeses": [
+    269,
+    21,
+    659,
+    47,
+    416
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "learnCost": 27416,
+   "learnDistinctRooms": 900,
+   "testStepsToAll": 2162,
+   "testCostToAll": 11803,
+   "oracleCost": 197,
+   "oracleSteps": 59,
+   "costRatio": 59.914,
+   "gotAtStep": {
+    "21": 2162,
+    "47": 749,
+    "269": 788,
+    "416": 808,
+    "659": 907
+   },
+   "gotAtCost": {
+    "21": 11803,
+    "47": 4195,
+    "269": 4402,
+    "416": 4521,
+    "659": 5041
+   }
+  },
+  {
+   "seed": 302,
+   "arm": "nb",
+   "start": 567,
+   "testStartRoom": 352,
+   "cheeses": [
+    269,
+    21,
+    659,
+    47,
+    416
+   ],
+   "collected": 4,
+   "allCollected": false,
+   "learnCost": 27532,
+   "learnDistinctRooms": 843,
+   "testStepsToAll": null,
+   "testCostToAll": null,
+   "oracleCost": 210,
+   "oracleSteps": 63,
+   "costRatio": null,
+   "gotAtStep": {
+    "47": 1421,
+    "269": 1638,
+    "416": 542,
+    "659": 565
+   },
+   "gotAtCost": {
+    "47": 7753,
+    "269": 8861,
+    "416": 2961,
+    "659": 3077
+   }
+  },
+  {
+   "seed": 302,
+   "arm": "rand",
+   "start": 567,
+   "testStartRoom": 567,
+   "cheeses": [
+    269,
+    21,
+    659,
+    47,
+    416
+   ],
+   "collected": 4,
+   "allCollected": false,
+   "learnCost": 27944,
+   "learnDistinctRooms": 800,
+   "testStepsToAll": null,
+   "testCostToAll": null,
+   "oracleCost": 177,
+   "oracleSteps": 51,
+   "costRatio": null,
+   "gotAtStep": {
+    "21": 2332,
+    "47": 241,
+    "416": 76,
+    "659": 39
+   },
+   "gotAtCost": {
+    "21": 12671,
+    "47": 1358,
+    "416": 423,
+    "659": 197
+   }
+  },
+  {
+   "seed": 303,
+   "arm": "nav",
+   "start": 386,
+   "testStartRoom": 604,
+   "cheeses": [
+    520,
+    393,
+    538,
+    644,
+    336
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "learnCost": 27562,
+   "learnDistinctRooms": 900,
+   "testStepsToAll": 1021,
+   "testCostToAll": 5571,
+   "oracleCost": 187,
+   "oracleSteps": 53,
+   "costRatio": 29.791,
+   "gotAtStep": {
+    "336": 581,
+    "393": 666,
+    "520": 633,
+    "538": 1021,
+    "644": 729
+   },
+   "gotAtCost": {
+    "336": 3199,
+    "393": 3639,
+    "520": 3472,
+    "538": 5571,
+    "644": 3951
+   }
+  },
+  {
+   "seed": 303,
+   "arm": "navCost",
+   "start": 386,
+   "testStartRoom": 76,
+   "cheeses": [
+    520,
+    393,
+    538,
+    644,
+    336
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "learnCost": 27171,
+   "learnDistinctRooms": 900,
+   "testStepsToAll": 2286,
+   "testCostToAll": 12627,
+   "oracleCost": 230,
+   "oracleSteps": 65,
+   "costRatio": 54.9,
+   "gotAtStep": {
+    "336": 425,
+    "393": 2286,
+    "520": 1753,
+    "538": 599,
+    "644": 193
+   },
+   "gotAtCost": {
+    "336": 2371,
+    "393": 12627,
+    "520": 9648,
+    "538": 3361,
+    "644": 1051
+   }
+  },
+  {
+   "seed": 303,
+   "arm": "nb",
+   "start": 386,
+   "testStartRoom": 66,
+   "cheeses": [
+    520,
+    393,
+    538,
+    644,
+    336
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "learnCost": 27549,
+   "learnDistinctRooms": 861,
+   "testStepsToAll": 4355,
+   "testCostToAll": 24071,
+   "oracleCost": 204,
+   "oracleSteps": 59,
+   "costRatio": 117.995,
+   "gotAtStep": {
+    "336": 2755,
+    "393": 758,
+    "520": 1981,
+    "538": 1043,
+    "644": 4355
+   },
+   "gotAtCost": {
+    "336": 15095,
+    "393": 4188,
+    "520": 11008,
+    "538": 5736,
+    "644": 24071
+   }
+  },
+  {
+   "seed": 303,
+   "arm": "rand",
+   "start": 386,
+   "testStartRoom": 784,
+   "cheeses": [
+    520,
+    393,
+    538,
+    644,
+    336
+   ],
+   "collected": 4,
+   "allCollected": false,
+   "learnCost": 27469,
+   "learnDistinctRooms": 741,
+   "testStepsToAll": null,
+   "testCostToAll": null,
+   "oracleCost": 210,
+   "oracleSteps": 65,
+   "costRatio": null,
+   "gotAtStep": {
+    "393": 618,
+    "520": 187,
+    "538": 1867,
+    "644": 213
+   },
+   "gotAtCost": {
+    "393": 3476,
+    "520": 1028,
+    "538": 10672,
+    "644": 1157
+   }
+  },
+  {
+   "seed": 304,
+   "arm": "nav",
+   "start": 784,
+   "testStartRoom": 6,
+   "cheeses": [
+    325,
+    840,
+    422,
+    629,
+    189
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "learnCost": 27008,
+   "learnDistinctRooms": 900,
+   "testStepsToAll": 1433,
+   "testCostToAll": 7870,
+   "oracleCost": 306,
+   "oracleSteps": 100,
+   "costRatio": 25.719,
+   "gotAtStep": {
+    "189": 1433,
+    "325": 229,
+    "422": 536,
+    "629": 867,
+    "840": 414
+   },
+   "gotAtCost": {
+    "189": 7870,
+    "325": 1338,
+    "422": 3042,
+    "629": 4801,
+    "840": 2374
+   }
+  },
+  {
+   "seed": 304,
+   "arm": "navCost",
+   "start": 784,
+   "testStartRoom": 451,
+   "cheeses": [
+    325,
+    840,
+    422,
+    629,
+    189
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "learnCost": 26957,
+   "learnDistinctRooms": 900,
+   "testStepsToAll": 1982,
+   "testCostToAll": 10582,
+   "oracleCost": 272,
+   "oracleSteps": 87,
+   "costRatio": 38.904,
+   "gotAtStep": {
+    "189": 879,
+    "325": 531,
+    "422": 1982,
+    "629": 677,
+    "840": 1754
+   },
+   "gotAtCost": {
+    "189": 4651,
+    "325": 2769,
+    "422": 10582,
+    "629": 3521,
+    "840": 9310
+   }
+  },
+  {
+   "seed": 304,
+   "arm": "nb",
+   "start": 784,
+   "testStartRoom": 554,
+   "cheeses": [
+    325,
+    840,
+    422,
+    629,
+    189
+   ],
+   "collected": 4,
+   "allCollected": false,
+   "learnCost": 27391,
+   "learnDistinctRooms": 879,
+   "testStepsToAll": null,
+   "testCostToAll": null,
+   "oracleCost": 273,
+   "oracleSteps": 90,
+   "costRatio": null,
+   "gotAtStep": {
+    "189": 2067,
+    "422": 1670,
+    "629": 77,
+    "840": 470
+   },
+   "gotAtCost": {
+    "189": 10942,
+    "422": 8852,
+    "629": 378,
+    "840": 2413
+   }
+  },
+  {
+   "seed": 304,
+   "arm": "rand",
+   "start": 784,
+   "testStartRoom": 715,
+   "cheeses": [
+    325,
+    840,
+    422,
+    629,
+    189
+   ],
+   "collected": 4,
+   "allCollected": false,
+   "learnCost": 27042,
+   "learnDistinctRooms": 680,
+   "testStepsToAll": null,
+   "testCostToAll": null,
+   "oracleCost": 237,
+   "oracleSteps": 76,
+   "costRatio": null,
+   "gotAtStep": {
+    "189": 4061,
+    "325": 699,
+    "422": 2184,
+    "840": 3030
+   },
+   "gotAtCost": {
+    "189": 21965,
+    "325": 3811,
+    "422": 11809,
+    "840": 16495
+   }
+  },
+  {
+   "seed": 305,
+   "arm": "nav",
+   "start": 164,
+   "testStartRoom": 203,
+   "cheeses": [
+    80,
+    429,
+    852,
+    825,
+    631
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "learnCost": 27944,
+   "learnDistinctRooms": 900,
+   "testStepsToAll": 2039,
+   "testCostToAll": 11340,
+   "oracleCost": 214,
+   "oracleSteps": 71,
+   "costRatio": 52.991,
+   "gotAtStep": {
+    "80": 17,
+    "429": 126,
+    "631": 197,
+    "825": 2039,
+    "852": 1341
+   },
+   "gotAtCost": {
+    "80": 112,
+    "429": 681,
+    "631": 1115,
+    "825": 11340,
+    "852": 7471
+   }
+  },
+  {
+   "seed": 305,
+   "arm": "navCost",
+   "start": 164,
+   "testStartRoom": 40,
+   "cheeses": [
+    80,
+    429,
+    852,
+    825,
+    631
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "learnCost": 27766,
+   "learnDistinctRooms": 900,
+   "testStepsToAll": 1300,
+   "testCostToAll": 7353,
+   "oracleCost": 240,
+   "oracleSteps": 75,
+   "costRatio": 30.637,
+   "gotAtStep": {
+    "80": 73,
+    "429": 1300,
+    "631": 227,
+    "825": 603,
+    "852": 305
+   },
+   "gotAtCost": {
+    "80": 435,
+    "429": 7353,
+    "631": 1322,
+    "825": 3458,
+    "852": 1740
+   }
+  },
+  {
+   "seed": 305,
+   "arm": "nb",
+   "start": 164,
+   "testStartRoom": 830,
+   "cheeses": [
+    80,
+    429,
+    852,
+    825,
+    631
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "learnCost": 28078,
+   "learnDistinctRooms": 876,
+   "testStepsToAll": 3050,
+   "testCostToAll": 16945,
+   "oracleCost": 218,
+   "oracleSteps": 67,
+   "costRatio": 77.729,
+   "gotAtStep": {
+    "80": 1783,
+    "429": 3050,
+    "631": 513,
+    "825": 7,
+    "852": 73
+   },
+   "gotAtCost": {
+    "80": 9869,
+    "429": 16945,
+    "631": 2948,
+    "825": 42,
+    "852": 418
+   }
+  },
+  {
+   "seed": 305,
+   "arm": "rand",
+   "start": 164,
+   "testStartRoom": 826,
+   "cheeses": [
+    80,
+    429,
+    852,
+    825,
+    631
+   ],
+   "collected": 3,
+   "allCollected": false,
+   "learnCost": 27623,
+   "learnDistinctRooms": 789,
+   "testStepsToAll": null,
+   "testCostToAll": null,
+   "oracleCost": 191,
+   "oracleSteps": 63,
+   "costRatio": null,
+   "gotAtStep": {
+    "429": 398,
+    "825": 37,
+    "852": 59
+   },
+   "gotAtCost": {
+    "429": 2221,
+    "825": 210,
+    "852": 337
+   }
+  },
+  {
+   "seed": 306,
+   "arm": "nav",
+   "start": 822,
+   "testStartRoom": 367,
+   "cheeses": [
+    765,
+    352,
+    61,
+    405,
+    74
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "learnCost": 27812,
+   "learnDistinctRooms": 900,
+   "testStepsToAll": 1249,
+   "testCostToAll": 6965,
+   "oracleCost": 275,
+   "oracleSteps": 77,
+   "costRatio": 25.327,
+   "gotAtStep": {
+    "61": 608,
+    "74": 643,
+    "352": 218,
+    "405": 719,
+    "765": 1249
+   },
+   "gotAtCost": {
+    "61": 3414,
+    "74": 3585,
+    "352": 1234,
+    "405": 4001,
+    "765": 6965
+   }
+  },
+  {
+   "seed": 306,
+   "arm": "navCost",
+   "start": 822,
+   "testStartRoom": 342,
+   "cheeses": [
+    765,
+    352,
+    61,
+    405,
+    74
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "learnCost": 27460,
+   "learnDistinctRooms": 900,
+   "testStepsToAll": 1970,
+   "testCostToAll": 10896,
+   "oracleCost": 274,
+   "oracleSteps": 80,
+   "costRatio": 39.766,
+   "gotAtStep": {
+    "61": 916,
+    "74": 343,
+    "352": 1970,
+    "405": 1533,
+    "765": 107
+   },
+   "gotAtCost": {
+    "61": 5042,
+    "74": 1875,
+    "352": 10896,
+    "405": 8408,
+    "765": 583
+   }
+  },
+  {
+   "seed": 306,
+   "arm": "nb",
+   "start": 822,
+   "testStartRoom": 474,
+   "cheeses": [
+    765,
+    352,
+    61,
+    405,
+    74
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "learnCost": 27181,
+   "learnDistinctRooms": 815,
+   "testStepsToAll": 3560,
+   "testCostToAll": 19910,
+   "oracleCost": 278,
+   "oracleSteps": 78,
+   "costRatio": 71.619,
+   "gotAtStep": {
+    "61": 3560,
+    "74": 709,
+    "352": 558,
+    "405": 91,
+    "765": 2641
+   },
+   "gotAtCost": {
+    "61": 19910,
+    "74": 3865,
+    "352": 2999,
+    "405": 477,
+    "765": 14843
+   }
+  },
+  {
+   "seed": 306,
+   "arm": "rand",
+   "start": 822,
+   "testStartRoom": 284,
+   "cheeses": [
+    765,
+    352,
+    61,
+    405,
+    74
+   ],
+   "collected": 4,
+   "allCollected": false,
+   "learnCost": 27484,
+   "learnDistinctRooms": 745,
+   "testStepsToAll": null,
+   "testCostToAll": null,
+   "oracleCost": 282,
+   "oracleSteps": 82,
+   "costRatio": null,
+   "gotAtStep": {
+    "74": 29,
+    "352": 774,
+    "405": 2181,
+    "765": 1091
+   },
+   "gotAtCost": {
+    "74": 152,
+    "352": 4315,
+    "405": 12090,
+    "765": 6052
+   }
+  },
+  {
+   "seed": 307,
+   "arm": "nav",
+   "start": 437,
+   "testStartRoom": 733,
+   "cheeses": [
+    879,
+    500,
+    452,
+    281,
+    36
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "learnCost": 27673,
+   "learnDistinctRooms": 900,
+   "testStepsToAll": 1005,
+   "testCostToAll": 5523,
+   "oracleCost": 297,
+   "oracleSteps": 81,
+   "costRatio": 18.596,
+   "gotAtStep": {
+    "36": 316,
+    "281": 295,
+    "452": 440,
+    "500": 1005,
+    "879": 685
+   },
+   "gotAtCost": {
+    "36": 1754,
+    "281": 1648,
+    "452": 2443,
+    "500": 5523,
+    "879": 3752
+   }
+  },
+  {
+   "seed": 307,
+   "arm": "navCost",
+   "start": 437,
+   "testStartRoom": 421,
+   "cheeses": [
+    879,
+    500,
+    452,
+    281,
+    36
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "learnCost": 27768,
+   "learnDistinctRooms": 900,
+   "testStepsToAll": 1227,
+   "testCostToAll": 6685,
+   "oracleCost": 279,
+   "oracleSteps": 78,
+   "costRatio": 23.961,
+   "gotAtStep": {
+    "36": 378,
+    "281": 541,
+    "452": 28,
+    "500": 1227,
+    "879": 177
+   },
+   "gotAtCost": {
+    "36": 2159,
+    "281": 2970,
+    "452": 169,
+    "500": 6685,
+    "879": 950
+   }
+  },
+  {
+   "seed": 307,
+   "arm": "nb",
+   "start": 437,
+   "testStartRoom": 491,
+   "cheeses": [
+    879,
+    500,
+    452,
+    281,
+    36
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "learnCost": 27755,
+   "learnDistinctRooms": 888,
+   "testStepsToAll": 1588,
+   "testCostToAll": 8664,
+   "oracleCost": 295,
+   "oracleSteps": 84,
+   "costRatio": 29.369,
+   "gotAtStep": {
+    "36": 1588,
+    "281": 1415,
+    "452": 380,
+    "500": 111,
+    "879": 297
+   },
+   "gotAtCost": {
+    "36": 8664,
+    "281": 7825,
+    "452": 2064,
+    "500": 587,
+    "879": 1569
+   }
+  },
+  {
+   "seed": 307,
+   "arm": "rand",
+   "start": 437,
+   "testStartRoom": 150,
+   "cheeses": [
+    879,
+    500,
+    452,
+    281,
+    36
+   ],
+   "collected": 2,
+   "allCollected": false,
+   "learnCost": 27563,
+   "learnDistinctRooms": 778,
+   "testStepsToAll": null,
+   "testCostToAll": null,
+   "oracleCost": 288,
+   "oracleSteps": 85,
+   "costRatio": null,
+   "gotAtStep": {
+    "36": 322,
+    "500": 977
+   },
+   "gotAtCost": {
+    "36": 1693,
+    "500": 5184
+   }
+  },
+  {
+   "seed": 308,
+   "arm": "nav",
+   "start": 245,
+   "testStartRoom": 69,
+   "cheeses": [
+    523,
+    555,
+    613,
+    107,
+    344
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "learnCost": 27252,
+   "learnDistinctRooms": 900,
+   "testStepsToAll": 1324,
+   "testCostToAll": 7258,
+   "oracleCost": 138,
+   "oracleSteps": 38,
+   "costRatio": 52.594,
+   "gotAtStep": {
+    "107": 1037,
+    "344": 508,
+    "523": 135,
+    "555": 170,
+    "613": 1324
+   },
+   "gotAtCost": {
+    "107": 5622,
+    "344": 2733,
+    "523": 722,
+    "555": 947,
+    "613": 7258
+   }
+  },
+  {
+   "seed": 308,
+   "arm": "navCost",
+   "start": 245,
+   "testStartRoom": 598,
+   "cheeses": [
+    523,
+    555,
+    613,
+    107,
+    344
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "learnCost": 27178,
+   "learnDistinctRooms": 900,
+   "testStepsToAll": 1550,
+   "testCostToAll": 8612,
+   "oracleCost": 170,
+   "oracleSteps": 39,
+   "costRatio": 50.659,
+   "gotAtStep": {
+    "107": 667,
+    "344": 1550,
+    "523": 553,
+    "555": 912,
+    "613": 1116
+   },
+   "gotAtCost": {
+    "107": 3801,
+    "344": 8612,
+    "523": 3148,
+    "555": 5192,
+    "613": 6286
+   }
+  },
+  {
+   "seed": 308,
+   "arm": "nb",
+   "start": 245,
+   "testStartRoom": 447,
+   "cheeses": [
+    523,
+    555,
+    613,
+    107,
+    344
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "learnCost": 27246,
+   "learnDistinctRooms": 875,
+   "testStepsToAll": 2353,
+   "testCostToAll": 12913,
+   "oracleCost": 164,
+   "oracleSteps": 41,
+   "costRatio": 78.738,
+   "gotAtStep": {
+    "107": 2353,
+    "344": 132,
+    "523": 361,
+    "555": 312,
+    "613": 824
+   },
+   "gotAtCost": {
+    "107": 12913,
+    "344": 748,
+    "523": 1986,
+    "555": 1715,
+    "613": 4501
+   }
+  },
+  {
+   "seed": 308,
+   "arm": "rand",
+   "start": 245,
+   "testStartRoom": 541,
+   "cheeses": [
+    523,
+    555,
+    613,
+    107,
+    344
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "learnCost": 27419,
+   "learnDistinctRooms": 799,
+   "testStepsToAll": 3462,
+   "testCostToAll": 18748,
+   "oracleCost": 145,
+   "oracleSteps": 43,
+   "costRatio": 129.297,
+   "gotAtStep": {
+    "107": 1303,
+    "344": 2572,
+    "523": 531,
+    "555": 3462,
+    "613": 2228
+   },
+   "gotAtCost": {
+    "107": 7410,
+    "344": 14037,
+    "523": 3114,
+    "555": 18748,
+    "613": 12333
+   }
+  },
+  {
+   "seed": 309,
+   "arm": "nav",
+   "start": 13,
+   "testStartRoom": 121,
+   "cheeses": [
+    838,
+    710,
+    636,
+    123,
+    103
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "learnCost": 27421,
+   "learnDistinctRooms": 900,
+   "testStepsToAll": 1130,
+   "testCostToAll": 6249,
+   "oracleCost": 251,
+   "oracleSteps": 78,
+   "costRatio": 24.896,
+   "gotAtStep": {
+    "103": 835,
+    "123": 742,
+    "636": 1130,
+    "710": 458,
+    "838": 326
+   },
+   "gotAtCost": {
+    "103": 4573,
+    "123": 4106,
+    "636": 6249,
+    "710": 2555,
+    "838": 1845
+   }
+  },
+  {
+   "seed": 309,
+   "arm": "navCost",
+   "start": 13,
+   "testStartRoom": 83,
+   "cheeses": [
+    838,
+    710,
+    636,
+    123,
+    103
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "learnCost": 27624,
+   "learnDistinctRooms": 900,
+   "testStepsToAll": 1548,
+   "testCostToAll": 8468,
+   "oracleCost": 286,
+   "oracleSteps": 90,
+   "costRatio": 29.608,
+   "gotAtStep": {
+    "103": 1309,
+    "123": 1548,
+    "636": 288,
+    "710": 92,
+    "838": 594
+   },
+   "gotAtCost": {
+    "103": 7208,
+    "123": 8468,
+    "636": 1617,
+    "710": 488,
+    "838": 3316
+   }
+  },
+  {
+   "seed": 309,
+   "arm": "nb",
+   "start": 13,
+   "testStartRoom": 447,
+   "cheeses": [
+    838,
+    710,
+    636,
+    123,
+    103
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "learnCost": 27518,
+   "learnDistinctRooms": 848,
+   "testStepsToAll": 3524,
+   "testCostToAll": 19382,
+   "oracleCost": 299,
+   "oracleSteps": 94,
+   "costRatio": 64.823,
+   "gotAtStep": {
+    "103": 113,
+    "123": 174,
+    "636": 630,
+    "710": 872,
+    "838": 3524
+   },
+   "gotAtCost": {
+    "103": 696,
+    "123": 1019,
+    "636": 3529,
+    "710": 4833,
+    "838": 19382
+   }
+  },
+  {
+   "seed": 309,
+   "arm": "rand",
+   "start": 13,
+   "testStartRoom": 267,
+   "cheeses": [
+    838,
+    710,
+    636,
+    123,
+    103
+   ],
+   "collected": 4,
+   "allCollected": false,
+   "learnCost": 27644,
+   "learnDistinctRooms": 700,
+   "testStepsToAll": null,
+   "testCostToAll": null,
+   "oracleCost": 306,
+   "oracleSteps": 94,
+   "costRatio": null,
+   "gotAtStep": {
+    "103": 1125,
+    "123": 2704,
+    "636": 2212,
+    "710": 1326
+   },
+   "gotAtCost": {
+    "103": 6119,
+    "123": 14823,
+    "636": 12022,
+    "710": 7235
+   }
+  },
+  {
+   "seed": 310,
+   "arm": "nav",
+   "start": 630,
+   "testStartRoom": 303,
+   "cheeses": [
+    413,
+    249,
+    33,
+    144,
+    589
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "learnCost": 27398,
+   "learnDistinctRooms": 900,
+   "testStepsToAll": 1317,
+   "testCostToAll": 7333,
+   "oracleCost": 235,
+   "oracleSteps": 69,
+   "costRatio": 31.204,
+   "gotAtStep": {
+    "33": 727,
+    "144": 503,
+    "249": 172,
+    "413": 449,
+    "589": 1317
+   },
+   "gotAtCost": {
+    "33": 4103,
+    "144": 2819,
+    "249": 958,
+    "413": 2523,
+    "589": 7333
+   }
+  },
+  {
+   "seed": 310,
+   "arm": "navCost",
+   "start": 630,
+   "testStartRoom": 241,
+   "cheeses": [
+    413,
+    249,
+    33,
+    144,
+    589
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "learnCost": 27391,
+   "learnDistinctRooms": 900,
+   "testStepsToAll": 1475,
+   "testCostToAll": 8182,
+   "oracleCost": 229,
+   "oracleSteps": 67,
+   "costRatio": 35.729,
+   "gotAtStep": {
+    "33": 1269,
+    "144": 1475,
+    "249": 44,
+    "413": 667,
+    "589": 977
+   },
+   "gotAtCost": {
+    "33": 7022,
+    "144": 8182,
+    "249": 212,
+    "413": 3743,
+    "589": 5411
+   }
+  },
+  {
+   "seed": 310,
+   "arm": "nb",
+   "start": 630,
+   "testStartRoom": 303,
+   "cheeses": [
+    413,
+    249,
+    33,
+    144,
+    589
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "learnCost": 28076,
+   "learnDistinctRooms": 863,
+   "testStepsToAll": 2255,
+   "testCostToAll": 12315,
+   "oracleCost": 235,
+   "oracleSteps": 69,
+   "costRatio": 52.404,
+   "gotAtStep": {
+    "33": 2075,
+    "144": 2255,
+    "249": 1942,
+    "413": 485,
+    "589": 449
+   },
+   "gotAtCost": {
+    "33": 11414,
+    "144": 12315,
+    "249": 10681,
+    "413": 2625,
+    "589": 2417
+   }
+  },
+  {
+   "seed": 310,
+   "arm": "rand",
+   "start": 630,
+   "testStartRoom": 373,
+   "cheeses": [
+    413,
+    249,
+    33,
+    144,
+    589
+   ],
+   "collected": 3,
+   "allCollected": false,
+   "learnCost": 27010,
+   "learnDistinctRooms": 794,
+   "testStepsToAll": null,
+   "testCostToAll": null,
+   "oracleCost": 233,
+   "oracleSteps": 69,
+   "costRatio": null,
+   "gotAtStep": {
+    "33": 1195,
+    "249": 620,
+    "413": 387
+   },
+   "gotAtCost": {
+    "33": 6216,
+    "249": 3281,
+    "413": 2118
+   }
+  },
+  {
+   "seed": 311,
+   "arm": "nav",
+   "start": 607,
+   "testStartRoom": 71,
+   "cheeses": [
+    63,
+    459,
+    323,
+    36,
+    603
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "learnCost": 27802,
+   "learnDistinctRooms": 900,
+   "testStepsToAll": 1560,
+   "testCostToAll": 8747,
+   "oracleCost": 233,
+   "oracleSteps": 70,
+   "costRatio": 37.541,
+   "gotAtStep": {
+    "36": 1560,
+    "63": 1530,
+    "323": 254,
+    "459": 1009,
+    "603": 1350
+   },
+   "gotAtCost": {
+    "36": 8747,
+    "63": 8560,
+    "323": 1443,
+    "459": 5680,
+    "603": 7558
+   }
+  },
+  {
+   "seed": 311,
+   "arm": "navCost",
+   "start": 607,
+   "testStartRoom": 102,
+   "cheeses": [
+    63,
+    459,
+    323,
+    36,
+    603
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "learnCost": 28139,
+   "learnDistinctRooms": 900,
+   "testStepsToAll": 581,
+   "testCostToAll": 3210,
+   "oracleCost": 232,
+   "oracleSteps": 70,
+   "costRatio": 13.836,
+   "gotAtStep": {
+    "36": 488,
+    "63": 494,
+    "323": 114,
+    "459": 581,
+    "603": 410
+   },
+   "gotAtCost": {
+    "36": 2692,
+    "63": 2739,
+    "323": 629,
+    "459": 3210,
+    "603": 2278
+   }
+  },
+  {
+   "seed": 311,
+   "arm": "nb",
+   "start": 607,
+   "testStartRoom": 50,
+   "cheeses": [
+    63,
+    459,
+    323,
+    36,
+    603
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "learnCost": 27622,
+   "learnDistinctRooms": 878,
+   "testStepsToAll": 4191,
+   "testCostToAll": 23225,
+   "oracleCost": 251,
+   "oracleSteps": 72,
+   "costRatio": 92.53,
+   "gotAtStep": {
+    "36": 676,
+    "63": 328,
+    "323": 3396,
+    "459": 4191,
+    "603": 1134
+   },
+   "gotAtCost": {
+    "36": 3578,
+    "63": 1718,
+    "323": 18779,
+    "459": 23225,
+    "603": 6211
+   }
+  },
+  {
+   "seed": 311,
+   "arm": "rand",
+   "start": 607,
+   "testStartRoom": 330,
+   "cheeses": [
+    63,
+    459,
+    323,
+    36,
+    603
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "learnCost": 27079,
+   "learnDistinctRooms": 700,
+   "testStepsToAll": 3928,
+   "testCostToAll": 22150,
+   "oracleCost": 255,
+   "oracleSteps": 74,
+   "costRatio": 86.863,
+   "gotAtStep": {
+    "36": 2476,
+    "63": 2470,
+    "323": 2248,
+    "459": 3233,
+    "603": 3928
+   },
+   "gotAtCost": {
+    "36": 14339,
+    "63": 14292,
+    "323": 13016,
+    "459": 18458,
+    "603": 22150
+   }
+  },
+  {
+   "seed": 312,
+   "arm": "nav",
+   "start": 747,
+   "testStartRoom": 390,
+   "cheeses": [
+    113,
+    726,
+    650,
+    560,
+    562
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "learnCost": 27412,
+   "learnDistinctRooms": 900,
+   "testStepsToAll": 908,
+   "testCostToAll": 4897,
+   "oracleCost": 209,
+   "oracleSteps": 65,
+   "costRatio": 23.431,
+   "gotAtStep": {
+    "113": 775,
+    "560": 683,
+    "562": 677,
+    "650": 908,
+    "726": 399
+   },
+   "gotAtCost": {
+    "113": 4217,
+    "560": 3711,
+    "562": 3681,
+    "650": 4897,
+    "726": 2162
+   }
+  },
+  {
+   "seed": 312,
+   "arm": "navCost",
+   "start": 747,
+   "testStartRoom": 679,
+   "cheeses": [
+    113,
+    726,
+    650,
+    560,
+    562
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "learnCost": 27215,
+   "learnDistinctRooms": 900,
+   "testStepsToAll": 2022,
+   "testCostToAll": 11069,
+   "oracleCost": 228,
+   "oracleSteps": 67,
+   "costRatio": 48.548,
+   "gotAtStep": {
+    "113": 371,
+    "560": 2009,
+    "562": 1515,
+    "650": 2022,
+    "726": 665
+   },
+   "gotAtCost": {
+    "113": 2160,
+    "560": 11005,
+    "562": 8464,
+    "650": 11069,
+    "726": 3782
+   }
+  },
+  {
+   "seed": 312,
+   "arm": "nb",
+   "start": 747,
+   "testStartRoom": 313,
+   "cheeses": [
+    113,
+    726,
+    650,
+    560,
+    562
+   ],
+   "collected": 4,
+   "allCollected": false,
+   "learnCost": 27060,
+   "learnDistinctRooms": 886,
+   "testStepsToAll": null,
+   "testCostToAll": null,
+   "oracleCost": 228,
+   "oracleSteps": 71,
+   "costRatio": null,
+   "gotAtStep": {
+    "560": 1157,
+    "562": 295,
+    "650": 300,
+    "726": 29
+   },
+   "gotAtCost": {
+    "560": 6086,
+    "562": 1651,
+    "650": 1671,
+    "726": 169
+   }
+  },
+  {
+   "seed": 312,
+   "arm": "rand",
+   "start": 747,
+   "testStartRoom": 611,
+   "cheeses": [
+    113,
+    726,
+    650,
+    560,
+    562
+   ],
+   "collected": 3,
+   "allCollected": false,
+   "learnCost": 27333,
+   "learnDistinctRooms": 672,
+   "testStepsToAll": null,
+   "testCostToAll": null,
+   "oracleCost": 191,
+   "oracleSteps": 57,
+   "costRatio": null,
+   "gotAtStep": {
+    "113": 3837,
+    "560": 2423,
+    "726": 721
+   },
+   "gotAtCost": {
+    "113": 21208,
+    "560": 13523,
+    "726": 3960
+   }
+  },
+  {
+   "seed": 313,
+   "arm": "nav",
+   "start": 445,
+   "testStartRoom": 141,
+   "cheeses": [
+    618,
+    249,
+    162,
+    857,
+    834
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "learnCost": 26610,
+   "learnDistinctRooms": 900,
+   "testStepsToAll": 1868,
+   "testCostToAll": 10022,
+   "oracleCost": 218,
+   "oracleSteps": 56,
+   "costRatio": 45.972,
+   "gotAtStep": {
+    "162": 282,
+    "249": 300,
+    "618": 1651,
+    "834": 1868,
+    "857": 1636
+   },
+   "gotAtCost": {
+    "162": 1583,
+    "249": 1685,
+    "618": 8807,
+    "834": 10022,
+    "857": 8729
+   }
+  },
+  {
+   "seed": 313,
+   "arm": "navCost",
+   "start": 445,
+   "testStartRoom": 725,
+   "cheeses": [
+    618,
+    249,
+    162,
+    857,
+    834
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "learnCost": 26636,
+   "learnDistinctRooms": 900,
+   "testStepsToAll": 1139,
+   "testCostToAll": 6080,
+   "oracleCost": 238,
+   "oracleSteps": 68,
+   "costRatio": 25.546,
+   "gotAtStep": {
+    "162": 498,
+    "249": 526,
+    "618": 1139,
+    "834": 308,
+    "857": 230
+   },
+   "gotAtCost": {
+    "162": 2588,
+    "249": 2745,
+    "618": 6080,
+    "834": 1562,
+    "857": 1144
+   }
+  },
+  {
+   "seed": 313,
+   "arm": "nb",
+   "start": 445,
+   "testStartRoom": 669,
+   "cheeses": [
+    618,
+    249,
+    162,
+    857,
+    834
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "learnCost": 27224,
+   "learnDistinctRooms": 817,
+   "testStepsToAll": 3172,
+   "testCostToAll": 16746,
+   "oracleCost": 224,
+   "oracleSteps": 64,
+   "costRatio": 74.759,
+   "gotAtStep": {
+    "162": 3172,
+    "249": 94,
+    "618": 141,
+    "834": 1046,
+    "857": 738
+   },
+   "gotAtCost": {
+    "162": 16746,
+    "249": 551,
+    "618": 863,
+    "834": 5535,
+    "857": 3932
+   }
+  },
+  {
+   "seed": 313,
+   "arm": "rand",
+   "start": 445,
+   "testStartRoom": 36,
+   "cheeses": [
+    618,
+    249,
+    162,
+    857,
+    834
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "learnCost": 26779,
+   "learnDistinctRooms": 801,
+   "testStepsToAll": 4474,
+   "testCostToAll": 23960,
+   "oracleCost": 202,
+   "oracleSteps": 58,
+   "costRatio": 118.614,
+   "gotAtStep": {
+    "162": 4474,
+    "249": 3904,
+    "618": 1255,
+    "834": 1690,
+    "857": 618
+   },
+   "gotAtCost": {
+    "162": 23960,
+    "249": 20822,
+    "618": 6748,
+    "834": 9063,
+    "857": 3406
+   }
+  },
+  {
+   "seed": 314,
+   "arm": "nav",
+   "start": 279,
+   "testStartRoom": 229,
+   "cheeses": [
+    247,
+    453,
+    432,
+    616,
+    574
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "learnCost": 27560,
+   "learnDistinctRooms": 900,
+   "testStepsToAll": 831,
+   "testCostToAll": 4575,
+   "oracleCost": 213,
+   "oracleSteps": 57,
+   "costRatio": 21.479,
+   "gotAtStep": {
+    "247": 831,
+    "432": 276,
+    "453": 498,
+    "574": 521,
+    "616": 266
+   },
+   "gotAtCost": {
+    "247": 4575,
+    "432": 1517,
+    "453": 2728,
+    "574": 2850,
+    "616": 1450
+   }
+  },
+  {
+   "seed": 314,
+   "arm": "navCost",
+   "start": 279,
+   "testStartRoom": 686,
+   "cheeses": [
+    247,
+    453,
+    432,
+    616,
+    574
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "learnCost": 27749,
+   "learnDistinctRooms": 900,
+   "testStepsToAll": 1504,
+   "testCostToAll": 8394,
+   "oracleCost": 195,
+   "oracleSteps": 51,
+   "costRatio": 43.046,
+   "gotAtStep": {
+    "247": 641,
+    "432": 1504,
+    "453": 1372,
+    "574": 353,
+    "616": 116
+   },
+   "gotAtCost": {
+    "247": 3609,
+    "432": 8394,
+    "453": 7665,
+    "574": 1963,
+    "616": 634
+   }
+  },
+  {
+   "seed": 314,
+   "arm": "nb",
+   "start": 279,
+   "testStartRoom": 804,
+   "cheeses": [
+    247,
+    453,
+    432,
+    616,
+    574
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "learnCost": 28018,
+   "learnDistinctRooms": 867,
+   "testStepsToAll": 4489,
+   "testCostToAll": 24858,
+   "oracleCost": 203,
+   "oracleSteps": 53,
+   "costRatio": 122.453,
+   "gotAtStep": {
+    "247": 4489,
+    "432": 3520,
+    "453": 980,
+    "574": 1851,
+    "616": 212
+   },
+   "gotAtCost": {
+    "247": 24858,
+    "432": 19603,
+    "453": 5499,
+    "574": 10394,
+    "616": 1192
+   }
+  },
+  {
+   "seed": 314,
+   "arm": "rand",
+   "start": 279,
+   "testStartRoom": 146,
+   "cheeses": [
+    247,
+    453,
+    432,
+    616,
+    574
+   ],
+   "collected": 4,
+   "allCollected": false,
+   "learnCost": 27878,
+   "learnDistinctRooms": 809,
+   "testStepsToAll": null,
+   "testCostToAll": null,
+   "oracleCost": 234,
+   "oracleSteps": 63,
+   "costRatio": null,
+   "gotAtStep": {
+    "247": 669,
+    "453": 1910,
+    "574": 2809,
+    "616": 2706
+   },
+   "gotAtCost": {
+    "247": 4069,
+    "453": 10875,
+    "574": 15923,
+    "616": 15327
+   }
+  },
+  {
+   "seed": 315,
+   "arm": "nav",
+   "start": 190,
+   "testStartRoom": 308,
+   "cheeses": [
+    690,
+    560,
+    170,
+    656,
+    77
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "learnCost": 27571,
+   "learnDistinctRooms": 900,
+   "testStepsToAll": 1793,
+   "testCostToAll": 9733,
+   "oracleCost": 282,
+   "oracleSteps": 85,
+   "costRatio": 34.514,
+   "gotAtStep": {
+    "77": 355,
+    "170": 323,
+    "560": 992,
+    "656": 1793,
+    "690": 1301
+   },
+   "gotAtCost": {
+    "77": 1848,
+    "170": 1673,
+    "560": 5357,
+    "656": 9733,
+    "690": 7075
+   }
+  },
+  {
+   "seed": 315,
+   "arm": "navCost",
+   "start": 190,
+   "testStartRoom": 300,
+   "cheeses": [
+    690,
+    560,
+    170,
+    656,
+    77
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "learnCost": 27381,
+   "learnDistinctRooms": 900,
+   "testStepsToAll": 3015,
+   "testCostToAll": 16402,
+   "oracleCost": 285,
+   "oracleSteps": 85,
+   "costRatio": 57.551,
+   "gotAtStep": {
+    "77": 389,
+    "170": 433,
+    "560": 1474,
+    "656": 3015,
+    "690": 1023
+   },
+   "gotAtCost": {
+    "77": 2117,
+    "170": 2302,
+    "560": 7913,
+    "656": 16402,
+    "690": 5364
+   }
+  },
+  {
+   "seed": 315,
+   "arm": "nb",
+   "start": 190,
+   "testStartRoom": 508,
+   "cheeses": [
+    690,
+    560,
+    170,
+    656,
+    77
+   ],
+   "collected": 4,
+   "allCollected": false,
+   "learnCost": 27436,
+   "learnDistinctRooms": 841,
+   "testStepsToAll": null,
+   "testCostToAll": null,
+   "oracleCost": 254,
+   "oracleSteps": 81,
+   "costRatio": null,
+   "gotAtStep": {
+    "77": 917,
+    "170": 677,
+    "560": 60,
+    "656": 2215
+   },
+   "gotAtCost": {
+    "77": 5099,
+    "170": 3833,
+    "560": 364,
+    "656": 12233
+   }
+  },
+  {
+   "seed": 315,
+   "arm": "rand",
+   "start": 190,
+   "testStartRoom": 231,
+   "cheeses": [
+    690,
+    560,
+    170,
+    656,
+    77
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "learnCost": 27061,
+   "learnDistinctRooms": 800,
+   "testStepsToAll": 3891,
+   "testCostToAll": 21076,
+   "oracleCost": 256,
+   "oracleSteps": 83,
+   "costRatio": 82.328,
+   "gotAtStep": {
+    "77": 411,
+    "170": 31,
+    "560": 2740,
+    "656": 3891,
+    "690": 2135
+   },
+   "gotAtCost": {
+    "77": 2176,
+    "170": 174,
+    "560": 14971,
+    "656": 21076,
+    "690": 11491
+   }
+  },
+  {
+   "seed": 316,
+   "arm": "nav",
+   "start": 632,
+   "testStartRoom": 766,
+   "cheeses": [
+    303,
+    264,
+    462,
+    23,
+    472
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "learnCost": 28288,
+   "learnDistinctRooms": 900,
+   "testStepsToAll": 1134,
+   "testCostToAll": 6453,
+   "oracleCost": 267,
+   "oracleSteps": 72,
+   "costRatio": 24.169,
+   "gotAtStep": {
+    "23": 1034,
+    "264": 1121,
+    "303": 120,
+    "462": 314,
+    "472": 1134
+   },
+   "gotAtCost": {
+    "23": 5866,
+    "264": 6364,
+    "303": 701,
+    "462": 1773,
+    "472": 6453
+   }
+  },
+  {
+   "seed": 316,
+   "arm": "navCost",
+   "start": 632,
+   "testStartRoom": 334,
+   "cheeses": [
+    303,
+    264,
+    462,
+    23,
+    472
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "learnCost": 28290,
+   "learnDistinctRooms": 900,
+   "testStepsToAll": 2915,
+   "testCostToAll": 16347,
+   "oracleCost": 182,
+   "oracleSteps": 46,
+   "costRatio": 89.819,
+   "gotAtStep": {
+    "23": 1096,
+    "264": 2915,
+    "303": 400,
+    "462": 560,
+    "472": 926
+   },
+   "gotAtCost": {
+    "23": 6207,
+    "264": 16347,
+    "303": 2307,
+    "462": 3183,
+    "472": 5276
+   }
+  },
+  {
+   "seed": 316,
+   "arm": "nb",
+   "start": 632,
+   "testStartRoom": 569,
+   "cheeses": [
+    303,
+    264,
+    462,
+    23,
+    472
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "learnCost": 28499,
+   "learnDistinctRooms": 867,
+   "testStepsToAll": 2712,
+   "testCostToAll": 15399,
+   "oracleCost": 248,
+   "oracleSteps": 68,
+   "costRatio": 62.093,
+   "gotAtStep": {
+    "23": 738,
+    "264": 1087,
+    "303": 2712,
+    "462": 824,
+    "472": 2560
+   },
+   "gotAtCost": {
+    "23": 4244,
+    "264": 6244,
+    "303": 15399,
+    "462": 4759,
+    "472": 14498
+   }
+  },
+  {
+   "seed": 316,
+   "arm": "rand",
+   "start": 632,
+   "testStartRoom": 731,
+   "cheeses": [
+    303,
+    264,
+    462,
+    23,
+    472
+   ],
+   "collected": 4,
+   "allCollected": false,
+   "learnCost": 28254,
+   "learnDistinctRooms": 655,
+   "testStepsToAll": null,
+   "testCostToAll": null,
+   "oracleCost": 257,
+   "oracleSteps": 68,
+   "costRatio": null,
+   "gotAtStep": {
+    "23": 336,
+    "264": 671,
+    "303": 2874,
+    "462": 2108
+   },
+   "gotAtCost": {
+    "23": 1948,
+    "264": 3758,
+    "303": 16432,
+    "462": 12053
+   }
+  },
+  {
+   "seed": 317,
+   "arm": "nav",
+   "start": 51,
+   "testStartRoom": 388,
+   "cheeses": [
+    96,
+    678,
+    132,
+    609,
+    155
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "learnCost": 26963,
+   "learnDistinctRooms": 900,
+   "testStepsToAll": 964,
+   "testCostToAll": 5203,
+   "oracleCost": 221,
+   "oracleSteps": 64,
+   "costRatio": 23.543,
+   "gotAtStep": {
+    "96": 289,
+    "132": 268,
+    "155": 210,
+    "609": 153,
+    "678": 964
+   },
+   "gotAtCost": {
+    "96": 1633,
+    "132": 1509,
+    "155": 1179,
+    "609": 824,
+    "678": 5203
+   }
+  },
+  {
+   "seed": 317,
+   "arm": "navCost",
+   "start": 51,
+   "testStartRoom": 304,
+   "cheeses": [
+    96,
+    678,
+    132,
+    609,
+    155
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "learnCost": 27236,
+   "learnDistinctRooms": 900,
+   "testStepsToAll": 1179,
+   "testCostToAll": 6373,
+   "oracleCost": 174,
+   "oracleSteps": 52,
+   "costRatio": 36.626,
+   "gotAtStep": {
+    "96": 1179,
+    "132": 1154,
+    "155": 540,
+    "609": 607,
+    "678": 816
+   },
+   "gotAtCost": {
+    "96": 6373,
+    "132": 6217,
+    "155": 2918,
+    "609": 3274,
+    "678": 4379
+   }
+  },
+  {
+   "seed": 317,
+   "arm": "nb",
+   "start": 51,
+   "testStartRoom": 188,
+   "cheeses": [
+    96,
+    678,
+    132,
+    609,
+    155
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "learnCost": 27426,
+   "learnDistinctRooms": 857,
+   "testStepsToAll": 3971,
+   "testCostToAll": 21344,
+   "oracleCost": 171,
+   "oracleSteps": 48,
+   "costRatio": 124.819,
+   "gotAtStep": {
+    "96": 7,
+    "132": 2964,
+    "155": 10,
+    "609": 3971,
+    "678": 600
+   },
+   "gotAtCost": {
+    "96": 40,
+    "132": 15919,
+    "155": 55,
+    "609": 21344,
+    "678": 3353
+   }
+  },
+  {
+   "seed": 317,
+   "arm": "rand",
+   "start": 51,
+   "testStartRoom": 765,
+   "cheeses": [
+    96,
+    678,
+    132,
+    609,
+    155
+   ],
+   "collected": 4,
+   "allCollected": false,
+   "learnCost": 27623,
+   "learnDistinctRooms": 765,
+   "testStepsToAll": null,
+   "testCostToAll": null,
+   "oracleCost": 175,
+   "oracleSteps": 50,
+   "costRatio": null,
+   "gotAtStep": {
+    "96": 957,
+    "155": 852,
+    "609": 4883,
+    "678": 3574
+   },
+   "gotAtCost": {
+    "96": 5320,
+    "155": 4742,
+    "609": 26097,
+    "678": 18989
+   }
+  },
+  {
+   "seed": 318,
+   "arm": "nav",
+   "start": 374,
+   "testStartRoom": 608,
+   "cheeses": [
+    686,
+    872,
+    692,
+    362,
+    334
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "learnCost": 27794,
+   "learnDistinctRooms": 900,
+   "testStepsToAll": 1207,
+   "testCostToAll": 6743,
+   "oracleCost": 230,
+   "oracleSteps": 66,
+   "costRatio": 29.317,
+   "gotAtStep": {
+    "334": 671,
+    "362": 32,
+    "686": 500,
+    "692": 1185,
+    "872": 1207
+   },
+   "gotAtCost": {
+    "334": 3776,
+    "362": 182,
+    "686": 2777,
+    "692": 6624,
+    "872": 6743
+   }
+  },
+  {
+   "seed": 318,
+   "arm": "navCost",
+   "start": 374,
+   "testStartRoom": 610,
+   "cheeses": [
+    686,
+    872,
+    692,
+    362,
+    334
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "learnCost": 27604,
+   "learnDistinctRooms": 900,
+   "testStepsToAll": 567,
+   "testCostToAll": 3077,
+   "oracleCost": 242,
+   "oracleSteps": 68,
+   "costRatio": 12.715,
+   "gotAtStep": {
+    "334": 131,
+    "362": 68,
+    "686": 434,
+    "692": 567,
+    "872": 543
+   },
+   "gotAtCost": {
+    "334": 656,
+    "362": 353,
+    "686": 2383,
+    "692": 3077,
+    "872": 2944
+   }
+  },
+  {
+   "seed": 318,
+   "arm": "nb",
+   "start": 374,
+   "testStartRoom": 215,
+   "cheeses": [
+    686,
+    872,
+    692,
+    362,
+    334
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "learnCost": 27355,
+   "learnDistinctRooms": 861,
+   "testStepsToAll": 3530,
+   "testCostToAll": 19462,
+   "oracleCost": 215,
+   "oracleSteps": 58,
+   "costRatio": 90.521,
+   "gotAtStep": {
+    "334": 1511,
+    "362": 3530,
+    "686": 2594,
+    "692": 3163,
+    "872": 3305
+   },
+   "gotAtCost": {
+    "334": 8315,
+    "362": 19462,
+    "686": 14336,
+    "692": 17512,
+    "872": 18259
+   }
+  },
+  {
+   "seed": 318,
+   "arm": "rand",
+   "start": 374,
+   "testStartRoom": 479,
+   "cheeses": [
+    686,
+    872,
+    692,
+    362,
+    334
+   ],
+   "collected": 2,
+   "allCollected": false,
+   "learnCost": 27907,
+   "learnDistinctRooms": 763,
+   "testStepsToAll": null,
+   "testCostToAll": null,
+   "oracleCost": 232,
+   "oracleSteps": 65,
+   "costRatio": null,
+   "gotAtStep": {
+    "362": 3368,
+    "686": 2080
+   },
+   "gotAtCost": {
+    "362": 19107,
+    "686": 11724
+   }
+  },
+  {
+   "seed": 319,
+   "arm": "nav",
+   "start": 263,
+   "testStartRoom": 431,
+   "cheeses": [
+    227,
+    389,
+    857,
+    428,
+    886
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "learnCost": 27220,
+   "learnDistinctRooms": 900,
+   "testStepsToAll": 2261,
+   "testCostToAll": 12237,
+   "oracleCost": 241,
+   "oracleSteps": 76,
+   "costRatio": 50.776,
+   "gotAtStep": {
+    "227": 2261,
+    "389": 200,
+    "428": 1281,
+    "857": 400,
+    "886": 398
+   },
+   "gotAtCost": {
+    "227": 12237,
+    "389": 1094,
+    "428": 6885,
+    "857": 2160,
+    "886": 2152
+   }
+  },
+  {
+   "seed": 319,
+   "arm": "navCost",
+   "start": 263,
+   "testStartRoom": 38,
+   "cheeses": [
+    227,
+    389,
+    857,
+    428,
+    886
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "learnCost": 26954,
+   "learnDistinctRooms": 900,
+   "testStepsToAll": 3002,
+   "testCostToAll": 16490,
+   "oracleCost": 273,
+   "oracleSteps": 89,
+   "costRatio": 60.403,
+   "gotAtStep": {
+    "227": 521,
+    "389": 3002,
+    "428": 33,
+    "857": 262,
+    "886": 260
+   },
+   "gotAtCost": {
+    "227": 2785,
+    "389": 16490,
+    "428": 187,
+    "857": 1443,
+    "886": 1430
+   }
+  },
+  {
+   "seed": 319,
+   "arm": "nb",
+   "start": 263,
+   "testStartRoom": 629,
+   "cheeses": [
+    227,
+    389,
+    857,
+    428,
+    886
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "learnCost": 26973,
+   "learnDistinctRooms": 877,
+   "testStepsToAll": 3248,
+   "testCostToAll": 17538,
+   "oracleCost": 232,
+   "oracleSteps": 74,
+   "costRatio": 75.595,
+   "gotAtStep": {
+    "227": 519,
+    "389": 1318,
+    "428": 1817,
+    "857": 1026,
+    "886": 3248
+   },
+   "gotAtCost": {
+    "227": 2817,
+    "389": 6894,
+    "428": 9556,
+    "857": 5328,
+    "886": 17538
+   }
+  },
+  {
+   "seed": 319,
+   "arm": "rand",
+   "start": 263,
+   "testStartRoom": 820,
+   "cheeses": [
+    227,
+    389,
+    857,
+    428,
+    886
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "learnCost": 27636,
+   "learnDistinctRooms": 713,
+   "testStepsToAll": 3381,
+   "testCostToAll": 18483,
+   "oracleCost": 222,
+   "oracleSteps": 72,
+   "costRatio": 83.257,
+   "gotAtStep": {
+    "227": 3381,
+    "389": 380,
+    "428": 3035,
+    "857": 732,
+    "886": 740
+   },
+   "gotAtCost": {
+    "227": 18483,
+    "389": 1856,
+    "428": 16409,
+    "857": 3836,
+    "886": 3864
+   }
+  },
+  {
+   "seed": 320,
+   "arm": "nav",
+   "start": 588,
+   "testStartRoom": 400,
+   "cheeses": [
+    338,
+    575,
+    292,
+    249,
+    673
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "learnCost": 27569,
+   "learnDistinctRooms": 900,
+   "testStepsToAll": 1096,
+   "testCostToAll": 5999,
+   "oracleCost": 192,
+   "oracleSteps": 56,
+   "costRatio": 31.245,
+   "gotAtStep": {
+    "249": 410,
+    "292": 1096,
+    "338": 904,
+    "575": 301,
+    "673": 216
+   },
+   "gotAtCost": {
+    "249": 2295,
+    "292": 5999,
+    "338": 4942,
+    "575": 1644,
+    "673": 1146
+   }
+  },
+  {
+   "seed": 320,
+   "arm": "navCost",
+   "start": 588,
+   "testStartRoom": 267,
+   "cheeses": [
+    338,
+    575,
+    292,
+    249,
+    673
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "learnCost": 27713,
+   "learnDistinctRooms": 900,
+   "testStepsToAll": 1814,
+   "testCostToAll": 10017,
+   "oracleCost": 169,
+   "oracleSteps": 50,
+   "costRatio": 59.272,
+   "gotAtStep": {
+    "249": 422,
+    "292": 60,
+    "338": 414,
+    "575": 1149,
+    "673": 1814
+   },
+   "gotAtCost": {
+    "249": 2275,
+    "292": 322,
+    "338": 2237,
+    "575": 6340,
+    "673": 10017
+   }
+  },
+  {
+   "seed": 320,
+   "arm": "nb",
+   "start": 588,
+   "testStartRoom": 439,
+   "cheeses": [
+    338,
+    575,
+    292,
+    249,
+    673
+   ],
+   "collected": 4,
+   "allCollected": false,
+   "learnCost": 27470,
+   "learnDistinctRooms": 837,
+   "testStepsToAll": null,
+   "testCostToAll": null,
+   "oracleCost": 189,
+   "oracleSteps": 52,
+   "costRatio": null,
+   "gotAtStep": {
+    "292": 336,
+    "338": 1326,
+    "575": 2497,
+    "673": 3118
+   },
+   "gotAtCost": {
+    "292": 1838,
+    "338": 7345,
+    "575": 13806,
+    "673": 17315
+   }
+  },
+  {
+   "seed": 320,
+   "arm": "rand",
+   "start": 588,
+   "testStartRoom": 298,
+   "cheeses": [
+    338,
+    575,
+    292,
+    249,
+    673
+   ],
+   "collected": 5,
+   "allCollected": true,
+   "learnCost": 27838,
+   "learnDistinctRooms": 728,
+   "testStepsToAll": 3190,
+   "testCostToAll": 17819,
+   "oracleCost": 177,
+   "oracleSteps": 52,
+   "costRatio": 100.672,
+   "gotAtStep": {
+    "249": 1246,
+    "292": 470,
+    "338": 3190,
+    "575": 2511,
+    "673": 2700
+   },
+   "gotAtCost": {
+    "249": 6930,
+    "292": 2750,
+    "338": 17819,
+    "575": 14033,
+    "673": 15192
+   }
+  }
+ ],
+ "byArm": {
+  "nav": {
+   "completed": "20/20",
+   "medianCostToAll": 7111.5,
+   "meanCostToAll": 7623.6,
+   "minCostToAll": 4575,
+   "maxCostToAll": 12237,
+   "medianStepsToAll": 1283,
+   "meanStepsToAll": 1385,
+   "medianRatioVsOracleCost": 30.497500000000002,
+   "meanCollected": 5,
+   "medianLearnDistinctRooms": 900,
+   "medianLearnCost": 27561,
+   "medianOracleCost": 231.5
+  },
+  "navCost": {
+   "completed": "20/20",
+   "medianCostToAll": 8540,
+   "meanCostToAll": 9548.1,
+   "minCostToAll": 3077,
+   "maxCostToAll": 16490,
+   "medianStepsToAll": 1549,
+   "meanStepsToAll": 1736.4,
+   "medianRatioVsOracleCost": 39.335,
+   "meanCollected": 5,
+   "medianLearnDistinctRooms": 900,
+   "medianLearnCost": 27438,
+   "medianOracleCost": 235
+  },
+  "nb": {
+   "completed": "15/20",
+   "medianCostToAll": 17538,
+   "meanCostToAll": 17546,
+   "minCostToAll": 8664,
+   "maxCostToAll": 24858,
+   "medianStepsToAll": 3248,
+   "meanStepsToAll": 3191.4,
+   "medianRatioVsOracleCost": 75.595,
+   "meanCollected": 4.75,
+   "medianLearnDistinctRooms": 865,
+   "medianLearnCost": 27494,
+   "medianOracleCost": 230
+  },
+  "rand": {
+   "completed": "6/20",
+   "medianCostToAll": 19912,
+   "meanCostToAll": 20372.7,
+   "minCostToAll": 17819,
+   "maxCostToAll": 23960,
+   "medianStepsToAll": 3676.5,
+   "meanStepsToAll": 3721,
+   "medianRatioVsOracleCost": 93.7675,
+   "meanCollected": 3.9,
+   "medianLearnDistinctRooms": 764,
+   "medianLearnCost": 27523.5,
+   "medianOracleCost": 232.5
+  }
+ },
+ "pairedCost": {
+  "navVsNavCost": {
+   "wins": 15,
+   "losses": 5,
+   "ties": 0
+  },
+  "navVsNb": {
+   "wins": 20,
+   "losses": 0,
+   "ties": 0
+  },
+  "navVsRand": {
+   "wins": 20,
+   "losses": 0,
+   "ties": 0
+  },
+  "navCostVsNb": {
+   "wins": 19,
+   "losses": 1,
+   "ties": 0
+  },
+  "navCostVsRand": {
+   "wins": 20,
+   "losses": 0,
+   "ties": 0
+  },
+  "nbVsRand": {
+   "wins": 14,
+   "losses": 3,
+   "ties": 3
+  }
+ },
+ "pairedSteps": {
+  "navVsNavCost": {
+   "wins": 15,
+   "losses": 5,
+   "ties": 0
+  },
+  "navVsNb": {
+   "wins": 20,
+   "losses": 0,
+   "ties": 0
+  },
+  "navVsRand": {
+   "wins": 20,
+   "losses": 0,
+   "ties": 0
+  },
+  "navCostVsNb": {
+   "wins": 19,
+   "losses": 1,
+   "ties": 0
+  },
+  "navCostVsRand": {
+   "wins": 20,
+   "losses": 0,
+   "ties": 0
+  },
+  "nbVsRand": {
+   "wins": 14,
+   "losses": 3,
+   "ties": 3
+  }
+ },
+ "wallMs": 553
+}

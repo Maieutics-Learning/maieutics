@@ -40,6 +40,11 @@ file gets amended.
 - Append to `src/CHATLOG.md` once per session (decisions + MEASURED numbers).
 - Retractions are struck through, never silently edited; UNKNOWN beats guessing.
 - Numbers sacred: quote exactly, with source paths.
+- Battery/AI legs: save the FULL raw result object verbatim to its
+  evidence file BEFORE extracting/slicing any field (user-ordered
+  2026-12-16 after a lost Gemini reply: wrong-field extraction
+  discarded an ok:true answer; the API is stateless and in-page
+  objects vanish when the eval ends). Extract only from the saved copy.
 - After compaction: re-list workspace, re-read working record, reconcile,
   then continue.
 

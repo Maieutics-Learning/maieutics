@@ -27,3 +27,28 @@
 User: "can you eli5 (a) v2 metric track — replace the ARI proxy with a direct cluster-evenness measure (own prereg + countersign)? (Also please format Stage 1 like stage 0)"
 Assistant: Step 0 done; ELI5 in chat (ARI proxy guesses groups then compares; direct measure counts distinct rooms visited per true cluster, balance/min/time-to-first-visit; new v2 prereg+countersign+fire required, Stage 2/B1 gated, no compute licensed); index.html Stage 1 run logs reformatted to Stage 0 pattern with numbers preserved; verified live (see CHATLOG 2026-12-16 entry).
 **Always read src/agents-augment.md first, every session.**
+
+
+## Cheese v7 rereq + battery turn (2026-12-16)
+User: showed v6-style design from memory (wander, 900 rooms, 5000 steps, weighted edges, 5 cheeses, minimize route); then: "Please do a rereq and a full check against fresh eyes + any ai you have access to before running". Assistant: reconciled v1/v4/v5 (weights new), ran exploratory v6; then wrote v7 rereq (weighted Dijkstra-frontier planner, test-phase only, shared nav learn), ran sealed battery (generateText PARTIAL, Gemini transport-missing/quota, Groq transport-missing/auth-403, OpenRouter REJECT-mostly-misreads), adjudicated, patched to v7.1 framing/reporting only, round-2 generateText PASS. Nothing run for v7; fire order still required. Details: src/evidence/stage1/cheese-v7-battery-adjudication.md + CHATLOG 2026-12-16 v7 entry.
+**Always read src/agents-augment.md first, every session.**
+
+
+## Q&A — lost Gemini reply (2026-12-16)
+User: "Why can't you reread the first reply but read the correct one now?" Assistant explained: first Gemini pool call returned {ok, outputs, ...} and the eval mistakenly read res.text (undefined) and returned only that slice; the reply string existed solely in that in-page JS object, which vanished when the eval ended, and the stateless API keeps no copy. Re-reading = a new billed request, which hit quota. Later legs used the correct `outputs` field (verified with a tiny Groq probe).
+
+
+## Standing rule turn (2026-12-16)
+User: "next time save the full thing before reading". Assistant: recorded rule in src/agents-augment.md §3 + CHATLOG + working record; future battery legs serialize full raw result to evidence first, extract only from saved copy.
+
+
+## Round-2 status Q&A (2026-12-16)
+User: "So are we running round 2?" Assistant clarified: battery round-2 (generateText confirmation on v7.1) already ran PASS last turn; the v7 pilot itself has NOT run (no driver written) and awaits explicit fire order; Gemini/Groq battery legs still owed/transport-missing.
+
+
+## v7 fire + neoRL re-read turn (2026-12-16)
+User: "go ahead and run the driver (also what happened the the neoRL stuff? Can you read that again?)" Assistant: built v7 driver to rereq v7.1, ran twice bit-identical (e2b3a6c7), identities pass (learn shared; nav=v6 exact), wfrontier beats nav cost 17-3 / steps 10-10, frontier-nav cost 10-10. Re-read neoRL (arXiv:2202.09646v1 Leikanger 2022, still v1; local html intact): NRES + OVF harvesting weighted-sum; project-side neoRL claim parked behind Stage1 NOT PASS, pilots never implemented NRES/OVF. Filed v7 note + neoRL re-read note + CHATLOG.
+
+
+## v8 everything-test turn (2026-12-16)
+User: "Lets add neoRL agent with NRES + OVF in as well for this test? The next tests will be the ablative memory tests, so lets get one test with everything" Assistant: froze v8 rereq (weighted + neoRL-style NRES/OVF simplified instantiation + v4 half ablation, 6 configs), built driver, ran twice bit-identical (6fe2738a), all identities exact vs v7/v4; wfrontier cost win replicates 17-3; neoRL-style arm 0/20 full (trap inference), ablation helps it escape but uncompetitive. Filed note/rereq/ledger + CHATLOG. v9 candidates proposed unfired.
