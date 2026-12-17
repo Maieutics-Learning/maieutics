@@ -98,7 +98,7 @@ if (!changed.length) return { ok: true, note: "nothing changed vs GitLab remote"
 const chunks = [];
 let cur = [], curBytes = 0;
 for (const c of changed) {
-  if (cur.length && curBytes + c.bytes.length > 1500000) { chunks.push(cur); cur = []; curBytes = 0; }
+  if (cur.length && (cur.length >= 100 || curBytes + c.bytes.length > 1500000)) { chunks.push(cur); cur = []; curBytes = 0; }
   cur.push(c); curBytes += c.bytes.length;
 }
 if (cur.length) chunks.push(cur);
