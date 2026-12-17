@@ -54,7 +54,7 @@ body.mode-tech .eli5{display:none}
 <span class="mono" data-st>...</span>
 </div>
 <div data-vault-row="github">
-<label>GitHub — <a href="https://github.com/settings/tokens" target="_blank" rel="noopener">fine-grained PAT</a> with Contents read and write, for push</label>
+<label>GitHub — <a href="https://github.com/settings/tokens" target="_blank" rel="noopener">fine-grained PAT</a> with Contents read and write, for push — pasting a glpat- token in any vault box auto-files it under GitLab</label>
 <input type="password" id="vaultGithubEl" autocomplete="off" placeholder="paste GitHub PAT">
 <button data-act="save">Save</button><button data-act="test">Test</button><button data-act="clear">Clear</button>
 <span class="mono" data-st>...</span>
@@ -508,10 +508,13 @@ var input=document.getElementById(INPUT_IDS[slot]);
 if(act==="save"){
 var v=input&&input.value?input.value:"";
 if(!v.trim()){say("vault ("+slot+"): paste a key first.");return;}
+var destSlot=slot;
+if(v.indexOf("glpat-")===0)destSlot="gitlab";
+else if(v.indexOf("github_pat_")===0||v.indexOf("ghp_")===0)destSlot="github";
 setSt(slot,"saving...");
-V.saveKey(slot,v).then(function(){
+V.saveKey(destSlot,v).then(function(){
 if(input)input.value="";
-say("vault ("+slot+"): saved in this browser.");
+say("vault ("+destSlot+"): saved in this browser.");
 refresh();
 },function(e){say("vault ("+slot+"): save failed - "+String((e&&e.message)||e).slice(0,100));refresh();});
 }else if(act==="clear"){

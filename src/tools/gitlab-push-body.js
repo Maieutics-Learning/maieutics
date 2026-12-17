@@ -4,8 +4,12 @@
 // ("public"/"private"), __CREATE__ (bool). Token from vault "gitlab" slot,
 // in-page only; never returned. Overlay: creates/updates changed files only,
 // never deletes remote-only paths (same policy as GitHub pushes).
-const TOKEN = await window.__pool.vault.getKey("gitlab");
-if (!TOKEN) return { error: "no GitLab PAT in vault (paste into the GitLab row, then Test)" };
+let TOKEN = await window.__pool.vault.getKey("gitlab");
+if (!TOKEN) {
+  const gh = await window.__pool.vault.getKey("github");
+  if (gh && gh.indexOf("glpat-") === 0) TOKEN = gh;
+}
+if (!TOKEN) return { error: "no GitLab PAT in vault (paste a glpat- token into any vault box - it auto-files under GitLab - then Test)" };
 const BASE = "https://gitlab.com/api/v4";
 const H = { Authorization: "Bearer " + TOKEN, Accept: "application/json", "Content-Type": "application/json" };
 async function gl(method, path, body) {
