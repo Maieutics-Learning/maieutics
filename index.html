@@ -45,7 +45,7 @@ body.mode-tech .eli5{display:none}
 
 <section class="card" id="sec-vault">
 <h2>Keys — vault, this browser only (never shipped)</h2>
-<p class="small">Paste once, save, then test. Keys stay in this browser's per-generator vault — never in files, chat, or logs. A generator is this page/app itself (its name sits in the address bar); each generator gets its own vault. The Gemini key talks to Google directly; the GitHub token talks to api.github.com directly. The GitLab token (row below, added 2026-12-16) talks to gitlab.com directly for the GitLab mirror push. Groq, OpenRouter, and Hugging Face rows widen the reviewer battery — paste a key in each to unlock that family. (A reviewer battery = one round of independent AI checks on this page; results filed under src/evidence/index-review/.) A 401/403 marks the slot dead and asks for a re-paste.</p>
+<p class="small">Paste once, save, then test. Keys stay in this browser's per-generator vault — never in files, chat, or logs. A generator is this page/app itself (its name sits in the address bar); each generator gets its own vault. The Gemini key talks to Google directly; the GitHub token talks to api.github.com directly. Groq, OpenRouter, and Hugging Face rows widen the reviewer battery — paste a key in each to unlock that family. (A reviewer battery = one round of independent AI checks on this page; results filed under src/evidence/index-review/.) A 401/403 marks the slot dead and asks for a re-paste.</p>
 <div id="vaultBoxEl">
 <div data-vault-row="gemini">
 <label>Gemini — <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">AI Studio key</a></label>
@@ -54,7 +54,7 @@ body.mode-tech .eli5{display:none}
 <span class="mono" data-st>...</span>
 </div>
 <div data-vault-row="github">
-<label>GitHub — <a href="https://github.com/settings/tokens" target="_blank" rel="noopener">fine-grained PAT</a> with Contents read and write, for push — pasting a glpat- token in any vault box auto-files it under GitLab</label>
+<label>GitHub — <a href="https://github.com/settings/tokens" target="_blank" rel="noopener">fine-grained PAT</a> with Contents read and write, for push</label>
 <input type="password" id="vaultGithubEl" autocomplete="off" placeholder="paste GitHub PAT">
 <button data-act="save">Save</button><button data-act="test">Test</button><button data-act="clear">Clear</button>
 <span class="mono" data-st>...</span>
@@ -74,12 +74,6 @@ body.mode-tech .eli5{display:none}
 <div data-vault-row="huggingface">
 <label>Hugging Face — <a href="https://huggingface.co/settings/tokens" target="_blank" rel="noopener">token</a> (reviewer battery; inference may need credits)</label>
 <input type="password" id="vaultHfEl" autocomplete="off" placeholder="paste Hugging Face token">
-<button data-act="save">Save</button><button data-act="test">Test</button><button data-act="clear">Clear</button>
-<span class="mono" data-st>...</span>
-</div>
-<div data-vault-row="gitlab">
-<label>GitLab — <a href="https://gitlab.com/-/user_settings/personal_access_tokens" target="_blank" rel="noopener">personal access token</a> with api scope, for the GitLab mirror push</label>
-<input type="password" id="vaultGitlabEl" autocomplete="off" placeholder="paste GitLab PAT">
 <button data-act="save">Save</button><button data-act="test">Test</button><button data-act="clear">Clear</button>
 <span class="mono" data-st>...</span>
 </div>
@@ -439,8 +433,8 @@ document.getElementById('modeTechBtn').onclick=()=>setMode('tech');
 <script>
 (function(){
 "use strict";
-var SLOTS=["gemini","github","groq","openrouter","huggingface","gitlab"];
-var INPUT_IDS={gemini:"vaultGeminiEl",github:"vaultGithubEl",groq:"vaultGroqEl",openrouter:"vaultOpenrouterEl",huggingface:"vaultHfEl",gitlab:"vaultGitlabEl"};
+var SLOTS=["gemini","github","groq","openrouter","huggingface"];
+var INPUT_IDS={gemini:"vaultGeminiEl",github:"vaultGithubEl",groq:"vaultGroqEl",openrouter:"vaultOpenrouterEl",huggingface:"vaultHfEl"};
 function say(t){var el=document.getElementById("vaultMsgEl");if(el)el.textContent=t;}
 function row(slot){return document.querySelector('[data-vault-row="'+slot+'"]');}
 function st(slot){var r=row(slot);return r?r.querySelector("[data-st]"):null;}
@@ -484,12 +478,6 @@ S.openrouter.generate({prompt:"Reply with the single word ok.",maxTokens:32}).th
 }else if(slot==="huggingface"){
 if(!(S.huggingface&&S.huggingface.test))return done({ok:false,reason:"huggingface unwired"});
 S.huggingface.test().then(done,function(e){done({ok:false,reason:"threw: "+String((e&&e.message)||e).slice(0,80)});});
-}else if(slot==="gitlab"){
-var t0=Date.now();var V=vault();
-if(!V)return done({ok:false,reason:"vault unwired"});
-V.getKey("gitlab").then(function(tok){
-fetch("https://gitlab.com/api/v4/user",{headers:{Authorization:"Bearer "+tok,Accept:"application/json"}}).then(function(r){done({ok:r.ok,reason:r.ok?"":("HTTP "+r.status),wallMs:Date.now()-t0});},function(e){done({ok:false,reason:String((e&&e.message)||e).slice(0,80)});});
-},function(e){done({ok:false,reason:"threw: "+String((e&&e.message)||e).slice(0,80)});});
 }
 }catch(e){done({ok:false,reason:"threw: "+String((e&&e.message)||e).slice(0,80)});}
 }
@@ -508,13 +496,10 @@ var input=document.getElementById(INPUT_IDS[slot]);
 if(act==="save"){
 var v=input&&input.value?input.value:"";
 if(!v.trim()){say("vault ("+slot+"): paste a key first.");return;}
-var destSlot=slot;
-if(v.indexOf("glpat-")===0)destSlot="gitlab";
-else if(v.indexOf("github_pat_")===0||v.indexOf("ghp_")===0)destSlot="github";
 setSt(slot,"saving...");
-V.saveKey(destSlot,v).then(function(){
+V.saveKey(slot,v).then(function(){
 if(input)input.value="";
-say("vault ("+destSlot+"): saved in this browser.");
+say("vault ("+slot+"): saved in this browser.");
 refresh();
 },function(e){say("vault ("+slot+"): save failed - "+String((e&&e.message)||e).slice(0,100));refresh();});
 }else if(act==="clear"){

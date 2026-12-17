@@ -5865,3 +5865,8 @@ Consequence: Stage 0 gate GREEN, P1 licensed as phase (each wave still needs own
 - Change (index vault save handler): destination slot auto-selected by token format — glpat- prefix -> gitlab slot regardless of box used; github_pat_/ghp_ -> github slot. GitHub row label notes the routing. src/tools/gitlab-push-body.js: TOKEN falls back to github slot when it holds a glpat- value (parse-ok).
 - Verified live after refresh: pasted probe glpat- into GITHUB box via its Save button -> routedToGitlab true, real github token unchanged (prefix github_pat before/after, byte-identical), probe cleaned up.
 - GitLab mirror run 49978808550 remains FAILED (secret empty at run time). Reliable completion path unchanged: GITLAB_TOKEN in GitHub repo Actions secrets (server-side) then dispatch; browser route now also works from any box IF the paste happens in the agent-visible origin (f73bdbf1...).
+
+## 2026-12-16 — GitLab dropped by owner order ("ignore gitlab please. only github")
+- Removed everywhere: .github/workflows/gitlab-mirror.yml (local + remote deletion, stops failed mirror runs on every push), GitLab vault row + SLOTS/INPUT_IDS/test branch + glpat auto-routing + label/intro notes in index (GitHub box restored to plain slot save), src/tools/gitlab-push-body.js deleted.
+- GitHub is the sole remote. Current work pushed same commit (index revert + this log). No further GitLab action; browser gitlab slot in vault (empty) is inert leftover storage, UI no longer references it.
+- Mirror run 49978808550 failure was pre-deletion (secret empty); with workflow gone, pushes to main no longer trigger it.
