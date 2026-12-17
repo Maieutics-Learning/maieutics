@@ -18,8 +18,7 @@ documented reason:
 - (Round 1: generateText input cap ~7.6k tokens middle-out;
   Groq payload http-413 at 67k and 34k chars; Gemini quota.)
 
-What WOULD work, if ordered: (a) Pollinations with a free
-enter.pollinations.ai API key (long prompts unlocked) supplied
+What WOULD work, if ordered: (a) Pollinations with a free enter.pollinations.ai API key (long prompts unlocked) supplied
 by the owner into the vault — not attempted, no key exists;
 (b) OpenRouter direct call bypassing the pool wrapper's 60s
 timeout with max_tokens raised for GLM (reasoning burn) —
