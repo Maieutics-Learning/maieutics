@@ -1,0 +1,282 @@
+{
+  "kind": "stage1-discovery-detector-arm-blind-calibration-EXPLORATORY-not-gated",
+  "erratum": "First saved version of this file (same session) used mulberry32 t|14 instead of frozen driver t|61, built a different graph (88 edges vs filed 96), detected via ledger mismatch and discarded before quoting; this corrected version asserts adjHash 068a7f88 + edges 96.",
+  "note": "Detector sanity only: full graph + random induced subsets (independent seeds 91000+). No arm traces, no arm comparison, no gate claim. Spectral=NJW Laplacian eigenvectors 1..3 + deterministic farthest-point kmeans k=3. LPA=replication of frozen v1.2.4 clusteringARI on full graph, wave seeds 7..26 salt1. ARI_all48: unvisited nodes get unique singleton labels.",
+  "graph": {
+    "edges": 96,
+    "masterSeedUsed": 20261214,
+    "attempts": 1,
+    "degMean": 4,
+    "adjHashVerified": "068a7f88"
+  },
+  "fullGraph": {
+    "spectralARI": 0.936809,
+    "lpaARIbySeed": {
+      "seed7": 0.11691022964509402,
+      "seed8": 0,
+      "seed9": 0,
+      "seed10": 0.08610692891693626,
+      "seed11": 0,
+      "seed12": 0.2871227059001972,
+      "seed13": 0,
+      "seed14": 0.11691022964509402,
+      "seed15": 0.3819737010085535,
+      "seed16": 0.631864525445237,
+      "seed17": 0.11691022964509402,
+      "seed18": 0.11691022964509402,
+      "seed19": 0.21308980213089804,
+      "seed20": 0.4855315920667605,
+      "seed21": 0.4928658946286708,
+      "seed22": 0,
+      "seed23": 0.11691022964509402,
+      "seed24": 0,
+      "seed25": 0.39687231097310033,
+      "seed26": 0
+    },
+    "lpaMean": 0.177999
+  },
+  "randomSubsets82pct": [
+    {
+      "trial": 0,
+      "n": 39,
+      "ariSubsetOnly": 0.533708,
+      "ariAll48unvisitedSingleton": 0.389726
+    },
+    {
+      "trial": 1,
+      "n": 39,
+      "ariSubsetOnly": 0.676363,
+      "ariAll48unvisitedSingleton": 0.488384
+    },
+    {
+      "trial": 2,
+      "n": 39,
+      "ariSubsetOnly": 0.567287,
+      "ariAll48unvisitedSingleton": 0.413081
+    },
+    {
+      "trial": 3,
+      "n": 39,
+      "ariSubsetOnly": 0.398763,
+      "ariAll48unvisitedSingleton": 0.29984
+    },
+    {
+      "trial": 4,
+      "n": 39,
+      "ariSubsetOnly": 0.400255,
+      "ariAll48unvisitedSingleton": 0.293772
+    },
+    {
+      "trial": 5,
+      "n": 39,
+      "ariSubsetOnly": 0.916346,
+      "ariAll48unvisitedSingleton": 0.665712
+    },
+    {
+      "trial": 6,
+      "n": 39,
+      "ariSubsetOnly": 0.455023,
+      "ariAll48unvisitedSingleton": 0.339882
+    },
+    {
+      "trial": 7,
+      "n": 39,
+      "ariSubsetOnly": 0.779324,
+      "ariAll48unvisitedSingleton": 0.589778
+    },
+    {
+      "trial": 8,
+      "n": 39,
+      "ariSubsetOnly": 0.273844,
+      "ariAll48unvisitedSingleton": 0.211753
+    },
+    {
+      "trial": 9,
+      "n": 39,
+      "ariSubsetOnly": 0.02833,
+      "ariAll48unvisitedSingleton": 0.02443
+    },
+    {
+      "trial": 10,
+      "n": 39,
+      "ariSubsetOnly": 0.793785,
+      "ariAll48unvisitedSingleton": 0.578025
+    },
+    {
+      "trial": 11,
+      "n": 39,
+      "ariSubsetOnly": 0.398914,
+      "ariAll48unvisitedSingleton": 0.294551
+    },
+    {
+      "trial": 12,
+      "n": 39,
+      "ariSubsetOnly": 0.050556,
+      "ariAll48unvisitedSingleton": 0.035544
+    },
+    {
+      "trial": 13,
+      "n": 39,
+      "ariSubsetOnly": 0.763053,
+      "ariAll48unvisitedSingleton": 0.55009
+    },
+    {
+      "trial": 14,
+      "n": 39,
+      "ariSubsetOnly": 0.381033,
+      "ariAll48unvisitedSingleton": 0.28733
+    },
+    {
+      "trial": 15,
+      "n": 39,
+      "ariSubsetOnly": 0.528736,
+      "ariAll48unvisitedSingleton": 0.393195
+    },
+    {
+      "trial": 16,
+      "n": 39,
+      "ariSubsetOnly": 0.392417,
+      "ariAll48unvisitedSingleton": 0.283148
+    },
+    {
+      "trial": 17,
+      "n": 39,
+      "ariSubsetOnly": 0.839066,
+      "ariAll48unvisitedSingleton": 0.60994
+    },
+    {
+      "trial": 18,
+      "n": 39,
+      "ariSubsetOnly": 0.918989,
+      "ariAll48unvisitedSingleton": 0.660674
+    },
+    {
+      "trial": 19,
+      "n": 39,
+      "ariSubsetOnly": 0.503692,
+      "ariAll48unvisitedSingleton": 0.366297
+    }
+  ],
+  "randomSubsets61pct": [
+    {
+      "trial": 0,
+      "n": 29,
+      "ariSubsetOnly": 0.02038,
+      "ariAll48unvisitedSingleton": 0.012234
+    },
+    {
+      "trial": 1,
+      "n": 29,
+      "ariSubsetOnly": 0.038674,
+      "ariAll48unvisitedSingleton": 0.008192
+    },
+    {
+      "trial": 2,
+      "n": 29,
+      "ariSubsetOnly": 0.482118,
+      "ariAll48unvisitedSingleton": 0.22525
+    },
+    {
+      "trial": 3,
+      "n": 29,
+      "ariSubsetOnly": 0.0104,
+      "ariAll48unvisitedSingleton": -0.000087
+    },
+    {
+      "trial": 4,
+      "n": 29,
+      "ariSubsetOnly": 0.548798,
+      "ariAll48unvisitedSingleton": 0.243829
+    },
+    {
+      "trial": 5,
+      "n": 29,
+      "ariSubsetOnly": 0.272879,
+      "ariAll48unvisitedSingleton": 0.115134
+    },
+    {
+      "trial": 6,
+      "n": 29,
+      "ariSubsetOnly": -0.012885,
+      "ariAll48unvisitedSingleton": -0.012409
+    },
+    {
+      "trial": 7,
+      "n": 29,
+      "ariSubsetOnly": 0.179116,
+      "ariAll48unvisitedSingleton": 0.079437
+    },
+    {
+      "trial": 8,
+      "n": 29,
+      "ariSubsetOnly": -0.013897,
+      "ariAll48unvisitedSingleton": -0.016516
+    },
+    {
+      "trial": 9,
+      "n": 29,
+      "ariSubsetOnly": 0.370196,
+      "ariAll48unvisitedSingleton": 0.171497
+    },
+    {
+      "trial": 10,
+      "n": 29,
+      "ariSubsetOnly": 0.30807,
+      "ariAll48unvisitedSingleton": 0.13405
+    },
+    {
+      "trial": 11,
+      "n": 29,
+      "ariSubsetOnly": 0.019639,
+      "ariAll48unvisitedSingleton": 0.024931
+    },
+    {
+      "trial": 12,
+      "n": 29,
+      "ariSubsetOnly": 0.886383,
+      "ariAll48unvisitedSingleton": 0.380868
+    },
+    {
+      "trial": 13,
+      "n": 29,
+      "ariSubsetOnly": 0.659224,
+      "ariAll48unvisitedSingleton": 0.278961
+    },
+    {
+      "trial": 14,
+      "n": 29,
+      "ariSubsetOnly": 0.793757,
+      "ariAll48unvisitedSingleton": 0.339209
+    },
+    {
+      "trial": 15,
+      "n": 29,
+      "ariSubsetOnly": 0.022623,
+      "ariAll48unvisitedSingleton": 0.020448
+    },
+    {
+      "trial": 16,
+      "n": 29,
+      "ariSubsetOnly": 0.02038,
+      "ariAll48unvisitedSingleton": 0.012234
+    },
+    {
+      "trial": 17,
+      "n": 29,
+      "ariSubsetOnly": 0.302521,
+      "ariAll48unvisitedSingleton": 0.13656
+    },
+    {
+      "trial": 18,
+      "n": 29,
+      "ariSubsetOnly": 0.441303,
+      "ariAll48unvisitedSingleton": 0.204263
+    },
+    {
+      "trial": 19,
+      "n": 29,
+      "ariSubsetOnly": 0.671756,
+      "ariAll48unvisitedSingleton": 0.312619
+    }
+  ]
+}

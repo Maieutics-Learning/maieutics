@@ -1,0 +1,2243 @@
+{
+  "kind": "stage1-v4-detector-calibration-EXPLORATORY-arm-blind-not-gated",
+  "selectionCriterionPredeclared": "Winner = highest meanARIall48_ALLSUBSETS (60 sets: rand82+rand61+randwalkT48), fullARIall48>=0.80 required, exact tie -> D1>D2>D3>D4 order.",
+  "graph": {
+    "edges": 96,
+    "degMean": 4,
+    "adjHashVerified": "068a7f88",
+    "masterSeedUsed": 20261214
+  },
+  "summaryByDetector": {
+    "D1-unnorm-single": {
+      "fullARIall48": 0.936809,
+      "meanARIall48_rand82": 0.388758,
+      "meanARIall48_rand61": 0.133535,
+      "meanARIall48_randwalk": 0.237302,
+      "meanARIall48_ALLSUBSETS": 0.253198,
+      "meanARIsubset_ALLSUBSETS": 0.476676
+    },
+    "D2-unnorm-multi": {
+      "fullARIall48": 0.936809,
+      "meanARIall48_rand82": 0.419204,
+      "meanARIall48_rand61": 0.13306,
+      "meanARIall48_randwalk": 0.222106,
+      "meanARIall48_ALLSUBSETS": 0.258124,
+      "meanARIsubset_ALLSUBSETS": 0.477915
+    },
+    "D3-norm-multi": {
+      "fullARIall48": 1,
+      "meanARIall48_rand82": 0.361444,
+      "meanARIall48_rand61": 0.09104,
+      "meanARIall48_randwalk": 0.239014,
+      "meanARIall48_ALLSUBSETS": 0.230499,
+      "meanARIsubset_ALLSUBSETS": 0.432345
+    },
+    "D4-bethe-multi": {
+      "fullARIall48": 0.427197,
+      "meanARIall48_rand82": 0.447668,
+      "meanARIall48_rand61": 0.209929,
+      "meanARIall48_randwalk": 0.267957,
+      "meanARIall48_ALLSUBSETS": 0.308518,
+      "meanARIsubset_ALLSUBSETS": 0.591848
+    }
+  },
+  "rows": [
+    {
+      "setKind": "full",
+      "setId": "full",
+      "n": 48,
+      "detector": "D1-unnorm-single",
+      "ariSubset": 0.936809,
+      "ariAll48": 0.936809,
+      "betheNegEigs": 2
+    },
+    {
+      "setKind": "full",
+      "setId": "full",
+      "n": 48,
+      "detector": "D2-unnorm-multi",
+      "ariSubset": 0.936809,
+      "ariAll48": 0.936809,
+      "betheNegEigs": 2
+    },
+    {
+      "setKind": "full",
+      "setId": "full",
+      "n": 48,
+      "detector": "D3-norm-multi",
+      "ariSubset": 1,
+      "ariAll48": 1,
+      "betheNegEigs": 2
+    },
+    {
+      "setKind": "full",
+      "setId": "full",
+      "n": 48,
+      "detector": "D4-bethe-multi",
+      "ariSubset": 0.427197,
+      "ariAll48": 0.427197,
+      "betheNegEigs": 2
+    },
+    {
+      "setKind": "rand82",
+      "setId": 0,
+      "n": 39,
+      "detector": "D1-unnorm-single",
+      "ariSubset": 0.533708,
+      "ariAll48": 0.389726,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand82",
+      "setId": 0,
+      "n": 39,
+      "detector": "D2-unnorm-multi",
+      "ariSubset": 0.705661,
+      "ariAll48": 0.513151,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand82",
+      "setId": 0,
+      "n": 39,
+      "detector": "D3-norm-multi",
+      "ariSubset": 0.668373,
+      "ariAll48": 0.489847,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand82",
+      "setId": 0,
+      "n": 39,
+      "detector": "D4-bethe-multi",
+      "ariSubset": 0.759498,
+      "ariAll48": 0.554828,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand82",
+      "setId": 1,
+      "n": 39,
+      "detector": "D1-unnorm-single",
+      "ariSubset": 0.676363,
+      "ariAll48": 0.488384,
+      "betheNegEigs": 2
+    },
+    {
+      "setKind": "rand82",
+      "setId": 1,
+      "n": 39,
+      "detector": "D2-unnorm-multi",
+      "ariSubset": 0.783375,
+      "ariAll48": 0.563924,
+      "betheNegEigs": 2
+    },
+    {
+      "setKind": "rand82",
+      "setId": 1,
+      "n": 39,
+      "detector": "D3-norm-multi",
+      "ariSubset": 0.538161,
+      "ariAll48": 0.399374,
+      "betheNegEigs": 2
+    },
+    {
+      "setKind": "rand82",
+      "setId": 1,
+      "n": 39,
+      "detector": "D4-bethe-multi",
+      "ariSubset": 0.385072,
+      "ariAll48": 0.281423,
+      "betheNegEigs": 2
+    },
+    {
+      "setKind": "rand82",
+      "setId": 2,
+      "n": 39,
+      "detector": "D1-unnorm-single",
+      "ariSubset": 0.567287,
+      "ariAll48": 0.413081,
+      "betheNegEigs": 2
+    },
+    {
+      "setKind": "rand82",
+      "setId": 2,
+      "n": 39,
+      "detector": "D2-unnorm-multi",
+      "ariSubset": 0.610917,
+      "ariAll48": 0.443165,
+      "betheNegEigs": 2
+    },
+    {
+      "setKind": "rand82",
+      "setId": 2,
+      "n": 39,
+      "detector": "D3-norm-multi",
+      "ariSubset": 0.56824,
+      "ariAll48": 0.42449,
+      "betheNegEigs": 2
+    },
+    {
+      "setKind": "rand82",
+      "setId": 2,
+      "n": 39,
+      "detector": "D4-bethe-multi",
+      "ariSubset": 0.49131,
+      "ariAll48": 0.356103,
+      "betheNegEigs": 2
+    },
+    {
+      "setKind": "rand82",
+      "setId": 3,
+      "n": 39,
+      "detector": "D1-unnorm-single",
+      "ariSubset": 0.398763,
+      "ariAll48": 0.29984,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand82",
+      "setId": 3,
+      "n": 39,
+      "detector": "D2-unnorm-multi",
+      "ariSubset": 0.398763,
+      "ariAll48": 0.29984,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand82",
+      "setId": 3,
+      "n": 39,
+      "detector": "D3-norm-multi",
+      "ariSubset": 0.026626,
+      "ariAll48": 0.022498,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand82",
+      "setId": 3,
+      "n": 39,
+      "detector": "D4-bethe-multi",
+      "ariSubset": 0.781077,
+      "ariAll48": 0.568807,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand82",
+      "setId": 4,
+      "n": 39,
+      "detector": "D1-unnorm-single",
+      "ariSubset": 0.400255,
+      "ariAll48": 0.293772,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand82",
+      "setId": 4,
+      "n": 39,
+      "detector": "D2-unnorm-multi",
+      "ariSubset": 0.765315,
+      "ariAll48": 0.554979,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand82",
+      "setId": 4,
+      "n": 39,
+      "detector": "D3-norm-multi",
+      "ariSubset": 0.695983,
+      "ariAll48": 0.505544,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand82",
+      "setId": 4,
+      "n": 39,
+      "detector": "D4-bethe-multi",
+      "ariSubset": 0.762312,
+      "ariAll48": 0.554828,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand82",
+      "setId": 5,
+      "n": 39,
+      "detector": "D1-unnorm-single",
+      "ariSubset": 0.916346,
+      "ariAll48": 0.665712,
+      "betheNegEigs": 2
+    },
+    {
+      "setKind": "rand82",
+      "setId": 5,
+      "n": 39,
+      "detector": "D2-unnorm-multi",
+      "ariSubset": 0.916346,
+      "ariAll48": 0.665712,
+      "betheNegEigs": 2
+    },
+    {
+      "setKind": "rand82",
+      "setId": 5,
+      "n": 39,
+      "detector": "D3-norm-multi",
+      "ariSubset": 1,
+      "ariAll48": 0.72651,
+      "betheNegEigs": 2
+    },
+    {
+      "setKind": "rand82",
+      "setId": 5,
+      "n": 39,
+      "detector": "D4-bethe-multi",
+      "ariSubset": 0.430086,
+      "ariAll48": 0.328656,
+      "betheNegEigs": 2
+    },
+    {
+      "setKind": "rand82",
+      "setId": 6,
+      "n": 39,
+      "detector": "D1-unnorm-single",
+      "ariSubset": 0.455023,
+      "ariAll48": 0.339882,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand82",
+      "setId": 6,
+      "n": 39,
+      "detector": "D2-unnorm-multi",
+      "ariSubset": 0.547212,
+      "ariAll48": 0.408121,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand82",
+      "setId": 6,
+      "n": 39,
+      "detector": "D3-norm-multi",
+      "ariSubset": -0.005076,
+      "ariAll48": -0.008498,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand82",
+      "setId": 6,
+      "n": 39,
+      "detector": "D4-bethe-multi",
+      "ariSubset": 0.841635,
+      "ariAll48": 0.605456,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand82",
+      "setId": 7,
+      "n": 39,
+      "detector": "D1-unnorm-single",
+      "ariSubset": 0.779324,
+      "ariAll48": 0.589778,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand82",
+      "setId": 7,
+      "n": 39,
+      "detector": "D2-unnorm-multi",
+      "ariSubset": 0.722334,
+      "ariAll48": 0.545969,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand82",
+      "setId": 7,
+      "n": 39,
+      "detector": "D3-norm-multi",
+      "ariSubset": 0.706587,
+      "ariAll48": 0.535656,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand82",
+      "setId": 7,
+      "n": 39,
+      "detector": "D4-bethe-multi",
+      "ariSubset": 0.706587,
+      "ariAll48": 0.535656,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand82",
+      "setId": 8,
+      "n": 39,
+      "detector": "D1-unnorm-single",
+      "ariSubset": 0.273844,
+      "ariAll48": 0.211753,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand82",
+      "setId": 8,
+      "n": 39,
+      "detector": "D2-unnorm-multi",
+      "ariSubset": 0.273844,
+      "ariAll48": 0.211753,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand82",
+      "setId": 8,
+      "n": 39,
+      "detector": "D3-norm-multi",
+      "ariSubset": 0.381053,
+      "ariAll48": 0.297624,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand82",
+      "setId": 8,
+      "n": 39,
+      "detector": "D4-bethe-multi",
+      "ariSubset": 0.395112,
+      "ariAll48": 0.294522,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand82",
+      "setId": 9,
+      "n": 39,
+      "detector": "D1-unnorm-single",
+      "ariSubset": 0.02833,
+      "ariAll48": 0.02443,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand82",
+      "setId": 9,
+      "n": 39,
+      "detector": "D2-unnorm-multi",
+      "ariSubset": 0.337171,
+      "ariAll48": 0.251748,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand82",
+      "setId": 9,
+      "n": 39,
+      "detector": "D3-norm-multi",
+      "ariSubset": 0.410034,
+      "ariAll48": 0.309991,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand82",
+      "setId": 9,
+      "n": 39,
+      "detector": "D4-bethe-multi",
+      "ariSubset": 0.808207,
+      "ariAll48": 0.590264,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand82",
+      "setId": 10,
+      "n": 39,
+      "detector": "D1-unnorm-single",
+      "ariSubset": 0.793785,
+      "ariAll48": 0.578025,
+      "betheNegEigs": 2
+    },
+    {
+      "setKind": "rand82",
+      "setId": 10,
+      "n": 39,
+      "detector": "D2-unnorm-multi",
+      "ariSubset": 0.646048,
+      "ariAll48": 0.470856,
+      "betheNegEigs": 2
+    },
+    {
+      "setKind": "rand82",
+      "setId": 10,
+      "n": 39,
+      "detector": "D3-norm-multi",
+      "ariSubset": 0.472092,
+      "ariAll48": 0.352952,
+      "betheNegEigs": 2
+    },
+    {
+      "setKind": "rand82",
+      "setId": 10,
+      "n": 39,
+      "detector": "D4-bethe-multi",
+      "ariSubset": 0.521882,
+      "ariAll48": 0.380549,
+      "betheNegEigs": 2
+    },
+    {
+      "setKind": "rand82",
+      "setId": 11,
+      "n": 39,
+      "detector": "D1-unnorm-single",
+      "ariSubset": 0.398914,
+      "ariAll48": 0.294551,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand82",
+      "setId": 11,
+      "n": 39,
+      "detector": "D2-unnorm-multi",
+      "ariSubset": 0.398914,
+      "ariAll48": 0.294551,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand82",
+      "setId": 11,
+      "n": 39,
+      "detector": "D3-norm-multi",
+      "ariSubset": 0.436472,
+      "ariAll48": 0.326031,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand82",
+      "setId": 11,
+      "n": 39,
+      "detector": "D4-bethe-multi",
+      "ariSubset": 0.695237,
+      "ariAll48": 0.507439,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand82",
+      "setId": 12,
+      "n": 39,
+      "detector": "D1-unnorm-single",
+      "ariSubset": 0.050556,
+      "ariAll48": 0.035544,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand82",
+      "setId": 12,
+      "n": 39,
+      "detector": "D2-unnorm-multi",
+      "ariSubset": 0.089804,
+      "ariAll48": 0.065713,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand82",
+      "setId": 12,
+      "n": 39,
+      "detector": "D3-norm-multi",
+      "ariSubset": 0.012389,
+      "ariAll48": 0.005498,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand82",
+      "setId": 12,
+      "n": 39,
+      "detector": "D4-bethe-multi",
+      "ariSubset": 0.582708,
+      "ariAll48": 0.426283,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand82",
+      "setId": 13,
+      "n": 39,
+      "detector": "D1-unnorm-single",
+      "ariSubset": 0.763053,
+      "ariAll48": 0.55009,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand82",
+      "setId": 13,
+      "n": 39,
+      "detector": "D2-unnorm-multi",
+      "ariSubset": 0.634241,
+      "ariAll48": 0.459062,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand82",
+      "setId": 13,
+      "n": 39,
+      "detector": "D3-norm-multi",
+      "ariSubset": 0.505693,
+      "ariAll48": 0.372555,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand82",
+      "setId": 13,
+      "n": 39,
+      "detector": "D4-bethe-multi",
+      "ariSubset": 0.763053,
+      "ariAll48": 0.55009,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand82",
+      "setId": 14,
+      "n": 39,
+      "detector": "D1-unnorm-single",
+      "ariSubset": 0.381033,
+      "ariAll48": 0.28733,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand82",
+      "setId": 14,
+      "n": 39,
+      "detector": "D2-unnorm-multi",
+      "ariSubset": 0.430004,
+      "ariAll48": 0.322283,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand82",
+      "setId": 14,
+      "n": 39,
+      "detector": "D3-norm-multi",
+      "ariSubset": -0.004244,
+      "ariAll48": -0.001841,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand82",
+      "setId": 14,
+      "n": 39,
+      "detector": "D4-bethe-multi",
+      "ariSubset": 0.762312,
+      "ariAll48": 0.554828,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand82",
+      "setId": 15,
+      "n": 39,
+      "detector": "D1-unnorm-single",
+      "ariSubset": 0.528736,
+      "ariAll48": 0.393195,
+      "betheNegEigs": 2
+    },
+    {
+      "setKind": "rand82",
+      "setId": 15,
+      "n": 39,
+      "detector": "D2-unnorm-multi",
+      "ariSubset": 0.528736,
+      "ariAll48": 0.393195,
+      "betheNegEigs": 2
+    },
+    {
+      "setKind": "rand82",
+      "setId": 15,
+      "n": 39,
+      "detector": "D3-norm-multi",
+      "ariSubset": 0.528736,
+      "ariAll48": 0.393195,
+      "betheNegEigs": 2
+    },
+    {
+      "setKind": "rand82",
+      "setId": 15,
+      "n": 39,
+      "detector": "D4-bethe-multi",
+      "ariSubset": 0.451653,
+      "ariAll48": 0.32557,
+      "betheNegEigs": 2
+    },
+    {
+      "setKind": "rand82",
+      "setId": 16,
+      "n": 39,
+      "detector": "D1-unnorm-single",
+      "ariSubset": 0.392417,
+      "ariAll48": 0.283148,
+      "betheNegEigs": 2
+    },
+    {
+      "setKind": "rand82",
+      "setId": 16,
+      "n": 39,
+      "detector": "D2-unnorm-multi",
+      "ariSubset": 0.392417,
+      "ariAll48": 0.283148,
+      "betheNegEigs": 2
+    },
+    {
+      "setKind": "rand82",
+      "setId": 16,
+      "n": 39,
+      "detector": "D3-norm-multi",
+      "ariSubset": 0.353349,
+      "ariAll48": 0.265107,
+      "betheNegEigs": 2
+    },
+    {
+      "setKind": "rand82",
+      "setId": 16,
+      "n": 39,
+      "detector": "D4-bethe-multi",
+      "ariSubset": 0.314541,
+      "ariAll48": 0.225262,
+      "betheNegEigs": 2
+    },
+    {
+      "setKind": "rand82",
+      "setId": 17,
+      "n": 39,
+      "detector": "D1-unnorm-single",
+      "ariSubset": 0.839066,
+      "ariAll48": 0.60994,
+      "betheNegEigs": 2
+    },
+    {
+      "setKind": "rand82",
+      "setId": 17,
+      "n": 39,
+      "detector": "D2-unnorm-multi",
+      "ariSubset": 0.839066,
+      "ariAll48": 0.60994,
+      "betheNegEigs": 2
+    },
+    {
+      "setKind": "rand82",
+      "setId": 17,
+      "n": 39,
+      "detector": "D3-norm-multi",
+      "ariSubset": 0.929053,
+      "ariAll48": 0.675739,
+      "betheNegEigs": 2
+    },
+    {
+      "setKind": "rand82",
+      "setId": 17,
+      "n": 39,
+      "detector": "D4-bethe-multi",
+      "ariSubset": 0.46465,
+      "ariAll48": 0.340946,
+      "betheNegEigs": 2
+    },
+    {
+      "setKind": "rand82",
+      "setId": 18,
+      "n": 39,
+      "detector": "D1-unnorm-single",
+      "ariSubset": 0.918989,
+      "ariAll48": 0.660674,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand82",
+      "setId": 18,
+      "n": 39,
+      "detector": "D2-unnorm-multi",
+      "ariSubset": 0.918989,
+      "ariAll48": 0.660674,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand82",
+      "setId": 18,
+      "n": 39,
+      "detector": "D3-norm-multi",
+      "ariSubset": 1,
+      "ariAll48": 0.719101,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand82",
+      "setId": 18,
+      "n": 39,
+      "detector": "D4-bethe-multi",
+      "ariSubset": 0.66032,
+      "ariAll48": 0.477606,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand82",
+      "setId": 19,
+      "n": 39,
+      "detector": "D1-unnorm-single",
+      "ariSubset": 0.503692,
+      "ariAll48": 0.366297,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand82",
+      "setId": 19,
+      "n": 39,
+      "detector": "D2-unnorm-multi",
+      "ariSubset": 0.503692,
+      "ariAll48": 0.366297,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand82",
+      "setId": 19,
+      "n": 39,
+      "detector": "D3-norm-multi",
+      "ariSubset": 0.578662,
+      "ariAll48": 0.417511,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand82",
+      "setId": 19,
+      "n": 39,
+      "detector": "D4-bethe-multi",
+      "ariSubset": 0.682606,
+      "ariAll48": 0.494245,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand61",
+      "setId": 0,
+      "n": 29,
+      "detector": "D1-unnorm-single",
+      "ariSubset": 0.02038,
+      "ariAll48": 0.012234,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand61",
+      "setId": 0,
+      "n": 29,
+      "detector": "D2-unnorm-multi",
+      "ariSubset": 0.045429,
+      "ariAll48": 0.024931,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand61",
+      "setId": 0,
+      "n": 29,
+      "detector": "D3-norm-multi",
+      "ariSubset": 0.02038,
+      "ariAll48": 0.012234,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand61",
+      "setId": 0,
+      "n": 29,
+      "detector": "D4-bethe-multi",
+      "ariSubset": 0.162991,
+      "ariAll48": 0.076328,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand61",
+      "setId": 1,
+      "n": 29,
+      "detector": "D1-unnorm-single",
+      "ariSubset": 0.038674,
+      "ariAll48": 0.008192,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand61",
+      "setId": 1,
+      "n": 29,
+      "detector": "D2-unnorm-multi",
+      "ariSubset": 0.038674,
+      "ariAll48": 0.008192,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand61",
+      "setId": 1,
+      "n": 29,
+      "detector": "D3-norm-multi",
+      "ariSubset": 0.018922,
+      "ariAll48": -0.001632,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand61",
+      "setId": 1,
+      "n": 29,
+      "detector": "D4-bethe-multi",
+      "ariSubset": 0.429896,
+      "ariAll48": 0.184943,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand61",
+      "setId": 2,
+      "n": 29,
+      "detector": "D1-unnorm-single",
+      "ariSubset": 0.482118,
+      "ariAll48": 0.22525,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand61",
+      "setId": 2,
+      "n": 29,
+      "detector": "D2-unnorm-multi",
+      "ariSubset": 0.484872,
+      "ariAll48": 0.222835,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand61",
+      "setId": 2,
+      "n": 29,
+      "detector": "D3-norm-multi",
+      "ariSubset": 0.002638,
+      "ariAll48": -0.004195,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand61",
+      "setId": 2,
+      "n": 29,
+      "detector": "D4-bethe-multi",
+      "ariSubset": 0.69954,
+      "ariAll48": 0.303523,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand61",
+      "setId": 3,
+      "n": 29,
+      "detector": "D1-unnorm-single",
+      "ariSubset": 0.0104,
+      "ariAll48": -0.000087,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand61",
+      "setId": 3,
+      "n": 29,
+      "detector": "D2-unnorm-multi",
+      "ariSubset": 0.033684,
+      "ariAll48": 0.012234,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand61",
+      "setId": 3,
+      "n": 29,
+      "detector": "D3-norm-multi",
+      "ariSubset": 0.025935,
+      "ariAll48": 0.008192,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand61",
+      "setId": 3,
+      "n": 29,
+      "detector": "D4-bethe-multi",
+      "ariSubset": 0.493631,
+      "ariAll48": 0.217147,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand61",
+      "setId": 4,
+      "n": 29,
+      "detector": "D1-unnorm-single",
+      "ariSubset": 0.548798,
+      "ariAll48": 0.243829,
+      "betheNegEigs": 2
+    },
+    {
+      "setKind": "rand61",
+      "setId": 4,
+      "n": 29,
+      "detector": "D2-unnorm-multi",
+      "ariSubset": 0.805215,
+      "ariAll48": 0.340385,
+      "betheNegEigs": 2
+    },
+    {
+      "setKind": "rand61",
+      "setId": 4,
+      "n": 29,
+      "detector": "D3-norm-multi",
+      "ariSubset": 0.51532,
+      "ariAll48": 0.230273,
+      "betheNegEigs": 2
+    },
+    {
+      "setKind": "rand61",
+      "setId": 4,
+      "n": 29,
+      "detector": "D4-bethe-multi",
+      "ariSubset": 1,
+      "ariAll48": 0.423041,
+      "betheNegEigs": 2
+    },
+    {
+      "setKind": "rand61",
+      "setId": 5,
+      "n": 29,
+      "detector": "D1-unnorm-single",
+      "ariSubset": 0.272879,
+      "ariAll48": 0.115134,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand61",
+      "setId": 5,
+      "n": 29,
+      "detector": "D2-unnorm-multi",
+      "ariSubset": 0.272879,
+      "ariAll48": 0.115134,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand61",
+      "setId": 5,
+      "n": 29,
+      "detector": "D3-norm-multi",
+      "ariSubset": 0.276275,
+      "ariAll48": 0.123881,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand61",
+      "setId": 5,
+      "n": 29,
+      "detector": "D4-bethe-multi",
+      "ariSubset": 0.324617,
+      "ariAll48": 0.141303,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand61",
+      "setId": 6,
+      "n": 29,
+      "detector": "D1-unnorm-single",
+      "ariSubset": -0.012885,
+      "ariAll48": -0.012409,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand61",
+      "setId": 6,
+      "n": 29,
+      "detector": "D2-unnorm-multi",
+      "ariSubset": 0.002638,
+      "ariAll48": -0.004195,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand61",
+      "setId": 6,
+      "n": 29,
+      "detector": "D3-norm-multi",
+      "ariSubset": 0.012277,
+      "ariAll48": 0.001269,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand61",
+      "setId": 6,
+      "n": 29,
+      "detector": "D4-bethe-multi",
+      "ariSubset": 0.689687,
+      "ariAll48": 0.299886,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand61",
+      "setId": 7,
+      "n": 29,
+      "detector": "D1-unnorm-single",
+      "ariSubset": 0.179116,
+      "ariAll48": 0.079437,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand61",
+      "setId": 7,
+      "n": 29,
+      "detector": "D2-unnorm-multi",
+      "ariSubset": 0.212014,
+      "ariAll48": 0.089309,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand61",
+      "setId": 7,
+      "n": 29,
+      "detector": "D3-norm-multi",
+      "ariSubset": 0.179116,
+      "ariAll48": 0.079437,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand61",
+      "setId": 7,
+      "n": 29,
+      "detector": "D4-bethe-multi",
+      "ariSubset": 0.329453,
+      "ariAll48": 0.14246,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand61",
+      "setId": 8,
+      "n": 29,
+      "detector": "D1-unnorm-single",
+      "ariSubset": -0.013897,
+      "ariAll48": -0.016516,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand61",
+      "setId": 8,
+      "n": 29,
+      "detector": "D2-unnorm-multi",
+      "ariSubset": -0.006157,
+      "ariAll48": -0.012409,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand61",
+      "setId": 8,
+      "n": 29,
+      "detector": "D3-norm-multi",
+      "ariSubset": -0.010421,
+      "ariAll48": -0.012987,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand61",
+      "setId": 8,
+      "n": 29,
+      "detector": "D4-bethe-multi",
+      "ariSubset": 0.302574,
+      "ariAll48": 0.129317,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand61",
+      "setId": 9,
+      "n": 29,
+      "detector": "D1-unnorm-single",
+      "ariSubset": 0.370196,
+      "ariAll48": 0.171497,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand61",
+      "setId": 9,
+      "n": 29,
+      "detector": "D2-unnorm-multi",
+      "ariSubset": 0.348132,
+      "ariAll48": 0.159703,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand61",
+      "setId": 9,
+      "n": 29,
+      "detector": "D3-norm-multi",
+      "ariSubset": 0.02038,
+      "ariAll48": 0.012234,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand61",
+      "setId": 9,
+      "n": 29,
+      "detector": "D4-bethe-multi",
+      "ariSubset": 0.413673,
+      "ariAll48": 0.179674,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand61",
+      "setId": 10,
+      "n": 29,
+      "detector": "D1-unnorm-single",
+      "ariSubset": 0.30807,
+      "ariAll48": 0.13405,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand61",
+      "setId": 10,
+      "n": 29,
+      "detector": "D2-unnorm-multi",
+      "ariSubset": 0.30807,
+      "ariAll48": 0.13405,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand61",
+      "setId": 10,
+      "n": 29,
+      "detector": "D3-norm-multi",
+      "ariSubset": 0.000532,
+      "ariAll48": -0.012409,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand61",
+      "setId": 10,
+      "n": 29,
+      "detector": "D4-bethe-multi",
+      "ariSubset": 0.55119,
+      "ariAll48": 0.230721,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand61",
+      "setId": 11,
+      "n": 29,
+      "detector": "D1-unnorm-single",
+      "ariSubset": 0.019639,
+      "ariAll48": 0.024931,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand61",
+      "setId": 11,
+      "n": 29,
+      "detector": "D2-unnorm-multi",
+      "ariSubset": 0.002748,
+      "ariAll48": 0.015417,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand61",
+      "setId": 11,
+      "n": 29,
+      "detector": "D3-norm-multi",
+      "ariSubset": 0.253511,
+      "ariAll48": 0.136645,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand61",
+      "setId": 11,
+      "n": 29,
+      "detector": "D4-bethe-multi",
+      "ariSubset": 0.390455,
+      "ariAll48": 0.183527,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand61",
+      "setId": 12,
+      "n": 29,
+      "detector": "D1-unnorm-single",
+      "ariSubset": 0.886383,
+      "ariAll48": 0.380868,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand61",
+      "setId": 12,
+      "n": 29,
+      "detector": "D2-unnorm-multi",
+      "ariSubset": 0.886383,
+      "ariAll48": 0.380868,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand61",
+      "setId": 12,
+      "n": 29,
+      "detector": "D3-norm-multi",
+      "ariSubset": 0.423161,
+      "ariAll48": 0.198632,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand61",
+      "setId": 12,
+      "n": 29,
+      "detector": "D4-bethe-multi",
+      "ariSubset": 0.689687,
+      "ariAll48": 0.299886,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand61",
+      "setId": 13,
+      "n": 29,
+      "detector": "D1-unnorm-single",
+      "ariSubset": 0.659224,
+      "ariAll48": 0.278961,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand61",
+      "setId": 13,
+      "n": 29,
+      "detector": "D2-unnorm-multi",
+      "ariSubset": 0.659224,
+      "ariAll48": 0.278961,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand61",
+      "setId": 13,
+      "n": 29,
+      "detector": "D3-norm-multi",
+      "ariSubset": 0.431975,
+      "ariAll48": 0.190505,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand61",
+      "setId": 13,
+      "n": 29,
+      "detector": "D4-bethe-multi",
+      "ariSubset": 0.545633,
+      "ariAll48": 0.22991,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand61",
+      "setId": 14,
+      "n": 29,
+      "detector": "D1-unnorm-single",
+      "ariSubset": 0.793757,
+      "ariAll48": 0.339209,
+      "betheNegEigs": 2
+    },
+    {
+      "setKind": "rand61",
+      "setId": 14,
+      "n": 29,
+      "detector": "D2-unnorm-multi",
+      "ariSubset": 0.793757,
+      "ariAll48": 0.339209,
+      "betheNegEigs": 2
+    },
+    {
+      "setKind": "rand61",
+      "setId": 14,
+      "n": 29,
+      "detector": "D3-norm-multi",
+      "ariSubset": 0.457082,
+      "ariAll48": 0.206256,
+      "betheNegEigs": 2
+    },
+    {
+      "setKind": "rand61",
+      "setId": 14,
+      "n": 29,
+      "detector": "D4-bethe-multi",
+      "ariSubset": 0.634892,
+      "ariAll48": 0.27147,
+      "betheNegEigs": 2
+    },
+    {
+      "setKind": "rand61",
+      "setId": 15,
+      "n": 29,
+      "detector": "D1-unnorm-single",
+      "ariSubset": 0.022623,
+      "ariAll48": 0.020448,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand61",
+      "setId": 15,
+      "n": 29,
+      "detector": "D2-unnorm-multi",
+      "ariSubset": 0.006922,
+      "ariAll48": 0.012234,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand61",
+      "setId": 15,
+      "n": 29,
+      "detector": "D3-norm-multi",
+      "ariSubset": 0.110253,
+      "ariAll48": 0.060089,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand61",
+      "setId": 15,
+      "n": 29,
+      "detector": "D4-bethe-multi",
+      "ariSubset": 0.373728,
+      "ariAll48": 0.175521,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand61",
+      "setId": 16,
+      "n": 29,
+      "detector": "D1-unnorm-single",
+      "ariSubset": 0.02038,
+      "ariAll48": 0.012234,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand61",
+      "setId": 16,
+      "n": 29,
+      "detector": "D2-unnorm-multi",
+      "ariSubset": 0.02038,
+      "ariAll48": 0.012234,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand61",
+      "setId": 16,
+      "n": 29,
+      "detector": "D3-norm-multi",
+      "ariSubset": 0.463226,
+      "ariAll48": 0.216898,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand61",
+      "setId": 16,
+      "n": 29,
+      "detector": "D4-bethe-multi",
+      "ariSubset": 0.261612,
+      "ariAll48": 0.126192,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand61",
+      "setId": 17,
+      "n": 29,
+      "detector": "D1-unnorm-single",
+      "ariSubset": 0.302521,
+      "ariAll48": 0.13656,
+      "betheNegEigs": 2
+    },
+    {
+      "setKind": "rand61",
+      "setId": 17,
+      "n": 29,
+      "detector": "D2-unnorm-multi",
+      "ariSubset": 0.302521,
+      "ariAll48": 0.13656,
+      "betheNegEigs": 2
+    },
+    {
+      "setKind": "rand61",
+      "setId": 17,
+      "n": 29,
+      "detector": "D3-norm-multi",
+      "ariSubset": 0.345788,
+      "ariAll48": 0.163985,
+      "betheNegEigs": 2
+    },
+    {
+      "setKind": "rand61",
+      "setId": 17,
+      "n": 29,
+      "detector": "D4-bethe-multi",
+      "ariSubset": 0.268785,
+      "ariAll48": 0.120551,
+      "betheNegEigs": 2
+    },
+    {
+      "setKind": "rand61",
+      "setId": 18,
+      "n": 29,
+      "detector": "D1-unnorm-single",
+      "ariSubset": 0.441303,
+      "ariAll48": 0.204263,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand61",
+      "setId": 18,
+      "n": 29,
+      "detector": "D2-unnorm-multi",
+      "ariSubset": 0.252999,
+      "ariAll48": 0.117018,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand61",
+      "setId": 18,
+      "n": 29,
+      "detector": "D3-norm-multi",
+      "ariSubset": -0.011198,
+      "ariAll48": -0.004363,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand61",
+      "setId": 18,
+      "n": 29,
+      "detector": "D4-bethe-multi",
+      "ariSubset": 0.430664,
+      "ariAll48": 0.19532,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand61",
+      "setId": 19,
+      "n": 29,
+      "detector": "D1-unnorm-single",
+      "ariSubset": 0.671756,
+      "ariAll48": 0.312619,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand61",
+      "setId": 19,
+      "n": 29,
+      "detector": "D2-unnorm-multi",
+      "ariSubset": 0.588321,
+      "ariAll48": 0.27854,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand61",
+      "setId": 19,
+      "n": 29,
+      "detector": "D3-norm-multi",
+      "ariSubset": 0.427369,
+      "ariAll48": 0.215862,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "rand61",
+      "setId": 19,
+      "n": 29,
+      "detector": "D4-bethe-multi",
+      "ariSubset": 0.586376,
+      "ariAll48": 0.267852,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "randwalkT48",
+      "setId": 2001,
+      "n": 23,
+      "detector": "D1-unnorm-single",
+      "ariSubset": 0.405479,
+      "ariAll48": 0.222319,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "randwalkT48",
+      "setId": 2001,
+      "n": 23,
+      "detector": "D2-unnorm-multi",
+      "ariSubset": 0.405479,
+      "ariAll48": 0.222319,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "randwalkT48",
+      "setId": 2001,
+      "n": 23,
+      "detector": "D3-norm-multi",
+      "ariSubset": 0.606238,
+      "ariAll48": 0.304018,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "randwalkT48",
+      "setId": 2001,
+      "n": 23,
+      "detector": "D4-bethe-multi",
+      "ariSubset": 0.747426,
+      "ariAll48": 0.353586,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "randwalkT48",
+      "setId": 2002,
+      "n": 18,
+      "detector": "D1-unnorm-single",
+      "ariSubset": 0.055757,
+      "ariAll48": 0.134287,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "randwalkT48",
+      "setId": 2002,
+      "n": 18,
+      "detector": "D2-unnorm-multi",
+      "ariSubset": 0.03405,
+      "ariAll48": 0.128992,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "randwalkT48",
+      "setId": 2002,
+      "n": 18,
+      "detector": "D3-norm-multi",
+      "ariSubset": 0.093235,
+      "ariAll48": 0.149966,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "randwalkT48",
+      "setId": 2002,
+      "n": 18,
+      "detector": "D4-bethe-multi",
+      "ariSubset": 0.2106,
+      "ariAll48": 0.201355,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "randwalkT48",
+      "setId": 2003,
+      "n": 25,
+      "detector": "D1-unnorm-single",
+      "ariSubset": 1,
+      "ariAll48": 0.386892,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "randwalkT48",
+      "setId": 2003,
+      "n": 25,
+      "detector": "D2-unnorm-multi",
+      "ariSubset": 0.4892,
+      "ariAll48": 0.199439,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "randwalkT48",
+      "setId": 2003,
+      "n": 25,
+      "detector": "D3-norm-multi",
+      "ariSubset": 0.811594,
+      "ariAll48": 0.313426,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "randwalkT48",
+      "setId": 2003,
+      "n": 25,
+      "detector": "D4-bethe-multi",
+      "ariSubset": 0.899598,
+      "ariAll48": 0.347292,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "randwalkT48",
+      "setId": 2004,
+      "n": 23,
+      "detector": "D1-unnorm-single",
+      "ariSubset": 0.568641,
+      "ariAll48": 0.251109,
+      "betheNegEigs": 2
+    },
+    {
+      "setKind": "randwalkT48",
+      "setId": 2004,
+      "n": 23,
+      "detector": "D2-unnorm-multi",
+      "ariSubset": 0.568641,
+      "ariAll48": 0.251109,
+      "betheNegEigs": 2
+    },
+    {
+      "setKind": "randwalkT48",
+      "setId": 2004,
+      "n": 23,
+      "detector": "D3-norm-multi",
+      "ariSubset": 0.328997,
+      "ariAll48": 0.173904,
+      "betheNegEigs": 2
+    },
+    {
+      "setKind": "randwalkT48",
+      "setId": 2004,
+      "n": 23,
+      "detector": "D4-bethe-multi",
+      "ariSubset": 0.801132,
+      "ariAll48": 0.337458,
+      "betheNegEigs": 2
+    },
+    {
+      "setKind": "randwalkT48",
+      "setId": 2005,
+      "n": 28,
+      "detector": "D1-unnorm-single",
+      "ariSubset": 0.83407,
+      "ariAll48": 0.364631,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "randwalkT48",
+      "setId": 2005,
+      "n": 28,
+      "detector": "D2-unnorm-multi",
+      "ariSubset": 0.83407,
+      "ariAll48": 0.364631,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "randwalkT48",
+      "setId": 2005,
+      "n": 28,
+      "detector": "D3-norm-multi",
+      "ariSubset": 0.911591,
+      "ariAll48": 0.398384,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "randwalkT48",
+      "setId": 2005,
+      "n": 28,
+      "detector": "D4-bethe-multi",
+      "ariSubset": 0.911591,
+      "ariAll48": 0.398384,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "randwalkT48",
+      "setId": 2006,
+      "n": 29,
+      "detector": "D1-unnorm-single",
+      "ariSubset": 0.322135,
+      "ariAll48": 0.148448,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "randwalkT48",
+      "setId": 2006,
+      "n": 29,
+      "detector": "D2-unnorm-multi",
+      "ariSubset": 0.454316,
+      "ariAll48": 0.20092,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "randwalkT48",
+      "setId": 2006,
+      "n": 29,
+      "detector": "D3-norm-multi",
+      "ariSubset": 0.454316,
+      "ariAll48": 0.20092,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "randwalkT48",
+      "setId": 2006,
+      "n": 29,
+      "detector": "D4-bethe-multi",
+      "ariSubset": 0.346957,
+      "ariAll48": 0.156177,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "randwalkT48",
+      "setId": 2007,
+      "n": 26,
+      "detector": "D1-unnorm-single",
+      "ariSubset": 0.691123,
+      "ariAll48": 0.381384,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "randwalkT48",
+      "setId": 2007,
+      "n": 26,
+      "detector": "D2-unnorm-multi",
+      "ariSubset": 0.728033,
+      "ariAll48": 0.392971,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "randwalkT48",
+      "setId": 2007,
+      "n": 26,
+      "detector": "D3-norm-multi",
+      "ariSubset": 0.418428,
+      "ariAll48": 0.261938,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "randwalkT48",
+      "setId": 2007,
+      "n": 26,
+      "detector": "D4-bethe-multi",
+      "ariSubset": 0.697272,
+      "ariAll48": 0.383306,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "randwalkT48",
+      "setId": 2008,
+      "n": 25,
+      "detector": "D1-unnorm-single",
+      "ariSubset": 0.430047,
+      "ariAll48": 0.139212,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "randwalkT48",
+      "setId": 2008,
+      "n": 25,
+      "detector": "D2-unnorm-multi",
+      "ariSubset": 1,
+      "ariAll48": 0.318546,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "randwalkT48",
+      "setId": 2008,
+      "n": 25,
+      "detector": "D3-norm-multi",
+      "ariSubset": 1,
+      "ariAll48": 0.318546,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "randwalkT48",
+      "setId": 2008,
+      "n": 25,
+      "detector": "D4-bethe-multi",
+      "ariSubset": 1,
+      "ariAll48": 0.318546,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "randwalkT48",
+      "setId": 2009,
+      "n": 22,
+      "detector": "D1-unnorm-single",
+      "ariSubset": 0.840936,
+      "ariAll48": 0.219166,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "randwalkT48",
+      "setId": 2009,
+      "n": 22,
+      "detector": "D2-unnorm-multi",
+      "ariSubset": 0.636919,
+      "ariAll48": 0.164329,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "randwalkT48",
+      "setId": 2009,
+      "n": 22,
+      "detector": "D3-norm-multi",
+      "ariSubset": 0.840936,
+      "ariAll48": 0.219166,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "randwalkT48",
+      "setId": 2009,
+      "n": 22,
+      "detector": "D4-bethe-multi",
+      "ariSubset": 0.840936,
+      "ariAll48": 0.219166,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "randwalkT48",
+      "setId": 2010,
+      "n": 24,
+      "detector": "D1-unnorm-single",
+      "ariSubset": 0.570305,
+      "ariAll48": 0.248263,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "randwalkT48",
+      "setId": 2010,
+      "n": 24,
+      "detector": "D2-unnorm-multi",
+      "ariSubset": 0.704837,
+      "ariAll48": 0.291228,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "randwalkT48",
+      "setId": 2010,
+      "n": 24,
+      "detector": "D3-norm-multi",
+      "ariSubset": 0.704837,
+      "ariAll48": 0.291228,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "randwalkT48",
+      "setId": 2010,
+      "n": 24,
+      "detector": "D4-bethe-multi",
+      "ariSubset": 0.704837,
+      "ariAll48": 0.291228,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "randwalkT48",
+      "setId": 2011,
+      "n": 20,
+      "detector": "D1-unnorm-single",
+      "ariSubset": 0.493592,
+      "ariAll48": 0.15824,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "randwalkT48",
+      "setId": 2011,
+      "n": 20,
+      "detector": "D2-unnorm-multi",
+      "ariSubset": 0.392828,
+      "ariAll48": 0.12152,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "randwalkT48",
+      "setId": 2011,
+      "n": 20,
+      "detector": "D3-norm-multi",
+      "ariSubset": 0.392828,
+      "ariAll48": 0.12152,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "randwalkT48",
+      "setId": 2011,
+      "n": 20,
+      "detector": "D4-bethe-multi",
+      "ariSubset": 0.38041,
+      "ariAll48": 0.118061,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "randwalkT48",
+      "setId": 2012,
+      "n": 24,
+      "detector": "D1-unnorm-single",
+      "ariSubset": 0.713874,
+      "ariAll48": 0.243201,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "randwalkT48",
+      "setId": 2012,
+      "n": 24,
+      "detector": "D2-unnorm-multi",
+      "ariSubset": 0.422292,
+      "ariAll48": 0.148965,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "randwalkT48",
+      "setId": 2012,
+      "n": 24,
+      "detector": "D3-norm-multi",
+      "ariSubset": 0.656452,
+      "ariAll48": 0.219439,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "randwalkT48",
+      "setId": 2012,
+      "n": 24,
+      "detector": "D4-bethe-multi",
+      "ariSubset": 0.53262,
+      "ariAll48": 0.180292,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "randwalkT48",
+      "setId": 2013,
+      "n": 28,
+      "detector": "D1-unnorm-single",
+      "ariSubset": 0.472542,
+      "ariAll48": 0.219089,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "randwalkT48",
+      "setId": 2013,
+      "n": 28,
+      "detector": "D2-unnorm-multi",
+      "ariSubset": 0.472542,
+      "ariAll48": 0.219089,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "randwalkT48",
+      "setId": 2013,
+      "n": 28,
+      "detector": "D3-norm-multi",
+      "ariSubset": 0.775738,
+      "ariAll48": 0.344853,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "randwalkT48",
+      "setId": 2013,
+      "n": 28,
+      "detector": "D4-bethe-multi",
+      "ariSubset": 0.775738,
+      "ariAll48": 0.344853,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "randwalkT48",
+      "setId": 2014,
+      "n": 24,
+      "detector": "D1-unnorm-single",
+      "ariSubset": 0.429382,
+      "ariAll48": 0.138803,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "randwalkT48",
+      "setId": 2014,
+      "n": 24,
+      "detector": "D2-unnorm-multi",
+      "ariSubset": 0.527202,
+      "ariAll48": 0.169288,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "randwalkT48",
+      "setId": 2014,
+      "n": 24,
+      "detector": "D3-norm-multi",
+      "ariSubset": 0.44259,
+      "ariAll48": 0.142308,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "randwalkT48",
+      "setId": 2014,
+      "n": 24,
+      "detector": "D4-bethe-multi",
+      "ariSubset": 0.527202,
+      "ariAll48": 0.169288,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "randwalkT48",
+      "setId": 2015,
+      "n": 27,
+      "detector": "D1-unnorm-single",
+      "ariSubset": 1,
+      "ariAll48": 0.38079,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "randwalkT48",
+      "setId": 2015,
+      "n": 27,
+      "detector": "D2-unnorm-multi",
+      "ariSubset": 0.388688,
+      "ariAll48": 0.151625,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "randwalkT48",
+      "setId": 2015,
+      "n": 27,
+      "detector": "D3-norm-multi",
+      "ariSubset": 0.464315,
+      "ariAll48": 0.181133,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "randwalkT48",
+      "setId": 2015,
+      "n": 27,
+      "detector": "D4-bethe-multi",
+      "ariSubset": 0.87631,
+      "ariAll48": 0.335152,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "randwalkT48",
+      "setId": 2016,
+      "n": 20,
+      "detector": "D1-unnorm-single",
+      "ariSubset": 0.313005,
+      "ariAll48": 0.083016,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "randwalkT48",
+      "setId": 2016,
+      "n": 20,
+      "detector": "D2-unnorm-multi",
+      "ariSubset": 0.313005,
+      "ariAll48": 0.083016,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "randwalkT48",
+      "setId": 2016,
+      "n": 20,
+      "detector": "D3-norm-multi",
+      "ariSubset": 0.435129,
+      "ariAll48": 0.112329,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "randwalkT48",
+      "setId": 2016,
+      "n": 20,
+      "detector": "D4-bethe-multi",
+      "ariSubset": 0.435129,
+      "ariAll48": 0.112329,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "randwalkT48",
+      "setId": 2017,
+      "n": 26,
+      "detector": "D1-unnorm-single",
+      "ariSubset": 0.578949,
+      "ariAll48": 0.295899,
+      "betheNegEigs": 2
+    },
+    {
+      "setKind": "randwalkT48",
+      "setId": 2017,
+      "n": 26,
+      "detector": "D2-unnorm-multi",
+      "ariSubset": 0.578949,
+      "ariAll48": 0.295899,
+      "betheNegEigs": 2
+    },
+    {
+      "setKind": "randwalkT48",
+      "setId": 2017,
+      "n": 26,
+      "detector": "D3-norm-multi",
+      "ariSubset": 0.578949,
+      "ariAll48": 0.295899,
+      "betheNegEigs": 2
+    },
+    {
+      "setKind": "randwalkT48",
+      "setId": 2017,
+      "n": 26,
+      "detector": "D4-bethe-multi",
+      "ariSubset": 0.848214,
+      "ariAll48": 0.407189,
+      "betheNegEigs": 2
+    },
+    {
+      "setKind": "randwalkT48",
+      "setId": 2018,
+      "n": 19,
+      "detector": "D1-unnorm-single",
+      "ariSubset": 0.697969,
+      "ariAll48": 0.168979,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "randwalkT48",
+      "setId": 2018,
+      "n": 19,
+      "detector": "D2-unnorm-multi",
+      "ariSubset": 0.697969,
+      "ariAll48": 0.168979,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "randwalkT48",
+      "setId": 2018,
+      "n": 19,
+      "detector": "D3-norm-multi",
+      "ariSubset": 0.697969,
+      "ariAll48": 0.168979,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "randwalkT48",
+      "setId": 2018,
+      "n": 19,
+      "detector": "D4-bethe-multi",
+      "ariSubset": 0.697969,
+      "ariAll48": 0.168979,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "randwalkT48",
+      "setId": 2019,
+      "n": 22,
+      "detector": "D1-unnorm-single",
+      "ariSubset": 0.69518,
+      "ariAll48": 0.248286,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "randwalkT48",
+      "setId": 2019,
+      "n": 22,
+      "detector": "D2-unnorm-multi",
+      "ariSubset": 0.657671,
+      "ariAll48": 0.23523,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "randwalkT48",
+      "setId": 2019,
+      "n": 22,
+      "detector": "D3-norm-multi",
+      "ariSubset": 0.69518,
+      "ariAll48": 0.248286,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "randwalkT48",
+      "setId": 2019,
+      "n": 22,
+      "detector": "D4-bethe-multi",
+      "ariSubset": 0.657671,
+      "ariAll48": 0.23523,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "randwalkT48",
+      "setId": 2020,
+      "n": 26,
+      "detector": "D1-unnorm-single",
+      "ariSubset": 0.866674,
+      "ariAll48": 0.314034,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "randwalkT48",
+      "setId": 2020,
+      "n": 26,
+      "detector": "D2-unnorm-multi",
+      "ariSubset": 0.866674,
+      "ariAll48": 0.314034,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "randwalkT48",
+      "setId": 2020,
+      "n": 26,
+      "detector": "D3-norm-multi",
+      "ariSubset": 0.866674,
+      "ariAll48": 0.314034,
+      "betheNegEigs": 1
+    },
+    {
+      "setKind": "randwalkT48",
+      "setId": 2020,
+      "n": 26,
+      "detector": "D4-bethe-multi",
+      "ariSubset": 0.780324,
+      "ariAll48": 0.281268,
+      "betheNegEigs": 1
+    }
+  ],
+  "note": "No nav/nb traces used. randwalk sets: rand arm (salt3) seeds 2001-2020 T=48 first-arrival visited sets. D3 uses normalized-Laplacian eigenvectors 0..2 NJW; D4 dims = min(#negative Bethe-Hessian eigenvalues,3) with fallback 3 smallest."
+}
