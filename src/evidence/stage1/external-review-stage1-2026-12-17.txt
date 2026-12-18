@@ -1,0 +1,907 @@
+MAIEUTICS — STAGE 1 RESEARCH REVIEW
+Full Conversation Record and Independent AI Context Brief
+
+Subject: Review of Maieutics index.html, Stage 1 experiments, and implications for subsequent development.
+
+Repository: https://github.com/Maieutics-Learning/maieutics
+
+Primary document: https://github.com/Maieutics-Learning/maieutics/blob/main/index.html
+
+Stage 1 closeout: https://github.com/Maieutics-Learning/maieutics/blob/main/src/evidence/stage1/stage1-v4-closeout.md
+
+Document purpose: Preserve the research discussion, experimental analysis, proposed roadmap changes, and an independent context brief suitable for evaluation by another AI system.
+
+PART I — ORIGINAL CONVERSATION
+User's original request
+
+Can you look through https://github.com/Maieutics-Learning/maieutics specifically index.html and Stage 1 of it. Can you go through step by step what was being tested and why? What does Stage 1 have on the effects of the rest of the index.html. What would you recommend for the rest of index.html based on stage 1
+
+PART II — STAGE 1 ANALYSIS
+1. Overall assessment
+
+Stage 1 is a meaningful experimental success, but it proves something narrower than the larger Maieutics project ultimately wants to achieve.
+
+It demonstrates that an exploration strategy can gather information that allows an independent analytical process to recover hidden structure in an environment better than simpler exploration strategies.
+
+That's important because it establishes a possible foundation for autonomous discovery.
+
+However, it does not yet establish that the system has developed an internal understanding of the world, can independently construct theories, or can use those theories to make better decisions.
+
+The recommendation is to preserve Stage 1 as a successful foundation, while using its results to substantially influence how Stages 2 and 3 are designed.
+
+2. What is index.html trying to achieve?
+
+The larger ambition of Maieutics is to develop a system that can:
+
+Explore an environment without being given all the answers.
+Discover useful structures and relationships.
+Develop internal representations of what it discovers.
+Use those representations to make decisions.
+Learn from the consequences of those decisions.
+Improve its learning capabilities over successive experiences.
+
+Ultimately, the ambition is a self-directed learning system rather than an AI that simply receives information and produces answers.
+
+The current index.html should be understood as an experimental development roadmap.
+
+Its general sequence is:
+
+Stage 0 — Prove time.
+Stage 1 — Navigation and discovery.
+Stage 2 — Memory use.
+Stage 3 — Non-stationary learning and transfer.
+B1–B4 — Construction of the larger autonomous learning infrastructure.
+
+The ordering is sensible in principle: establish underlying capabilities before building a larger autonomous system around them.
+
+3. Stage 1: What was actually being tested?
+
+Stage 1 is the navigation gate.
+
+Its central question is:
+
+Can an agent explore an environment in a way that reveals its underlying structure, rather than simply visiting places?
+
+The experiment distinguishes exploration from discovery.
+
+An agent could visit many locations without learning anything useful about how those locations relate to each other.
+
+Stage 1 attempts to test that distinction.
+
+Step 1 — Construct an environment with hidden structure
+
+The researchers constructed a graph with:
+
+48 rooms (nodes).
+Three hidden neighborhoods.
+16 rooms per neighborhood.
+More connections within each neighborhood than between neighborhoods.
+
+Connection probabilities:
+
+Connection type	Probability
+Within a neighborhood	0.22
+Between neighborhoods	0.022
+
+Connections within a neighborhood were approximately ten times more likely.
+
+The experimenter knows which rooms belong to which neighborhood.
+
+The exploring agents do not.
+
+Why test this?
+
+It creates an objective definition of discovery.
+
+If the agent gathers enough information to reconstruct the three neighborhoods, it has discovered something that wasn't explicitly given to it.
+
+Step 2 — Introduce three exploration strategies
+Agent	Strategy	Purpose
+Navigator (nav)	Counts visits and chooses the least-visited neighboring room	Tests structured exploration
+Non-backtracking (nb)	Avoids immediately returning to the previous room	Controls for simple movement improvements
+Random (rand)	Chooses randomly	Establishes a baseline
+
+Beating random alone would not be particularly convincing.
+
+An agent might outperform random simply because it avoids repeatedly travelling backwards.
+
+The non-backtracking agent helps establish whether the navigator's advantage comes from something more substantial than this basic movement heuristic.
+
+Step 3 — Separate exploration from structural recognition
+
+The navigator does not receive neighborhood labels.
+
+It maintains visit information.
+
+After exploration, an external analytical process examines the collected information and attempts to reconstruct the hidden neighborhoods.
+
+The experiment uses Adjusted Rand Index (ARI) to evaluate how closely the recovered grouping matches the actual grouping.
+
+The process is:
+
+The experimenter knows the correct neighborhood assignments.
+The agent explores without knowing them.
+The external detector attempts to reconstruct them.
+Its result is compared with ground truth.
+
+Why test this?
+
+It avoids giving the exploring agent the answer it is supposed to discover.
+
+It also introduces an important limitation:
+
+The experiment demonstrates that the agent's collected evidence supports structural discovery by an external decoder. It does not demonstrate that the agent itself internally represents the discovered neighborhoods.
+
+Step 4 — Establish experimental conditions
+
+The final experiment used:
+
+20 paired seeds.
+48 exploration steps per run.
+A fixed graph.
+Pre-established success thresholds.
+A permutation-based statistical test.
+A requirement to win on at least 16 of 20 seeds.
+
+The 48-step limit was chosen because the navigator's median graph-covering time was approximately 97 steps.
+
+The success conditions required the navigator to outperform the relevant comparison agents on:
+
+Coverage.
+Discovery.
+
+The researchers also introduced a room-renumbering twin test.
+
+If room labels are changed, the results should remain equivalent.
+
+This helps detect accidental dependence on arbitrary node numbering.
+
+Step 5 — The first experiment failed to establish discovery
+
+The original experiment showed that the navigator explored more of the graph than the alternatives.
+
+However, neighborhood discovery failed.
+
+Results:
+
+Coverage: navigator 0.820833 versus non-backtracking 0.609375.
+Discovery ARI: navigator 0.365189 versus non-backtracking 0.368230.
+
+The discovery result was effectively a tie.
+
+This showed that exploring more territory did not automatically translate into better structural understanding.
+
+Step 6 — Discover that the measuring instrument was inadequate
+
+The original neighborhood detector used label propagation.
+
+The researchers tested it against the complete graph, where all the information needed to identify the neighborhoods was available.
+
+Results:
+
+Label propagation: average ARI 0.177999.
+Spectral clustering: ARI 0.936809.
+
+The original detector performed poorly even with complete information.
+
+Consequently, the failure could not fairly be attributed to the exploring agent.
+
+This is an important methodological lesson: a learning system must be evaluated using instruments capable of distinguishing actual capability from measurement failure.
+
+Step 7 — Replace the detector and run v3.0
+
+The researchers replaced the original detector with a spectral grouping approach.
+
+Results:
+
+Discovery permutation p-value: 0.000365.
+Mean discovery score: 0.590221 versus 0.372119.
+Navigator wins: 15/20.
+
+The required threshold was 16/20.
+
+Therefore, v3.0 did not pass.
+
+The verdict was recorded as VOID under the twin-test rule.
+
+The researchers did not lower the threshold simply because the result was nearly good enough.
+
+Step 8 — Repair the detector and conduct v4.0
+
+The researchers investigated why the navigator was losing some discovery comparisons.
+
+They suspected that the clustering algorithm was sometimes getting stuck in poor local solutions.
+
+Different detector configurations were tested using practice data rather than adjusting the system using final experimental results.
+
+A multi-restart k-means configuration was selected.
+
+The fundamental experimental conditions remained unchanged:
+
+Same graph.
+Same exploration strategies.
+Same seeds.
+Same exploration duration.
+Same success thresholds.
+
+Only the detector was changed.
+
+The new experiment was run.
+
+Stage 1 v4.0 passed.
+
+Results:
+
+Measurement	Navigator	Non-backtracking	Random
+Coverage	0.820833	0.609375	0.479167
+Neighborhood discovery ARI	0.658973	0.377350	0.221228
+
+Additional results:
+
+Discovery permutation p-value: 0.000002861.
+Navigator wins: 19/20.
+Coverage wins: 20/20.
+Non-backtracking versus random rig check: 17/20.
+Twin test: passed.
+Repeated execution: bit-identical.
+
+The one losing seed was seed 17.
+
+Step 9 — What did Stage 1 actually prove?
+
+It demonstrated that:
+
+The navigator explored more effectively than both comparison strategies.
+Its exploration data contained more information about the hidden neighborhoods.
+An independent decoder could recover that structure more successfully from its observations.
+The result survived the specified statistical, seed-consistency, and renumbering checks.
+
+It did not demonstrate:
+
+That the navigator independently understood the neighborhoods.
+That it created an internal conceptual model.
+That it remembered the neighborhoods as reusable knowledge.
+That it could use the discovered structure to solve a new problem.
+That it could transfer the discovery into a different environment.
+That it could autonomously decide what to investigate next.
+
+These limitations define what the experiment has established.
+
+PART III — THE ADDITIONAL CHEESE EXPERIMENTS
+
+The repository also contains additional experiments involving cheese-finding in larger mazes.
+
+These are labelled bonus experiments and do not change the official Stage 1 verdict.
+
+They provide useful evidence about the relationship between exploration, memory and planning.
+
+Bonus v1 — Finding cheese from scratch
+
+The researchers created a 900-room maze and introduced five hidden cheese locations.
+
+The navigator explored without a learning phase.
+
+Results:
+
+Navigator median: 1,214.5 steps.
+Perfect-information oracle: 67.5 steps.
+
+Finding: Simple exploration can eventually locate targets, but it is extremely inefficient compared with an agent that knows where the targets are.
+
+This reveals a weakness of basic least-visited exploration: it does not provide effective long-distance route planning.
+
+Bonus v4 — What happens when memory is damaged?
+
+The agent first explored the maze and built its record of visited locations.
+
+Half of that information was then removed.
+
+Results:
+
+Full memory: median 1,283 steps.
+Half memory: median 3,479.5 steps.
+
+Finding: The agent depends heavily on its stored exploration information.
+
+Removing half the information substantially degrades performance.
+
+This is relevant to Stage 2 because memory integrity and memory utility deserve separate investigation.
+
+Bonus v5 — Can planning rescue damaged memory?
+
+A frontier planner was introduced.
+
+Instead of choosing the least-visited neighboring room, the agent planned a multi-step route toward an unexplored area.
+
+Results:
+
+Condition	Median steps
+Full memory	477.5
+Half memory	494
+Greedy agent with half memory	3,479.5
+
+Planning dramatically reduced the performance penalty caused by missing memory.
+
+Interpretation: Better decision-making architecture can sometimes compensate for incomplete information.
+
+Memory alone is not enough. The system also needs mechanisms to interpret, organise, prioritise and act on stored information.
+
+Bonus v6 and v7 — Immediate versus long-term costs
+
+The researchers introduced different movement costs.
+
+They compared choosing the cheapest immediate step against planning the cheapest route toward an unexplored frontier.
+
+The greedy cost-based strategy lost.
+
+The weighted frontier strategy performed better.
+
+The lesson is that minimising immediate cost is not the same as minimising total cost.
+
+This is directly relevant to Stage 2, where the system must sometimes sacrifice immediate reward for a better long-term outcome.
+
+Bonus v15 — Ongoing memory deletion
+
+The final particularly interesting experiment introduced ongoing memory deletion.
+
+Information was removed periodically while the agent was searching.
+
+The results showed significant degradation in completion rates.
+
+For example:
+
+Navigator: 20/20 completions without dynamic deletion, falling to 14/20 or 11/20 under the two deletion conditions.
+Frontier planner: falling from 20/20 to 12/20 or 10/20.
+
+The researchers also found that the two deletion schedules could not be statistically distinguished.
+
+Interpretation: Maieutics should investigate not just whether an agent can remember, but whether it can operate reliably when memory is incomplete, outdated or continuously revised.
+
+These experiments should influence future work, but should not be presented as additional proof that Stage 1 passed.
+
+PART IV — IMPLICATIONS FOR THE REST OF INDEX.HTML
+1. Stage 2 — Memory must become useful knowledge
+
+The current Stage 2 proposal says:
+
+"Stored theory contradicts new input; system must take worse-now for better-later."
+
+This is a good direction.
+
+However, Stage 1 suggests making this test considerably stronger.
+
+The system should:
+
+Discover a relationship through exploration.
+Store that relationship as an explicit representation.
+Encounter new evidence that appears to contradict it.
+Determine whether the new evidence is reliable.
+Decide whether to preserve, revise or discard its existing representation.
+Make a decision using the resulting knowledge.
+Demonstrate that the decision produces a better long-term outcome.
+
+The critical distinction is between having memory and using memory.
+
+Proposed Stage 2 experimental sequence
+
+Acquire: The agent discovers a hidden relationship through Stage 1-style exploration.
+
+Represent: The agent records the relationship in structured, inspectable memory.
+
+Challenge: New evidence contradicts the stored relationship.
+
+Investigate: The agent determines whether the contradiction is noise, environmental change or a mistake in its original theory.
+
+Decide: The agent chooses between immediate reward and the longer-term consequences of its knowledge.
+
+Verify: The environment reveals whether the decision was beneficial.
+
+Include memory-ablation controls:
+
+Full knowledge.
+Partial knowledge.
+No useful knowledge.
+Incorrect knowledge.
+
+This establishes whether the agent's internal representation actually contributes to performance.
+
+Evaluation should be independent of the agent's own explanation of what it believes.
+
+2. Stage 3 — The system must demonstrate genuine adaptation
+
+The current Stage 3 proposal contains:
+
+Non-stationary mapping.
+Cross-domain transfer.
+Novelty and changing environmental conditions.
+
+All three are appropriate, but their relationship to Stage 1 should be made more explicit.
+
+Stage 3A — Discover when the world changes
+
+Stage 1 used a fixed environment.
+
+The next logical experiment changes the environment after the system has learned its original structure.
+
+For example:
+
+Initially, three neighborhoods have predictable connections.
+The system explores and develops a representation.
+Some connections change.
+Some previously useful relationships become unreliable.
+The system must identify that its understanding is becoming outdated.
+
+Measure:
+
+Change detection accuracy.
+Time required to recognise a change.
+Number of incorrect decisions after the change.
+Time required to recover.
+Whether it unnecessarily discards information that remains valid.
+Stage 3B — Transfer knowledge to a different environment
+
+Test whether the system can use what it learned in one environment to understand another.
+
+For example:
+
+Learn relationships in a graph.
+Encounter a different representation of relationships.
+Determine which underlying principles still apply.
+Identify which assumptions no longer apply.
+Solve a new problem using transferable knowledge.
+
+The second environment must not simply be another version of the original training problem.
+
+Otherwise, the experiment risks measuring memorisation of a task family rather than genuine transfer.
+
+Use a fresh, independently designed task family.
+
+Stage 3C — Develop the ability to recognise novelty
+
+Distinguish three behaviours:
+
+Behaviour	What it demonstrates
+Recognises something unfamiliar	Novelty detection
+Changes its existing explanation	Model revision
+Develops a new way of approaching the problem	Potentially creative problem-solving
+
+These are not equivalent.
+
+An agent that notices something unexpected is not necessarily capable of developing a useful new approach.
+
+Test each separately.
+
+Stage 3 should be the first stage where Maieutics attempts to establish a complete cycle of discovery, knowledge revision, transfer and adaptation.
+
+PART V — RECOMMENDATIONS FOR BUILD STAGES B1–B4
+B1 — Build the seats pipeline
+
+Current proposal:
+
+Proposer.
+Grader.
+Topic-picker.
+Gated transitions.
+Recorded handovers.
+
+The architecture is sensible.
+
+An addition is recommended: the proposer should submit hypotheses based on discovered knowledge, rather than merely propose experiments.
+
+Each proposal should contain:
+
+What it believes.
+What evidence supports the belief.
+How confident it is.
+What evidence would contradict it.
+What experiment would distinguish competing explanations.
+What resources the experiment requires.
+
+The grader should independently evaluate those elements.
+
+This connects Stage 1's discovery capability to the larger research system.
+
+B2 — Build the caged allocator
+
+The allocator should account for the value of information.
+
+An experiment might not immediately improve performance but might eliminate an important uncertainty.
+
+The allocator should distinguish:
+
+Immediate performance improvement.
+Information gained.
+Uncertainty reduced.
+Future experiments enabled.
+Cost of acquiring that information.
+
+Otherwise, it risks choosing experiments that produce easily measurable short-term improvements rather than meaningful learning.
+
+B3 — Build the topic-picker and license seat
+
+Keep the topic-picker separate from the system that ultimately authorises experiments.
+
+A system should not be able to invent its own hypothesis, declare the hypothesis correct and authorise the resources needed to prove itself correct.
+
+The topic-picker should consider:
+
+Whether the question has already been answered.
+Whether the proposed experiment distinguishes competing explanations.
+Whether the proposed task is genuinely new.
+Whether the experiment is worth its cost.
+Whether the expected information is useful to the broader learning system.
+B4 — Close the loop
+
+The current proposal includes Monty, a decider, an artifact-only auditor and a round gate.
+
+Preserve the independent auditing requirement.
+
+The auditor must assess what the system actually did, not what it claims it did.
+
+It should be possible to reconstruct:
+
+What the system knew before an experiment.
+What it decided to investigate.
+What it observed.
+What it changed in its internal representation.
+Why it changed that representation.
+Whether the resulting decision improved performance.
+
+This would give Maieutics a more meaningful record of learning.
+
+PART VI — THE CENTRAL ARCHITECTURAL ISSUE
+Discovery is currently external to the agent
+
+This is the single most important architectural issue to address after Stage 1.
+
+Consider what happened in the v4.0 experiment:
+
+The navigator collected observations.
+Those observations were represented as visit information.
+An independent spectral clustering detector reconstructed the neighborhoods.
+The detector's output was compared against known ground truth.
+
+That is a legitimate discovery experiment.
+
+But the navigator itself did not perform the clustering or develop an explicit theory of the neighborhoods.
+
+This creates a gap between the capability demonstrated and the capability Maieutics ultimately wants.
+
+What has been demonstrated
+
+Environment with hidden structure → Navigator collects exploration evidence → Independent detector reconstructs hidden structure.
+
+What Maieutics ultimately needs to demonstrate
+
+Exploration → Internal representation → Theory formation → Prediction and experimentation → Revision and learning.
+
+The transition should become the central objective of the next phase.
+
+Otherwise, Maieutics risks building an excellent exploration system around an external analytical capability without demonstrating that the learning agent itself can develop and use knowledge.
+
+PART VII — PROPOSED STAGE 1.5
+Internal model formation and predictive discovery
+
+Introduce an additional experimental gate between Stage 1 and Stage 2.
+
+The experiment would work conceptually as follows:
+
+Give the agent an unfamiliar environment.
+Allow it to explore without access to underlying structural labels.
+Require it to construct its own representation of the environment.
+Ask it to predict relationships it has not yet observed.
+Test those predictions against previously unseen parts of the environment.
+Introduce an unexpected observation.
+Measure whether it updates its representation appropriately.
+
+The agent must produce the representation itself.
+
+An external evaluator can score it, but the evaluator cannot supply the missing knowledge.
+
+Predictive accuracy on held-out observations should be the primary outcome rather than merely measuring whether the agent can reconstruct a known grouping.
+
+This would establish a stronger foundation for Stage 2.
+
+It would also prevent the project from moving too quickly from successful exploration to claims of autonomous learning.
+
+PART VIII — EXPERIMENTAL EVIDENCE STRUCTURE
+
+The current project has good experimental practices:
+
+Preregistered success criteria.
+Explicit failure records.
+Independent evaluation.
+Multiple seeds.
+Reproducibility checks.
+Separate evidence ledgers.
+Explicit restrictions on what a successful stage authorises.
+
+These should be retained.
+
+Introduce a standard evidence table for every stage.
+
+Evidence category	Required information
+Hypothesis	Exactly what is being tested
+Mechanism	Why the proposed system should succeed
+Baseline	What it must outperform
+Controls	What alternative explanations are excluded
+Primary metric	What constitutes success
+Failure criteria	What result disproves the hypothesis
+Replication	Whether results reproduce independently
+Generalisation	Whether the result survives a new environment
+Limitations	What the experiment does not establish
+Next-stage permission	Exactly what the result authorises
+
+Two outstanding issues identified in the Stage 1 closeout should also be addressed:
+
+The closeout identifies an outstanding Gemini battery-review leg. This should be completed and documented before treating the independent review process as fully closed.
+The closeout explicitly says that the Stage 1 result does not automatically authorise Stage 2 or B1.
+
+These are sensible safeguards.
+
+The README and current index.html should also be synchronised so new researchers can identify the current experimental programme without accidentally relying on an older paper draft.
+
+PART IX — RECOMMENDED RESEARCH ROADMAP
+
+The preferred sequence is:
+
+Stage	Objective
+Stage 0	Temporal understanding
+Stage 1	Exploration and environmental discovery
+Stage 1.5	Internal model formation and predictive discovery
+Stage 2	Knowledge, memory and theory revision
+Stage 2.5	Memory resilience
+Stage 3A	Environmental adaptation
+Stage 3B	Cross-domain transfer
+Stage 3C	Novelty detection and theory development
+B1–B4	Integrated autonomous learning architecture
+
+Infrastructure, experiment tooling and isolated prototypes can be developed in parallel.
+
+However, an unproven capability should not become an assumed property of the integrated system.
+
+PART X — FINAL ASSESSMENT
+
+There are three particularly positive aspects of Maieutics.
+
+First: the project tests capabilities rather than simply building features.
+
+It asks whether a system can actually learn something rather than assuming that adding memory, an explorer or a planner creates intelligence.
+
+Second: the researchers have been willing to record failure.
+
+The Stage 1 progression from v1.2.4 to v3.0 to v4.0 is a good example.
+
+The researchers encountered a failure, investigated the measurement instrument, preserved the original verdicts and established a new experiment without moving the success threshold.
+
+Third: the project is beginning to distinguish exploration, memory, planning and knowledge.
+
+The bonus experiments suggest that these capabilities interact, but are not interchangeable.
+
+There is, however, one fundamental challenge:
+
+Maieutics needs to move from demonstrating that useful information can be extracted from an agent's behaviour to demonstrating that the agent itself can turn information into knowledge and use that knowledge to improve its behaviour.
+
+That is the transition that should become the central research objective.
+
+Final assessment
+
+Stage 1 provides credible, appropriately bounded evidence that structured exploration reveals hidden environmental structure better than its chosen controls.
+
+But it is a foundation, not proof of autonomous intelligence.
+
+The strongest recommendation is to introduce Stage 1.5, strengthen Stage 2 around internal knowledge formation and revision, and use those results to determine what the eventual autonomous learning architecture should actually contain.
+
+Sources reviewed
+Repository and README: https://github.com/Maieutics-Learning/maieutics
+index.html: https://github.com/Maieutics-Learning/maieutics/blob/main/index.html
+Stage 1 v4.0 closeout: https://github.com/Maieutics-Learning/maieutics/blob/main/src/evidence/stage1/stage1-v4-closeout.md
+Stage 1 evidence directory: https://github.com/Maieutics-Learning/maieutics/tree/main/src/evidence/stage1
+
+Qualification: This assessment reviews the documented repository and its reported experimental results. It is not an independent reproduction of the experiments.
+
+PART XI — ORIGINAL FOLLOW-UP REQUEST
+
+The user subsequently asked:
+
+"Go ahead and give me a full download of this current transcript including an AI friendly note near the end (not instructions, but thing more as an independent contextless reviewer)"
+
+The following note is intended to provide that independent context.
+
+PART XII — INDEPENDENT AI REVIEWER CONTEXT NOTE
+Maieutics: Research Context, Evidence and Open Questions
+
+Purpose of this note
+
+This section provides a self-contained description of the Maieutics project and the research discussion that preceded it.
+
+It is written for an AI reviewer who has not participated in the original conversation.
+
+It is not a set of instructions, a desired conclusion, or a request to agree with the preceding analysis.
+
+Its purpose is to make the relevant context available so that an independent reviewer can form its own assessment.
+
+A. Project background
+
+Maieutics is an experimental research project exploring the development of a self-directed learning system.
+
+Its broad ambition involves an agent that can explore unfamiliar environments, discover structure, form representations and theories, retain useful knowledge, evaluate new evidence, revise its understanding and improve its decisions.
+
+The project is organised into experimental stages and subsequent system-building stages.
+
+The central research distinction is between a system that collects useful information and a system that independently develops and uses knowledge.
+
+B. Stage 1 experimental context
+
+Stage 1 investigated whether a structured navigation strategy could reveal hidden environmental structure better than simpler exploration strategies.
+
+The environment consisted of a 48-node graph with three hidden neighborhoods.
+
+Within-neighborhood connections had probability 0.22, while between-neighborhood connections had probability 0.022.
+
+Three exploration strategies were compared:
+
+Navigator: chooses the least-visited neighboring room.
+Non-backtracking: avoids immediately returning to the previous room.
+Random: chooses randomly.
+
+The experiment used 20 paired seeds and 48 exploration steps.
+
+An external clustering process evaluated the ability to reconstruct hidden neighborhood assignments from the exploration evidence.
+
+The final v4.0 results reported:
+
+Measurement	Navigator	Non-backtracking	Random
+Coverage	0.820833	0.609375	0.479167
+Discovery ARI	0.658973	0.377350	0.221228
+
+Other reported results included:
+
+Discovery permutation p-value: 0.000002861.
+Navigator discovery wins: 19/20.
+Coverage wins: 20/20.
+Twin test: passed.
+Repeated execution: bit-identical.
+
+Earlier versions encountered problems with the structural detector. The researchers replaced the original label-propagation approach with a spectral grouping method, then selected a multi-restart k-means configuration after investigating detector performance.
+
+The final experimental verdict was PASS.
+
+C. Important methodological distinction
+
+The Stage 1 navigator collected observations, but an external detector performed the neighborhood reconstruction.
+
+This distinction matters when evaluating what the result demonstrates.
+
+The experiment provides evidence that the navigator's exploration produces information useful for structural reconstruction.
+
+It does not, by itself, establish that the navigator internally represents the discovered structure, develops an explanatory theory, or uses that theory for future decisions.
+
+An independent reviewer may wish to examine how much of the result is attributable to exploration policy, information accumulation, the particular graph construction and the decoder.
+
+D. Additional maze and memory experiments
+
+The repository also documents bonus experiments involving a 900-room maze and five hidden cheese locations.
+
+Among the reported observations:
+
+The navigator required a median of 1,214.5 steps to find the cheese in the initial experiment, compared with 67.5 steps for a perfect-information oracle.
+Removing half of its stored exploration information increased the median from 1,283 to 3,479.5 steps in a memory-damage experiment.
+A frontier planner achieved medians of 477.5 steps with full memory and 494 with half memory, compared with 3,479.5 for a greedy agent with half memory.
+Dynamic memory deletion reduced completion rates for both navigator and frontier-planner strategies.
+
+These results suggest potentially important relationships between memory integrity, planning and performance.
+
+They are bonus experiments, not additional official Stage 1 passes.
+
+E. Proposed future research questions
+
+The previous discussion identified several areas for further investigation:
+
+Can an agent construct its own internal representation of structure discovered through exploration?
+Can it predict unseen relationships using that representation?
+Can it identify when new evidence contradicts existing knowledge?
+Can it distinguish noisy observations from actual environmental changes?
+Can it revise an incorrect theory without discarding valid information?
+Does stored knowledge causally improve future decisions?
+Can it remain effective when memory is incomplete or degraded?
+Can it transfer useful principles to a genuinely different domain?
+Can it recognise novelty and develop useful new explanations?
+Can these capabilities be integrated into a reliable autonomous research architecture?
+F. Proposed Stage 1.5 concept
+
+One suggested addition is a stage testing internal model formation and predictive discovery.
+
+The proposed experiment would give the agent an unfamiliar environment, allow it to explore without access to structural labels, require it to construct its own representation, and then test predictions against held-out observations.
+
+An unexpected observation would subsequently test whether the agent appropriately updates its representation.
+
+The evaluator would score the agent's output without supplying the underlying knowledge.
+
+This is a proposal, not an established experiment or a demonstrated capability.
+
+G. Proposed Stage 2 and Stage 3 directions
+
+Stage 2 is intended to investigate memory use, particularly decisions where immediate rewards conflict with long-term knowledge.
+
+The discussion suggested strengthening this with explicit knowledge acquisition, representation, contradiction handling, investigation, decision-making and outcome verification.
+
+Stage 3 is intended to investigate:
+
+Environmental change.
+Cross-domain transfer.
+Novelty and adaptation.
+
+The discussion proposed separating novelty detection, model revision and creative problem-solving as distinct behaviours rather than treating them as equivalent.
+
+H. Broader system architecture
+
+The current roadmap also proposes B1–B4 build stages involving:
+
+Proposer and grader roles.
+Topic selection.
+Experiment allocation.
+Authorisation gates.
+Independent auditing.
+Recorded handovers.
+An integrated decision and research loop.
+
+The discussion suggested connecting these components to demonstrated capabilities, particularly by ensuring that hypotheses are evidence-based, experiment allocation accounts for information value, authorisation remains independent of proposal generation, and auditing examines actual artifacts and outcomes.
+
+I. Evidence limitations and uncertainties
+
+An independent assessment should distinguish:
+
+Results reported in repository artifacts.
+Results independently reproduced by another researcher.
+Proposed future experiments.
+Interpretations of existing results.
+Claims about the broader ambitions of the project.
+
+The previous analysis relied on the documented experimental results and did not independently execute the experiments.
+
+The Stage 1 closeout also identified an outstanding Gemini battery-review leg, which should be checked against the current repository before assuming the review process is fully complete.
+
+The README and index.html should also be checked for consistency.
+
+J. Questions that remain open
+
+Several questions are especially important to the scientific interpretation of Maieutics:
+
+How much of Stage 1's discovery result is specific to the graph topology and exploration budget?
+Would the navigator's advantage persist under alternative graph-generation processes?
+How robust is the result to different node counts, neighborhood structures and noise levels?
+What exactly constitutes an internal representation in this architecture?
+How can internally represented knowledge be distinguished from a useful collection of observations?
+What constitutes convincing evidence of theory formation rather than pattern matching?
+How should predictive generalisation be measured independently?
+What would count as genuine knowledge transfer rather than familiarity with a task family?
+How should the system's ability to revise beliefs be evaluated without rewarding indiscriminate updating?
+What experimental controls are necessary to establish that memory, rather than another component, caused improved performance?
+K. Scope of the preceding recommendations
+
+The recommendations in this document include an additional Stage 1.5, a strengthened Stage 2, a possible Stage 2.5, a more explicit Stage 3 sequence, and changes to the B1–B4 implementation architecture.
+
+These are research-design suggestions.
+
+They should not be mistaken for decisions already adopted by the project, results already obtained, or requirements established by the existing repository.
+
+L. Independent assessment perspective
+
+The project sits at an interesting boundary between exploration, representation learning, memory, planning and autonomous scientific investigation.
+
+Stage 1 offers a bounded experimental result concerning the usefulness of structured exploration.
+
+The broader project ambition is substantially more demanding.
+
+A useful independent assessment would examine both the strength of the existing evidence and the gap between the demonstrated capability and the intended system-level capability.
+
+The most consequential research question is whether an agent can independently turn observations into a persistent, predictive and revisable model of its environment, then use that model to improve decisions in situations that were not directly encountered during learning.
+
+That question remains open within the evidence summarised here.
+
+END OF DOCUMENT
+
+Document provenance: Compiled from the original user request, the ensuing assistant analysis, and the user's request for an independent AI context note.
+
+Important: This is a preserved research discussion and analysis, not a new experimental report or a claim that the proposed future stages have been completed.

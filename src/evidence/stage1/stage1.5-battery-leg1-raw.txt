@@ -1,0 +1,47 @@
+Based on the provided document, here is the faithful reconstruction of the Stage 1.5 mini-prereg:
+
+**1. Exact Claims Being Tested**
+*   **H1 (Formation):** A mouse that builds its own grouping from its own 48-step evidence can predict cluster relationships for FRONTIER rooms it has never entered, better than the same builder fed `nb`'s evidence.
+*   **H2 (Update):** After one contradicting observation, the updated representation improves predictions about the affected rooms without degrading predictions about unaffected rooms, compared to a frozen (no-update) representation.
+
+**2. Subjects, Comparators, and Controls**
+*   **Subjects:** `nav+builder` (primary subject).
+*   **Comparators:**
+    *   `nb+builder` (primary comparator, paired per seed).
+    *   `rand+builder` (rig; must lose to `nb-fed`).
+    *   Stage 1 external D2 decoder (report-only ceiling bridge; not a subject/not gated).
+*   **Controls:**
+    *   **(i) Shuffled-evidence control:** Builder fed a trace/counts from a DIFFERENT seed; must fall to chance.
+    *   **(ii) No-update control (for H2):** Frozen representation, same extra steps.
+    *   **(iii) Full-rebuild control (for H2):** Refit from all evidence including the surprise.
+    *   **(iv) Twin G':** Permuted labels; builder must be label-invariant.
+    *   **(v) Builder-input audit:** Static check and runtime assert that builder receives ONLY the frozen evidence object (E); any access to adjacency/labels aborts the run (VOID).
+
+**3. Primary Metrics**
+*   **H1:** Frontier pairwise prediction accuracy. For every (visited $v$, frontier $u$) pair, the predicted same-cluster/not is compared against truth. (Frontier $u$ = never entered but observed as a neighbour of $\ge 1$ visited room).
+*   **H2:** $\Delta$ targeted accuracy (pairs involving the surprised room) minus $\Delta$ unaffected accuracy, updated vs frozen.
+*   **Report-only bridges:** Absolute accuracy, ARI_all48 of the agent's visited+frontier assignment vs Stage 1's `.658973` (nav, external D2).
+
+**4. Pass/Fail Bars and Failure Criteria**
+*   **H1 PASS:** Permutation $p < .01$ AND sign $\ge 16/20$ on `nav+builder` vs `nb+builder` frontier accuracy.
+*   **Rig FAIL:** If `rand-fed` $\ge$ `nb-fed`, or shuffled $\approx$ real $\Rightarrow$ VALIDITY FAIL, claim void regardless of H1 numbers.
+*   **H2 PASS:** Updated beats frozen on targeted $\Delta$ with perm $p < .01$ + sign $\ge 16/20$, AND unaffected accuracy does not degrade vs frozen beyond a calibration-set band.
+*   **General Failure:** Twin/bit-identical failures $\Rightarrow$ VOID.
+*   **H2 Dependency:** H2 is judged only if H1's rig passes; H2 FAIL voids H2 only.
+
+**5. Authorizations (PASS/FAIL Outcomes)**
+*   **If H1 PASS:** Licensed to *draft* strengthened Stage 2 prereg (acquire $\to \dots \to$ verify + ablations).
+*   **If H1 + H2 PASS:** Same as above, with H2 serving as Stage 2's update-probe precedent.
+*   **If FAIL:** Licenses nothing; filed with equal prominence.
+*   **Note:** Stage 2 still requires its own prereg + countersign + fire. B1 remains gated on Stages 0–2 regardless.
+
+**6. Limitations and Open Decisions**
+*   **Limitations:**
+    1. Builder algorithm is supplied by the authors; passing shows the *system* forms predictive structure, not that the mouse invented grouping.
+    2. One graph, 20 seeds, tabular evidence only.
+    3. Frontier prediction uses observed incident doors; predicting structure with zero observed doors is untestable/not claimed.
+    4. H2 surprise is evaluator-selected; agent only sees the observation.
+    5. Single bench graph (`adjHash 068a7f88`) is a limitation (though a second-graph report-only arm is included).
+*   **Open Decisions (Owner/Countersign):**
+    *   **D1 (Evidence Object):** DECIDED — observed door lists.
+    *   **D2 (Builder):** DECIDED —

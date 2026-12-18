@@ -1,0 +1,31 @@
+### Review of Stage 1.5 Mini-Prereg v0.1
+
+#### 1. Leakage Paths
+*   **FLAW:** The "observed door lists" (D1) provide the agent with the local topology of every visited node. While the agent cannot see the full adjacency matrix, the builder (D2-relocated) is a spectral grouping algorithm. Spectral methods typically require a global Laplacian or a structured adjacency matrix to compute eigenvectors. If the builder is "reimplemented to consume ONLY evidence object E," there is a high risk that the "reimplementation" implicitly reconstructs the global graph from the union of local door lists, effectively bypassing the "exploration" constraint.
+*   **Severity:** MAJOR.
+*   **Fix:** Explicitly define the builder's input as a *sparse* matrix of only observed edges; prohibit the builder from assuming the existence of any node not explicitly visited, and forbid the use of global graph algorithms that require a complete adjacency matrix.
+
+#### 2. Degenerate/Undefined Cases
+*   **FLAW:** H1's primary metric depends on "frontier rooms" (rooms never entered but observed as a neighbour of $\ge 1$ visited room). There is no guarantee that a 48-step trace will produce a non-empty set of frontier rooms, or a set large enough to yield a statistically valid "pairwise prediction accuracy."
+*   **Severity:** MAJOR.
+*   **Fix:** Define a minimum threshold for frontier rooms (e.g., $N \ge 3$) required for a seed to be valid. If a seed fails this, it must be discarded *before* the 20-seed count is finalized, rather than treating it as a zero or a degenerate result.
+
+#### 3. Confounds
+*   **FLAW:** The comparison between `nav+builder` and `nb+builder` attributes success to "exploration quality." However, `nav` (least-visited neighbor) naturally discovers more unique nodes than `nb` (random) in 48 steps. The builder fed `nav` evidence has a larger graph to operate on. The "win" may be a trivial function of the number of nodes discovered, not the "quality" of the coverage.
+*   **Severity:** MAJOR.
+*   **Fix:** Implement a "size-matched" control where the `nb+builder` is fed a randomly sampled subset of the `nav` evidence (matching the number of nodes/edges discovered by `nb`) to isolate *where* the nodes were discovered from *how many* were discovered.
+
+#### 4. Statistical/Gating Errors
+*   **FLAW:** H2 (Surprise-update) is gated on H1's "rig pass." If the rig (rand-fed) fails (i.e., performs too well), the entire experiment is void. However, the draft allows H2 to be "judged only if H1's rig passes." This creates a loophole where a failed rig in H1 could be ignored if the researcher only cares about H2.
+*   **Severity:** MINOR.
+*   **Fix:** Explicitly state: "If any Rig FAIL occurs in E1, the entire Stage 1.5 trial is VOID, including E2."
+
+#### 5. Claim Overreach
+*   **FLAW:** The draft claims that H2 shows the updated representation "improves predictions... without degrading predictions about unaffected rooms." The metric provided is a "$\Delta$ targeted accuracy minus $\Delta$ unaffected accuracy." This is a difference of means, which is not a proof of non-degradation.
+*   **Severity:** MAJOR.
+*   **Fix:** H2 must require two separate gates: (1) $\Delta$ targeted accuracy $> 0$ (p < .01) AND (2) $\Delta$ unaffected accuracy $\ge 0$ (or within a tight non-inferiority bound). A single subtraction metric is insufficient to claim "no degradation."
+
+#### 6. Unimplementable/Underspecified Steps
+*   **FLAW:** The "surprise-update probe" (E2) selection rule is "the frontier room with the most observed doors whose true cluster differs from the builder's predicted majority cluster." This is underspecified: what happens if there is a tie for "most observed doors"? What happens if no frontier room's predicted cluster differs from the truth?
+*   **Severity:** MINOR.
+*   **Fix:** Specify a tie-breaking rule (e.g., lowest node index) and a fallback protocol for the "no misprediction" case (e.g., the trial is skipped for that seed).

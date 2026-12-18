@@ -1,4 +1,5 @@
 > **Current plan: ARCHIVED 2026-12-12 — v23 retired to `src/gameplan/archive/v23-frozen-2026-11-17.md`. No standing plan. The Phase 0–5 block below is archived context: read it as history, not the plan.**
+> **Current working plan (sync-checked 2026-12-17): `index.html` — FULL GAMEPLAN CHECKLIST (Stages 0–3 + build stages B1–B5), the live page where gated runs are recorded. Stage 0 GREEN; Stage 1 PASS (v4.0 discovery track, as scoped); Stage 1.5 is a PROPOSAL box spawned by Stage 1 (not run; its tick-box records acceptance of the proposal wording, not a pass); Stages 2–3 and B1–B5 remain gated behind their own mini-prereg + countersign + fire order. Everything below, including the v5 Gameplan block, is archived history — record, never todo.**
 
 # Teaching Small Models to Learn
 
