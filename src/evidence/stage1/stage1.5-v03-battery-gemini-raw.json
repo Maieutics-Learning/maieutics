@@ -1,0 +1,15 @@
+{
+  "leg": "gemini-v03-math-audit",
+  "artifact": "src/evidence/stage1/stage1.5-mini-prereg-v0.3-DRAFT.md",
+  "artifactChars": 21986,
+  "promptChars": 22831,
+  "result": {
+    "ok": true,
+    "outputs": "VERDICT: REJECT\n\n1. **Spectral builder internals entirely unstated:** §4 D2 imports \"frozen Stage 1 v4.0 D2 spectral grouping (multi-restart k-means)\" but specifies no Laplacian type (unnormalized, symmetric normalized, random walk), eigenvector selection, normalization of spectral embeddings, multi-restart count, restart PRNG/seeding mechanism, or convergence epsilon. Re-implementing D2 without this source code is impossible.  \nFatal: yes  \nPatch: Explicitly specify Laplacian variant, multi-restart count, k-means seeding algorithm/PRNG seed formula, tolerance, and maximum iterations in §4.\n\n2. **Donor assignment domain and assignment representation underspecified:** §5 E3 defines $A_{\\pi}(\\pi[r]) = A_{\\text{donor}}[r]$ and scores recipient $(v, u)$ pairs whose \"both endpoint IDs lie in $A_{\\pi}$'s domain\", but $A_{\\text{donor}}$ maps only visited rooms (not frontier rooms) unless the plurality rule is evaluated on the donor evidence. It is ambiguous whether $A_{\\text{donor}}$ includes frontier rooms, and how ties/unvisited IDs map under $\\pi$.  \nFatal: yes  \nPatch: Define $A_{\\text{donor}}$ explicitly as mapping all 48 room IDs or strictly visited+frontier rooms of the donor, stating how unmapped IDs are handled in the domain check.\n\n3. **Plurality rule ties across unvisited frontier rooms:** §4 specifies tie-breaking among candidate clusters for frontier room $u$ by earliest discovery order of member rooms. If an observed frontier room is adjacent only to visited rooms belonging to distinct clusters that are all empty or never discovered (impossible for visited) or tied in discovery steps, tie-breaking between equal-count clusters must be unambiguously defined as the minimum discovery step among incident visited rooms in each tied cluster.  \nFatal: no  \nPatch: Clarify tie-breaking: \"choose the cluster containing the visited neighbor of $u$ with the lowest discovery index.\"\n\n4. **Sign-flip permutation statistic for G1 zero-differences:** §5 E2.6 defines targeted accuracy differences $d_i$ and sign wins as $d_i > 0$, but does not specify the treatment of $d_i = 0$ in the sign-flip permutation distribution for test statistic $T = \\frac{1}{n_e}\\sum s_i d_i$ (i.e., whether signs $s_i \\in \\{-1, +1\\}$ flip zeros normally, or zeros are dropped before flipping).  \nFatal: no  \nPatch: Specify that in the sign-flip permutation test, exact zeros retain value $0$ under sign flips $s_i \\in \\{-1, +1\\}$ without dropping.",
+    "promptTokens": 6343,
+    "completionTokens": 595,
+    "tokensPerSec": 10.150948874877662,
+    "wallMs": 58615.24500000477,
+    "model": "gemini-flash-latest"
+  }
+}

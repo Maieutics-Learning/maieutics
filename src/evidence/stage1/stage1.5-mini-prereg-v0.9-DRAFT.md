@@ -1,0 +1,34 @@
+# Stage 1.5 mini-prereg v0.9 — frontier-directed explorer round (DRAFT, UNCOUNTERSIGNED) (2026-12-17)
+
+Status: DRAFT filed **before** any v0.9 compute. Owner order 2026-12-17: "Lets figure out where to improve, draft a new prereg" (analysis: `stage1.5-v09-improvement-analysis.md`). Verdicts named: v0.3 VALIDITY FAIL (`c308fda1`); v0.4A/B/C STOPs (`d8d059b2`/`edcbb01c`/`ea1ece76`); v0.5 STOP (`fceaf13a`); v0.6 STOP (`1f2b0633`); v0.7 GATE PASS (`fcebf673`); **v0.7-confirmatory FIRED VALIDITY FAIL** (`96c00fde`); **v0.8 STOP** (`c3307583`, best B13 31/40 < 34). **The bar does not move:** calibration gate 34/40 both contrasts; confirmatory p<.01 AND ≥16/20. Fresh calibration block **4001–4040**; confirmatory **3001–3020** reserved/unscored and disjoint (never scored in any round). Spent: 7–26, 401–420, 601–640, 701–740, 801–840, 901–940, 1001–1020, 1101–1140, 1201–1240, 2001–2040.
+
+Claim framing (honest label, frozen): the explorer is half the mechanism. A PASS under this prereg licenses the claim "**frontier-directed exploration + tau-regularized normalized-spectral builder** beats the non-backtracking comparator on internal frontier prediction" — a new system claim. It does **not** retroactively validate the Stage-1-verbatim least-visited (nav) claim tested in v0.3/v07conf, which stands failed. Stage 1 PASS (`ed548662`) untouched either way.
+
+Rationale (improvement analysis): seven builder rounds plateau at fresh-block 29–32/40 (true win rate ~75% vs ~85% needed); no ledger feature of the visited subset strongly predicts diffNavNb (best r=0.453, n=20), so this round tests a *shape* hypothesis — BFS-to-frontier traversal saturates territory faster, yielding more induced edges and a more regular degree distribution — measured at the unchanged gate before any confirmatory spend. Known risk, named in advance: near-saturated visited sets shrink the frontier and may produce degenerate seeds (ineligibility is a measured outcome, not repairable post-hoc).
+
+## 1. Frozen components (verbatim)
+
+Graph `068a7f88`; `mulberry32`/`choiceIndex`/`startNode`/`buildGraph`/`buildTwin` from `stage1-driver-v4.0.js` (sourceHash `abde4681`); evidence E (doors recorded at first visit, as frozen sweeps); spectral helpers incl. `jacobiEigen/kmeansMulti`; plurality frontier rule (v0.3 §4); rig R1 (index within 4001–4040, 99 reps `shuffleRooms(940000+1009b+13i+1)`); P0 own-frontier probing; scorer-side truth only; discovery-order tie-breaking only. Builder for all configs: **B13** (tau-regularized normalized d=2, visited-induced; v0.8 §2 verbatim: L_τ = I − D_τ^(−1/2)AD_τ^(−1/2), D_τ = D + τI, τ = mean node degree, `kmeansMulti`, plurality frontier; guard n<6 → singleton labels). Comparator arms unchanged: nb (salt 2), rand (salt 3), Stage-1-verbatim `runArm`.
+
+## 2. New explorer policies (mouse-side information only — frozen definitions)
+
+Mouse-side state, exactly as `runArm` maintains: `counts[]` (own visit counts), `disc[]` (discovery order; a room's neighbours become discovered when it is first visited), `prev`, `cur`, and `doorsObserved[room]` = true door list of each visited room (recorded on first visit). The explorer never sees unvisited rooms' doors or true clusters. wf arms use salt **11** (wfA) / **12** (wfB) in `choiceIndex(seed, step, salt, len)`.
+
+Shared rule: *unvisited neighbour first* — if any neighbour of `cur` has `counts==0`, the candidate set is exactly those neighbours.
+
+- **wfA (BFS-to-frontier):** (1) If unvisited neighbours exist: among them pick by (counts asc — all 0 — then `disc` asc, then `choiceIndex(seed,step,11,tied.length)` among disc-tied; disc is unique per room, so earliest-discovered unvisited neighbour, RNG only if disc ties). (2) Else compute multi-source BFS distances `td[]` over the visited-room graph (edges from `doorsObserved`, visited endpoints only) with sources = visited rooms having ≥1 neighbour with `counts==0` ("frontier-adjacent"). Candidates = neighbours of `cur` with `td == td[cur]−1` (strictly closer to a frontier-adjacent room); pick min by (counts asc, disc asc), `choiceIndex(seed,step,11,·)` on ties. (3) If no frontier-adjacent room exists (frontier exhausted): Stage-1 nav rule with salt 11.
+- **wfB (deepest-frontier):** (1) If unvisited neighbours exist: pick the earliest-discovered one (`disc` asc; deterministic, salt 12 unused in this branch). (2) Else BFS as wfA but sources weighted by recency: among frontier-adjacent rooms on a shortest path, prefer the one with **largest** `disc` (most recently discovered) — implemented as BFS by (distance asc, source disc desc) lexicographic multi-source labelling; candidate step = neighbour whose label has minimal (distance, then −sourceDisc), tie-break (counts asc, disc asc, `choiceIndex(seed,step,12,·)`). (3) Frontier exhausted: nav rule with salt 12.
+
+Both policies move one step per step-count (trace length 49 incl. start at T*=48), same `discover()` semantics as `runArm`. Any implementation ambiguity discovered at sweep-build time is resolved in favour of *this text* and recorded in the sweep header; the sweep is parse-checked constructed-only before running.
+
+## 3. Grid (3 configs, all B13 P0 @48, order frozen)
+
+`wfA-B13P0@48` · `wfB-B13P0@48` · `nav-B13P0@48` (anchor replication, Stage-1 nav salt 1 — same-block ruler). Contrast NN = explorer-arm vs nb accuracy through B13; rig R1 = nb real vs nb permuted through B13 (builder-only, identical across configs; computed once, reported per config). Traces for nb/rand computed once per seed and shared across configs.
+
+## 4. Contrasts, eligibility, selection (bar unchanged)
+
+As v0.4B §4 (index within 4001–4040): eligible iff 0 degenerate seeds both contrasts (degenerate = probe-pair positivity 0 or all, per frozen `scorePairs`); score = min(winsNN, winsRig), tie-breaks meanNN, meanRig, grid order; **STOP iff no eligible or selected winsNN<34 or winsRig<34**. All configs reported with per-seed rows (accuracies, pairs, distinct, frontier size). Donor control (E3-adapted, 999 reps) only for a selected config, filed for band-setting. Selection of wfA vs wfB is by this rule only — no post-hoc explorer tweaking within this prereg.
+
+## 5. Consequences
+
+Pass → v0.9-confirmatory draft freezing the selected config verbatim (predictive mean-of-20 donor bands: central-95% bootstrap of mean-of-20 seed controls from the selected config's 40 calibration seed controls, 9999 resamples, constants frozen in that draft; H2 report-only; twin/audit asserts; seeds **3001–3020**; bars p<.01 AND ≥16/20 unchanged) → battery → countersign → driver parse-check (constructed-only, NOT run) → separate fire order. STOP → closeout; Stage 1.5 rests with park (option E) as the standing alternative; any further explorer variant needs a new prereg version. This draft alone authorises nothing: calibration runs require owner approval of this draft; confirmatory additionally requires the full countersign chain above.

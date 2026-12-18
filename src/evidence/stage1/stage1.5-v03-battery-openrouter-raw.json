@@ -1,0 +1,12 @@
+{
+  "leg": "openrouter-v03-redteam",
+  "artifact": "src/evidence/stage1/stage1.5-mini-prereg-v0.3-DRAFT.md",
+  "artifactChars": 21986,
+  "promptChars": 22660,
+  "result": {
+    "ok": false,
+    "reason": "no-text finish=length",
+    "wallMs": 6872.035000026226,
+    "model": "liquid/lfm-3-1.7b:free"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "leg": "groq-v03-rival",
+  "artifact": "src/evidence/stage1/stage1.5-mini-prereg-v0.3-DRAFT.md",
+  "artifactChars": 21986,
+  "promptChars": 22714,
+  "result": {
+    "ok": true,
+    "outputs": "VERDICT: PARTIAL  \n\n1. **Rival mechanism**: The builder is effectively a re‑implementation of the external Stage 1 decoder, using the same evidence to compute predictions.  \n   *Fatal: yes*  \n   *Patch: Add a test that the builder’s internal cluster assignments (R1) differ from the external decoder’s assignments on the same evidence; if identical, flag a validity fail.*\n\n2. **Cheapest killer test**: Compare the builder’s representation to the external decoder’s representation on the same evidence; identical representations imply no new internal model.  \n   *Fatal: yes*  \n   *Patch: Insert a “representation‑identity” check in the driver that aborts if R1 equals the external decoder’s output.*\n\n3. **Spec bars missing**: The donor control only permutes room IDs; it does not guard against the builder using the evidence to compute predictions that are functionally equivalent to the external decoder.  \n   *Fatal: no*  \n   *Patch: Extend donor control to include a permutation of evidence edges and require the builder’s predictions to be invariant under this permutation.*\n\n4. **Builder‑input audit**: Ensures only evidence is read, but does not prevent the builder from computing predictions directly from evidence without forming a representation.  \n   *Fatal: no*  \n   *Patch: Require the builder to expose an intermediate representation object that is inspected by the test harness.*\n\n5. **Label‑invariance test**: Twin G′ checks label mapping but not that the representation is non‑trivial; a trivial majority‑vote rule could satisfy the test.  \n   *Fatal: no*  \n   *Patch: Add a complexity metric (e.g., number of distinct clusters, entropy) to the representation and require it to exceed a minimal threshold.*\n\n6. **H2 update gate**: The update operator is defined as a full rebuild; this is not a distinct revision mechanism, so the claim of “surprise‑update” is vacuous.  \n   *Fatal: no*  \n   *Patch: Replace the rebuild‑equivalent update with an incremental update algorithm that modifies only the affected part of the representation.*\n\n7. **Missing cross‑validation**: The spec relies on a single graph; no out‑of‑sample graph is used to test generalisation beyond the calibration graph.  \n   *Fatal: no*  \n   *Patch: Include a second, independent graph for a blind test of the builder’s predictions, gating the claim on performance on this graph.*\n\n8. **No test of prediction mechanism**: The plurality rule is a trivial heuristic; the spec does not test whether the builder’s predictions are actually derived from the representation.  \n   *Fatal: no*  \n   *Patch: Instrument the builder to log the decision path for each frontier prediction and verify that it uses the representation’s cluster labels, not a hard‑coded rule.*",
+    "promptTokens": 5827,
+    "completionTokens": 3173,
+    "tokensPerSec": 676.4492066227276,
+    "wallMs": 4690.704999983311,
+    "model": "openai/gpt-oss-20b"
+  }
+}
