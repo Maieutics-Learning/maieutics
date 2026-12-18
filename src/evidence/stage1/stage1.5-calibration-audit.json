@@ -1,0 +1,1588 @@
+{
+  "scope": "Post-execution calibration audit. Diagnostic controls and historical identity only.",
+  "originalCanonicalHash": "2b9edc28",
+  "originalReproducedExactly": true,
+  "historicalIdentity": {
+    "matched": 120,
+    "total": 120,
+    "rows": [
+      {
+        "seed": 7,
+        "arm": "nav",
+        "expectedHash": "f3642fb5",
+        "actualHash": "f3642fb5",
+        "identical": true
+      },
+      {
+        "seed": 7,
+        "arm": "nb",
+        "expectedHash": "bc0f2c7c",
+        "actualHash": "bc0f2c7c",
+        "identical": true
+      },
+      {
+        "seed": 7,
+        "arm": "rand",
+        "expectedHash": "b4e52bc9",
+        "actualHash": "b4e52bc9",
+        "identical": true
+      },
+      {
+        "seed": 7,
+        "arm": "navPrime",
+        "expectedHash": "344508fb",
+        "actualHash": "344508fb",
+        "identical": true
+      },
+      {
+        "seed": 7,
+        "arm": "nbPrime",
+        "expectedHash": "233eadc9",
+        "actualHash": "233eadc9",
+        "identical": true
+      },
+      {
+        "seed": 7,
+        "arm": "randPrime",
+        "expectedHash": "aa81dbcf",
+        "actualHash": "aa81dbcf",
+        "identical": true
+      },
+      {
+        "seed": 8,
+        "arm": "nav",
+        "expectedHash": "55dbe2e0",
+        "actualHash": "55dbe2e0",
+        "identical": true
+      },
+      {
+        "seed": 8,
+        "arm": "nb",
+        "expectedHash": "a2c16a11",
+        "actualHash": "a2c16a11",
+        "identical": true
+      },
+      {
+        "seed": 8,
+        "arm": "rand",
+        "expectedHash": "8c6521ed",
+        "actualHash": "8c6521ed",
+        "identical": true
+      },
+      {
+        "seed": 8,
+        "arm": "navPrime",
+        "expectedHash": "91c29b7f",
+        "actualHash": "91c29b7f",
+        "identical": true
+      },
+      {
+        "seed": 8,
+        "arm": "nbPrime",
+        "expectedHash": "bad48cd8",
+        "actualHash": "bad48cd8",
+        "identical": true
+      },
+      {
+        "seed": 8,
+        "arm": "randPrime",
+        "expectedHash": "d375869b",
+        "actualHash": "d375869b",
+        "identical": true
+      },
+      {
+        "seed": 9,
+        "arm": "nav",
+        "expectedHash": "4cea25ec",
+        "actualHash": "4cea25ec",
+        "identical": true
+      },
+      {
+        "seed": 9,
+        "arm": "nb",
+        "expectedHash": "a25dffae",
+        "actualHash": "a25dffae",
+        "identical": true
+      },
+      {
+        "seed": 9,
+        "arm": "rand",
+        "expectedHash": "65caaa5d",
+        "actualHash": "65caaa5d",
+        "identical": true
+      },
+      {
+        "seed": 9,
+        "arm": "navPrime",
+        "expectedHash": "5aaa933d",
+        "actualHash": "5aaa933d",
+        "identical": true
+      },
+      {
+        "seed": 9,
+        "arm": "nbPrime",
+        "expectedHash": "f2936a46",
+        "actualHash": "f2936a46",
+        "identical": true
+      },
+      {
+        "seed": 9,
+        "arm": "randPrime",
+        "expectedHash": "d60e4d9a",
+        "actualHash": "d60e4d9a",
+        "identical": true
+      },
+      {
+        "seed": 10,
+        "arm": "nav",
+        "expectedHash": "52edd735",
+        "actualHash": "52edd735",
+        "identical": true
+      },
+      {
+        "seed": 10,
+        "arm": "nb",
+        "expectedHash": "c98ddfe9",
+        "actualHash": "c98ddfe9",
+        "identical": true
+      },
+      {
+        "seed": 10,
+        "arm": "rand",
+        "expectedHash": "b4f5e13b",
+        "actualHash": "b4f5e13b",
+        "identical": true
+      },
+      {
+        "seed": 10,
+        "arm": "navPrime",
+        "expectedHash": "a9935667",
+        "actualHash": "a9935667",
+        "identical": true
+      },
+      {
+        "seed": 10,
+        "arm": "nbPrime",
+        "expectedHash": "b45c57c4",
+        "actualHash": "b45c57c4",
+        "identical": true
+      },
+      {
+        "seed": 10,
+        "arm": "randPrime",
+        "expectedHash": "97c0012c",
+        "actualHash": "97c0012c",
+        "identical": true
+      },
+      {
+        "seed": 11,
+        "arm": "nav",
+        "expectedHash": "65a5a4c2",
+        "actualHash": "65a5a4c2",
+        "identical": true
+      },
+      {
+        "seed": 11,
+        "arm": "nb",
+        "expectedHash": "02e8acd5",
+        "actualHash": "02e8acd5",
+        "identical": true
+      },
+      {
+        "seed": 11,
+        "arm": "rand",
+        "expectedHash": "a7857f7e",
+        "actualHash": "a7857f7e",
+        "identical": true
+      },
+      {
+        "seed": 11,
+        "arm": "navPrime",
+        "expectedHash": "3b8079c7",
+        "actualHash": "3b8079c7",
+        "identical": true
+      },
+      {
+        "seed": 11,
+        "arm": "nbPrime",
+        "expectedHash": "c1bed3c8",
+        "actualHash": "c1bed3c8",
+        "identical": true
+      },
+      {
+        "seed": 11,
+        "arm": "randPrime",
+        "expectedHash": "6c8fdcc5",
+        "actualHash": "6c8fdcc5",
+        "identical": true
+      },
+      {
+        "seed": 12,
+        "arm": "nav",
+        "expectedHash": "bda0500a",
+        "actualHash": "bda0500a",
+        "identical": true
+      },
+      {
+        "seed": 12,
+        "arm": "nb",
+        "expectedHash": "423e7a27",
+        "actualHash": "423e7a27",
+        "identical": true
+      },
+      {
+        "seed": 12,
+        "arm": "rand",
+        "expectedHash": "851b23da",
+        "actualHash": "851b23da",
+        "identical": true
+      },
+      {
+        "seed": 12,
+        "arm": "navPrime",
+        "expectedHash": "b1f1ea75",
+        "actualHash": "b1f1ea75",
+        "identical": true
+      },
+      {
+        "seed": 12,
+        "arm": "nbPrime",
+        "expectedHash": "4900f006",
+        "actualHash": "4900f006",
+        "identical": true
+      },
+      {
+        "seed": 12,
+        "arm": "randPrime",
+        "expectedHash": "45705501",
+        "actualHash": "45705501",
+        "identical": true
+      },
+      {
+        "seed": 13,
+        "arm": "nav",
+        "expectedHash": "698f7079",
+        "actualHash": "698f7079",
+        "identical": true
+      },
+      {
+        "seed": 13,
+        "arm": "nb",
+        "expectedHash": "08c3aa00",
+        "actualHash": "08c3aa00",
+        "identical": true
+      },
+      {
+        "seed": 13,
+        "arm": "rand",
+        "expectedHash": "ad604788",
+        "actualHash": "ad604788",
+        "identical": true
+      },
+      {
+        "seed": 13,
+        "arm": "navPrime",
+        "expectedHash": "d8600c85",
+        "actualHash": "d8600c85",
+        "identical": true
+      },
+      {
+        "seed": 13,
+        "arm": "nbPrime",
+        "expectedHash": "acc7b738",
+        "actualHash": "acc7b738",
+        "identical": true
+      },
+      {
+        "seed": 13,
+        "arm": "randPrime",
+        "expectedHash": "bf426cca",
+        "actualHash": "bf426cca",
+        "identical": true
+      },
+      {
+        "seed": 14,
+        "arm": "nav",
+        "expectedHash": "c32e6842",
+        "actualHash": "c32e6842",
+        "identical": true
+      },
+      {
+        "seed": 14,
+        "arm": "nb",
+        "expectedHash": "5dba312e",
+        "actualHash": "5dba312e",
+        "identical": true
+      },
+      {
+        "seed": 14,
+        "arm": "rand",
+        "expectedHash": "cb6f14d9",
+        "actualHash": "cb6f14d9",
+        "identical": true
+      },
+      {
+        "seed": 14,
+        "arm": "navPrime",
+        "expectedHash": "5d368e0c",
+        "actualHash": "5d368e0c",
+        "identical": true
+      },
+      {
+        "seed": 14,
+        "arm": "nbPrime",
+        "expectedHash": "d248bd97",
+        "actualHash": "d248bd97",
+        "identical": true
+      },
+      {
+        "seed": 14,
+        "arm": "randPrime",
+        "expectedHash": "d86c8123",
+        "actualHash": "d86c8123",
+        "identical": true
+      },
+      {
+        "seed": 15,
+        "arm": "nav",
+        "expectedHash": "254ea92c",
+        "actualHash": "254ea92c",
+        "identical": true
+      },
+      {
+        "seed": 15,
+        "arm": "nb",
+        "expectedHash": "b9f2d409",
+        "actualHash": "b9f2d409",
+        "identical": true
+      },
+      {
+        "seed": 15,
+        "arm": "rand",
+        "expectedHash": "f4ed5a70",
+        "actualHash": "f4ed5a70",
+        "identical": true
+      },
+      {
+        "seed": 15,
+        "arm": "navPrime",
+        "expectedHash": "73c11528",
+        "actualHash": "73c11528",
+        "identical": true
+      },
+      {
+        "seed": 15,
+        "arm": "nbPrime",
+        "expectedHash": "825718f8",
+        "actualHash": "825718f8",
+        "identical": true
+      },
+      {
+        "seed": 15,
+        "arm": "randPrime",
+        "expectedHash": "c72d0b6a",
+        "actualHash": "c72d0b6a",
+        "identical": true
+      },
+      {
+        "seed": 16,
+        "arm": "nav",
+        "expectedHash": "62f47890",
+        "actualHash": "62f47890",
+        "identical": true
+      },
+      {
+        "seed": 16,
+        "arm": "nb",
+        "expectedHash": "7c1b019c",
+        "actualHash": "7c1b019c",
+        "identical": true
+      },
+      {
+        "seed": 16,
+        "arm": "rand",
+        "expectedHash": "7da10dfe",
+        "actualHash": "7da10dfe",
+        "identical": true
+      },
+      {
+        "seed": 16,
+        "arm": "navPrime",
+        "expectedHash": "b3cd2f2d",
+        "actualHash": "b3cd2f2d",
+        "identical": true
+      },
+      {
+        "seed": 16,
+        "arm": "nbPrime",
+        "expectedHash": "9a2f99d2",
+        "actualHash": "9a2f99d2",
+        "identical": true
+      },
+      {
+        "seed": 16,
+        "arm": "randPrime",
+        "expectedHash": "7ec08989",
+        "actualHash": "7ec08989",
+        "identical": true
+      },
+      {
+        "seed": 17,
+        "arm": "nav",
+        "expectedHash": "001e5e61",
+        "actualHash": "001e5e61",
+        "identical": true
+      },
+      {
+        "seed": 17,
+        "arm": "nb",
+        "expectedHash": "e6b4019d",
+        "actualHash": "e6b4019d",
+        "identical": true
+      },
+      {
+        "seed": 17,
+        "arm": "rand",
+        "expectedHash": "38635f95",
+        "actualHash": "38635f95",
+        "identical": true
+      },
+      {
+        "seed": 17,
+        "arm": "navPrime",
+        "expectedHash": "cea9d414",
+        "actualHash": "cea9d414",
+        "identical": true
+      },
+      {
+        "seed": 17,
+        "arm": "nbPrime",
+        "expectedHash": "81e2538b",
+        "actualHash": "81e2538b",
+        "identical": true
+      },
+      {
+        "seed": 17,
+        "arm": "randPrime",
+        "expectedHash": "4d29284e",
+        "actualHash": "4d29284e",
+        "identical": true
+      },
+      {
+        "seed": 18,
+        "arm": "nav",
+        "expectedHash": "183f5f5f",
+        "actualHash": "183f5f5f",
+        "identical": true
+      },
+      {
+        "seed": 18,
+        "arm": "nb",
+        "expectedHash": "1184f3af",
+        "actualHash": "1184f3af",
+        "identical": true
+      },
+      {
+        "seed": 18,
+        "arm": "rand",
+        "expectedHash": "36882f8d",
+        "actualHash": "36882f8d",
+        "identical": true
+      },
+      {
+        "seed": 18,
+        "arm": "navPrime",
+        "expectedHash": "1e189073",
+        "actualHash": "1e189073",
+        "identical": true
+      },
+      {
+        "seed": 18,
+        "arm": "nbPrime",
+        "expectedHash": "c8809d5b",
+        "actualHash": "c8809d5b",
+        "identical": true
+      },
+      {
+        "seed": 18,
+        "arm": "randPrime",
+        "expectedHash": "b62da494",
+        "actualHash": "b62da494",
+        "identical": true
+      },
+      {
+        "seed": 19,
+        "arm": "nav",
+        "expectedHash": "0e5ad3ff",
+        "actualHash": "0e5ad3ff",
+        "identical": true
+      },
+      {
+        "seed": 19,
+        "arm": "nb",
+        "expectedHash": "07ce7b11",
+        "actualHash": "07ce7b11",
+        "identical": true
+      },
+      {
+        "seed": 19,
+        "arm": "rand",
+        "expectedHash": "987bd791",
+        "actualHash": "987bd791",
+        "identical": true
+      },
+      {
+        "seed": 19,
+        "arm": "navPrime",
+        "expectedHash": "d14ed8f1",
+        "actualHash": "d14ed8f1",
+        "identical": true
+      },
+      {
+        "seed": 19,
+        "arm": "nbPrime",
+        "expectedHash": "53b7a7e0",
+        "actualHash": "53b7a7e0",
+        "identical": true
+      },
+      {
+        "seed": 19,
+        "arm": "randPrime",
+        "expectedHash": "6360a69a",
+        "actualHash": "6360a69a",
+        "identical": true
+      },
+      {
+        "seed": 20,
+        "arm": "nav",
+        "expectedHash": "2fc4054b",
+        "actualHash": "2fc4054b",
+        "identical": true
+      },
+      {
+        "seed": 20,
+        "arm": "nb",
+        "expectedHash": "25a0c197",
+        "actualHash": "25a0c197",
+        "identical": true
+      },
+      {
+        "seed": 20,
+        "arm": "rand",
+        "expectedHash": "59041e57",
+        "actualHash": "59041e57",
+        "identical": true
+      },
+      {
+        "seed": 20,
+        "arm": "navPrime",
+        "expectedHash": "325b0698",
+        "actualHash": "325b0698",
+        "identical": true
+      },
+      {
+        "seed": 20,
+        "arm": "nbPrime",
+        "expectedHash": "46179cef",
+        "actualHash": "46179cef",
+        "identical": true
+      },
+      {
+        "seed": 20,
+        "arm": "randPrime",
+        "expectedHash": "e8a91804",
+        "actualHash": "e8a91804",
+        "identical": true
+      },
+      {
+        "seed": 21,
+        "arm": "nav",
+        "expectedHash": "833cf3d4",
+        "actualHash": "833cf3d4",
+        "identical": true
+      },
+      {
+        "seed": 21,
+        "arm": "nb",
+        "expectedHash": "dc852be5",
+        "actualHash": "dc852be5",
+        "identical": true
+      },
+      {
+        "seed": 21,
+        "arm": "rand",
+        "expectedHash": "57b9d065",
+        "actualHash": "57b9d065",
+        "identical": true
+      },
+      {
+        "seed": 21,
+        "arm": "navPrime",
+        "expectedHash": "1a119b94",
+        "actualHash": "1a119b94",
+        "identical": true
+      },
+      {
+        "seed": 21,
+        "arm": "nbPrime",
+        "expectedHash": "fa398b1e",
+        "actualHash": "fa398b1e",
+        "identical": true
+      },
+      {
+        "seed": 21,
+        "arm": "randPrime",
+        "expectedHash": "6d00e3dc",
+        "actualHash": "6d00e3dc",
+        "identical": true
+      },
+      {
+        "seed": 22,
+        "arm": "nav",
+        "expectedHash": "1743a84b",
+        "actualHash": "1743a84b",
+        "identical": true
+      },
+      {
+        "seed": 22,
+        "arm": "nb",
+        "expectedHash": "0760a1fc",
+        "actualHash": "0760a1fc",
+        "identical": true
+      },
+      {
+        "seed": 22,
+        "arm": "rand",
+        "expectedHash": "86fdf575",
+        "actualHash": "86fdf575",
+        "identical": true
+      },
+      {
+        "seed": 22,
+        "arm": "navPrime",
+        "expectedHash": "671d33d9",
+        "actualHash": "671d33d9",
+        "identical": true
+      },
+      {
+        "seed": 22,
+        "arm": "nbPrime",
+        "expectedHash": "ba11613e",
+        "actualHash": "ba11613e",
+        "identical": true
+      },
+      {
+        "seed": 22,
+        "arm": "randPrime",
+        "expectedHash": "d022a2a3",
+        "actualHash": "d022a2a3",
+        "identical": true
+      },
+      {
+        "seed": 23,
+        "arm": "nav",
+        "expectedHash": "ce5dd60b",
+        "actualHash": "ce5dd60b",
+        "identical": true
+      },
+      {
+        "seed": 23,
+        "arm": "nb",
+        "expectedHash": "e6b5f030",
+        "actualHash": "e6b5f030",
+        "identical": true
+      },
+      {
+        "seed": 23,
+        "arm": "rand",
+        "expectedHash": "ae22c46c",
+        "actualHash": "ae22c46c",
+        "identical": true
+      },
+      {
+        "seed": 23,
+        "arm": "navPrime",
+        "expectedHash": "28216d11",
+        "actualHash": "28216d11",
+        "identical": true
+      },
+      {
+        "seed": 23,
+        "arm": "nbPrime",
+        "expectedHash": "5b03087a",
+        "actualHash": "5b03087a",
+        "identical": true
+      },
+      {
+        "seed": 23,
+        "arm": "randPrime",
+        "expectedHash": "2aa0320f",
+        "actualHash": "2aa0320f",
+        "identical": true
+      },
+      {
+        "seed": 24,
+        "arm": "nav",
+        "expectedHash": "1f9cd7fb",
+        "actualHash": "1f9cd7fb",
+        "identical": true
+      },
+      {
+        "seed": 24,
+        "arm": "nb",
+        "expectedHash": "5a46051c",
+        "actualHash": "5a46051c",
+        "identical": true
+      },
+      {
+        "seed": 24,
+        "arm": "rand",
+        "expectedHash": "2e9de7be",
+        "actualHash": "2e9de7be",
+        "identical": true
+      },
+      {
+        "seed": 24,
+        "arm": "navPrime",
+        "expectedHash": "e2f5e919",
+        "actualHash": "e2f5e919",
+        "identical": true
+      },
+      {
+        "seed": 24,
+        "arm": "nbPrime",
+        "expectedHash": "21abc15a",
+        "actualHash": "21abc15a",
+        "identical": true
+      },
+      {
+        "seed": 24,
+        "arm": "randPrime",
+        "expectedHash": "2abe11e9",
+        "actualHash": "2abe11e9",
+        "identical": true
+      },
+      {
+        "seed": 25,
+        "arm": "nav",
+        "expectedHash": "bfc9af4c",
+        "actualHash": "bfc9af4c",
+        "identical": true
+      },
+      {
+        "seed": 25,
+        "arm": "nb",
+        "expectedHash": "daf4a66f",
+        "actualHash": "daf4a66f",
+        "identical": true
+      },
+      {
+        "seed": 25,
+        "arm": "rand",
+        "expectedHash": "328c941c",
+        "actualHash": "328c941c",
+        "identical": true
+      },
+      {
+        "seed": 25,
+        "arm": "navPrime",
+        "expectedHash": "a0b334f8",
+        "actualHash": "a0b334f8",
+        "identical": true
+      },
+      {
+        "seed": 25,
+        "arm": "nbPrime",
+        "expectedHash": "74ed8f97",
+        "actualHash": "74ed8f97",
+        "identical": true
+      },
+      {
+        "seed": 25,
+        "arm": "randPrime",
+        "expectedHash": "4f49b34e",
+        "actualHash": "4f49b34e",
+        "identical": true
+      },
+      {
+        "seed": 26,
+        "arm": "nav",
+        "expectedHash": "f332e5e4",
+        "actualHash": "f332e5e4",
+        "identical": true
+      },
+      {
+        "seed": 26,
+        "arm": "nb",
+        "expectedHash": "0ac63f31",
+        "actualHash": "0ac63f31",
+        "identical": true
+      },
+      {
+        "seed": 26,
+        "arm": "rand",
+        "expectedHash": "87e93ccc",
+        "actualHash": "87e93ccc",
+        "identical": true
+      },
+      {
+        "seed": 26,
+        "arm": "navPrime",
+        "expectedHash": "558b26f7",
+        "actualHash": "558b26f7",
+        "identical": true
+      },
+      {
+        "seed": 26,
+        "arm": "nbPrime",
+        "expectedHash": "41872dc8",
+        "actualHash": "41872dc8",
+        "identical": true
+      },
+      {
+        "seed": 26,
+        "arm": "randPrime",
+        "expectedHash": "e9924099",
+        "actualHash": "e9924099",
+        "identical": true
+      }
+    ]
+  },
+  "errata": {
+    "sameGraphDonorMean": "Original field is the pooled real-case accuracy. It did not measure a donor control.",
+    "band95": "Original band uses 60-case pooled means. It is diagnostic and cannot be frozen as a 20-seed per-arm acceptance interval.",
+    "proposedMeanLossMargin": "Original margin uses ordinary continuation, with no forced surprise. It does not calibrate H2 noninferiority."
+  },
+  "sameGraphDifferentSeedCommonSupport": {
+    "pairing": "Cyclic next seed, same independently shuffled slot. Donor room IDs retained.",
+    "support": "Recipient visited-by-frontier pairs for which both IDs have donor model assignments. Unsupported pairs excluded and counted.",
+    "caveat": "Support changes across cases. This is a diagnostic for same-maze information retention, with no preregistered gate or experimental verdict.",
+    "cases": 60,
+    "emptyCases": 0,
+    "meanAccuracy": 0.8870397588642173,
+    "meanSupportFraction": 0.8188755602201077,
+    "rows": [
+      {
+        "recipientSeed": 401,
+        "donorSeed": 402,
+        "slot": 0,
+        "recipientPairs": 375,
+        "supportFraction": 0.9333333333333333,
+        "pairs": 350,
+        "positive": 98,
+        "correct": 312,
+        "accuracy": 0.8914285714285715,
+        "degenerate": false
+      },
+      {
+        "recipientSeed": 401,
+        "donorSeed": 402,
+        "slot": 1,
+        "recipientPairs": 480,
+        "supportFraction": 0.9375,
+        "pairs": 450,
+        "positive": 142,
+        "correct": 423,
+        "accuracy": 0.94,
+        "degenerate": false
+      },
+      {
+        "recipientSeed": 401,
+        "donorSeed": 402,
+        "slot": 2,
+        "recipientPairs": 280,
+        "supportFraction": 0.825,
+        "pairs": 231,
+        "positive": 61,
+        "correct": 187,
+        "accuracy": 0.8095238095238095,
+        "degenerate": false
+      },
+      {
+        "recipientSeed": 402,
+        "donorSeed": 403,
+        "slot": 0,
+        "recipientPairs": 493,
+        "supportFraction": 0.8113590263691683,
+        "pairs": 400,
+        "positive": 110,
+        "correct": 373,
+        "accuracy": 0.9325,
+        "degenerate": false
+      },
+      {
+        "recipientSeed": 402,
+        "donorSeed": 403,
+        "slot": 1,
+        "recipientPairs": 246,
+        "supportFraction": 0.5691056910569106,
+        "pairs": 140,
+        "positive": 39,
+        "correct": 102,
+        "accuracy": 0.7285714285714285,
+        "degenerate": false
+      },
+      {
+        "recipientSeed": 402,
+        "donorSeed": 403,
+        "slot": 2,
+        "recipientPairs": 418,
+        "supportFraction": 0.9545454545454546,
+        "pairs": 399,
+        "positive": 125,
+        "correct": 375,
+        "accuracy": 0.9398496240601504,
+        "degenerate": false
+      },
+      {
+        "recipientSeed": 403,
+        "donorSeed": 404,
+        "slot": 0,
+        "recipientPairs": 442,
+        "supportFraction": 0.8484162895927602,
+        "pairs": 375,
+        "positive": 109,
+        "correct": 355,
+        "accuracy": 0.9466666666666667,
+        "degenerate": false
+      },
+      {
+        "recipientSeed": 403,
+        "donorSeed": 404,
+        "slot": 1,
+        "recipientPairs": 380,
+        "supportFraction": 0.8,
+        "pairs": 304,
+        "positive": 71,
+        "correct": 294,
+        "accuracy": 0.9671052631578947,
+        "degenerate": false
+      },
+      {
+        "recipientSeed": 403,
+        "donorSeed": 404,
+        "slot": 2,
+        "recipientPairs": 210,
+        "supportFraction": 0.7238095238095238,
+        "pairs": 152,
+        "positive": 48,
+        "correct": 138,
+        "accuracy": 0.9078947368421053,
+        "degenerate": false
+      },
+      {
+        "recipientSeed": 404,
+        "donorSeed": 405,
+        "slot": 0,
+        "recipientPairs": 442,
+        "supportFraction": 0.4479638009049774,
+        "pairs": 198,
+        "positive": 75,
+        "correct": 138,
+        "accuracy": 0.696969696969697,
+        "degenerate": false
+      },
+      {
+        "recipientSeed": 404,
+        "donorSeed": 405,
+        "slot": 1,
+        "recipientPairs": 435,
+        "supportFraction": 0.9011494252873563,
+        "pairs": 392,
+        "positive": 104,
+        "correct": 328,
+        "accuracy": 0.8367346938775511,
+        "degenerate": false
+      },
+      {
+        "recipientSeed": 404,
+        "donorSeed": 405,
+        "slot": 2,
+        "recipientPairs": 341,
+        "supportFraction": 0.9354838709677419,
+        "pairs": 319,
+        "positive": 73,
+        "correct": 291,
+        "accuracy": 0.9122257053291536,
+        "degenerate": false
+      },
+      {
+        "recipientSeed": 405,
+        "donorSeed": 406,
+        "slot": 0,
+        "recipientPairs": 270,
+        "supportFraction": 0.9333333333333333,
+        "pairs": 252,
+        "positive": 90,
+        "correct": 236,
+        "accuracy": 0.9365079365079365,
+        "degenerate": false
+      },
+      {
+        "recipientSeed": 405,
+        "donorSeed": 406,
+        "slot": 1,
+        "recipientPairs": 465,
+        "supportFraction": 0.967741935483871,
+        "pairs": 450,
+        "positive": 126,
+        "correct": 383,
+        "accuracy": 0.8511111111111112,
+        "degenerate": false
+      },
+      {
+        "recipientSeed": 405,
+        "donorSeed": 406,
+        "slot": 2,
+        "recipientPairs": 360,
+        "supportFraction": 0.9722222222222222,
+        "pairs": 350,
+        "positive": 60,
+        "correct": 323,
+        "accuracy": 0.9228571428571428,
+        "degenerate": false
+      },
+      {
+        "recipientSeed": 406,
+        "donorSeed": 407,
+        "slot": 0,
+        "recipientPairs": 378,
+        "supportFraction": 0.7936507936507936,
+        "pairs": 300,
+        "positive": 79,
+        "correct": 275,
+        "accuracy": 0.9166666666666666,
+        "degenerate": false
+      },
+      {
+        "recipientSeed": 406,
+        "donorSeed": 407,
+        "slot": 1,
+        "recipientPairs": 476,
+        "supportFraction": 0.7647058823529411,
+        "pairs": 364,
+        "positive": 110,
+        "correct": 310,
+        "accuracy": 0.8516483516483516,
+        "degenerate": false
+      },
+      {
+        "recipientSeed": 406,
+        "donorSeed": 407,
+        "slot": 2,
+        "recipientPairs": 312,
+        "supportFraction": 0.9743589743589743,
+        "pairs": 304,
+        "positive": 100,
+        "correct": 296,
+        "accuracy": 0.9736842105263158,
+        "degenerate": false
+      },
+      {
+        "recipientSeed": 407,
+        "donorSeed": 408,
+        "slot": 0,
+        "recipientPairs": 406,
+        "supportFraction": 1,
+        "pairs": 406,
+        "positive": 124,
+        "correct": 395,
+        "accuracy": 0.9729064039408867,
+        "degenerate": false
+      },
+      {
+        "recipientSeed": 407,
+        "donorSeed": 408,
+        "slot": 1,
+        "recipientPairs": 390,
+        "supportFraction": 0.7538461538461538,
+        "pairs": 294,
+        "positive": 80,
+        "correct": 228,
+        "accuracy": 0.7755102040816326,
+        "degenerate": false
+      },
+      {
+        "recipientSeed": 407,
+        "donorSeed": 408,
+        "slot": 2,
+        "recipientPairs": 205,
+        "supportFraction": 0.526829268292683,
+        "pairs": 108,
+        "positive": 36,
+        "correct": 102,
+        "accuracy": 0.9444444444444444,
+        "degenerate": false
+      },
+      {
+        "recipientSeed": 408,
+        "donorSeed": 409,
+        "slot": 0,
+        "recipientPairs": 252,
+        "supportFraction": 0.9761904761904762,
+        "pairs": 246,
+        "positive": 74,
+        "correct": 244,
+        "accuracy": 0.991869918699187,
+        "degenerate": false
+      },
+      {
+        "recipientSeed": 408,
+        "donorSeed": 409,
+        "slot": 1,
+        "recipientPairs": 414,
+        "supportFraction": 0.7971014492753623,
+        "pairs": 330,
+        "positive": 98,
+        "correct": 271,
+        "accuracy": 0.8212121212121212,
+        "degenerate": false
+      },
+      {
+        "recipientSeed": 408,
+        "donorSeed": 409,
+        "slot": 2,
+        "recipientPairs": 374,
+        "supportFraction": 1,
+        "pairs": 374,
+        "positive": 122,
+        "correct": 350,
+        "accuracy": 0.9358288770053476,
+        "degenerate": false
+      },
+      {
+        "recipientSeed": 409,
+        "donorSeed": 410,
+        "slot": 0,
+        "recipientPairs": 280,
+        "supportFraction": 0.95,
+        "pairs": 266,
+        "positive": 63,
+        "correct": 243,
+        "accuracy": 0.9135338345864662,
+        "degenerate": false
+      },
+      {
+        "recipientSeed": 409,
+        "donorSeed": 410,
+        "slot": 1,
+        "recipientPairs": 441,
+        "supportFraction": 0.5804988662131519,
+        "pairs": 256,
+        "positive": 58,
+        "correct": 186,
+        "accuracy": 0.7265625,
+        "degenerate": false
+      },
+      {
+        "recipientSeed": 409,
+        "donorSeed": 410,
+        "slot": 2,
+        "recipientPairs": 448,
+        "supportFraction": 0.96875,
+        "pairs": 434,
+        "positive": 145,
+        "correct": 347,
+        "accuracy": 0.7995391705069125,
+        "degenerate": false
+      },
+      {
+        "recipientSeed": 410,
+        "donorSeed": 411,
+        "slot": 0,
+        "recipientPairs": 360,
+        "supportFraction": 0.9,
+        "pairs": 324,
+        "positive": 98,
+        "correct": 275,
+        "accuracy": 0.8487654320987654,
+        "degenerate": false
+      },
+      {
+        "recipientSeed": 410,
+        "donorSeed": 411,
+        "slot": 1,
+        "recipientPairs": 357,
+        "supportFraction": 1,
+        "pairs": 357,
+        "positive": 103,
+        "correct": 325,
+        "accuracy": 0.9103641456582633,
+        "degenerate": false
+      },
+      {
+        "recipientSeed": 410,
+        "donorSeed": 411,
+        "slot": 2,
+        "recipientPairs": 465,
+        "supportFraction": 1,
+        "pairs": 465,
+        "positive": 152,
+        "correct": 434,
+        "accuracy": 0.9333333333333333,
+        "degenerate": false
+      },
+      {
+        "recipientSeed": 411,
+        "donorSeed": 412,
+        "slot": 0,
+        "recipientPairs": 374,
+        "supportFraction": 0.9090909090909091,
+        "pairs": 340,
+        "positive": 108,
+        "correct": 332,
+        "accuracy": 0.9764705882352941,
+        "degenerate": false
+      },
+      {
+        "recipientSeed": 411,
+        "donorSeed": 412,
+        "slot": 1,
+        "recipientPairs": 304,
+        "supportFraction": 0.631578947368421,
+        "pairs": 192,
+        "positive": 54,
+        "correct": 152,
+        "accuracy": 0.7916666666666666,
+        "degenerate": false
+      },
+      {
+        "recipientSeed": 411,
+        "donorSeed": 412,
+        "slot": 2,
+        "recipientPairs": 540,
+        "supportFraction": 0.6814814814814815,
+        "pairs": 368,
+        "positive": 122,
+        "correct": 293,
+        "accuracy": 0.7961956521739131,
+        "degenerate": false
+      },
+      {
+        "recipientSeed": 412,
+        "donorSeed": 413,
+        "slot": 0,
+        "recipientPairs": 324,
+        "supportFraction": 0.9722222222222222,
+        "pairs": 315,
+        "positive": 73,
+        "correct": 304,
+        "accuracy": 0.9650793650793651,
+        "degenerate": false
+      },
+      {
+        "recipientSeed": 412,
+        "donorSeed": 413,
+        "slot": 1,
+        "recipientPairs": 368,
+        "supportFraction": 0.8967391304347826,
+        "pairs": 330,
+        "positive": 93,
+        "correct": 321,
+        "accuracy": 0.9727272727272728,
+        "degenerate": false
+      },
+      {
+        "recipientSeed": 412,
+        "donorSeed": 413,
+        "slot": 2,
+        "recipientPairs": 375,
+        "supportFraction": 0.88,
+        "pairs": 330,
+        "positive": 103,
+        "correct": 282,
+        "accuracy": 0.8545454545454545,
+        "degenerate": false
+      },
+      {
+        "recipientSeed": 413,
+        "donorSeed": 414,
+        "slot": 0,
+        "recipientPairs": 240,
+        "supportFraction": 0.375,
+        "pairs": 90,
+        "positive": 42,
+        "correct": 74,
+        "accuracy": 0.8222222222222222,
+        "degenerate": false
+      },
+      {
+        "recipientSeed": 413,
+        "donorSeed": 414,
+        "slot": 1,
+        "recipientPairs": 434,
+        "supportFraction": 0.967741935483871,
+        "pairs": 420,
+        "positive": 132,
+        "correct": 393,
+        "accuracy": 0.9357142857142857,
+        "degenerate": false
+      },
+      {
+        "recipientSeed": 413,
+        "donorSeed": 414,
+        "slot": 2,
+        "recipientPairs": 486,
+        "supportFraction": 1,
+        "pairs": 486,
+        "positive": 147,
+        "correct": 459,
+        "accuracy": 0.9444444444444444,
+        "degenerate": false
+      },
+      {
+        "recipientSeed": 414,
+        "donorSeed": 415,
+        "slot": 0,
+        "recipientPairs": 264,
+        "supportFraction": 0.7159090909090909,
+        "pairs": 189,
+        "positive": 74,
+        "correct": 128,
+        "accuracy": 0.6772486772486772,
+        "degenerate": false
+      },
+      {
+        "recipientSeed": 414,
+        "donorSeed": 415,
+        "slot": 1,
+        "recipientPairs": 476,
+        "supportFraction": 0.7563025210084033,
+        "pairs": 360,
+        "positive": 122,
+        "correct": 313,
+        "accuracy": 0.8694444444444445,
+        "degenerate": false
+      },
+      {
+        "recipientSeed": 414,
+        "donorSeed": 415,
+        "slot": 2,
+        "recipientPairs": 351,
+        "supportFraction": 0.7578347578347578,
+        "pairs": 266,
+        "positive": 87,
+        "correct": 233,
+        "accuracy": 0.8759398496240601,
+        "degenerate": false
+      },
+      {
+        "recipientSeed": 415,
+        "donorSeed": 416,
+        "slot": 0,
+        "recipientPairs": 475,
+        "supportFraction": 0.7747368421052632,
+        "pairs": 368,
+        "positive": 131,
+        "correct": 337,
+        "accuracy": 0.9157608695652174,
+        "degenerate": false
+      },
+      {
+        "recipientSeed": 415,
+        "donorSeed": 416,
+        "slot": 1,
+        "recipientPairs": 245,
+        "supportFraction": 0.39183673469387753,
+        "pairs": 96,
+        "positive": 8,
+        "correct": 92,
+        "accuracy": 0.9583333333333334,
+        "degenerate": false
+      },
+      {
+        "recipientSeed": 415,
+        "donorSeed": 416,
+        "slot": 2,
+        "recipientPairs": 434,
+        "supportFraction": 0.7741935483870968,
+        "pairs": 336,
+        "positive": 108,
+        "correct": 301,
+        "accuracy": 0.8958333333333334,
+        "degenerate": false
+      },
+      {
+        "recipientSeed": 416,
+        "donorSeed": 417,
+        "slot": 0,
+        "recipientPairs": 297,
+        "supportFraction": 0.5151515151515151,
+        "pairs": 153,
+        "positive": 63,
+        "correct": 119,
+        "accuracy": 0.7777777777777778,
+        "degenerate": false
+      },
+      {
+        "recipientSeed": 416,
+        "donorSeed": 417,
+        "slot": 1,
+        "recipientPairs": 288,
+        "supportFraction": 1,
+        "pairs": 288,
+        "positive": 68,
+        "correct": 278,
+        "accuracy": 0.9652777777777778,
+        "degenerate": false
+      },
+      {
+        "recipientSeed": 416,
+        "donorSeed": 417,
+        "slot": 2,
+        "recipientPairs": 392,
+        "supportFraction": 0.5051020408163265,
+        "pairs": 198,
+        "positive": 51,
+        "correct": 169,
+        "accuracy": 0.8535353535353535,
+        "degenerate": false
+      },
+      {
+        "recipientSeed": 417,
+        "donorSeed": 418,
+        "slot": 0,
+        "recipientPairs": 220,
+        "supportFraction": 0.6545454545454545,
+        "pairs": 144,
+        "positive": 56,
+        "correct": 120,
+        "accuracy": 0.8333333333333334,
+        "degenerate": false
+      },
+      {
+        "recipientSeed": 417,
+        "donorSeed": 418,
+        "slot": 1,
+        "recipientPairs": 287,
+        "supportFraction": 0.7735191637630662,
+        "pairs": 222,
+        "positive": 70,
+        "correct": 197,
+        "accuracy": 0.8873873873873874,
+        "degenerate": false
+      },
+      {
+        "recipientSeed": 417,
+        "donorSeed": 418,
+        "slot": 2,
+        "recipientPairs": 322,
+        "supportFraction": 0.9565217391304348,
+        "pairs": 308,
+        "positive": 43,
+        "correct": 301,
+        "accuracy": 0.9772727272727273,
+        "degenerate": false
+      },
+      {
+        "recipientSeed": 418,
+        "donorSeed": 419,
+        "slot": 0,
+        "recipientPairs": 384,
+        "supportFraction": 0.8984375,
+        "pairs": 345,
+        "positive": 85,
+        "correct": 311,
+        "accuracy": 0.9014492753623189,
+        "degenerate": false
+      },
+      {
+        "recipientSeed": 418,
+        "donorSeed": 419,
+        "slot": 1,
+        "recipientPairs": 460,
+        "supportFraction": 0.9,
+        "pairs": 414,
+        "positive": 135,
+        "correct": 365,
+        "accuracy": 0.8816425120772947,
+        "degenerate": false
+      },
+      {
+        "recipientSeed": 418,
+        "donorSeed": 419,
+        "slot": 2,
+        "recipientPairs": 312,
+        "supportFraction": 0.9743589743589743,
+        "pairs": 304,
+        "positive": 100,
+        "correct": 273,
+        "accuracy": 0.8980263157894737,
+        "degenerate": false
+      },
+      {
+        "recipientSeed": 419,
+        "donorSeed": 420,
+        "slot": 0,
+        "recipientPairs": 450,
+        "supportFraction": 0.8666666666666667,
+        "pairs": 390,
+        "positive": 109,
+        "correct": 380,
+        "accuracy": 0.9743589743589743,
+        "degenerate": false
+      },
+      {
+        "recipientSeed": 419,
+        "donorSeed": 420,
+        "slot": 1,
+        "recipientPairs": 450,
+        "supportFraction": 0.5866666666666667,
+        "pairs": 264,
+        "positive": 100,
+        "correct": 216,
+        "accuracy": 0.8181818181818182,
+        "degenerate": false
+      },
+      {
+        "recipientSeed": 419,
+        "donorSeed": 420,
+        "slot": 2,
+        "recipientPairs": 312,
+        "supportFraction": 0.75,
+        "pairs": 234,
+        "positive": 73,
+        "correct": 234,
+        "accuracy": 1,
+        "degenerate": false
+      },
+      {
+        "recipientSeed": 420,
+        "donorSeed": 401,
+        "slot": 0,
+        "recipientPairs": 450,
+        "supportFraction": 0.72,
+        "pairs": 324,
+        "positive": 108,
+        "correct": 304,
+        "accuracy": 0.9382716049382716,
+        "degenerate": false
+      },
+      {
+        "recipientSeed": 420,
+        "donorSeed": 401,
+        "slot": 1,
+        "recipientPairs": 294,
+        "supportFraction": 1,
+        "pairs": 294,
+        "positive": 90,
+        "correct": 286,
+        "accuracy": 0.9727891156462585,
+        "degenerate": false
+      },
+      {
+        "recipientSeed": 420,
+        "donorSeed": 401,
+        "slot": 2,
+        "recipientPairs": 266,
+        "supportFraction": 1,
+        "pairs": 266,
+        "positive": 75,
+        "correct": 201,
+        "accuracy": 0.7556390977443609,
+        "degenerate": false
+      }
+    ]
+  },
+  "canonicalHash": "5f341fe0"
+}
