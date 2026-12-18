@@ -1,0 +1,23 @@
+# Stage 1.5 BONUS 4 — budget-matched ensembles: beat the best single mouse at the SAME total steps (DRAFT, REPORT-ONLY) (2026-12-18)
+
+Status: DRAFT filed **before** any bonus-4 compute. Owner order 2026-12-18 (after Bonus 3 push): "obviously something with 3x the resources would be better right? How do we get the benefit without spending so much resources (Like we can spend more, but if we ran any of the actual mice 3x as long, we need to beat that)". This draft freezes that criterion: **every config gets the same total exploration budget B; an ensemble only counts as beneficial if it beats the best single mouse given all B steps itself.** Exploratory bonus: NOT gated, no claim, no verdict reopened (Stage 1 PASS `ed548662`, Stage 1.5 PASS `3068a86d` stand). The Bonus 2/3 ENS-FULL wins are budget-confounded by construction (3T vs T) — this bonus supplies the missing 3T-single baselines.
+
+Question: at matched total steps B, can any combine-after-learning design beat wfB/wfA/nav spending all B steps alone?
+
+## Frozen design
+
+- Bench/helpers/mice/builders verbatim as Bonus 2/3 (G `068a7f88` + twin G′, B13 builder, Stage-1 outside spectral decoder, P0 frontier probing, rig 99 reps). Fresh seeds **8001–8040**. Total budgets **B ∈ {36, 144}** (= 3×12, 3×48; B=576 omitted — saturation already established at 192 in Bonus 2/3).
+- **Single-mouse baselines at full B**: `wfB`, `wfA`, `nav` (core comparators), plus `nb`, `rand` references. Traces are prefixes/slices of 144-step runs (36 = first 36 steps).
+- **ENS-FULL reference** (the confounded construction, now budget-labelled): three arms × B/3 steps from the same start, union book. This is Bonus 2/3's ENS-FULL at T=B/3, included so the same-ledger comparison vs singles@B is direct.
+- **ENS-SWITCH (one life, shared book, committed batches)**: a single avatar/trace with one shared mouse-side state (counts/disc/doorsObserved shared across policies — no restart, no duplicate coverage). Policies run in committed batches of 12 steps in fixed rotation [wfB, wfA, nav] repeating (final batch truncated). Within a step, the active policy's frozen rule applies exactly as in `runArmWF`/`runArm` (wfA salt 11, wfB salt 12, nav salt 1), with `choiceIndex(seed, globalStep, salt, ·)` on the shared trace's global step index. One book accumulates across switches.
+- **ENS-SWITCH-ADAPT (shared book, greedy batch allocation)**: same single-life/shared-book mechanics and batch size 12, but the meta-controller picks each batch's policy mouse-side only: first cycle tries wfB, wfA, nav once each; thereafter the policy whose most recent batch gained the most new distinct rooms (shared-book distinct count delta over its batch), tie → next in cyclic order [wfB, wfA, nav] after the last chosen. No test/graph/horizon input.
+- **ENS-DIFFSTART (multi-body, labelled as such)**: three arms × B/3 steps from *different* starts `start_k = floor(mulberry32(seed*131+7+k*1009)() * 48)`, k=0,1,2 (k=0 is the usual `startNode(seed)`), policies wfB/wfA/nav respectively, union book. Total steps still B; bodies differ — reported separately from single-life claims.
+- **wfB-BVOTE (zero extra steps)**: single wfB@B book; three builders (B13, B11, B15 consensus) fitted to the *same* book; labels aligned to B13 and plurality-voted exactly as Bonus 3 `alignAndVote`; frontier predictions from voted labels on the B13 pair set; ARI identical to wfB by construction (same visited set). Tests whether builder fusion — free in exploration steps — supplements anything.
+- Metrics per config: distinct/coverage, ARI_all48 (outside decoder), frontier accuracy (own/union pair set per config as in Bonus 2/3), rigWins (99 reps, per-config labels; BVOTE uses voted labels).
+- Audits asserted in-sweep: graph hash; switch traces have length B+1 and entered-set monotone across batches by construction (shared state); ENS-FULL/DIFFSTART arm step counts sum to B.
+
+## Reporting rules (frozen)
+
+Report-only. Per graph × budget × config: the metrics above. Paired descriptive contrasts (wins–losses–ties, mean diff, dz) on frontierAcc and ARI_all48 for every ensemble config (ENS-FULL, ENS-SWITCH, ENS-SWITCH-ADAPT, ENS-DIFFSTART, wfB-BVOTE) vs `wfB`@B, vs `wfA`@B, vs `nav`@B, and vs per-seed best single (descriptive selected-max). **The owner's criterion, descriptively**: an ensemble config "clears the bar" on a metric/budget/graph only if it beats wfB@B (the confirmatory-proven single) paired — no gate is applied and nothing is declared proven; this is a bonus ranking. Two runs bit-identical (canonical hash). Sweep parse-checked constructed-only before running.
+
+Deliverables: sweep script, ledger, closeout note, RESULTS_INDEX row, Bonus 1.5-4 sub-box in index.html inside the Stage 1.5 box.
