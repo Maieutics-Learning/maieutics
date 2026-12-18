@@ -1,0 +1,15 @@
+{
+  "leg": "groq-v07conf-rival",
+  "artifact": "src/evidence/stage1/stage1.5-v07-confirmatory-prereg-DRAFT.md",
+  "artifactChars": 6997,
+  "promptChars": 7694,
+  "result": {
+    "ok": true,
+    "outputs": "",
+    "promptTokens": 2183,
+    "completionTokens": 4000,
+    "tokensPerSec": 769.3254554385529,
+    "wallMs": 5199.389999985695,
+    "model": "openai/gpt-oss-20b"
+  }
+}

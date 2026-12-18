@@ -1,0 +1,12 @@
+{
+  "leg": "huggingface-v07conf-review",
+  "artifact": "src/evidence/stage1/stage1.5-v07-confirmatory-prereg-DRAFT.md",
+  "artifactChars": 6997,
+  "promptChars": 7496,
+  "result": {
+    "ok": false,
+    "reason": "The requested model 'ibm-granite/granite-4.2-3b' is not supported by any provider you have enabled.",
+    "wallMs": 564.6399999856949,
+    "model": "ibm-granite/granite-4.2-3b"
+  }
+}

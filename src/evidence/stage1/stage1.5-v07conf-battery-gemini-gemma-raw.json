@@ -1,0 +1,12 @@
+{
+  "leg": "gemini-v07conf-math-audit-gemma",
+  "artifact": "src/evidence/stage1/stage1.5-v07-confirmatory-prereg-DRAFT.md",
+  "artifactChars": 6997,
+  "promptChars": 7804,
+  "result": {
+    "ok": false,
+    "reason": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "wallMs": 811.6049998998642,
+    "model": "gemma-4-26b-a4b-it"
+  }
+}

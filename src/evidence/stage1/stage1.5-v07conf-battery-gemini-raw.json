@@ -1,0 +1,12 @@
+{
+  "leg": "gemini-v07conf-math-audit",
+  "artifact": "src/evidence/stage1/stage1.5-v07-confirmatory-prereg-DRAFT.md",
+  "artifactChars": 6997,
+  "promptChars": 7804,
+  "result": {
+    "ok": false,
+    "reason": "timeout>60000ms",
+    "wallMs": 60002.38499999046,
+    "model": "gemini-flash-latest"
+  }
+}

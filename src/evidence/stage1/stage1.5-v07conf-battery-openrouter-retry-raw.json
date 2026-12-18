@@ -1,0 +1,12 @@
+{
+  "leg": "openrouter-v07conf-redteam-retry-gptoss",
+  "artifact": "src/evidence/stage1/stage1.5-v07-confirmatory-prereg-DRAFT.md",
+  "artifactChars": 6997,
+  "promptChars": 7493,
+  "result": {
+    "ok": false,
+    "reason": "http-404",
+    "wallMs": 403.539999961853,
+    "model": "openai/gpt-oss-20b:free"
+  }
+}

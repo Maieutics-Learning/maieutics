@@ -1,0 +1,13 @@
+{
+  "leg": "huggingface-v07conf-review-retry-llama",
+  "artifact": "src/evidence/stage1/stage1.5-v07-confirmatory-prereg-DRAFT.md",
+  "artifactChars": 6997,
+  "promptChars": 7496,
+  "result": {
+    "ok": false,
+    "authOk": true,
+    "reason": "inference-blocked: 402 \"Purchase pre-paid credits to continue using Inference Providers. Alternatively, subscribe to PRO to get monthly included credits.\"",
+    "wallMs": 239.32499992847443,
+    "model": "meta-llama/Llama-3.1-8B-Instruct"
+  }
+}

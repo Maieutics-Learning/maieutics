@@ -1,0 +1,12 @@
+{
+  "leg": "gemini-v07conf-math-audit-retry",
+  "artifact": "src/evidence/stage1/stage1.5-v07-confirmatory-prereg-DRAFT.md",
+  "artifactChars": 6997,
+  "promptChars": 7804,
+  "result": {
+    "ok": false,
+    "reason": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "wallMs": 10558.695000052452,
+    "model": "gemini-flash-latest"
+  }
+}

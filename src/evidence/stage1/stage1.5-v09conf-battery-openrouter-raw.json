@@ -1,0 +1,13 @@
+{
+  "leg": "openrouter-v09conf-redteam",
+  "artifact": "src/evidence/stage1/stage1.5-v09-confirmatory-prereg-DRAFT.md",
+  "artifactChars": 3966,
+  "promptChars": 4311,
+  "prompt": "You are a red-team reviewer attacking the frozen preregistration below. Judge ONLY this document. Start with 'VERDICT: ACCEPT' or 'VERDICT: PARTIAL' or 'VERDICT: REJECT', then numbered kill-shot findings tagged (Fatal: yes) or (Fatal: no): confounds, leakage paths, invalid controls, numbers that do not prove what the author thinks.\n\n",
+  "result": {
+    "ok": false,
+    "reason": "timeout>60000ms",
+    "wallMs": 60004.37999999523,
+    "model": "liquid/lfm-3-1.7b:free"
+  }
+}
