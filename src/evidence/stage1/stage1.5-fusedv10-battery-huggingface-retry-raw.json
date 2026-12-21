@@ -1,0 +1,14 @@
+{
+  "leg": "huggingface-fusedv10-review-retry",
+  "artifact": "src/evidence/stage1/stage1.5-fused-builder-calibration-prereg-v1.0-DRAFT.md",
+  "artifactChars": 6053,
+  "promptChars": 6299,
+  "prompt": "Review the frozen preregistration below for statistical validity and implementability. Judge ONLY this document. Start with 'VERDICT: ACCEPT' or 'VERDICT: PARTIAL' or 'VERDICT: REJECT', then numbered findings tagged (Fatal: yes) or (Fatal: no).\n\n",
+  "result": {
+    "ok": false,
+    "authOk": true,
+    "reason": "inference-blocked: 402 \"Purchase pre-paid credits to continue using Inference Providers. Alternatively, subscribe to PRO to get monthly included credits.\"",
+    "wallMs": 243.17000007629395,
+    "model": "meta-llama/Llama-3.1-8B-Instruct"
+  }
+}

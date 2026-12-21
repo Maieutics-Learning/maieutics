@@ -1,0 +1,13 @@
+{
+  "leg": "gemini-fusedconf-audit-attempt2-gemma",
+  "artifact": "src/evidence/stage1/stage1.5-fusedv10-confirmatory-prereg-DRAFT.md",
+  "artifactChars": 4753,
+  "promptChars": 5280,
+  "prompt": "You are a statistics-and-implementation auditor reviewing the frozen preregistration below. Judge ONLY this document. Check: are the gate thresholds meaningful at their n (exact permutation/sign attainability), are bands correctly based for a mean-of-20 control, does every frozen rule describe something code can enforce without silent human judgement, and are gate inputs enumerated exactly? Start with 'VERDICT: ACCEPT' or 'VERDICT: PARTIAL' or 'VERDICT: REJECT', then numbered findings tagged (Fatal: yes) or (Fatal: no).\n\n",
+  "result": {
+    "ok": false,
+    "reason": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "wallMs": 1109.5049999952316,
+    "model": "gemma-4-26b-a4b-it"
+  }
+}

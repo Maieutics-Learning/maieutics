@@ -1,0 +1,13 @@
+{
+  "leg": "huggingface-fusedconf-review-retry3-owner-order",
+  "artifact": "src/evidence/stage1/stage1.5-fusedv10-confirmatory-prereg-DRAFT.md",
+  "artifactChars": 4753,
+  "promptChars": 4999,
+  "prompt": "Review the frozen preregistration below for statistical validity and implementability. Judge ONLY this document. Start with 'VERDICT: ACCEPT' or 'VERDICT: PARTIAL' or 'VERDICT: REJECT', then numbered findings tagged (Fatal: yes) or (Fatal: no).\n\n",
+  "result": {
+    "ok": false,
+    "reason": "The requested model 'ibm-granite/granite-4.2-3b' is not supported by any provider you have enabled.",
+    "wallMs": 541.7350000143051,
+    "model": "ibm-granite/granite-4.2-3b"
+  }
+}

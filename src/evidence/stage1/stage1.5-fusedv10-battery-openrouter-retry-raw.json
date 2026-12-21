@@ -1,0 +1,13 @@
+{
+  "leg": "openrouter-fusedv10-redteam-retry",
+  "artifact": "src/evidence/stage1/stage1.5-fused-builder-calibration-prereg-v1.0-DRAFT.md",
+  "artifactChars": 6053,
+  "promptChars": 6388,
+  "prompt": "You are a red-team reviewer attacking the frozen preregistration below. Judge ONLY this document. Start with 'VERDICT: ACCEPT' or 'VERDICT: PARTIAL' or 'VERDICT: REJECT', then numbered kill-shot findings tagged (Fatal: yes) or (Fatal: no): confounds, leakage paths, invalid controls, numbers that do not prove what the author thinks.\n\n",
+  "result": {
+    "ok": false,
+    "reason": "http-404",
+    "wallMs": 369.8549998998642,
+    "model": "openai/gpt-oss-20b:free"
+  }
+}

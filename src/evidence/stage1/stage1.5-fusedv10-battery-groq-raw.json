@@ -1,0 +1,16 @@
+{
+  "leg": "groq-fusedv10-rival",
+  "artifact": "src/evidence/stage1/stage1.5-fused-builder-calibration-prereg-v1.0-DRAFT.md",
+  "artifactChars": 6053,
+  "promptChars": 6465,
+  "prompt": "You are a rival-mechanism reviewer of the frozen preregistration below. Judge ONLY this document, in under 600 words. Name the single strongest rival explanation for a PASS, plus any other findings. Start with 'VERDICT: ACCEPT' or 'VERDICT: PARTIAL' or 'VERDICT: REJECT', then numbered findings tagged (Fatal: yes) or (Fatal: no), each with the cheapest killer test and whether this design already contains it.\n\n",
+  "result": {
+    "ok": true,
+    "outputs": "VERDICT: PARTIAL  \n\n**Strongest rival explanation for a PASS**  \nThe observed advantage of wfA‑BVOTE over the non‑backtracking comparator is most plausibly explained by the *majority‑vote aggregation of three independent models* (B13, B11, B15) rather than any novel fused‑builder mechanism. Majority voting is a well‑known variance‑reduction technique; the prereg does not isolate the contribution of the fusion algorithm itself.  \n\n---\n\n### Findings  \n\n1. **Missing baseline comparison (B13 only)**  \n   *Fatal: no*  \n   *Cheapest killer test:* Run wfA‑BVOTE vs wfA‑B13 on the same fresh seeds (10001–10040).  \n   *Design contains it?* No – the anchor wfA‑B13 is only descriptive; no gate or confirmatory test compares the fused builder to a single‑model baseline.  \n\n2. **Potential over‑fitting to calibration seeds**  \n   *Fatal: no*  \n   *Cheapest killer test:* Confirmatory evaluation on an independent seed block (11001–11020).  \n   *Design contains it?* Yes – the confirmatory draft and gate (p < .01, ≥16/20) are specified.  \n\n3. **Exploration bias control**  \n   *Fatal: no*  \n   *Cheapest killer test:* Compare wfA‑BVOTE to wfA‑B13 on a different explorer (e.g., nb).  \n   *Design contains it?* No – the design fixes the explorer to wfA for both candidate and anchor; no cross‑explorer test is planned.  \n\n4. **Majority‑vote vs random baseline**  \n   *Fatal: no*  \n   *Cheapest killer test:* Construct a “random‑vote” BVOTE (labels drawn uniformly) and compare its performance to wfA‑BVOTE.  \n   *Design contains it?* No – the donor comparators (nb‑BVOTE, rand‑BVOTE) use the same fused builder, not a random voting baseline.  \n\n5. **Arbitrary calibration thresholds**  \n   *Fatal: no*  \n   *Cheapest killer test:* Vary the winsNN/winsRig threshold (e.g., 30/40, 36/40) and assess stability of the PASS outcome.  \n   *Design contains it?* No – the gate is fixed at 34/40; no sensitivity analysis is specified.  \n\n---\n\n**Recommendation**  \nThe prereg is detailed and contains a clear calibration/confirmatory pipeline, but it omits a critical baseline comparison that would rule out the majority‑vote explanation. Adding a wfA‑BVOTE vs wfA‑B13 confirmatory test (or a random‑vote baseline) would strengthen the claim. Until that is incorporated, the prereg should be considered **PARTIAL**.",
+    "promptTokens": 1887,
+    "completionTokens": 3921,
+    "tokensPerSec": 738.6865659362655,
+    "wallMs": 5308.149999976158,
+    "model": "openai/gpt-oss-20b"
+  }
+}
