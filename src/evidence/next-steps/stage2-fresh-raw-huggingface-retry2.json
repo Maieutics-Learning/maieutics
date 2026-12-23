@@ -1,0 +1,20 @@
+{
+  "ok": false,
+  "leg": "huggingface",
+  "wallMs": 658,
+  "attempts": [
+    {
+      "model": "openai/gpt-oss-20b",
+      "ok": false,
+      "reason": "inference-blocked: 402 \"Add a card and verify it with 3D Secure to get $0.10 in monthly Inference Providers credits at https://huggingface.co/settings/billing/payment, or purchase pre",
+      "chars": 0
+    },
+    {
+      "model": "Qwen/Qwen2.5-72B-Instruct",
+      "ok": false,
+      "reason": "inference-blocked: 402 \"Add a card and verify it with 3D Secure to get $0.10 in monthly Inference Providers credits at https://huggingface.co/settings/billing/payment, or purchase pre",
+      "chars": 0
+    }
+  ],
+  "text": ""
+}

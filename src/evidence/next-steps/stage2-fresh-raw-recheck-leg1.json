@@ -1,0 +1,7 @@
+{
+  "ok": true,
+  "leg": "recheck-leg1",
+  "wallMs": 21983,
+  "chars": 1173,
+  "text": "1. **Overclaim: Generalization.** The text claims \"cross-episode resident memory\" generally; however, the facts state this is \"established scoped to one fixed 48-room graph.\"\n*Fix:* Scope all memory claims to the fixed 48-room graph.\n\n2. **Category Conflation: Machine Status.** The text refers to the \"graph-edit machine\" as part of the active program; the facts state v1-v3 were \"rejected\" and \"parked.\"\n*Fix:* Remove references to the graph-edit machine or label as \"rejected/parked.\"\n\n3. **Contradiction: Margin Performance.** The text implies a positive or stable result for margins; the facts state \"margins pooled-worse and failed fresh replication.\"\n*Fix:* Correct margin results to \"pooled-worse\" and note the replication failure.\n\n4. **Unenforceable Wording: Policy Scope.** The text fails to constrain the policy family. The facts limit this to \"one no-margin policy family.\"\n*Fix:* Explicitly constrain claims to the no-margin policy family.\n\n5. **Overclaim: Noise Performance.** The text implies a general success in noise handling; the facts specify \"advantage exclusively NOISE-late rescues.\"\n*Fix:* Limit noise-related claims specifically to \"late rescues.\""
+}

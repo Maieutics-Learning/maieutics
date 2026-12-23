@@ -1,0 +1,22 @@
+{
+  "ok": false,
+  "leg": "openrouter",
+  "wallMs": 81142,
+  "attempts": [
+    {
+      "maxTokens": 8192,
+      "ok": false,
+      "reason": "no-text finish=length",
+      "model": "liquid/lfm-3-1.7b:free",
+      "chars": 0
+    },
+    {
+      "maxTokens": 8192,
+      "ok": false,
+      "reason": "no-text finish=length",
+      "model": "liquid/lfm-3-1.7b:free",
+      "chars": 0
+    }
+  ],
+  "text": ""
+}

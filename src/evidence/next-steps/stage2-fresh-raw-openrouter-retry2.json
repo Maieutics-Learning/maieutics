@@ -1,0 +1,20 @@
+{
+  "ok": false,
+  "leg": "openrouter",
+  "wallMs": 1108,
+  "attempts": [
+    {
+      "model": "meta-llama/llama-3.3-70b-instruct:free",
+      "ok": false,
+      "reason": "http-404",
+      "chars": 0
+    },
+    {
+      "model": "deepseek/deepseek-chat-v3-0324:free",
+      "ok": false,
+      "reason": "http-404",
+      "chars": 0
+    }
+  ],
+  "text": ""
+}

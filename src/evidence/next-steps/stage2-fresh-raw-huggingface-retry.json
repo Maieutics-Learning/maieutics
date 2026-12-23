@@ -1,0 +1,20 @@
+{
+  "ok": false,
+  "leg": "huggingface",
+  "wallMs": 1313,
+  "attempts": [
+    {
+      "model": "Qwen/Qwen2.5-7B-Instruct",
+      "ok": false,
+      "reason": "The requested model 'Qwen/Qwen2.5-7B-Instruct' is not supported by any provider you have enabled.",
+      "chars": 0
+    },
+    {
+      "model": "mistralai/Mistral-7B-Instruct-v0.3",
+      "ok": false,
+      "reason": "The requested model 'mistralai/Mistral-7B-Instruct-v0.3' is not a chat model.",
+      "chars": 0
+    }
+  ],
+  "text": ""
+}

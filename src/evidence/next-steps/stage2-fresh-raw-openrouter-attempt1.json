@@ -1,0 +1,20 @@
+{
+  "ok": false,
+  "leg": "openrouter",
+  "wallMs": 17111,
+  "attempts": [
+    {
+      "model": "(default)",
+      "ok": false,
+      "reason": "no-text finish=length",
+      "chars": 0
+    },
+    {
+      "model": "openai/gpt-oss-20b:free",
+      "ok": false,
+      "reason": "http-404",
+      "chars": 0
+    }
+  ],
+  "text": ""
+}

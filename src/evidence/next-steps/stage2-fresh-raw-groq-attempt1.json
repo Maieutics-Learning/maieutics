@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "leg": "groq",
+  "wallMs": 5715,
+  "reason": null,
+  "keys": [
+    "ok",
+    "outputs",
+    "promptTokens",
+    "completionTokens",
+    "tokensPerSec",
+    "wallMs",
+    "model"
+  ],
+  "text": ""
+}

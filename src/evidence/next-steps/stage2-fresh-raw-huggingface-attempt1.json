@@ -1,0 +1,20 @@
+{
+  "ok": false,
+  "leg": "huggingface",
+  "wallMs": 1006,
+  "attempts": [
+    {
+      "model": "(default)",
+      "ok": false,
+      "reason": "The requested model 'ibm-granite/granite-4.2-3b' is not supported by any provider you have enabled.",
+      "chars": 0
+    },
+    {
+      "model": "meta-llama/Llama-3.1-8B-Instruct",
+      "ok": false,
+      "reason": "inference-blocked: 402 \"Add a card and verify it with 3D Secure to get $0.10 in monthly Inference Providers credits at https://huggingface.co/settings/billing/payment, or purchase pre",
+      "chars": 0
+    }
+  ],
+  "text": ""
+}
