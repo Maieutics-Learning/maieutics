@@ -1,0 +1,9 @@
+{
+  "ok": true,
+  "outputs": "",
+  "promptTokens": 1321,
+  "completionTokens": 8000,
+  "tokensPerSec": 820.8453681275123,
+  "wallMs": 9746.054999947548,
+  "model": "openai/gpt-oss-20b"
+}

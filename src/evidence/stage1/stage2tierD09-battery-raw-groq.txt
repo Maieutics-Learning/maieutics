@@ -1,0 +1,21 @@
+**Fatal Flaws (numbered)**  
+
+1. **Identical policy to D0.8 – no new mechanism**  
+   *Draft:* “**identical policy to D0.8 — variance rescan**: 90001 drew margin 0, 78001 drew +8; if this block draws low, D0.9 fails identically and the family is exhausted at this gate form.”  
+   *Why it matters:* A policy that is literally the same as a previously‑failed scan cannot be considered a new, viable mechanism. The draft therefore offers nothing that D0.8 did not already prove impossible.
+
+2. **Mis‑characterisation of margin ≥ 1 as “no‑margin”**  
+   *Draft:* “margin≥1 ≡ no‑margin (trav masses integer, strict‑win ⇒ margin≥1); margin≥2 +26, margin≥3 +27; genesis‑coalition compensation +26; current‑coalition conditions ≡ no‑margin or worse (+3…+34); anchored‑incumbent strict‑win +33; anchored+margin +26.”  
+   *Why it matters:* Margin ≥ 1 is not the same as “no‑margin.” The draft conflates the two, thereby ignoring the distinct risk profile and potential gains of the margin‑≥ 1 variants.
+
+3. **Unaddressed structural losses from CHANGE**  
+   *Draft:* “**CHANGE structural losses (−12 pooled, all variants incl. margin≥3) unaddressed by any priced variant — NOISE advantage must carry them.**”  
+   *Why it matters:* The policy explicitly admits that it does not mitigate the −12 loss from CHANGE, yet it relies on the NOISE advantage to absorb it. This is a fatal design flaw because the NOISE advantage is not guaranteed to cover the loss in all scenarios.
+
+4. **Unproven “fresh full‑size chain” assumption**  
+   *Draft:* “**Fresh full‑size chain (scan→calib→full‑size conf) is the predeclared arbiter; all prior FAILs preserved.**”  
+   *Why it matters:* The policy hinges on a chain that has never been proven to succeed. Without empirical evidence, the assumption is speculative and undermines the policy’s credibility.
+
+5. **Seed‑shopping / seed‑discipline violation**  
+   *Draft:* “**Seed blocks (fresh; spent through 90001–90040): scan 93001–93040; calibration 94001–94040 reserved unscored; confirmatory 95001–95040 reserved unscored (full 40‑seed design if reached). Untouched stopped‑line reserves remain unscored (83001, 85001/86001, 89001, 91001/92001).**”  
+   *Why it matters:* Seeds 900

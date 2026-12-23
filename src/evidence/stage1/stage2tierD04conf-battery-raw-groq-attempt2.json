@@ -1,0 +1,1 @@
+{"ok":true,"outputs":"FATAL: 11, NON-FATAL: 2  \nVERDICT REJECT","promptTokens":1183,"completionTokens":1253,"tokensPerSec":499.19125440370505,"wallMs":2510.0749999284744,"model":"openai/gpt-oss-20b"}

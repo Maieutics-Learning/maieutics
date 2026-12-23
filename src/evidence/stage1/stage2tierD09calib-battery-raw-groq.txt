@@ -1,0 +1,67 @@
+**FATAL flaws**  
+
+1. **No compute / no seed usage** – The draft is explicitly titled “UNCOUNTERSIGNED, NO COMPUTE” and states “calibration 94001–94040 untouched.” Yet all gates are evaluated against the *scan* data (1df1da6d) and never recomputed on the calibration seeds.  
+   *Quote:* “**Status: DRAFT (filed after D0.9 feasibility scan PASS; nothing countersigned, nothing run on claim seeds).**”
+
+2. **Unattainable FULL ≥ RESET + 6 gate** – The gate requires the policy’s FULL score to exceed the RESET score by at least 6. RESET is defined as “identical D0.9 policy with L/tensions/superseded reset to genesis labels0 every episode.” In practice RESET equals FULL (both are the same policy), so the inequality can never be satisfied.  
+   *Quote:* “**FULL ≥ RESET+6** (claim margin form).”
+
+3. **Mis‑calculated CHANGE + WRONG gate** – The draft claims the scan measured 113/160 for CHANGE + WRONG, but the background shows CHGW = 113 and WRONG = 35, i.e. 148/160. The gate is set to 108/160, yet the draft’s own numbers omit the WRONG component entirely.  
+   *Quote:* “**CHANGE+WRONG ≥108/160 (scan measured 113/160; basis stated: identical −5 process to D0.5 gate‑100←scan‑105 and D0.7 gate‑99←scan‑104 …)**”
+
+4. **Missing countersignature** – The chain requires a countersign before FIRE, but the draft never records one.  
+   *Quote:* “**countersign recorded explicitly before FIRE (calibration precedent).**”
+
+5. **Missing parse‑check** – The chain explicitly states that the parse‑check was not run, yet the gate logic depends on correct parsing of the policy.  
+   *Quote:* “**parse‑check NOT run**”
+
+6. **Missing 2× bit‑identical requirement** – The draft declares that two identical copies of the policy are required, but no hash or evidence is provided.  
+   *Quote:* “**×2 bit‑identical required (hash equal; mismatch = invalid/STOP until wiring cause recorded).**”
+
+7. **Contradictory “no‑margin” claim** – The draft claims a “no‑margin” calibration, yet the gates include a +6 margin on FULL ≥ RESET + 6 and FULL ≥ TIERD2 + 6.  
+   *Quote:* “**Stage 2 Tier D0.9 — no‑margin calibration claim prereg DRAFT**”
+
+8. **Inconsistent gate basis** – The gate basis is described as “identical −5 process to D0.5 gate‑100←scan‑105 and D0.7 gate‑99←scan‑104,” but the actual numbers used (108/160) do not reflect either of those scans.  
+   *Quote:* “**identical −5 process to D0.5 gate‑100←scan‑105 and D0.7 gate‑99←scan‑104**”
+
+9. **Unjustified RIG gate** – The RIG gate is set to ≤200/240, but the background shows RIG = 102, which is far below the threshold; the draft offers no justification for why this gate is relevant.  
+   *Quote:* “**RIG ≤200/240 gated (scan 102).**”
+
+10. **Contradiction with D0.4 precedent** – The draft states “D0.4 line rests at calibration PASS (acbe2883) regardless of this draft’s outcome,” yet the entire calibration hinges on the new gates that are not satisfied by the D0.4 data.  
+    *Quote:* “**D0.4 line rests at calibration PASS (acbe2883) regardless of this draft’s outcome.**”
+
+---
+
+**NON‑FATAL (but still serious) flaws**  
+
+1. **Gate justification missing** – The draft lists the gates but does not explain why each threshold was chosen or how it relates to the policy’s performance.  
+   *Quote:* “**calibration gates lineage form 216/+6/+6/66/CHGW/rig200.**”
+
+2. **No evidence of seed‑level scoring** – The draft declares that the seeds 94001–94040 are “untouched,” yet the gates are evaluated on the scan data.  
+   *Quote:* “**Seeds: calibration 94001–94040 untouched.**”
+
+3. **Unclear confirmatory plan** – The confirmatory seeds 95001–95040 are “reserved unscored” with no concrete plan for how they will be used to confirm the calibration.  
+   *Quote:* “**Confirmatory 95001–95040 reserved unscored — design (declared here, gates in its later draft).**”
+
+4. **Missing ledger entry** – The draft references a ledger file (`stage2-tierD09-calibration.json`) but does not provide any content or evidence that it was created.  
+   *Quote:* “**ledger `stage2-tierD09-calibration.json` + closeout**”
+
+5. **Inconsistent gate values** – The draft sets the CHANGE + WRONG gate to 108/160 but later refers to a “scan measured 113/160” and a “TIERD2 pace 98/160,” creating confusion about the actual target.  
+   *Quote:* “**CHANGE+WRONG ≥108/160 (scan measured 113/160; … for scale, episode‑local TIERD2 pace on the scan block was 98/160).**”
+
+6. **Unclear pricing relevance** – The draft mentions a priced variance of +5.4/240 but does not explain how this figure influences gate attainment or the overall calibration decision.  
+   *Quote:* “**Pricing 1680eps: no‑margin pooled pace +5.4/240 incl. scan block, below the +6 gate on average (priced variance).**”
+
+7. **Ambiguous chain description** – The chain is described in a highly abbreviated form (“battery (3 legs, full draft in‑prompt, raws verbatim‑first)”), making it difficult to verify that all required steps were actually performed.  
+   *Quote:* “**Chain: battery (3 legs, full draft in‑prompt, raws verbatim‑first) → driver calib mode …**”
+
+8. **No evidence of policy hash** – The draft requires a hash for the 2× bit‑identical check but never provides the hash value or the method used to compute it.  
+   *Quote:* “**×2 bit‑identical required (hash equal; mismatch = invalid/STOP until wiring cause recorded).**”
+
+9. **Unclear “no‑margin” terminology** – The draft uses “no‑margin” in the title but then applies +6 margins on several gates, creating a terminological inconsistency.  
+   *Quote:* “**Stage 2 Tier D0.9 — no‑margin calibration claim prereg DRAFT**”
+
+10. **Missing explicit failure handling** – The draft states that any failure stops the calibration, but does not describe what happens to the policy or the seeds in that case.  
+    *Quote:* “**Any failure = calibration STOP (bars frozen; no confirmatory).**”
+
+These flaws collectively render the draft non‑compliant with the required calibration protocol and expose it to immediate rejection.

@@ -1,0 +1,25 @@
+Fatal flaws:  
+1. No countersign recorded (UNCOUNTERSIGNED).  
+2. No compute performed on claim seeds (NO COMPUTE).  
+3. Arithmetic mismatch: WRONG reported 25/25 vs scan 25/80.  
+4. Undefined TIERD2 value for gate 3.  
+5. Missing hash for ×2 bit‑identical requirement.  
+6. No confirmatory seeds (83001–83040) run.  
+7. No ledger `stage2-tierD05-calibration.json` produced.  
+8. Contradictory D0.4 line claims PASS regardless of this draft.  
+9. Unclear owner standing directive.  
+10. Unclear countersign basis.  
+11. Unclear policy verbatim D0.5 scan.  
+12. Unclear gate 5 floor “NONE floor is 80”.  
+13. “Countersign recorded explicitly before FIRE” but no record.  
+14. “×2 bit‑identical on 82001‑82040” but no evidence.  
+15. “Seed block + gates change” but no details.  
+16. “Calibration precedent” but no precedent.  
+17. “FULL 40‑seed size with calib‑strength gates” but no justification.  
+18. Gate 5 pre‑declared before any 82001 compute (unnecessary).  
+
+Non‑fatal issues:  
+1. Gate 5 headroom specification.  
+2. Gate 5 pre‑declared before any 82001 compute (redundant).  
+
+VERDICT REJECT

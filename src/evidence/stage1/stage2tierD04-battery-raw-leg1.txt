@@ -1,0 +1,37 @@
+### Reconstruction: Stage 2 Tier D0.4 Preregistration Draft
+
+**Overview and Status**
+This is a draft for the genesis-anchored trav-sole feasibility scan (dated 2026-12-23), which is currently uncountersigned and has not been executed. It is an iteration following the D0.3 scan failure, intended to be tested on fresh seeds. It inherits from the Tier D0.3 scan (`a28f5d3f`), which used seeds 75001–75040. D0.3 results showed 240/240 eligible participants, a FULL−RESET margin of +2 (driven by 11 NOISE rescues and 0 losses), and a NOISE failure rate of 56/80 by a margin of 8. D0.3 identified two primary blockers:
+1. 12 of 24 sole-t NOISE false revises occurred in rooms where the genesis coalition size was 0 (no dissent under `labels0/book0/trav0`), meaning dissent was created by evolved `trav/L` rather than genesis evidence.
+2. 33 "WRONG" misses occurred where the coalition was empty under evolved L due to neighbour relabels and trav drift (neighbour poisoning), resulting in a −8 penalty relative to RESET.
+
+D0.4 maintains all D0.3 specifications (per `stage2-tierD03-travsole-prereg-DRAFT.md` and driver `85c0242a`) with one exception: the firing rule now requires a non-empty genesis coalition. The majority clause is excluded to isolate this single change; D0.3 flags already price this at WRONG +6 / NOISE +0 locally, which are used here as diagnostics.
+
+**Standing Record**
+*   Tier A v1: STOP
+*   Tier A v2: PASS
+*   Tier B calib: PASS; conf: STOP
+*   Tier C v2.0: PASS (calib+conf) — current within-episode champion
+*   D0: FAIL
+*   D0.1: SPLIT
+*   D-full v1/v2/v3: FAIL
+*   D0.2: FAIL
+*   D0.3: FAIL-close
+
+**The D0.4 Policy Change**
+The only change from D0.3 is the firing rule:
+*   **Firing Condition:** A relabel fires if and only if $t$ is the sole strict-winner AND the genesis coalition $C_0(u) \neq \emptyset$.
+*   **Definitions:** `mass_r`, `q_r`, $C(u)$, and strict-win are as defined in D0.3.
+*   **Genesis Coalition:** $C_0(u) = \{r : q_r^0(u) \neq labels_0(u)\}$, computed once at genesis using `labels0`, `book0` doors, `genesis trav0`, and `genesis semSim0` (via `coal0Of` in the driver lineage; stored as genesis-fixed closure data).
+
+**Execution Rules**
+1.  **Firing:** If `strictWinners(u) == {t}` AND $|C_0(u)| \geq 1$, the new label is $q_t(u)$ under current L (superseding previous edits). If $t$ is the sole winner but $|C_0(u)| = 0$, the state is PRESERVED (drift-only dissent does not trigger relabels). All other strict-win patterns follow D0.3 (PRESERVE). Foreign-adopt paths remain unchanged.
+2.  **Other Logic:** Picker, arms, and RESET policies (including genesis-reset and contrast meaning) are verbatim D0.3.
+
+**Rationale and Expectations**
+The anchor prevents "noise" (drift from probe walks or neighbour edits) from triggering false revises in rooms that were unanimous at genesis.
+*   **Local Pricing (D0.3 block):** FULL 171 (NOISE 68, WRONG 24, CHANGE 79) vs RESET 175 (NOISE 63, WRONG 32) = −4.
+*   **Hypothesis:** Reducing false NOISE edits (12 for FULL / 18 for RESET) will reduce neighbour poisoning (which caused 33 misses in D0.3). The scan will measure if this improves the margin. If the margin remains $\approx -4$, D0.5 will target neighbour poisoning directly.
+
+**Priced Risks**
+(a) Filter is based on D0.3 slices; fresh seeds are required for arbitration. (

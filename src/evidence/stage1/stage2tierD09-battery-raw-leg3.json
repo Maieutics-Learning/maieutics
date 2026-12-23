@@ -1,0 +1,6 @@
+{
+  "ok": false,
+  "reason": "timeout>60000ms",
+  "wallMs": 60003.204999923706,
+  "model": "gemini-3.5-flash"
+}

@@ -1,0 +1,64 @@
+**Fatal flaws (must be corrected before the draft can be considered viable)**  
+
+1. **Undefined feasibility criterion “FULL‑MESO”**  
+   *Draft:* “1. Eligible ≥216/240. 2. **FULL‑MESO ≥ RESET+4**. 3. NOISE ≥64/80.”  
+   *Background:* “FULL ≥ RESET+4.”  
+   The term “FULL‑MESO” is never defined elsewhere in the document.  Using an undefined term changes the meaning of the feasibility test and violates the requirement that all criteria be explicitly defined.  This is a fatal flaw.
+
+2. **Data‑driven threshold (“fitted to pooled slices of spent blocks”)**  
+   *Draft:* “Threshold fitted to pooled slices of spent blocks — fresh seeds arbitrate; bars unchanged.”  
+   The policy framework requires that any threshold be *pre‑declared* and *not* derived from post‑hoc analysis of the very data that the threshold will be applied to.  Claiming that the margin‑3 threshold is “fitted” to the pooled results of the spent blocks therefore violates the pre‑declared‑threshold rule and is fatal.
+
+3. **Ambiguous “unanchored contest verbatim D0.5”**  
+   *Draft:* “unanchored contest verbatim D0.5 (driver lineage `efd3c075` calib driver / `936bee77` scan driver).”  
+   The phrase “unanchored contest” is never defined in the background or elsewhere.  Because the contest rules (e.g., which lineage is considered “anchored”) are central to the policy, this ambiguity could change the meaning of the entire experiment.  The lack of a clear definition is fatal.
+
+4. **Undefined “knock‑ons” in the scan arbitration**  
+   *Draft:* “Fresh scan arbitrates with knock‑ons included.”  
+   “Knock‑ons” is not defined anywhere in the background or the draft.  Since the arbitration rule is a core part of the scan protocol, an undefined term here is fatal.
+
+5. **Unsubstantiated claim that the margin‑3 change is justified**  
+   *Draft:* “Pooled +30 vs +29 (margin2) is within pricing noise — D0.7 may simply re‑measure D0.5; that is the scan’s job.”  
+   The draft acknowledges that the difference between +30 and +29 is “within pricing noise” yet still proceeds with the change.  This undermines the justification for the threshold shift and violates the requirement that any change be supported by statistically significant evidence.  The lack of such evidence is fatal.
+
+6. **Speculative statement about “margin‑2 NOISE fires are ~neutral”**  
+   *Draft:* “NOISE FULL 334 (vs 333 margin2 — margin‑2 NOISE fires are ~neutral).”  
+   The background does not provide any evidence that margin‑2 NOISE fires are neutral; the statement is purely speculative.  Introducing unverified claims about the data is a fatal flaw because it misrepresents the empirical evidence.
+
+---
+
+**Non‑fatal flaws (issues that can be corrected or clarified without invalidating the entire draft)**  
+
+1. **Missing definitions for several core terms**  
+   *Draft:* “strictWinners(u)=={t}”, “mass_t(u,q_t(u)) − mass_t(u,L(u)) ≥ 3”, “genesis coalition”, “foreign‑adopt”, “tier ladder”, “arms”, “RESET”.  
+   These terms are referenced but not defined in the draft.  While they may be defined elsewhere in the broader policy, the draft should explicitly reference those definitions or provide them inline to avoid ambiguity.
+
+2. **Lack of statistical significance for the +30 vs +29 difference**  
+   The draft reports the pooled pricing numbers but does not provide a confidence interval or p‑value to show that the +30 margin is statistically better than +29.  Adding such evidence would strengthen the justification.
+
+3. **Unclear “ONE numeric change” specification**  
+   *Draft:* “margin threshold raised 2→3 — ONE numeric change; unanchored contest verbatim D0.5 …”  
+   While the change is stated, the draft does not show the exact line of code or formula where the threshold is updated.  Providing the precise code snippet would eliminate any doubt that no other hidden changes exist.
+
+4. **Ambiguous “bars unchanged”**  
+   The draft repeatedly states that “bars never move” but does not list which bars are in force.  A brief table or reference to the bar definitions would clarify this point.
+
+5. **Unclear “fresh scan arbitrates with knock‑ons included”**  
+   Even though “knock‑ons” is undefined, the phrase itself is ambiguous.  Clarifying whether knock‑ons refer to additional seed blocks, post‑scan adjustments, or something else would improve readability.
+
+6. **Inconsistent use of “FULL‑MESO” vs “FULL”**  
+   The draft uses “FULL‑MESO” in the feasibility criteria but “FULL” elsewhere.  Standardizing the terminology would prevent confusion.
+
+7. **Missing explicit reference to the seed‑block range for the new scan**  
+   The draft lists the seed blocks for the scan (87001–87040) but does not explicitly state that these are the only seeds used for the D0.7 scan.  Adding a sentence to that effect would remove any doubt.
+
+8. **No explicit statement that the new threshold is pre‑declared**  
+   While the draft claims the change is “ONE numeric change”, it does not explicitly state that the new threshold is pre‑declared in the policy.  Adding a sentence such as “The new threshold of 3 is pre‑declared in the policy and will be applied to all future scans” would satisfy the pre‑declared‑threshold requirement.
+
+9. **No explicit mention of the “seed discipline” for the new scan**  
+   The draft lists the seed blocks but does not explicitly state that the seeds are “fresh” and “not previously used”.  Adding a brief note would reinforce compliance with the seed‑discipline rule.
+
+10. **No explicit mention of the “eligible” denominator**  
+    The feasibility criteria state “Eligible ≥216/240” but the draft does not explain how the denominator (240) is derived.  A short explanation (e.g., “240 is the total number of seeds in the 87001–87040 block”) would clarify the rule.
+
+By addressing the fatal flaws above and clarifying the non‑fatal issues, the draft can be brought into compliance with the policy framework and be ready for formal review.

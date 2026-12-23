@@ -1,0 +1,37 @@
+### Reconstruction: Stage 2 Tier D0.6 Preregistration Draft
+
+**Status and Lineage**
+This is an unsigned, non-compute draft (2026-12-23) acting as a generation-side fix following the D0.5 calibration stop. The objective is iteration until functional. 
+- Parent D0.4: Calibration PASS (`acbe2883`, seeds 79001–79040).
+- Parent D0.5: Scan PASS (`bc97f50d`, seeds 81001–81040), following a calibration STOP (`b13c2cf1`, seeds 82001–82040) where one gate failed by 1 (margin +5 vs +6) while others passed.
+- Data: Analysis of 1,080 anchored-family episodes (D0.4 scan/calib/conf + D0.5 scan/calib) shows pooled margins clustering between +17 and +30 (D0.4 rule +27, D0.5 margin2 +29, margin3 +30, majority +19, genesis-strict −1 dead). This indicates no flag-rule step change.
+- Variance: Realized per-block margins are (+8, +7, +1@120, +7, +5), orbiting a ~+2.5% edge.
+- Structural Loss: Attributed to "WRONG neighbour-poisoning" (edits to neighboring rooms erasing the contest coalition). D0.3 saw 33 coal-empty misses; D0.4/D0.5 WRONG losses paced at −4/−1/−3/0/0.
+
+**The D0.6 Core Change**
+The contest computation is modified: contest masses now utilize genesis neighbour labels (`labels0`) for every door. Consequently, edits to neighbors cannot create or empty dissent. Only the subject's current label (incumbent), evolved traversal, and evolved doors are considered. All other elements remain identical to D0.5 (`stage2-tierD05-margin2-prereg-DRAFT.md` `694b0a82`, driver `efd3c075`).
+
+**Standing Record**
+- Tier A v2: PASS
+- Tier B: Calibration PASS, Confirmation STOP
+- Tier C v2.0: Calibration and Confirmation PASS
+- D0–D0.3 scans: FAIL
+- D0.4: Scan and Calibration PASS, Confirmation STOP (rests on Calib PASS)
+- D0.5: Scan PASS, Calibration STOP (rests on Scan PASS)
+
+**Technical Definitions: Anchored Contest Masses**
+Inputs: Genesis labels (`labels0`), current arm labels (`L`), doors, and traversal (`trav`).
+
+1.  **Anchored Plurality $q\_r^{anch}(u)$:** The plurality of `doors(u)` under ruler $r$'s weights. Each door $x$ contributes to the cluster defined by `labels0(x)`. Doors where `labels0(x) = 'u'` are excluded. Ties are broken by the smallest ID. If no doors qualify, $q\_r^{anch} = labels0(u)$.
+2.  **Anchored Mass $mass\_r^{anch}(u, \gamma)$:** The sum of $w\_r(u,x)$ for all $x \in doors(u)$ where $labels0(x) = \gamma$.
+    - $w\_c = 1$
+    - $w\_s = semOf(u,x)$ (genesis semantic)
+    - $w\_t = trav(u,x)$ (current arm traversal)
+3.  **Anchored Coalition $C^{anch}(u)$:** The set of rulers $r$ where $q\_r^{anch}(u) \neq L(u)$ (where $L(u)$ is the current incumbent).
+4.  **Strict Win:** $r$ is an anchored-strict-winner if $mass\_r^{anch}(u, q\_r^{anch}(u)) > mass\_r^{anch}(u, L(u))$.
+5.  **Firing Conditions:** Relabeling occurs if and only if:
+    - $t$ is the sole anchored strict-winner.
+    - $|C0(u)| \ge 1$ (genesis coalition/trav0; unchanged).
+    - Anchored trav margin: $mass\_t^{anch}(u, q\_t^{anch}) - mass\_t^{anch}(u, L(u)) \ge 2$.
+    - Result: New label = $q\_t^{anch}(u)$.
+    

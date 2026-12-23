@@ -1,0 +1,40 @@
+### Preregistration Reconstruction: Stage 2 Tier D0.9
+**Date:** 2026-12-23 | **Status:** DRAFT (Uncountersigned, No Compute)
+
+#### 1. Status & Lineage
+*   **Current Status:** DRAFT. This is a generation-side fix following the D0.8 scan FAIL; the owner directive is to iterate until working. No components have been countersigned, built, or run.
+*   **Lineage (Hashes):**
+    *   D0.4: Calibration PASS (`acbe2883`), Conf STOP (`cf2d2256`)
+    *   D0.5: Scan PASS / Calib STOP (`bc97f50d`/`b13c2cf1`)
+    *   D0.6: Scan PASS-degraded
+    *   D0.7: Scan PASS / Calib STOP (`f79e3b95`/`024231de`)
+    *   D0.8: Scan FAIL (`048082f8`) — Margin 0; NOISE +12 cancelled by WRONG −7 / CHANGE −5 losses. (See: `stage2-tierD08-nomargin-feasibility-scan-closeout.md`)
+
+#### 2. Policy & Firing (Verbatim)
+**Firing:** relabel fires iff strictWinners(u)=={t} (sole trav strict-winner under current L) AND |C0(u)|≥1 (genesis coalition). No mass-margin condition. Foreign-adopt unchanged. Picker ANY, distinct-room WRONG, tier ladder, arms, RESET identical. Driver lineage `bab7b94f` (seeds/scope only).
+
+#### 3. Pricing Rationale & Data
+**Rationale:** Validated pricing was conducted over 1680 spent episodes (7 blocks), using a frame that exactly reproduces every actual ledger summary (`stage2-tierD09-variant-pricing.json`).
+*   **Results:** No-margin (D0.4 firing) is the pooled-best (+34 pooled margin).
+*   **Pooled Per-Block Margin (No-Margin):** +8 / +7 / +6 / +2 / +6 / +5 / 0.
+*   **Pooled Performance by Type (No-Margin):** NOISE +67, WRONG −21, CHANGE −12.
+*   **Comparatives:**
+    *   Margin $\ge$ 1 $\equiv$ no-margin (trav masses integer, strict-win $\Rightarrow$ margin $\ge$ 1).
+    *   Margin $\ge$ 2: +26
+    *   Margin $\ge$ 3: +27
+    *   Genesis-coalition compensation: +26
+    *   Current-coalition conditions $\equiv$ no-margin or worse (+3..+34)
+    *   Anchored-incumbent strict-win: +33
+    *   Anchored+margin: +26
+*   **Conclusion:** Fifteen variants were priced; none beat no-margin. Every tested filter transfers margin from NOISE/WRONG-pace into WRONG/CHANGE protection at a net loss.
+*   **Calibration Gate:** Per-240 pace (+4.9) is below the +6 calib gate. Passage requires a favorable-but-ordinary block draw (spent-block margins 0…+8; scan bar +4 met on 5/7, calib bar +6 on 4/7).
+
+#### 4. Priced Risks
+*   **(a) Variance Rescan:** Policy is identical to D0.8. Block 90001 drew margin 0, while 78001 drew +8; if the new block draws low, D0.9 will fail identically and the family is exhausted.
+*   **(b) Calibration Probability:** Pooled pace is below the gate; a scan PASS leaves calibration as a approximate coin-flip.
+*   **(c) Structural Losses:** CHANGE structural losses (−12 pooled) are unaddressed by any priced variant; success depends on NOISE advantage carrying them.
+*   **(d) Seed-Shopping:** Policy is based on pricing (1680 eps, frame-validated). Seeds are fresh/predeclared; no spent seeds are reused and bars are not moved.
+
+#### 5. Unchanged Elements (Restated)
+*   **PASSes:** Tier A v2; Tier B calib PASS + conf STOP; Tier C v2.0 PASS calib+conf.
+*   **FAILs:** D0–D0.3 scans; D0.8 scan.

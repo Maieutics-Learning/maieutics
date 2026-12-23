@@ -1,0 +1,25 @@
+### Restatement of Preregistration Draft
+
+**Project Overview & Status**
+This is a draft for the Stage 2 Tier D0.2 ANY-ruler policy feasibility scan, dated 2026-12-23. It is currently unsigned and no compute has been performed. This scan follows a failed Tier D-full v3.0 scan (`82984af6`, seeds 69001–69040), where the majority-of-strict-wins rule ($\ge2$) resulted in 15 "WRONG" misses being preserved (6 with zero strict-wins, 9 with one). In that v3.0 run, eligible supply failed the majority profile (198/240 vs $\ge216$ bar; 11/40 seeds had zero majority-coalition rooms, 20/40 had exactly one). This draft modifies the coalition threshold from majority ($\ge2$) to ANY ($\ge1$) in the WRONG picker profile and relabel firing sections; all other elements remain verbatim from v3.0 (driver `11f67139` lineage). This "ANY-champion" candidate was identified at D0.1, where ANY-coalition rooms accounted for 16.3% of rooms compared to 3.4% for majority.
+
+**Standing Record**
+*   Tier A v1: STOP
+*   Tier A v2: PASS
+*   Tier B calibration: PASS; confirmation: STOP
+*   Tier C v2.0: PASS (calibration + confirmation); current within-episode champion
+*   D0 scan: FAIL
+*   D0.1 scan: SPLIT (unsigned)
+*   D-full v1.0/v2.0/v3.0 scans: FAIL (unsigned, bars unchanged, claim seeds unscored)
+
+**The D0.2 Policy Change**
+The coalition threshold is now $\ge1$ for both picker and firing.
+*   **Definitions (v3.0):** For room $u$ with labels $L$, ruler $r \in \{c, s, t\}$, and cluster $\gamma$: $mass\_r(u, \gamma) = \sum_{x \in doors(u), L(x)=\gamma} w\_r(u, x)$. Weights are $w_c=1$ (count), $w_s=s(u, x)$ (semantic), and $w_t=trav(u, x)$ (dynamic). Coalition $C(u) = \{r : q\_r(u) \neq L(u)\}$, where $q\_r$ is the plurality under ruler $r$'s weights (ties resolved by smallest id; all-zero mass means $q\_r = L(u)$). Ruler $r \in C(u)$ strict-wins if $mass\_r(u, q\_r(u)) > mass\_r(u, L(u))$.
+*   **Firing:** Relabel occurs if $\ge1$ ruler strict-wins. The new label is $q_{r^*}(u)$, where $r^*$ is the first strict-winning ruler in the order $(c, s, t)$. If 0 strict-wins or a tie occurs among dissenting rulers, the label is PRESERVED. Foreign-adopt path is unchanged.
+*   **WRONG Picker Profile:** A visited room qualifies for a WRONG slot if $|C(u)| \ge1$ under genesis labels0, labels0(u) $\neq$ 'u', and all v3.0 door rules are met (true-adjacent $v$, $v \in bookDoors(u)$, $distTrue(v) \le 8$ from current position, labels0(v) $\in$ coalition labels, pair $(u, v)$ not yet presented). Other slot selection (NOISE, CHANGE) remains verbatim from v3.0.
+*   **Arms:** Both champion (FULL-MESO) and RESET arms use the ANY policy. RESET resets $L$, tensions, and superseded edits to genesis every episode.
+
+**Priced Risks**
+(a) NOISE over-fire: v2.0 single-ruler firing scored 48/80 (vs 80/80 in v3.0). (b) CHANGE losses: v3.0 had a -4 margin; ANY allows both to fire in those cases but also fires on 1-strict-win rooms generally. (c) Attribution: Picker and firing changes are coupled; per-episode strict-win counts are recorded. (d) D0.1 descriptive: ANY decide scored 29 vs majority 36. (e) Eligibility: Dependent on the ANY universe on GM0 visits.
+
+**

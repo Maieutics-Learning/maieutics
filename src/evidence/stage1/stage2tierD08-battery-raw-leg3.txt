@@ -1,0 +1,23 @@
+As a hostile rival reviewer, here is my evaluation of the Stage 2 Tier D0.8 preregistration draft.
+
+### FATAL Flaws
+
+1. **Explicit Policy-Shopping and Retroactive Goalpost Shifting:** 
+   You are resurrecting a previously abandoned policy (D0.4) simply because its short-term realized claim-form ordering looked better on recent blocks than D0.5–D0.7, while arbitrarily dismissing the broader pooled data. The background notes that *pooled pricing over 1080 episodes* actually ranked the margin tiers *higher* than D0.4 (`margin>=3 (+30) > margin>=2 (+29) > D0.4 rule (+27)`). You are discarding 1080 episodes of pooled evidence as "pricing noise" to justify going backward when your newer hypotheses didn't yield immediate dominant wins. 
+   *Quote:* *"Pooled ±2–3 differences (1080 eps) were pricing noise and did not replicate. D0.8 removes both margin additions: firing = D0.4 verbatim."*
+
+2. **Resurrecting a Confirmatory-Failed Policy:**
+   D0.4 did not just pause; it **stopped** at the confirmatory stage (`cf2d2256 (+1 vs +3 scaled gate, 20-seed block)`). Preregistration protocols exist to prevent necromancy—reviving a dead policy because you don't like how subsequent variants behaved violates the integrity of the tier ladder. Dismissing the confirmatory STOP as "underpowered scaled gates" is post-hoc rationalization.
+   *Quote:* *"D0.4 rests at calibration PASS (`acbe2883`, conf STOP `cf2d2256`) ... D0.4's 20-seed confirmatory STOP (+1, underpowered scaled gates) is counter-evidence priced below..."*
+
+---
+
+### Non-Fatal Flaws
+
+1. **Hand-Waving Statistical Significance of Pooled Data:**
+   You dismiss the 1080-episode pooled pricing differences (+30 vs +27, a 3-episode spread) as "pricing noise," yet you heavily weight the single-block calibration differences (+7 vs +5 vs +2) to justify a structural revert. If 1080 episodes of pooled data is "noise," single calibration blocks are hyper-noisy. 
+   *Quote:* *"Pooled ±2–3 differences (1080 eps) were pricing noise and did not replicate."*
+
+2. **Seed Pool Bookkeeping Complexity:**
+   While you use a fresh block (90001–90040), the draft's inventory of spent vs. untouched reserves (`spent through 88001–88040; untouched reserves: 83001... 89001–89040`) is becoming an untrackable spaghetti bowl. While not strictly a violation since 90k is untouched, managing so many fragmented, bypassed reserves increases the risk of accidental seed reuse or data leakage across tiers.
+   *Quote:* *"Seed blocks (fresh; spent through 88001–88040; untouched reserves: ... scan 90001–90040 ...)"*

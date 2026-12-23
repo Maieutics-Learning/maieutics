@@ -1,0 +1,32 @@
+**Status:** DRAFT (filed following D0.12 calibration PASS; currently uncountersigned with no compute performed on confirmatory seeds).
+
+**Parent Calibration Result:**
+Tier D0.12 calibration PASS ×2 bit-identical (Hash: `7c3a58c4`).
+*   **Numbers:** Eligible 240/240, FULL−RESET +8 (192v184), FULL−TIERD2 +39, NOISE 68/80, CHANGE+WRONG 124/160, Rig 97.
+*   **Result:** All six gates PASS.
+*   **Context:** This is the second independent calibration PASS under the no-margin policy (the first was D0.4 `acbe2883` @79001 using disjoint seeds). It follows the verbatim D0.12 calibration policy (`stage2-tierD12-calibration-prereg-DRAFT.md` `6a3a58c4`, driver `d8c4271c`), differing only in seed block and gate block-size basis.
+*   **Closeout:** `stage2-tierD12-calibration-closeout.md`.
+*   **Spent Seeds:** 103001–103040.
+
+**Confirmatory Design:**
+*   **Seed Block:** 104001–104040 (FULL 40-seed size, 240 episodes). This corrects the underpowering of the D0.4 20-seed scaled confirmatory.
+*   **Gates (Bases):** Values are identical to the D0.12 calibration gates, as full-size identity scaling leaves values unchanged (unlike the scaled D0.4 precedent).
+    1. Eligible ≥216/240
+    2. FULL ≥ RESET+6
+    3. FULL ≥ TIERD2+6
+    4. NOISE ≥66/80
+    5. CHANGE+WRONG ≥106/160
+    6. RIG ≤200/240
+*   **Requirements:** Conjunctive pass of all six gates; ×2 bit-identical results required (hash equal). Any mismatch renders the run invalid/STOP until the wiring cause is recorded.
+
+**Chain of Execution:**
+1.  **Battery:** (3 legs, full draft in-prompt, raws verbatim-first).
+2.  **Driver Conf Mode:** (From `d8c4271c`: conf-branch seeds 104001; conf-branch gates set to full-size values + scope).
+3.  **Parse-check:** NOT run.
+4.  **Countersign:** Recorded explicitly before FIRE (following the D0.4 confirmatory precedent under the owner standing directive "until it is done and working", 2026-12-23).
+5.  **FIRE:** ×2.
+6.  **Ledger:** `stage2-tierD12-confirmatory.json` + closeout.
+
+**PASS/FAIL Licenses:**
+*   **PASS:** Establishes a **cross-episode resident memory claim-grade** (scoped to GM0 graph and this policy family). Result is recorded in RESULTS/CHATLOG/index Stage-2 status update.
+*   **FAIL:** D0.12 remains at calibration PASS (the second scoped instance alongside D0.4). No tuning is performed on 104001; next version uses fresh seeds ≥105001 per directive.

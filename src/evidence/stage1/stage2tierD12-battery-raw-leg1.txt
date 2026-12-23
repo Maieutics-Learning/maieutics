@@ -1,0 +1,33 @@
+# Stage 2 Tier D0.12 — no-margin pricing-validated feasibility scan prereg DRAFT (2026-12-23, UNCOUNTERSIGNED, NO COMPUTE)
+
+**Status:** DRAFT (generation-side fix after D0.11 scan FAIL; owner directive: iterate until working). Nothing countersigned, nothing built, nothing run.
+
+**Lineage:**
+*   **D0.4 no-margin:** calibration PASS (`acbe2883`), conf STOP (`cf2d2256`)
+*   **D0.9 no-margin:** scan PASS (`1df1da6d`) / calib STOP (`4b40ade8` +5 by1)
+*   **D0.10 no-margin:** scan FAIL (`8a2b20aa`, −5)
+*   **D0.11 no-margin:** scan FAIL (`050f739d`: +3 vs +4 by1, NOISE losses-0 streak intact at 11/11 blocks; closeout `stage2-tierD11-nomargin-feasibility-scan-closeout.md`)
+*   **D0.12:** Fifth identical-policy draw (D0.8:0, D0.9:+9/+5, D0.10:−5, D0.11:+3), stated openly.
+
+**Pricing Rationale:**
+Over 2160 spent episodes / 25 variants (shared frame, frame-validated; `stage2-tierD09-variant-pricing.json`), no priced variant beats no-margin full-persistence. No-margin full-persistence ranks first (+48 pooled on the 9-block frame). Eleven no-margin blocks pooled +46/2640 ≈ +4.2/240 (8/7/6/2/6/5/0/9/5/−5/3; scan bar +4 drawn 7/11). The NOISE mechanism (losses 0 on 11/11 blocks) is intact; magnitude varies block to block (+3…+13), with friction (CHANGE/WRONG drift) deciding each draw. Pooled pace +4.2/240 sits at the scan bar and below the +6 calib gate — draws remain priced variance propositions with bars frozen and FAILs preserved.
+
+**Priced Risks:**
+(a) Fifth identical-policy draw — seed-shopping optics maximal; defence: pricing basis, fresh predeclared seeds, frozen bars, preserved FAILs, owner directive; redraw bound/escalation is owner's call (standing kernel).
+(b) Pace below calib gate (coin-flip conditional on scan PASS).
+(c) Full-size confirmatory never run for this policy (only 20-seed scaled STOP).
+(d) CHANGE/WRONG friction unaddressed by any priced variant incl. horizons.
+
+**Unchanged Elements (Standing Record):**
+Tier A v2 PASSes; Tier B calib PASS + conf STOP; Tier C v2.0 PASS calib+conf; D0–D0.3 scans FAIL; D0.4 scan+calib PASS conf STOP; D0.5 scan PASS calib STOP; D0.6 scan PASS (degraded); D0.7 scan PASS calib STOP; D0.8 scan FAIL; D0.9 scan PASS calib STOP; D0.10 scan FAIL; D0.11 scan FAIL.
+
+**Policy (Verbatim):**
+Firing: relabel fires iff strictWinners(u)=={t} (sole trav strict-winner under current L) AND |C0(u)|≥1 (genesis coalition). No mass-margin condition. FULL persistence horizon 6. Foreign-adopt unchanged. Picker ANY, distinct-room WRONG, tier ladder, arms identical. Driver lineage `e93d911a` (seeds/scope only).
+
+**Scan Criteria (Predeclared, conjunctive; report-only):**
+1. Eligible ≥216/240. 2. FULL-MESO ≥ RESET+4. 3. NOISE ≥64/80. Same bars. Failure → draft returns unsigned; D0.13 fresh draw or escalation per owner directive; bars frozen.
+
+**Seed Blocks:**
+*   Scan: **102001–102040**
+*   Calibration: **103001–103040 reserved unscored**
+*   Confirmatory: **104001–104040 reserved unscored** (full 40-seed design if reached

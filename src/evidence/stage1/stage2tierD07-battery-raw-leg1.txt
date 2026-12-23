@@ -1,0 +1,40 @@
+**Reconstruction of Preregistration Draft: Stage 2 Tier D0.7**
+
+**Status**
+DRAFT (generation-side fix following D0.6 scan PASS-with-degraded-competence). Per owner directive: iterate until working. Currently: nothing countersigned, nothing built, nothing run.
+
+**Lineage**
+*   **D0.4:** Calibration PASS (`acbe2883`)
+*   **D0.5:** Scan PASS (`bc97f50d`) following calibration STOP (`b13c2cf1`, +5 vs +6)
+*   **D0.6:** Scan PASS (`2c29d21f`, 84001–84040: +5 margin, NOISE 68). Note: degraded absolute competence (FULL 159 < TIERD2 163; WRONG correct 12). Anchored contest discarded correct-neighbour signal. Closeout: `stage2-tierD06-anchoredcontest-feasibility-scan-closeout.md`. Calibration not recommended from D0.6.
+*   **Pricing Context:** Pooled episode-local pricing across 1,080 anchored-family episodes (frame reproduces actuals): margin≥3 on the D0.5 base is the best variant measured (pooled margin +30, NOISE FULL 334 pooled-best, WRONG 85, CHANGE 354) compared to margin≥2 (+29) and D0.4 rule (+27).
+*   **Driver Lineage:** Calib driver `efd3c075` / Scan driver `936bee77`.
+
+**Single Policy Change**
+D0.7 utilizes D0.5 policy (genesis-anchored trav-sole, margin≥2) with the margin threshold raised from 2 $\rightarrow$ 3. This is the only numeric change. Unanchored contest remains verbatim D0.5.
+
+**Firing Condition (Verbatim)**
+"relabel fires iff strictWinners(u)=={t} (sole trav strict-winner under current L) AND |C0(u)|≥1 (genesis coalition) AND **mass_t(u,q_t(u)) − mass_t(u,L(u)) ≥ 3** (was ≥2 in D0.5)."
+
+**Rationale**
+Based on pooled pricing (1,080 eps): margin≥3 results in margin +30 (best), NOISE FULL 334 (vs 333 margin2 — margin-2 NOISE fires are ~neutral), WRONG 85 (vs 96 margin2 — cost priced), and CHANGE identical at 354 (foreign path). 
+Mechanism logic: Fewer marginal edits (pooled fires drop further) $\rightarrow$ less neighbour poisoning; NOISE precision at its pooled maximum. A fresh scan will arbitrate with knock-ons included.
+
+**Priced Risks**
+*   **(a) Fitting:** Threshold fitted to pooled slices of spent blocks; fresh seeds will arbitrate. Bars remain unchanged.
+*   **(b) WRONG Starvation:** Deeper (pooled pace ~19/240 WRONG correct); CHANGE+WRONG at calib would require a gate $\leq \sim 95$ declared from scan pace (predeclared-before-claim process, per D0.5 calib gate-100 basis). Current scan criteria carry no CHG+WRONG bar (216/+4/64 lineage).
+*   **(c) Margin-3 Cliff:** Trav integer drift $\pm 1$ may chatter boundary rooms (diagnostics record margins).
+*   **(d) Noise:** Pooled +30 vs +29 (margin2) is within pricing noise; D0.7 may simply re-measure D0.5.
+
+**Everything-Unchanged List**
+*   Foreign-adopt: Unchanged.
+*   Picker: ANY.
+*   Distinct-room: WRONG.
+*   Tier ladder, arms, RESET: Identical to D0.5.
+*   Run configuration: wfB(salt12) 48 genesis $\rightarrow$ B13 labels0 $\rightarrow$ 6 eps/seed.
+*   State/decide/arms: As D0.5 (except margin threshold).
+*   Diagnostics: As D0.5 (strictWinners, rulerDetail incl trav masses, genesisCoalition/Strict, per-seed counts).
+*   Fencing: Picker-conditioned; paired FULL−RESET; GM0 scope.
+
+**Scan Criteria (Predeclared, Conjunctive, Report-only)**
+*   **Eligible:** $\geq 216/2

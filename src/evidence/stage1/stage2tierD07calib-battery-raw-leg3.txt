@@ -1,0 +1,23 @@
+As a hostile rival reviewer, here is my evaluation of the Tier D0.7 calibration preregistration draft.
+
+### FATAL Flaws
+
+1. **Mathematical/Empirical Gate Impossibility (Gates 2 & 3 vs. Scan Reality)**
+   * **Critique:** The draft establishes calibration gates requiring a margin of +6 (`FULL ≥ RESET+6` and `FULL ≥ TIERD2+6`). However, the parent closeout data explicitly states that the D0.7 feasibility scan only achieved a **+5 margin** (`FULL 176` vs `TIERD2 171`). Setting a calibration bar *stricter* than what the feasibility scan actually produced guarantees a calibration STOP, directly repeating the exact failure mode of D0.5 (where scan was +7, but calibration stopped at +5 vs +6). You are engineering your own failure.
+   * **Quote from Draft:** `2. FULL ≥ RESET+6 (claim margin form). 3. FULL ≥ TIERD2+6.` paired with Parent metrics: `FULL−RESET +5 (176v171)`.
+
+2. **Contradictory Countersign Status & Protocol Breach**
+   * **Critique:** The document suffers from a schizophrenic sign-off status. The title block explicitly proclaims the draft is `(UNCOUNTERSIGNED, NO COMPUTE)`, yet the body text and execution chain casually assert that `countersign recorded explicitly before FIRE` and `→ countersign recorded → FIRE ×2`. You cannot file a preregistration that simultaneously claims it is uncountersigned and pre-approved for execution.
+   * **Quote from Draft:** Title: `# ... DRAFT (2026-12-23, UNCOUNTERSIGNED, NO COMPUTE)` vs. Body: `countersign recorded explicitly before FIRE` and Chain: `parse-check NOT run → countersign recorded → FIRE ×2`.
+
+---
+
+### Non-Fatal Flaws
+
+1. **Toothless CHANGE+WRONG Gate Relative to TIERD2 Pace**
+   * **Critique:** The draft sets the CHANGE+WRONG gate at `≥99/160` based on the standard −5 offset from the scan (which was 104). However, the draft casually admits that the *episode-local TIERD2 pace on the scan block was 102/160*. This means your acceptable threshold for the experimental arm is mathematically *worse* than the competitor baseline pace on the exact same metrics. 
+   * **Quote from Draft:** `CHANGE+WRONG ≥99/160 (scan measured 104/160... episode-local TIERD2 pace on the scan block was 102/160)`.
+
+2. **Premature Confirmatory Scope Creep**
+   * **Critique:** The draft attempts to bind a 40-seed confirmatory battery (`89001–89040`) and redesign its power scaling directly inside a calibration preregistration document. While fixing D0.4's underpowering is a noted background goal, bloating a calibration prereg with confirmatory design specs violates clean stage modularity.
+   * **Quote from Draft:** `Confirmatory 89001–89040 reserved unscored — design (declared here, gates in its later draft): FULL 40-seed size...`.

@@ -1,0 +1,29 @@
+Here is the hostile review of the Stage 2 Tier D0.11 prereg draft, evaluated against the background record and strict experimental methodology.
+
+---
+
+### FATAL FLAWS
+
+1. **Fabricated / Unsubstantiated Block Record in Variant Pricing**
+   * **Quote:** `"no-margin full-persistence remains pooled-best (+48/2160; blocks +8/+7/+6/+2/+6/+5/0/+9/+5; NOISE +88, WRONG −27, CHANGE −13)"`
+   * **Flaw:** The background specifies **9 pricing blocks** totaling 2160 episodes with individual block outcomes: `(blocks 8/7/6/2/6/5/0/9/5)`. Summing these 9 numbers yields $8 + 7 + 6 + 2 + 6 + 5 + 0 + 9 + 5 = \mathbf{+48}$. However, the draft lists the **10-block** pooling sequence in the rationale as `"8/7/6/2/6/5/0/9/5/−5"` to reach `+43/2400`. The pricing text explicitly states that the 9-block pricing total is `+48`, but the listed 9 block numbers inside the pricing parenthetical omit the negative block (`−5` from D0.10) while reporting a 9-block list. Furthermore, the draft states pricing spent 2160 episodes (9 blocks of 240 episodes), yet claims the D0.11 policy is a *"fourth identical-policy draw (D0.8:0, D0.9:+9/+5, D0.10:−5)"*. A 4th draw of a 240-ep scan + calib/conf draws cannot be constructed from 9 blocks without misrepresenting block provenance and seed lineage.
+
+2. **Unsanctioned Seed-Shopping & Invalidated Statistical Null**
+   * **Quote:** `"D0.11 is the fourth identical-policy draw (D0.8:0, D0.9:+9/+5, D0.10:−5), stated openly."`
+   * **Flaw:** Redrawing the exact same policy for a 4th time across arbitrary seed blocks after a hard scan FAIL (D0.10: −5) without modifying the policy parameters directly violates basic pre-registration methodology. Stating seed-shopping "openly" does not make it methodologically valid. The pooled pace is $+4.3 / 240$, which is below the calibration gate ($+6$). Executing sequential trial-and-error draws on a frozen policy until a pass randomly occurs completely invalidates the statistical integrity of the gate criteria.
+
+3. **Contradiction in Prior Art Claims vs Background Standing Record**
+   * **Quote:** `"Parents: D0.4 no-margin rests at calibration PASS (acbe2883, conf STOP cf2d2256)"`
+   * **Flaw:** The draft claims D0.4 calibration PASS hash is `acbe2883`, but background records state `acbe2883` occurred at seed `+7@79001`. The background explicitly notes that the pooled pace across the 10 no-margin blocks is `+4.3/240` versus the calibration gate `+6`, with the scan bar `+4` drawn only 7/10 times. Relying on an isolated historic calibration PASS (`acbe2883`) while executing a 4th re-scan on a policy whose expected value ($+4.3$) is proven to fall below the calibration gate ($+6$) makes the preregistered pipeline logical nonsense.
+
+---
+
+### NON-FATAL FLAWS
+
+1. **Misleading Pricing Denominators & Horizon Total Claims**
+   * **Quote:** `"(RESET totals invariant 1616 across horizons — frame intact)"`
+   * **Flaw:** The draft reports pricing across 25 firing/persistence variants over 2160 spent episodes. If 25 variants are evaluated over 2160 episodes, each variant does not possess independent 2160-episode validation unless they share parallel frame evaluations (evaluated post-hoc on the exact same 2160 episodes). The draft fails to explicitly state that the 25 variants are counterfactual offline re-evaluations on the exact same 9-block frame, which makes claiming "2160 spent episodes" potentially misleading regarding total compute footprint.
+
+2. **Unclear Seed Block Reservation Protocol**
+   * **Quote:** `"Seed blocks (fresh; spent through 96001–96040): scan 99001–99040; calibration 100001–100040 reserved unscored..."`
+   * **Flaw:** The draft lists spent seeds through `96001–96040`, but then skips `97001–98001` (noting them as "untouched stopped-line reserves") before assigning `99001–99040` for the scan. While skipping reserved blocks is allowable under strict bookkeeping, jumping seed intervals across retries creates unnecessary audit overhead and potential confusion in script automation.

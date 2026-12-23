@@ -1,0 +1,27 @@
+As a hostile rival reviewer, here is my breakdown of the fatal and non-fatal flaws in this preregistration draft, cross-referenced against the background telemetry and constraints.
+
+### FATAL FLAWS
+
+1. **Knowingly Submitting an Unattainable Gate (Wishful Engineering)**
+   The draft sets a rigid +6 gate for calibration (Gates 2 and 3: `FULL ≥ RESET + 6` and `FULL ≥ TIERD2 + 6`), yet openly admits in the notes that historical reality makes this a long shot: 
+   > *"Priced variance note (standing): pooled no-margin pace ≈ +4.2/240 (12 blocks incl. scan) — below the +6 gate on average; passage requires an ordinary favourable draw..."*
+   Preregistering a gate that sits *above* the empirically established pooled pace (+4.2 vs. required +6.0) is not rigorous calibration protocol; it's a prayer disguised as a threshold. 
+
+2. **Contradictory and Circular Countersign Protocols**
+   The document's title explicitly flags itself as un-countersigned (`UNCOUNTERSIGNED, NO COMPUTE`), yet the body casually assumes authorization will retroactively materialize: 
+   > *"Owner standing directive ... carries the chain; countersign recorded explicitly before FIRE..."*
+   You cannot simultaneously publish a "DRAFT" that claims un-countersigned status while baking procedural execution loops into its text to bypass independent gatekeeper friction. 
+
+---
+
+### NON-FATAL FLAWS
+
+1. **Codifying Degradation via Arbitrary Margin Slashing**
+   The CHANGE+WRONG gate is systematically dialed down by 5 points from the scan measurement, mirroring past lowered bars:
+   > *"CHANGE+WRONG ≥ 106/160 (scan measured 111/160; basis stated: identical −5 process to D0.5 gate-100←scan-105, D0.7 gate-99←scan-104, D0.9 gate-108←scan-113 — gate set below scan measurement with headroom)"*
+   Institutionalizing a standard -5 markdown relative to the scan just to buy "headroom" normalizes performance regression and weakens the calibration hurdle rate.
+
+2. **Conflated Baseline Parentheticals**
+   The draft muddies the waters when describing the scan delta:
+   > *"...FULL−RESET **+4** (181v177, rescues 8/losses 4)..."*
+   While the math checks out internally ($181 - 177 = +4$), mixing raw score tallies with net margins in a single parenthetical creates ambiguity against the background record where `FULL181 > TIERD2 163` (an 18-point delta) is the true structural separator.

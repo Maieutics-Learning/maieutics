@@ -1,0 +1,19 @@
+# Tier D0.10 no-margin battery R1 — adjudication (2026-12-23, pre-countersign)
+
+Draft at battery: `stage2-tierD10-nomargin-prereg-DRAFT.md` SHA `4160788e` (4615 chars), full text in-prompt. Raws verbatim-first: `stage2tierD10-battery-raw-leg1.json`/`.txt` (3189 ch, faithful-truncated), `-groq.json`/`.txt` (5694 ch outputs, attempt1 COMPLETE), `-leg3.json`/`.txt` (gemini-3.5-flash attempt1 COMPLETE, 4241 ch). **Battery COMPLETE 3/3. 0 spec/bar/wording patches; draft SHA stays `4160788e`.**
+
+## Leg1 comprehension — FAITHFUL (truncated by output cap)
+
+Restates status/lineage, firing verbatim, pricing rationale and unchanged elements with exact numbers; capped mid competence-table requirement. Accepted per precedent.
+
+## Groq rival (gpt-oss-20b) — REJECT verdict
+
+(1) "False identical-policy claim": identical describes the firing POLICY (draft: "identical firing to D0.8/D0.9/D0.4"); differing block outcomes are the stated variance point, not a contradiction. (2) "+1@120ep vs +1@20seeds": same D0.4 conf block in two units (20 seeds × 6 eps/seed = 120 eps, stated). (3) Seed allocation: 94001 was D0.9's spent calib block; D0.10 calib reserve 97001–97040 is fresh — no misalignment. (4) "Scan bar drawn 7/9": count of spent blocks meeting the bar (margins 8/7/6/6/5/9/5 ≥ +4 = 7 of 9, recomputed) vs the frozen bar value +4 — distinct quantities. (5) Full-size conf unproven: priced risk (c) verbatim; running it is the chain's purpose. (6) Safeguards: stated in draft — fresh predeclared seeds, frozen bars, all FAILs preserved, pricing basis filed. (7) Pace evidence: +48 pooled over 2160 eps = +5.33/240 (per-block list in draft; artifact `stage2-tierD09-variant-pricing.json`). (8) "Exhausted yet re-runs": exhausted = variant mechanisms (21 priced); re-run = pooled-best policy draw — both halves stated in the quoted sentence itself. Non-fatals: justifications present in draft/pricing artifact (multiwinner pricing JSON-referenced; pooled absorption +88−27−13=+48; driver lineage role standard; scan results cannot pre-exist the scan; frozen bars enforced by preserved-FAIL record).
+
+## Leg3 rival (Gemini 3.5-flash) — REJECT verdict; one kernel priced
+
+Fatal (1) "Seed-shopping": p-hacking requires tuning/reuse/bar movement on scored data — none present; draws here gate PROGRESSION only (scan), while claim inference rests on single predeclared calib/conf blocks at frozen gates on untouched seeds. Priced risks (a)(b) own the optics and the below-gate pooled pace. Fatal (2) "History contradiction": 20 seeds = 120 eps (see Groq (2)); D0.8 FAIL is preserved in the record and counted in pooled pricing (0-block) — not erased or treated as throwaway; no house rule terminates a policy line on scan FAIL (versions iterate fresh per owner directive). Fatal (3) "Block misalignment": the 9-block list is chronological by seed base (78001/79001/81001/82001/87001/88001/90001/93001/94001 = +8/+7/+6/+2/+6/+5/0/+9/+5); position 7 = 90001 is correct chronology; sum 48 verified by the reviewer itself. Non-fatal (1) denominators: units stated (ranges + ep counts at 6 eps/seed). (2) **Unbounded redraws: kernel ACCEPTED as priced process note** — the draft's FAIL licence ("D0.11 fresh draw or escalation") is the bound mechanism: termination/escalation is the owner's decision under the standing directive, each draw costs a full battery+scan chain with FAILs preserved; no silent perpetual loop is possible without owner-visible filings per draw.
+
+## Ruling
+
+Battery R1 COMPLETE (Leg1 FAITHFUL-trunc, Groq + Leg3 adjudicated, 0 patches). Proceed: driver from `9d9d539e` (seed branches 96001/97001/98001 + scope/mode only, firing identical), parse-check constructed-only NOT run → scan ×1 on 96001–96040 under owner standing directive → closeout with competence table. Claim 97001–97040 + conf 98001–98040 reserved unscored. Bars unchanged (216/+4/64).

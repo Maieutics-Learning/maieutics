@@ -1,0 +1,66 @@
+**Fatal Flaws (must be corrected or the draft is invalid)**  
+
+1. **Gates are *not* identical to the D0.12 calibration gates**  
+   - Draft claims: “gates = calib‑strength values identical to the D0.12 calibration gates”  
+   - Yet the thresholds listed are *lower* than the calibration values:  
+     * Eligible ≥216/240 vs. 240/240  
+     * FULL ≥ RESET+6 vs. +8  
+     * FULL ≥ TIERD2+6 vs. +39  
+     * NOISE ≥66/80 vs. 68/80  
+     * CHANGE+WRONG ≥106/160 vs. 124/160  
+     * RIG ≤200/240 vs. 97  
+   - This contradiction invalidates the claim of “identical” gates.  
+
+2. **Scaling logic is inconsistent**  
+   - Draft states: “full‑size identity scaling leaves values unchanged”  
+   - Background shows D0.4 confirmatory *scaled* the calibration gate values by block size (20‑seed → 40‑seed).  
+   - The draft’s “unchanged” claim conflicts with the required scaling, making the gate values mathematically incorrect.  
+
+3. **Arithmetic mismatch with background**  
+   - The confirmatory design uses 40 seeds (104001–104040) and 240 episodes, but the gates are set to thresholds that are *lower* than the calibration’s.  
+   - Background: D0.4 confirmatory measured +1 vs. scaled +3 on 120 episodes; the draft’s thresholds do not reflect this scaling or the 240‑episode context.  
+   - The arithmetic of “FULL ≥ RESET+6” vs. “+8” and “FULL ≥ TIERD2+6” vs. “+39” is inconsistent with the calibration data.  
+
+4. **Contradictory statement about gate derivation**  
+   - Draft says: “no gate is derived from the calibration block’s measurements (values are the predeclared calib form, unchanged)”.  
+   - Yet the gates listed are *different* from the calibration values, so they cannot be “unchanged” pre‑declared values.  
+
+5. **Seed‑discipline inconsistency**  
+   - Draft claims the confirmatory seeds (104001–104040) are “untouched” and “no further reserved blocks declared”.  
+   - However, the background indicates that D0.4 confirmatory used 20 seeds scaled to 40; the draft does not properly account for the scaling of seed blocks or the reserved‑block policy, violating seed‑discipline rules.  
+
+---
+
+**Non‑Fatal Flaws (issues that can be corrected without invalidating the draft)**  
+
+1. **Ambiguous pacing statement**  
+   - “Pooled no‑margin pace ≈ +4.5/240 (13 blocks incl. calibration) — below the +6 gate on average; confirmatory passage requires an ordinary favourable draw.”  
+   - The pacing figure is not directly tied to the gate thresholds and could be clarified or removed to avoid confusion.  
+
+2. **Redundant or confusing wording**  
+   - Phrases such as “no gate is derived from the calibration block’s measurements” and “no further reserved blocks declared” are contradictory and could be streamlined for clarity.  
+
+3. **Missing explicit reference to the 20‑seed scaled precedent**  
+   - The draft should explicitly state how the 40‑seed confirmatory relates to the 20‑seed D0.4 precedent (e.g., “scaled by a factor of 2 in block size, preserving relative gate ratios”).  
+
+4. **Unclear chain description**  
+   - The “battery (3 legs, full draft in‑prompt, raws verbatim‑first)” and “driver conf mode” sections are terse; a more detailed chain diagram would aid reviewers.  
+
+5. **Inconsistent use of “FULL” terminology**  
+   - The draft alternates between “FULL−RESET +8” (calibration) and “FULL ≥ RESET+6” (confirmatory). A consistent naming convention (e.g., “FULL‑RESET” vs. “FULL‑RESET‑CONF”) would reduce confusion.  
+
+---
+
+**Key Quotes Highlighting the Issues**
+
+- *“gates = calib‑strength values identical to the D0.12 calibration gates”* (contradicted by the lower thresholds listed).  
+- *“Eligible ≥216/240”* vs. *“eligible 240/240”* (calibration).  
+- *“FULL ≥ RESET+6”* vs. *“FULL−RESET +8”* (calibration).  
+- *“FULL ≥ TIERD2+6”* vs. *“FULL−TIERD2 +39”* (calibration).  
+- *“NOISE ≥66/80”* vs. *“NOISE 68/80”* (calibration).  
+- *“CHANGE+WRONG ≥106/160”* vs. *“CHANGE+WRONG 124/160”* (calibration).  
+- *“RIG ≤200/240”* vs. *“rig 97”* (calibration).  
+- *“no gate is derived from the calibration block’s measurements (values are the predeclared calib form, unchanged)”* (contradicts the altered thresholds).  
+- *“no further reserved blocks declared in this draft (next‑version seeds fresh ≥105001 if STOP)”* (conflicts with the use of 104001–104040).  
+
+Addressing the fatal flaws above is essential for the draft to be considered a valid confirmatory claim.

@@ -1,0 +1,6 @@
+{
+  "ok": false,
+  "reason": "http-413",
+  "wallMs": 882.0649999380112,
+  "model": "openai/gpt-oss-20b"
+}

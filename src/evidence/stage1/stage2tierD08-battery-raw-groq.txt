@@ -1,0 +1,71 @@
+**Fatal flaws (must be fixed before the policy can be considered viable)**  
+
+1. **No countersignature** – The draft is marked “UNCOUNTERSIGNED” and contains no countersignature block.  
+   *Quote:* “# Stage 2 Tier D0.8 — no‑margin (D0.4 firing verbatim) feasibility scan prereg DRAFT (2026‑12‑23, **UNCOUNTERSIGNED**, NO COMPUTE)”
+
+2. **Missing confirmatory design** – The draft reserves confirmatory seeds (92001‑92040) but never supplies a confirmatory design or any evidence that the confirmatory phase will be executed.  
+   *Quote:* “confirmatory **92001–92040 reserved unscored** (full 40‑seed design if reached)”
+
+3. **Missing calibration design** – The draft reserves calibration seeds (91001‑91040) but does not provide a calibration design or any calibration‑phase data.  
+   *Quote:* “calibration **91001–91040 reserved unscored**”
+
+4. **Missing driver lineage / scan driver** – The draft references a driver lineage (`bcdf494c`) “minus the margin clause” and a “scan driver build base same” but never supplies the actual driver code or lineage hash.  
+   *Quote:* “driver lineage **bcdf494c** minus the margin clause; scan driver build base same”
+
+5. **Incomplete close‑out competence table** – The draft requires a close‑out competence table (FULL vs TIERD2) before any calibration recommendation but never provides the table or explains how it will be generated.  
+   *Quote:* “closeout competence table (FULL vs TIERD2) required before any calib recommendation”
+
+6. **Unsubstantiated claim that D0.4 is the only policy with a realized PASS at the exact calibration gates** – The draft asserts this without providing evidence or a formal argument.  
+   *Quote:* “D0.4 rule is the **ONLY policy with a realized PASS at the exact calib gates**”
+
+7. **Unaddressed risk of WRONG neighbor‑poisoning and CHANGE losses** – The draft acknowledges that these losses exist under D0.4 but offers no mitigation or evidence that the NOISE advantage will carry the margin.  
+   *Quote:* “(c) **CHANGE losses (evolved‑L divergence) exist under D0.4 rule too** (calib CHANGE −1) — D0.8 does not claim to fix them; NOISE advantage must carry the margin”
+
+8. **Unverified justification for reverting to D0.4 on fresh blocks** – The draft claims that fresh‑block claim‑form ordering reverses the pooled pricing but provides no data or analysis to support this.  
+   *Quote:* “Realized claim‑form ordering on fresh blocks **reverses the pooled pricing** that motivated the margin additions”
+
+9. **Inconsistent or missing thresholds for the “eligible” and “FULL‑MESO” criteria** – The draft lists the criteria but never specifies the exact numeric thresholds or how they are applied in the new policy.  
+   *Quote:* “1. Eligible ≥216/240. 2. FULL‑MESO ≥ RESET+4. 3. NOISE ≥64/80. Same bars.”
+
+10. **No explicit definition of “strictWinners(u)=={t}”** – The draft uses this condition without clarifying how it is computed or how ties are resolved.  
+    *Quote:* “relabel fires iff **strictWinners(u)=={t}** (sole trav strict‑winner under current L)”
+
+---
+
+**Non‑fatal flaws (issues that can be corrected or clarified without invalidating the entire proposal)**  
+
+1. **Ambiguity in “strictWinners(u)=={t}”** – The condition could be mis‑interpreted if multiple strict winners exist.  
+   *Quote:* “relabel fires iff **strictWinners(u)=={t}**”
+
+2. **Unclear “Picker ANY, distinct‑room WRONG”** – The draft states these settings but does not explain how they interact with the rest of the policy.  
+   *Quote:* “Picker **ANY, distinct‑room WRONG, tier ladder, arms, RESET identical**”
+
+3. **Seed discipline wording** – The phrase “reserved unscored” for calibration and confirmatory seeds may be confusing.  
+   *Quote:* “calibration **91001–91040 reserved unscored**; confirmatory **92001–92040 reserved unscored**”
+
+4. **Missing explicit mention of the “full‑size chain arbitrates”** – The draft references this concept but does not detail how it is implemented.  
+   *Quote:* “Fresh full‑size chain arbitrates; D0.4’s 20‑seed confirmatory STOP (+1, underpowered scaled gates) is counter‑evidence priced below”
+
+5. **Potential confusion over “no‑margin” vs. “margin‑≥2” terminology** – The draft uses both terms interchangeably without a clear definition.  
+   *Quote:* “**Trav margin removed.** Firing (D0.4 verbatim): … No mass‑margin condition.”
+
+6. **Unspecified “driver lineage bcdf494c minus the margin clause”** – While the driver lineage hash is given, the exact modifications are not described.  
+   *Quote:* “driver lineage **bcdf494c** minus the margin clause”
+
+7. **Lack of explicit confirmation that the “close‑out competence table” will be generated from the new scan** – The draft assumes it will be the same as D0.7 but does not confirm.  
+   *Quote:* “closeout competence table (FULL vs TIERD2) required before any calib recommendation (D0.7 battery kernel, standing)”
+
+8. **No explicit mention of how the “FULL‑MESO ≥ RESET+4” criterion will be evaluated in the new policy** – The draft assumes the same thresholds but does not detail the calculation.  
+   *Quote:* “2. FULL‑MESO ≥ RESET+4”
+
+9. **No explicit statement that the “eligible ≥216/240” criterion applies to the new policy** – The draft lists it but does not confirm its applicability.  
+   *Quote:* “1. Eligible ≥216/240”
+
+10. **No explicit mention of how the “NOISE ≥64/80” criterion will be enforced** – The draft assumes it remains unchanged but does not provide the enforcement logic.  
+    *Quote:* “3. NOISE ≥64/80”
+
+---
+
+**Summary**
+
+The draft contains several fatal omissions—most notably the absence of a countersignature, missing calibration/confirmatory designs, and an incomplete driver lineage—that render the policy unusable in its current form. Even if these were supplied, the draft still requires clarification on several key definitions and thresholds. Until these issues are addressed, the proposal cannot be considered a viable policy update.

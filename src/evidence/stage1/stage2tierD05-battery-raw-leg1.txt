@@ -1,0 +1,43 @@
+This is a faithful reconstruction of the Stage 2 Tier D0.5 preregistration draft.
+
+### Document Header & Status
+- **Title:** Stage 2 Tier D0.5 — trav-margin≥2 genesis-anchored feasibility scan prereg DRAFT
+- **Date:** 2026-12-23
+- **Status:** DRAFT (generation-side fix following D0.4 confirmatory STOP; iterating per owner directive). No compute has been run, nothing is built, and nothing is countersigned.
+- **Lineage/Parent:** Tier D0.4.
+    - Scan: PASS `c24358c5` (78001–78040)
+    - Calibration: PASS ×2 `acbe2883` (79001–79040)
+    - Confirmatory: STOP `cf2d2256` (80001–80020: margin +1 vs +3 gate, CHANGE+WRONG 54 vs 55; see `stage2-tierD04-confirmatory-closeout.md`).
+    - Current resting state: Calibration PASS (Tier B precedent).
+- **D0.4 Pooled Policy (600 episodes):** FULL 457 vs RESET 441 (+16 margin). Mechanism: NOISE rescues; WRONG neighbor-poisoning losses; CHANGE −1 pace.
+- **Counterfactual Pricing (firing variants):**
+    - Current rule: +16 pooled margin.
+    - +trav-margin≥2: +17 pooled margin (NOISE FULL 185 vs 173; WRONG 46 vs 88).
+    - +majority clause: +11.
+    - genesis-strict anchor: −1 (WRONG collapse, dead).
+- **D0.5 Selection:** Adopts the margin≥2 variant. This adds one firing requirement (trav margin at least 2) to D0.4; all other elements remain verbatim D0.4.
+- **Driver Lineage:** `58f612b8` (conf driver; scan/calib branches kept).
+
+### Standing Record
+- **PASS:** Tier A v2; Tier B calib PASS + conf STOP; Tier C v2.0 calib+conf.
+- **FAIL:** D0, D0.1, D-full, D0.2, D0.3 scans.
+- **D0.4 Status:** Scan+calib PASS, conf STOP (rests at calibration PASS; scoped claim on 79001 block stands).
+
+### The D0.5 Policy Change
+- **Change:** Addition of "Trav-margin≥2 requirement" to the genesis-anchored trav-sole firing.
+- **Definitions (per D0.4):** `mass_r`, `q_r`, `C(u)`, `strict-win`, `genesis coalition C0(u)`, `strictWinners`.
+- **Firing Rule:** Relabel fires if and only if:
+    - `strictWinners(u) == {t}` **AND**
+    - `|C0(u)| ≥ 1` **AND**
+    - `mass_t(u, q_t(u)) − mass_t(u, L(u)) ≥ 2`.
+- **Note on Trav Masses:** Must be integers (counts of walks). A margin $\ge 2$ means at least two more traversals into challenger-labeled doors than incumbent-labeled doors.
+- **Preservations:** Sole-t anchored fires with margin 1 are PRESERVED. Foreign-adopt is unchanged. Picker (ANY), distinct-room WRONG, tier ladder, arms, and RESET policy are all verbatim D0.4.
+
+### Rationale & Risk Assessment
+- **Observation:** Pooled pricing indicates margin-1 trav fires are marginal-quality edits.
+- **Predicted Mechanisms:**
+    1. Suppression of margin-1 NOISE false revisions (pooled episode-local NOISE FULL 173$\rightarrow$185).
+    2. Reduction of total relabel edits (pooled WRONG fires 88$\rightarrow$46 FULL-side episode-local), which reduces neighbor poisoning (based on D0.3/D0.4 losses).
+- **Priced Risks:**
+    - (a) Fresh seeds will arbitrate the margin$\ge 2$ fit.
+    - (b) WRONG starvation: If knock-on benefit fails, the 46/240-paced WRONG correct rate may fail downstream CHANGE+WRONG claim gates (though scan criteria use the same 216

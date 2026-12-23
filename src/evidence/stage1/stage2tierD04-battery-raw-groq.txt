@@ -1,0 +1,17 @@
+**FATAL (7)**  
+1. Arithmetic inconsistency: FULL 171 vs RESET 175 gives margin –4, violating the bar FULL ≥ RESET + 4. NOISE counts (68 vs 63) and other metrics are inconsistent with the reported D0.3 results.  
+2. Overfitting: genesis‑anchor filter is tuned to the 12/24 genesis‑0 NOISE false revises from D0.3; no evidence of generalization to fresh seeds.  
+3. Unenforceable spec: “genesis coalition C0(u) ≠ ∅” is defined as {r : q_r^0(u) ≠ labels0(u)}—comparing a label to a label, not a mass; strictWinners(u) == {t} is undefined when multiple strict winners exist.  
+4. Margin arithmetic: the draft claims a margin of –4 before knock‑ons, yet the feasibility bar requires a +4 margin; this contradiction renders the criteria impossible to satisfy.  
+5. Inconsistent use of labels: q_r^0(u) and labels0(u) are treated as comparable, but they are distinct entities (label vs. mass), making the genesis‑coalition test meaningless.  
+6. Missing driver lineage and data: the draft references driver 85c0242a and genesis‑coalition diagnostics but provides no actual data or code, preventing reproducibility.  
+7. Undefined key metrics: eligible, NOISE, WRONG, CHANGE, FULL‑MESO, RESET counts are all either omitted or inconsistent, so the feasibility criteria cannot be evaluated.
+
+**NON‑FATAL (5)**  
+1. Attribution claims (neighbour poisoning, rescue‑advantage erosion) lack quantitative backing.  
+2. The effect of the anchor on NOISE rescues is mentioned but not measured.  
+3. The impact of neighbour relabels on WRONG coalition‑emptying is asserted but not demonstrated.  
+4. The picker, reset, and FULL‑MESO rules are described but not formally specified.  
+5. Seed‑block, calibration, and confirmatory schedules are listed but not accompanied by actual results.
+
+**VERDICT REJECT**

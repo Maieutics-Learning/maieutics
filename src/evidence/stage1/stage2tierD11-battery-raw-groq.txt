@@ -1,0 +1,50 @@
+**Fatal flaws (must be corrected or the draft is invalid)**  
+
+1. **Factual mis‑statement of D0.8** – The draft says “D0.8:0” while the background record shows D0.8 as a *FAIL* (scan 8a2b20aa –5).  
+   *Quote:* “D0.11 is the fourth identical‑policy draw (D0.8:0, D0.9:+9/+5, D0.10:−5)”.  
+
+2. **Contradiction in “identical firing”** – The draft claims D0.11 fires “identically to D0.4/D0.8/D0.9/D0.10”, yet D0.8 was a FAIL and therefore not identical to the other three passes.  
+   *Quote:* “Firing: relabel fires iff strictWinners(u)=={t} … No mass‑margin condition. FULL persistence horizon 6 … identical firing to D0.4/D0.8/D0.9/D0.10”.  
+
+3. **Mis‑count of identical‑policy draws** – D0.11 is called the “fourth identical‑policy draw”, but only three identical passes exist (D0.4, D0.9, D0.10). D0.8 is not identical.  
+   *Quote:* “D0.11 is the fourth identical‑policy draw (D0.8:0, D0.9:+9/+5, D0.10:−5)”.  
+
+4. **Block‑count inconsistency** – The draft lists nine blocks (+8/+7/+6/+2/+6/+5/0/+9/+5) that sum to 48, yet later it claims “Ten no‑margin blocks pooled +43/2400”. The numbers do not reconcile.  
+   *Quote:* “no‑margin full‑persistence remains pooled‑best (+48/2160; blocks +8/+7/+6/+2/+6/+5/0/+9/+5; …) … Ten no‑margin blocks now: 8/7/6/2/6/5/0/9/5/−5, pooled +43/2400”.  
+
+5. **Unsubstantiated “pricing basis”** – The draft relies on a “pricing basis (2160 eps, 25 variants, frame‑validated)” but offers no evidence that the 2160‑episode count is correct or that the 25 variants were truly validated.  
+   *Quote:* “Pricing now covers 25 firing/persistence variants over 2160 spent episodes (frame reproduces every actual; …)”.  
+
+6. **Seed‑discipline ambiguity** – The draft claims “fresh predeclared seeds” but does not show that the seeds 99001–99040 were truly fresh, nor that they were not reused or cherry‑picked.  
+   *Quote:* “Seed blocks (fresh; spent through 96001–96040): scan 99001–99040; calibration 100001–100040 reserved unscored; confirmatory 101001–101040 reserved unscored”.  
+
+7. **Contradictory “identical‑policy” narrative** – The draft repeatedly asserts identical policy to earlier draws while simultaneously admitting that D0.8 was a FAIL, which undermines the claim of policy consistency.  
+   *Quote:* “identical firing to D0.4/D0.8/D0.9/D0.10” and “D0.11 is the fourth identical‑policy draw”.  
+
+8. **Missing justification for “RESET totals invariant 1616 across horizons”** – The draft states this invariant without showing the calculation or how it relates to the 2160‑episode budget.  
+   *Quote:* “persistence horizons H2+19/H3+10/H4+17/H5+32 (RESET totals invariant 1616 across horizons — frame intact)”.  
+
+9. **Unexplained “multi‑winner +31…+35”** – The draft lists these values but never explains how they were derived or why they matter.  
+   *Quote:* “multi‑winner +31…+35”.  
+
+10. **Unclear “compensation/current‑coalition/anchored ≤ no‑margin”** – The draft asserts this condition but provides no data or definition.  
+    *Quote:* “compensation/current‑coalition/anchored ≤ no‑margin”.  
+
+---
+
+**Non‑fatal flaws (issues that can be remedied but do not invalidate the draft)**  
+
+1. **Ambiguous terminology** – Terms such as “identical firing”, “identical‑policy”, “full‑persistence”, and “persistence horizons” are used without precise definitions.  
+2. **Lack of seed‑selection rationale** – The draft does not explain the criteria for selecting the 99001–99040 block set or how it satisfies the seed‑discipline rules.  
+3. **Missing derivation of “scan bar +4 drawn 7/10”** – The calculation or statistical basis for this figure is omitted.  
+4. **Unexplained “NOISE +88, WRONG −27, CHANGE −13”** – These metrics are listed but not contextualized or linked to the overall pricing model.  
+5. **Unclear “persistence horizons” validation** – The draft lists horizon values but does not describe the validation process or the impact on pricing.  
+6. **Unsubstantiated “pricing basis” claim** – While the 2160‑episode figure is plausible, the draft does not provide a traceable audit trail.  
+7. **Unclear “RESET totals invariant 1616”** – The invariant is stated but not derived or linked to the 2160‑episode budget.  
+8. **Missing explanation of “multi‑winner +31…+35”** – The significance of these numbers is not explained.  
+9. **Unexplained “compensation/current‑coalition/anchored ≤ no‑margin”** – The condition is asserted without definition or evidence.  
+10. **Potential seed‑shopping optics** – The draft acknowledges “seed‑shopping optics” as a risk but does not detail mitigation measures beyond “owner directive to iterate until working”.  
+
+---
+
+**Bottom line:** The draft contains several factual inaccuracies and logical contradictions that render it unreliable. The most critical issues—mis‑reporting of D0.8, contradictory identical‑policy claims, and inconsistent block counts—must be corrected before the draft can be considered a valid, defensible proposal. The remaining non‑fatal flaws can be addressed with clearer definitions, audit trails, and explicit calculations.

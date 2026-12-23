@@ -1,0 +1,29 @@
+# Stage 2 Tier D0.5 — trav-margin≥2 genesis-anchored feasibility scan prereg DRAFT (2026-12-23, UNCOUNTERSIGNED, NO COMPUTE)
+
+**Status: DRAFT (generation-side fix after D0.4 confirmatory STOP; owner directive: iterate until working). Nothing countersigned, nothing built, nothing run.** Parent: Tier D0.4 line — scan PASS `c24358c5` (78001–78040), **calibration PASS ×2 `acbe2883`** (79001–79040), **confirmatory STOP `cf2d2256`** (80001–80020: margin +1 vs +3 gate, CHANGE+WRONG 54 vs 55; closeout `stage2-tierD04-confirmatory-closeout.md`). D0.4 rests at calibration PASS (Tier B precedent). Pooled D0.4 policy across its three blocks (600 episodes): FULL 457 vs RESET 441 = +16 margin, mechanism stable (NOISE rescues only; WRONG neighbour-poisoning losses; CHANGE −1 pace). Episode-local counterfactual pricing over the pooled flags (frame reproduces actuals exactly) for firing variants: current rule +16 pooled margin (best joint totals); **+trav-margin≥2 → +17 pooled margin** with NOISE FULL 185 (vs 173) and WRONG 46 (vs 88); +majority clause → +11; genesis-strict anchor → −1 (WRONG collapse, dead). D0.5 takes the margin≥2 variant: ONE firing addition to D0.4 (trav margin at least 2), everything else verbatim D0.4. Driver lineage `58f612b8` (conf driver; scan/calib branches retained).
+
+**Standing record (unchanged):** Tier A v2 PASSes; Tier B calib PASS + conf STOP; **Tier C v2.0 PASS calib+conf**; D0/D0.1/D-full/D0.2/D0.3 scans FAIL; D0.4 scan+calib PASS, conf STOP (rests at calibration PASS — scoped claim on 79001 block stands).
+
+## The D0.5 change (verbatim; the only policy change from D0.4)
+
+**Trav-margin≥2 requirement added to genesis-anchored trav-sole firing.**
+
+Definitions as D0.4 (mass_r, q_r, C(u), strict-win, genesis coalition C0(u), strictWinners). Firing: relabel fires iff **strictWinners(u) == {t} AND |C0(u)| ≥ 1 AND mass_t(u, q_t(u)) − mass_t(u, L(u)) ≥ 2**. (Trav masses are traversal counts − integers in genesis-derived states, but doors adopted by investigation can make trav masses non-integer? No: trav values are counts incremented by walks — always integers; margin ≥2 means at least two more traversals into challenger-labelled doors than incumbent-labelled doors under current L/doors. Defined regardless.) Sole-t anchored fires with margin 1 → PRESERVE (tensions unresolved). Foreign-adopt unchanged. Picker (ANY), distinct-room WRONG, tier ladder, arms, RESET identical policy — verbatim D0.4.
+
+**Rationale (stated openly):** pooled pricing shows margin-1 trav fires are the marginal-quality edits (D0.3/D0.4 slices: NOISE false concentrated at margin 1; WRONG correct spread wider). Two mechanisms predicted, both measured by the scan: (i) margin-1 NOISE false revises suppressed (pooled episode-local NOISE FULL 173→185); (ii) knock-on — total relabel edits drop sharply (pooled WRONG fires 88→46 FULL-side episode-local), reducing neighbour poisoning that empties WRONG contests (33-coal-empty measured on D0.3, losses −4/−1/−3 across D0.4 blocks). Priced risk: WRONG absolute correct falls (pooled 88→46 episode-local FULL) — CHANGE+WRONG gate pace pooled ≈121/240 still above the 110 calib-form gate, but WRONG-family thinness is the known cost; scan arbitrates with knock-ons included (episode-local pricing ignores state effects in both directions).
+
+**Priced risks (battery to attack):** (a) Margin≥2 fitted to pooled D0.4 slices — fresh seeds arbitrate; bars unchanged. (b) WRONG starvation: if knock-on benefit absent, WRONG correct ~46/240-paced pace fails CHANGE+WRONG claim gates downstream even if scan margin passes — scan criteria below include the same 216/+4/64 bars only; calib gates (if reached) redeclare CHG+WRONG bar honestly from scan measurements, predeclared before claim seeds. (c) Margin interacts with trav drift (RESET trav also evolves; probe walks add ±1s) — paired contrast preserved definitionally. (d) Integer-margin cliff at exactly 2: rooms at margin 2 fire, margin 1 preserve — sensitivity priced in diagnostics (margin distribution recorded per decision as before via rulerDetail).
+
+## Everything else (unchanged from D0.4, restated for self-containment)
+
+Run: wfB(salt12) 48 genesis → B13 labels0 → 6 episodes/seed type=(seedIdx+ep)%3, arm-independent presentation (WRONG ANY profile, distinct-room, tier-2 ladder inert 4 blocks, retained isolation). State/decide/arms as D0.4 except firing above. Diagnostics as D0.4 (strictWinners, rulerDetail incl. trav masses/margin, genesisCoalition, genesisStrict, per-seed ANY/majority counts). Fencing: picker-conditioned presentation; FULL−RESET paired; GM0 scope only.
+
+## Feasibility scan criteria (predeclared, conjunctive; throwaway seeds 81001–81040; report-only)
+
+1. Eligible ≥216/240. 2. FULL-MESO ≥ RESET+4. 3. NOISE ≥64/80. Same bars as every scan since D0.2. Any failure → draft returns unsigned, bars unchanged, D0.6 design from flags on fresh seeds 84001+ (81001 block spent never tuned).
+
+**Seed blocks (fresh; spent through 80001–80020; D0.4 claim blocks 79001/80001 spent by their runs):** scan **81001–81040**; calibration **82001–82040 reserved unscored** (only via countersigned calib draft); confirmatory **83001–83040 reserved unscored** — NOTE design change if reached: confirmatory at FULL 40-seed size (240 episodes, calib-strength gates declared in its draft), addressing the priced underpowering of D0.4's 20-seed confirmatory (Leg3 battery power pricing, realized STOP at +1).
+
+**Chain:** battery (3 legs, full draft in-prompt, raws verbatim-first) → driver (from `58f612b8` + margin condition only; scan mode seeds 81001) parse-check NOT run → scan ×1 under owner standing directive → closeout → countersign decision → calib draft (82001, gates redeclared) → … No claim compute before countersigned drafts.
+
+**PASS licenses:** calib draft on 82001. **FAIL licenses:** D0.6 from pooled flags (incl. D0.5 block) fresh seeds; D0.4 calib PASS stands regardless. Bars never move.

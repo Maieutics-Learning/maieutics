@@ -1,0 +1,26 @@
+**Status:** DRAFT (filed after D0.9 feasibility scan PASS; nothing countersigned, nothing run on claim seeds).
+
+**Parent Scan Result:**
+*   **Result:** Tier D0.9 scan PASS
+*   **Hash:** `1df1da6d`
+*   **Numbers:** Throwaway 93001–93040 spent; closeout `stage2-tierD09-nomargin-feasibility-scan-closeout.md`; eligible 240/240, FULL−RESET +9 (183v174, rescues 13/losses 4), NOISE 70/80, CHANGE 78/80, WRONG 35/80, CHANGE+WRONG 113/160; competence judgement PASS (FULL 183 > TIERD2 165).
+
+**Calibration Gates (Conjunctive):**
+*   **Base:** 240 episodes; $\times2$ bit-identical.
+*   **Gate 1:** Eligible $\ge 216/240$.
+*   **Gate 2:** FULL $\ge$ RESET+6.
+*   **Gate 3:** FULL $\ge$ TIERD2+6.
+*   **Gate 4:** NOISE $\ge 66/80$.
+*   **Gate 5:** CHANGE+WRONG $\ge 108/160$.
+*   **Gate 6:** RIG $\le 200/240$ gated.
+
+**Seed Blocks:**
+*   **Calibration:** 94001–94040 (untouched).
+*   **Confirmatory:** 95001–95040 (reserved unscored).
+
+**Chain:**
+Battery (3 legs, full draft in-prompt, raws verbatim-first) $\rightarrow$ driver calib mode (from `9d9d539e`: else-branch seeds already 94001; gates above — CHANGE+WRONG 99$\rightarrow$108 — + scope) parse-check NOT run $\rightarrow$ countersign recorded $\rightarrow$ FIRE $\times2 \rightarrow$ ledger `stage2-tierD09-calibration.json` + closeout $\rightarrow$ conf draft if PASS.
+
+**PASS/FAIL Licenses:**
+*   **PASS:** Full-size confirmatory draft (95001).
+*   **FAIL:** D0.9 rests at scan PASS; next version fresh seeds 96001+ per directive (or escalation if family exhausted); nothing tuned on 94001.

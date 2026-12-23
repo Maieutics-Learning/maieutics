@@ -1,0 +1,29 @@
+Here is the hostile rival review of the Stage 2 Tier D0.12 preregistration draft.
+
+---
+
+### FATAL FLAWS
+
+1. **Illicit Pooling of Calibration Data into Scan Draw History & Statistically Invalid "Fifth Draw" Accounting**
+   * **Quote:** *"D0.12 is the fifth identical-policy draw (D0.8:0, D0.9:+9/+5, D0.10:−5, D0.11:+3), stated openly."*
+   * **Flaw:** You are conflating calibration execution blocks with feasibility scan draws. In background, the scan draws are strictly `+8, 0, +9, −5, +3`. The `+5` comes from the calibration STOP `4b40ade8` (`+5by1`). Calibration blocks use separate seed reserves (e.g., 99001-series vs 98001-series) and operate under different protocol gates. Pooling a 1-seed calibration block into your count of "identical policy scan draws" to claim 11 blocks violates seed discipline and invalidates your pooled baseline. If D0.12 is a scan draw, its predecessors are the scans D0.4 (+8), D0.8 (0), D0.9 (+9), D0.10 (−5), and D0.11 (+3)—making D0.12 the **sixth** scan draw of this policy lineage, not the fifth.
+
+2. **Unbounded Seed-Shopping under "Owner Directive" Cover**
+   * **Quote:** *"Status: DRAFT (generation-side fix after D0.11 scan FAIL; owner directive: iterate until working)."*
+   * **Flaw:** "Iterate until working" on an unadjusted policy with frozen bars across repeated fresh seed blocks (102001–102040) is textbook seed-shopping. Calling it a "pricing-validated feasibility scan" does not alter the mathematical reality: running identical policies against sequential seed draws until passing a fixed threshold ($\ge +4$) inflates Type I error to near 100%. Without a formal alpha-spending function or pre-specified stopping rule bound, this protocol is invalid as a confirmatory or feasibility gate.
+
+---
+
+### NON-FATAL FLAWS
+
+1. **Discrepancy in Lineage Scan History Enumeration**
+   * **Quote:** *"eleven no-margin blocks pooled +46/2640 ≈ +4.2/240 (8/7/6/2/6/5/0/9/5/−5/3; scan bar +4 drawn 7/11)."*
+   * **Flaw:** While the internal arithmetic of the 11-block array sums correctly ($8+7+6+2+6+5+0+9+5-5+3 = 46$; $46/2640 \approx 4.18/240 \rightarrow +4.2$; $7/11 \ge +4$), the composition mixes Tier D0.4 calibration/scan sub-blocks with D0.9 calibration blocks without explicitly listing block-to-seed mappings in the text. A rival auditor cannot verify which 6-ep seed blocks map to `7, 6, 2, 6, 5` without checking external pricing manifests.
+
+2. **Pace Below Calibration Gate Acknowledged But Unmitigated**
+   * **Quote:** *"Pace below calib gate (coin-flip conditional on scan PASS)."*
+   * **Flaw:** You acknowledge that pooled pace (+4.2) sits below the calibration gate (+6.0), meaning even if scan seeds 102001–102040 yield a PASS ($\ge +4$), the expected value of the reserved calibration block (103001–103040) is a predicted FAIL/STOP. Proceeding with compute on a known negative-EV calibration path without adjusting friction or horizon parameters is waste.
+
+3. **Ambiguous Driver Parsing Order**
+   * **Quote:** *"driver (from `e93d911a`: seeds 102001/103001/104001 + scope) parse NOT run"*
+   * **Flaw:** Stating driver parse is "NOT run" while specifying seed blocks creates an ambiguous execution state for automated runners. If the driver template is unparsed, the preregistration hash state remains unanchored to execution binaries.

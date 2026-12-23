@@ -1,0 +1,6 @@
+{
+  "ok": false,
+  "reason": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+  "wallMs": 1989.8050000667572,
+  "model": "gemini-3.5-flash-lite"
+}

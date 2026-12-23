@@ -1,0 +1,25 @@
+### FATAL FLAWS
+
+1. **Deliberate Sub-Pace Gate Threshold (Guaranteed STOP / Arithmetic Mismatch)**
+   You are knowingly setting confirmation hurdles higher than your demonstrated operational reality, banking entirely on variance ("a favorable draw") rather than stable performance. Your background and draft explicitly admit that your empirical baseline is deficient: 
+   > *"pooled no-margin pace ≈ +4.5/240 (13 blocks incl. calibration) — below the +6 gate on average; confirmatory passage requires an ordinary favourable draw."*
+   If your true pooled pace is +4.5, setting the FULL ≥ RESET+6 and FULL ≥ TIERD2+6 gates at +6 guarantees a failure of statistical integrity. You are pre-rigging a confirmatory test to fail unless variance bails you out, violating the core tenets of no-margin calibration.
+
+2. **Blatant Protocol Violation: Unverified Driver Execution**
+   You casually admit to pushing forward without verifying your execution parameters, treating a confirmatory run like a backyard script test:
+   > *"driver conf mode (from `d8c4271c`: conf-branch seeds already 104001; conf-branch gates set to full-size values above + scope) **parse-check NOT run**"*
+   Running a confirmatory branch without executing a parse-check on the driver configuration is amateur hour. If the config fails or misinterprets the gate bounds post-FIRE, your entire confirmatory chain is instantly compromised.
+
+---
+
+### NON-FATAL FLAWS
+
+1. **Incoherent invocation of D0.4 scaling precedent**
+   You attempt to justify your gate values by leaning on D0.4's historical scaling gymnastics:
+   > *"(basis: D0.4 confirmatory precedent scaled the calibration gate VALUES by block size — full-size identity scaling leaves values unchanged)"*
+   This is convoluted hand-waving. D0.4 used a 20-seed scaled confirmatory because it diverged in size; D0.12 is matching its own calibration block size (240 episodes). Dragging in D0.4's scaling precedent to explain why you *didn't* change values is linguistic padding that obfuscates the baseline logic.
+
+2. **Open-ended "Standing Directive" Bureaucratic Crutch**
+   You rely on a vague managerial carte blanche to bypass real-time scrutiny:
+   > *"Owner standing directive ('until it is done and working', 2026-12-23) carries the chain; countersign recorded explicitly before FIRE..."*
+   Using an all-encompassing, time-stamped open directive as a substitute for rigorous current-stage countersigning degrades the audit trail. If the owner has to rely on a blanket December directive to greenlight your unparsed configs, the governance model is rotting.

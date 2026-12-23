@@ -1,0 +1,65 @@
+**FATAL flaws (must be corrected before the draft can be considered valid)**  
+
+1. **Contradictory “UNCOUNTERSIGNED” claim** – The header declares the draft as “UNCOUNTERSIGNED” yet the body states “countersign recorded explicitly before FIRE (calibration precedent).”  
+   *Quote:* “# Stage 2 Tier D0.12 — no‑margin calibration claim prereg DRAFT (2026‑12‑23, **UNCOUNTERSIGNED**, NO COMPUTE)” vs. “countersign recorded explicitly before FIRE (calibration precedent).”
+
+2. **Contradictory “NO COMPUTE” claim** – The draft purports to contain no computation, yet it lists detailed numeric results (FULL, NOISE, CHANGE+WRONG, etc.).  
+   *Quote:* “# Stage 2 Tier D0.12 — no‑margin calibration claim prereg DRAFT (2026‑12‑23, UNCOUNTERSIGNED, **NO COMPUTE**)” vs. the entire numeric section that follows.
+
+3. **Inconsistent TIERD2 pace** – The draft claims the episode‑local TIERD2 pace on the scan block was 100/160, but the background reports TIERD2 163.  
+   *Quote:* “…for scale, episode‑local **TIERD2 pace on the scan block was 100/160**.”
+
+4. **Undefined CHGW gate** – The draft references a CHGW gate (e.g., “CHGW111” in the background) but never defines it or explains how it is measured.  
+   *Quote:* “CHGW111” appears in the background but no CHGW definition appears in the draft.
+
+5. **Missing confirmatory gate specification** – The draft reserves confirmatory seeds 104001–104040 but provides no gates or scoring criteria for them.  
+   *Quote:* “Confirmatory **104001–104040 reserved unscored** — design (declared here, gates in its later draft).”
+
+6. **Contradictory “bars frozen” vs. “gates frozen” language** – The draft says “Any failure = calibration STOP (bars frozen; no confirmatory)” yet later states “Gates frozen regardless.”  
+   *Quote:* “Any failure = calibration STOP (bars frozen; no confirmatory).” vs. “Gates frozen regardless.”
+
+7. **Missing bit‑identical hash** – The draft requires ×2 bit‑identical seeds but never supplies the hash or shows that the hashes match.  
+   *Quote:* “×2 bit‑identical required (hash equal; mismatch = invalid/STOP until wiring cause recorded).”
+
+8. **Unclear chain description** – The chain is described in a cryptic, incomplete way that does not show how the driver, countersign, and ledger interact.  
+   *Quote:* “Chain: battery (3 legs, full draft in‑prompt, raws verbatim‑first) → driver calib mode (from `b457637a`: else‑branch seeds already 103001; gates above — CHANGE+WRONG 108→106 — + scope) parse‑check NOT run → countersign recorded → FIRE ×2 → ledger `stage2-tierD12-calibration.json` + closeout → conf draft if PASS.”
+
+9. **Inconsistent gate basis for CHANGE+WRONG** – The draft claims the gate is set “identical −5 process to D0.5 gate‑100←scan‑105, D0.7 gate‑99←scan‑104, D0.9 gate‑108←scan‑113” but does not provide the scan values for those earlier stages, making the basis opaque.  
+   *Quote:* “basis stated: identical −5 process to D0.5 gate‑100←scan‑105, D0.7 gate‑99←scan‑104, D0.9 gate‑108←scan‑113.”
+
+10. **Missing definition of RESET** – The gate “FULL ≥ RESET+6” is stated, yet RESET is never quantified.  
+    *Quote:* “FULL ≥ **RESET+6** (claim margin form).”
+
+---
+
+**NON‑FATAL flaws (issues that can be remedied without invalidating the entire draft)**  
+
+1. **Seed discipline not fully described** – The draft says the calibration seeds 103001–103040 are “untouched” but does not explain how they are generated or verified.  
+   *Quote:* “Seeds: calibration **103001–103040 untouched**.”
+
+2. **Unscored confirmatory seeds** – The confirmatory block 104001–104040 is reserved but not scored, leaving the confirmatory step incomplete.  
+   *Quote:* “Confirmatory **104001–104040 reserved unscored**.”
+
+3. **RIG gate definition missing** – The RIG gate is mentioned (“RIG ≤200/240”) but no procedure for measuring or verifying it is provided.  
+   *Quote:* “**RIG ≤200/240** gated (scan 105).”
+
+4. **Missing explicit values for RESET and TIERD2** – The draft references “FULL ≥ RESET+6” and “FULL ≥ TIERD2+6” but does not state the numeric values of RESET or TIERD2.  
+   *Quote:* “FULL ≥ **RESET+6**” and “FULL ≥ **TIERD2+6**.”
+
+5. **Unexplained priced‑variance note** – The draft mentions a priced‑variance note (“pooled no‑margin pace ≈ +4.2/240”) but does not show the calculation or how it relates to the +6 gate.  
+   *Quote:* “priced variance note (standing): pooled no‑margin pace ≈ **+4.2/240** (12 blocks incl. scan) — below the +6 gate on average; passage requires an ordinary favourable draw.”
+
+6. **Missing driver code reference** – The draft cites a driver (`b457637a`) but does not provide the code or explain its logic.  
+   *Quote:* “driver calib mode (from `b457637a`: else‑branch seeds already 103001; gates above — CHANGE+WRONG 108→106 — + scope).”
+
+7. **Missing ledger file** – The draft references a ledger file (`stage2-tierD12-calibration.json`) that is not attached or described.  
+   *Quote:* “ledger `stage2-tierD12-calibration.json` + closeout.”
+
+8. **Missing feasibility‑closeout file** – The draft cites a feasibility‑closeout file (`stage2-tierD12-nomargin-feasibility-scan-closeout.md`) that is not provided.  
+   *Quote:* “closeout `stage2-tierD12-nomargin-feasibility-scan-closeout.md`.”
+
+9. **Unclear “×2 bit‑identical” requirement** – While the draft states a bit‑identical requirement, it does not explain how the two copies are produced or how the hash is verified.  
+   *Quote:* “×2 bit‑identical required (hash equal; mismatch = invalid/STOP until wiring cause recorded).”
+
+10. **Missing definition of CHGW** – The CHGW gate is referenced in the background but not defined or measured in the draft.  
+    *Quote:* “CHGW111” appears in the background but no CHGW definition appears in the draft.

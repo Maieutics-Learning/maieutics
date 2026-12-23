@@ -1,0 +1,8 @@
+{
+  "ok": false,
+  "reason": "auth-403",
+  "needsRePaste": true,
+  "providerLink": "https://console.groq.com/keys",
+  "wallMs": 1075.9650000333786,
+  "model": "openai/gpt-oss-20b"
+}

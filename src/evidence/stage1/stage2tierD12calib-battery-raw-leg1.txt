@@ -1,0 +1,37 @@
+**Preregistration Reconstruction: Stage 2 Tier D0.12**
+
+**Status:** DRAFT (filed following D0.12 feasibility scan PASS; no countersignatures obtained, no computation run on claim seeds).
+
+**Parent Scan Result:**
+*   **Result:** Tier D0.12 scan PASS
+*   **Hash:** `01cf51ec`
+*   **Numbers:** 
+    *   Throwaway blocks 102001–102040 spent.
+    *   Eligible: 240/240.
+    *   FULL−RESET: +4 (181v177; rescues 8/losses 4).
+    *   NOISE: 70/80.
+    *   CHANGE: 77/80.
+    *   WRONG: 34/80.
+    *   CHANGE+WRONG: 111/160.
+    *   Competence Judgement: PASS (FULL 181 > TIERD2 163).
+*   **Closeout:** `stage2-tierD12-nomargin-feasibility-scan-closeout.md`
+
+**Calibration Gates:**
+(Conjunctive; 240 episodes; $\times 2$ bit-identical)
+1.  **Eligible:** $\ge 216/240$
+2.  **FULL $\ge$ RESET+6**
+3.  **FULL $\ge$ TIERD2+6**
+4.  **NOISE:** $\ge 66/80$
+5.  **CHANGE+WRONG:** $\ge 106/160$
+6.  **RIG:** $\le 200/240$ (gated)
+
+**Seed Blocks:**
+*   **Calibration:** 103001–103040 (untouched).
+*   **Confirmatory:** 104001–104040 (reserved unscored).
+
+**Chain:**
+Battery (3 legs, full draft in-prompt, raws verbatim-first) $\rightarrow$ driver calib mode (from `b457637a`: else-branch seeds already 103001; gates above — CHANGE+WRONG 108$\rightarrow$106 — + scope) parse-check NOT run $\rightarrow$ countersign recorded $\rightarrow$ FIRE $\times 2 \rightarrow$ ledger `stage2-tierD12-calibration.json` + closeout $\rightarrow$ conf draft if PASS.
+
+**PASS/FAIL Licenses:**
+*   **PASS:** License for full-size confirmatory draft (104001).
+*   **FAIL:** D0.12 remains at scan PASS; D0.13 requires fresh seeds 105001+ per directive; no tuning performed on 103001.

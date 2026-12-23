@@ -1,0 +1,43 @@
+**Reconstruction: Stage 2 Tier D0.5 — trav-margin≥2 calibration claim prereg DRAFT (2026-12-23)**
+
+**Current Status and Lineage**
+The document is a draft following a successful D0.5 feasibility scan. No compute has been performed on the claim seeds, and no countersigning has occurred. The parent process (Tier D0.5 scan PASS, ID `bc97f50d`) utilized throwaway seeds 81001–81040. Results for that scan were: 240/240 eligible, FULL−RESET +7 (178v171, 7 rescues, 0 losses), NOISE 73/80, CHANGE 80/80, and WRONG 25/25. The policy is based on `stage2-tierD05-margin2-prereg-DRAFT.md` (`694b0a82`), with driver lineage `936bee77`. Changes are limited to the seed block and gates. The owner's standing directive governs the chain; a countersign must be recorded before the FIRE command. Regardless of this draft's result, the D0.4 line remains at calibration PASS (`acbe2883`).
+
+**Historical Standing Record**
+*   Tier A v2: PASS
+*   Tier B: calibration PASS, confirmation STOP
+*   Tier C v2.0: calibration PASS, confirmation PASS
+*   D0–D0.3: scans FAIL
+*   D0.4: scan and calibration PASS, confirmation STOP
+*   D0.5: scan PASS (report-only)
+
+**Calibration Gates**
+The following six conditions are conjunctive. They apply to seeds 82001–82040, covering 240 episodes, requiring $\times2$ bit-identical results.
+1.  Eligible $\ge 216/240$.
+2.  FULL $\ge$ RESET+6.
+3.  FULL $\ge$ TIERD2+6.
+4.  NOISE $\ge 66/80$.
+5.  CHANGE+WRONG $\ge 100/160$. (Note: scan measured 105/160; design intent is that margin$\ge 2$ suppresses margin-1 WRONG fires, trading WRONG volume for NOISE precision. The floor is 80).
+6.  RIG $\le 200/240$ (gated; scan was 103).
+
+**Execution Logic**
+*   **PASS:** All six gates met.
+*   **FAIL:** Any single gate failure results in a calibration STOP (bars frozen, no confirmatory).
+*   **Validity:** $\times2$ bit-identical hashes are required. Mismatches result in an invalid status/STOP until the wiring cause is recorded.
+
+**Seed Allocation**
+*   **Calibration:** 82001–82040 (currently untouched).
+*   **Confirmatory:** 83001–83040 (reserved, unscored). The design specifies a 40-seed size with calibration-strength gates to correct the underpowering of the D0.4 20-seed confirmatory (which was affected by Leg3 power pricing $\times2$ batteries and a realized +1 STOP).
+
+**Operational Chain**
+Battery (3 legs, full draft in-prompt, raws verbatim-first) $\rightarrow$ Driver calib mode (per `936bee77`: seeds 82001 + gates above) $\rightarrow$ Parse-check NOT run $\rightarrow$ Countersign recorded $\rightarrow$ FIRE $\times2$ $\rightarrow$ Ledger (`stage2-tierD05-calibration.json`) and closeout $\rightarrow$ Confirmatory draft (if PASS).
+
+**Licensing Outcomes**
+*   **PASS:** Licenses the full-size confirmatory draft (83001).
+*   **FAIL:** D0.5 remains at scan PASS; D0.6 will use fresh seeds 84001+ per directive; no tuning performed on 82001.
+
+**Flagged Ambiguities/Contradictions**
+1. [Ambiguity]: "FULL $\ge$ TIERD2+6" — the value/definition of "TIERD2" is not defined within this draft.
+2. [Ambiguity]: "FULL $\ge$ RESET+6" — the value/definition of "RESET" is not defined within this draft.
+
+VERDICT FAITHFUL

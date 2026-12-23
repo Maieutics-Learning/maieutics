@@ -1,0 +1,26 @@
+**Fatal flaws (10)**  
+1. Arithmetic inconsistency: realized per‑block margins listed as (+8,+7,+7,+5) in the background but later as (+8,+7,+1@120,+7,+5).  
+2. Contradictory WRONG neighbour‑poisoning data: D0.3 reported 33 coal‑empty misses, yet later “WRONG losses −4/−1/−3/0/0 pace” contradicts this.  
+3. Feasibility scan criteria are undefined: “FULL‑MESO ≥ RESET+4” and “NOISE ≥64/80” lack numeric thresholds and definitions.  
+4. Unenforceable directives: “owner directive: iterate until working” and the draft being “UNCOUNTERSIGNED” provide no enforcement mechanism.  
+5. Missing definitions: terms “FULL‑MESO”, “NOISE”, and “tier ladder” are used without explanation.  
+6. Inconsistent eligibility description: “Eligible ≥216/240” versus “scan bars 216/+4/64” create ambiguity.  
+7. No empirical scan results are presented to substantiate claims of feasibility.  
+8. Attribution is unclear: driver lineage `efd3c075` is cited but no explicit attribution of changes is provided.  
+9. Risk of FULL ≡ RESET collapse is acknowledged but not mitigated or quantified.  
+10. Information discard: anchoring removes neighbor relabels, potentially discarding valid evidence, yet this is not formally justified or compensated.
+
+**Non‑fatal flaws (10)**  
+1. Minor wording issues (“verbatim D0.5”) that do not affect validity.  
+2. “scan bars 216/+4/64” likely shorthand understood by the team.  
+3. Slight margin range discrepancy (+17…+30 vs earlier +27, +29, +30, +19).  
+4. Driver lineage reference lacks full context but is not critical.  
+5. “FULL‑MESO” may be an internal term understood by the group.  
+6. “NOISE” threshold may be known internally.  
+7. “≥64/80” may refer to internal metrics.  
+8. “tier ladder (inert 5 blocks)” is a procedural note.  
+9. “foreign‑adopt door additions” are described but not fully elaborated.  
+10. Diagnostics are noted as “only” but not detailed.
+
+**Verdict**  
+REJECT
