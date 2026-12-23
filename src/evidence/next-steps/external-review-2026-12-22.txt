@@ -1,0 +1,787 @@
+Maieutics — Project Review and Development Summary
+
+Repository: https://github.com/Maieutics-Learning/maieutics
+Review date: December 22, 2026
+Current development stage: Stage 2 — Memory and Knowledge Utilization
+Review type: Research, architecture, implementation, and roadmap assessment
+
+1. Executive Summary
+
+Maieutics is an experimental research project investigating how an artificial intelligence system can acquire, develop, retain, and expand its own capabilities through structured learning.
+
+The long-term objective is to develop a self-directed learning architecture capable of:
+
+Exploring an environment.
+Gathering information.
+Discovering relationships and patterns.
+Constructing internal representations.
+Storing and maintaining knowledge.
+Evaluating new evidence against existing knowledge.
+Revising incorrect beliefs.
+Discovering what it needs to learn next.
+Designing and evaluating its own learning experiences.
+Continuously expanding its capabilities.
+
+The project has progressed from controlled neural-network experiments into a broader experimental architecture for autonomous learning.
+
+The current development position is Stage 2.
+
+The research has established meaningful foundations in neural learning, teaching, cumulative learning, exploration, representation formation, and within-episode memory utilization.
+
+However, persistent memory across episodes, general adaptation, independent transfer, and full integration remain unresolved.
+
+The most important distinction is between capabilities demonstrated experimentally and capabilities proposed in the eventual architecture.
+
+Maieutics is not yet a completed autonomous learning system. It is a developing research program with an increasingly concrete experimental foundation.
+
+2. Research History and Development Progression
+Phase A — Initial Learning Laboratory
+
+The earliest work explored recurrent computation and whether a model could improve its reasoning through additional internal computation.
+
+The initial laboratory included:
+
+A six-section explainer based on recurrent neural-network research.
+Huginn-inspired recurrent architecture exploration.
+An online inference backend using the Perchance language-model interface.
+An offline deterministic solver for controlled experiments.
+A visualization interface with adjustable recurrence depth.
+Experiments comparing additional inference calls against internal recurrence.
+
+An important early observation was that additional online reasoning required additional external calls, while internal recurrence could increase computational depth without requiring another external model call.
+
+This established the initial direction:
+
+Learning and reasoning should increasingly occur inside the system rather than being simulated through repeated external consultations.
+
+Phase B — Building a Neural Learning System
+
+The project developed src/tinynn/, a lightweight neural-network implementation.
+
+Important components include:
+
+nn.js — neural-network operations and architecture.
+tasks.js — controlled learning tasks.
+train.js — training procedures and backpropagation through time.
+pcgrad.js — gradient-conflict handling.
+evo.js — evolutionary experiments.
+gseries.js — tutor-to-student generation experiments.
+
+The implementation includes:
+
+Manual recurrent training.
+Adam optimization.
+Backpropagation through time.
+Gradient checking.
+Controlled benchmark tasks.
+Experimental comparisons between training approaches.
+
+Gradient checks were expected to agree with numerical approximations to approximately 1e-9 before training.
+
+Experiments included modular arithmetic and parity.
+
+Important discoveries:
+
+Some architectures learned training examples but failed to generalize to longer sequences.
+Increasing model size or training duration did not automatically solve generalization.
+Representation choices strongly influenced learnability.
+Some apparently successful benchmark results were caused by shortcuts rather than genuine rule acquisition.
+
+This phase established a controlled environment for studying learning mechanisms.
+
+Phase C — The Teaching Mechanism
+
+The project investigated whether one model could teach another model a capability that the student could not acquire merely by receiving correct answers.
+
+The central mechanism involved progressively reduced hints.
+
+A student initially receives assistance, but the assistance gradually disappears. The objective is for the student to internalize the underlying rule.
+
+Reported experimental results:
+
+Experiment	Result
+Fast staged fading	5/8 students
+Slow fading	Rescued 1/3 initial failures
+Cold-copy control	0/9
+Five generations of teaching	35/40 successful students
+
+The generation experiment demonstrated that the teaching mechanism could survive repeated tutor-to-student transitions.
+
+Additional experiments investigated transfer to:
+
+Altered inputs.
+Different key arrangements.
+Longer sequences.
+
+Successful students generally demonstrated strong transfer within the tested task family.
+
+The main accomplishment was establishing an experimental basis for cumulative learning through teaching rather than simply copying model weights.
+
+Important limitation: the results concern a constrained task family and small experimental samples. They do not establish general-purpose learning.
+
+Phase D — Failed Approaches and Research Refinement
+
+The project investigated alternatives to the teaching mechanism.
+
+These included:
+
+Curriculum ordering.
+Competence-gated learning staircases.
+Evolutionary weight breeding.
+Population-based training.
+Alternative recurrent architectures.
+State-space-model-inspired configurations.
+Different attention and addressing mechanisms.
+
+Summary:
+
+Approach	Finding
+Curriculum ordering	No convincing improvement
+Competence-gated staircase	Failed against fixed schedule
+Evolutionary breeding	Fitness improved while transfer deteriorated
+Population-based training	Not worthwhile at tested scale
+SSM-inspired baseline	Failed to establish useful transfer
+
+These failures helped establish an important direction:
+
+Teaching a capability may be more promising than attempting to evolve the capability directly through weight selection.
+
+The project also developed an adversarial-review process to challenge its own experimental conclusions.
+
+3. Research Infrastructure
+
+Maieutics has developed infrastructure for maintaining experimental continuity and preserving evidence.
+
+Evidence system
+
+Important locations include:
+
+src/evidence/
+src/RESULTS_INDEX.md
+src/CHATLOG.md
+src/gameplan/
+src/tools/
+
+The evidence index distinguishes:
+
+Status	Meaning
+CONFIRMED	Surviving experimental evidence supports the claim
+THIN	Evidence exists but has limitations
+PROSE-ONLY	Historical claim without surviving original records
+SUPERSEDED	Earlier claim replaced by a newer conclusion
+
+Some early experimental records were lost during scratch-directory cleanup.
+
+The repository acknowledges this limitation rather than treating every historical claim as equally established.
+
+Research tools
+
+The project includes reusable research and development procedures covering:
+
+Memory and research continuity.
+Independent AI review.
+Structured research.
+Web research.
+Benchmarking.
+Evaluation harnesses.
+Dataset documentation.
+Context compression.
+Scientific paper preparation.
+PyTorch training.
+Sparse autoencoder training.
+Model intervention research.
+
+This infrastructure is important because Maieutics is intended to become a repeatable learning and research environment, not simply an isolated experimental model.
+
+4. Transition Toward Autonomous Learning
+
+The project gradually shifted from investigating how a small model learns a task toward investigating how an agent can independently acquire and maintain knowledge.
+
+The newer research focuses on:
+
+Exploration.
+Discovery.
+Internal representation formation.
+Memory.
+Evidence evaluation.
+Knowledge revision.
+Adaptation.
+Transfer.
+
+This represents a transition from a learning mechanism to a self-directed learning architecture.
+
+5. Stage 0 — Temporal Learning
+
+Status: PASS — December 14, 2026
+
+The first experiment established whether a system could learn a delayed reward relationship.
+
+A two-state environment was used.
+
+The system needed to discover that an action could produce a reward after a delay.
+
+The experiment compared genuine reward relationships against shuffled-reward controls.
+
+The first two experimental designs exposed problems with the control and statistical thresholds.
+
+A third design corrected those problems.
+
+Reported result:
+
+20/20 seed-level wins.
+Permutation p = 0.0001.
+Successfully repeated across four gates.
+
+This established the basic temporal learning loop in a controlled environment.
+
+It did not establish general intelligence, persistent memory, or autonomous learning.
+
+6. Stage 1 — Exploration and Discovery
+
+Status: PASS — December 17, 2026
+
+The next experiment tested whether an agent could explore an environment more effectively than random wandering.
+
+The environment consisted of 48 rooms divided into three hidden neighborhoods.
+
+The agent did not know the neighborhood structure.
+
+It needed to explore and collect evidence from the connections between rooms.
+
+Measurements included:
+
+Environment coverage.
+Discovery of hidden structure.
+Robustness to room renumbering.
+Reproducibility across random seeds.
+
+The final v4.0 experiment passed.
+
+Reported results:
+
+Discovery permutation p approximately 0.00000286.
+19/20 paired wins on discovery.
+Coverage and discovery gates passed.
+
+An important methodological improvement occurred when the original grouping evaluator was found to be defective.
+
+The evaluator was corrected before the agent's performance was judged.
+
+This established that exploration could produce useful information about an environment.
+
+7. Navigation and Memory Resilience Research
+
+Additional experiments used a cheese-collection maze.
+
+The agent needed to discover valuable locations while navigating environments with different path costs.
+
+Approaches investigated:
+
+Least-visited navigation.
+Weighted frontier planning.
+Tile-field exploration.
+Learned value functions.
+Anti-pacing penalties.
+Memory deletion.
+Dynamic forgetting.
+Ensemble exploration.
+
+Important results:
+
+Weighted frontier planning
+
+Median route cost decreased from 7,111.5 to 5,328, with 17–3 paired wins.
+
+Learned value functions
+
+The initial implementation learned predictive values but became trapped in repetitive movement.
+
+After correcting scaling and anti-pacing problems, the TD-based mouse completed 17/20 environments.
+
+It nevertheless lost to stronger navigation approaches on route cost.
+
+Forgetting
+
+Deleting information sometimes created a useful exploration gradient.
+
+However, ongoing forgetting generally damaged completion rates.
+
+The central finding was that possessing information, predicting from information, and using information effectively are separate capabilities.
+
+8. Stage 1.5 — Internal Representation Formation
+
+Status: PASS — December 18, 2026
+
+Stage 1 demonstrated exploration and information gathering.
+
+Stage 1.5 asked a more difficult question:
+
+Can the agent construct its own representation of the environment and use it to predict relationships it has not directly observed?
+
+The experiment tested whether the agent could:
+
+Gather evidence.
+Build a structured internal representation.
+Predict unseen relationships.
+Update its representation when presented with new evidence.
+
+The project went through seven unsuccessful builder attempts before reaching a successful configuration.
+
+The final v0.9 experiment reported:
+
+17/20 wins on the principal contrast.
+Permutation p = 0.0001735687.
+20/20 on the experimental rig.
+
+This established evidence for internal representation formation.
+
+However, additional experiments showed that representation formation did not automatically imply flexible understanding.
+
+Raw observed structure sometimes outperformed representation-based predictions on additional probes.
+
+The project appropriately preserves this distinction.
+
+9. Stage 2 — Memory and Knowledge Utilization
+
+Current stage: Stage 2
+
+Stage 2 investigates whether an agent can use its stored knowledge to make better decisions when new evidence challenges its existing understanding.
+
+The distinction is between merely remembering information and using remembered information effectively.
+
+The intended process is:
+
+Acquire knowledge through exploration.
+Represent that knowledge internally.
+Encounter contradictory evidence.
+Determine whether the evidence represents noise, environmental change, or an incorrect theory.
+Decide whether to preserve, revise, or discard existing knowledge.
+Evaluate whether the decision improves subsequent outcomes.
+Tier A — Initial Memory Utilization
+Tier A v1
+
+Status: STOP.
+
+Reported result: 35/40.
+
+The system was too sensitive to ordinary noise and produced false alarms.
+
+Tier A v2
+
+Status: PASS.
+
+Calibration: 40/40.
+
+Confirmation: 20/20.
+
+The candidate-selection mechanism was improved.
+
+The confirmatory experiment included:
+
+Full condition: 20/20.
+Evidence-filter control: 14 eligible successes.
+Incorrect-knowledge control: 16 eligible successes.
+Sign-flip test: p = 0.03125.
+Isomorphic twin test passed.
+
+This established meaningful evidence for within-episode memory utilization.
+
+Tier B — More Ambitious Memory Representation
+
+Status: STOP.
+
+Tier B attempted to represent all rooms and bridge relationships.
+
+Calibration passed, but the confirmatory experiment did not establish the required improvement over Tier A.
+
+This is an important example of why absolute performance and demonstrated architectural improvement must be distinguished.
+
+Tier C v2 — Multi-Label Representation
+
+Status: PASS.
+
+Tier C introduced multi-label membership.
+
+Reported results:
+
+Calibration: 38/38 eligible claim episodes.
+Confirmation: 19/19 eligible claim episodes.
+
+This is the current within-episode experimental champion.
+
+The winning margin is picker-conditioned, and this limitation is preserved in the repository.
+
+Tier D — Persistent Memory Across Episodes
+
+Status: NOT PASSED.
+
+Tier D attempts to establish that knowledge persists and remains useful across multiple episodes.
+
+The central requirement is that resident memory should outperform a reset control.
+
+The experiments have not established this.
+
+Important issues include:
+
+Noise over-firing.
+Incorrect persistence inversion.
+Under-firing on selected rooms.
+Scarcity of suitable contradictory evidence.
+Failure to demonstrate improvement over the reset ablation.
+
+The investigation machinery has improved, but persistent memory remains unproven.
+
+Stage 2 Assessment
+
+Three capabilities must be distinguished:
+
+Remembering information.
+Using remembered information to make better decisions.
+Maintaining useful knowledge across episodes and changing environments.
+
+The project has established meaningful evidence for the second capability.
+
+The third remains unresolved.
+
+10. Intended System Architecture
+
+The December 13 architecture redesign describes a broader self-directed learning system.
+
+The main components include:
+
+World
+
+The external environment that provides observations, information, and consequences.
+
+Growth
+
+The repertoire of capabilities acquired and retained by the system.
+
+Daily Operation
+
+The learning cycle responsible for:
+
+Suggesting learning opportunities.
+Shaping experiments.
+Allocating resources.
+Running experiments.
+Recording outcomes.
+Explore
+
+The subsystem responsible for investigating the environment, discovering relationships, and directing exploration.
+
+Time
+
+The temporal organization of experience and observations.
+
+Memory
+
+The system's retained knowledge, historical experience, expectations, and internal representations.
+
+Ledger
+
+An auditable, append-only record of system activity.
+
+Vault
+
+A separate location for research infrastructure credentials.
+
+The architecture deliberately separates product memory from the research project's own documentation and infrastructure.
+
+Important qualification:
+
+This is the intended architecture, not evidence that every component is already implemented.
+
+11. Stage 3 — Adaptation, Transfer and Novelty
+
+Stage 3 is the next major experimental objective.
+
+It contains three distinct investigations.
+
+Stage 3A — Adaptation
+
+The environment changes after the agent has learned it.
+
+The system must:
+
+Recognize the change.
+Identify which existing knowledge remains valid.
+Determine what needs revision.
+Recover without external recalibration.
+Stage 3B — Transfer
+
+The system must take its learned theory into an independently designed task family.
+
+The objective is to demonstrate reusable learning rather than benchmark-specific memorization.
+
+Stage 3C — Novelty
+
+Three capabilities must be distinguished:
+
+Novelty detection.
+Model revision.
+Novel problem-solving.
+
+Noticing something unfamiliar does not prove that the system can revise its assumptions.
+
+Revising assumptions does not automatically demonstrate novel problem-solving.
+
+These capabilities require separate evidence.
+
+Current status: Pending.
+
+12. Construction Roadmap
+
+The architecture also describes five construction milestones.
+
+Build	Objective
+B1	Proposer → grader → topic-picker pipeline
+B2	Caged resource allocator
+B3	Topic selection and authorization
+B4	Integrated operation and independent auditing
+B5	Final capability examination and graduation
+B1 — Learning Opportunity Pipeline
+
+The system proposes possible learning opportunities, evaluates them, and selects topics.
+
+B2 — Resource Allocation
+
+The system allocates a limited experimental budget.
+
+The allocator should consider:
+
+Immediate expected improvement.
+Information gain.
+Uncertainty reduction.
+Future experimental opportunities.
+Cost.
+
+An experiment can be valuable even when it does not immediately improve benchmark performance.
+
+B3 — Topic Selection and Authorization
+
+The system determines what it should investigate while respecting human-defined authorization boundaries.
+
+B4 — Integration
+
+The separate components are connected into a functioning learning system.
+
+Independent auditing becomes essential.
+
+B5 — Graduation
+
+The completed system undergoes final capability examinations.
+
+These milestones should be treated as construction objectives rather than completed capabilities.
+
+13. Current Development Assessment
+Capability	Status
+Neural learning infrastructure	Established
+Recurrent training experiments	Established
+Teaching mechanism	Demonstrated
+Cumulative tutor-to-student learning	Demonstrated in constrained tasks
+Temporal learning	Stage 0 PASS
+Exploration and discovery	Stage 1 PASS
+Internal representation formation	Stage 1.5 PASS
+Within-episode memory utilization	Stage 2 partially established
+Cross-episode persistent memory	Not established
+Adaptation	Pending
+Independent transfer	Pending
+Novelty and novel problem-solving	Pending
+Integrated autonomous learning system	Not yet built
+Independent reproduction of all headline experiments	Pending
+Overall Stage Assessment
+
+Maieutics is reasonably classified as Stage 2 research.
+
+It has substantial Stage 0, Stage 1, and Stage 1.5 experimental foundations.
+
+Stage 2 has demonstrated within-episode memory utilization but has not established persistent knowledge across episodes.
+
+It is therefore more accurate to describe the current state as:
+
+Stage 2 research, with substantial earlier-stage foundations established and persistent memory still unresolved.
+
+14. Major Strengths
+14.1 Focus on Learning Rather Than Static Performance
+
+The project investigates how capabilities are acquired and transferred, not merely how well a model performs on a fixed benchmark.
+
+14.2 Teaching and Cumulative Learning
+
+The tutor-to-student generation experiments establish an interesting foundation for studying compounding learning.
+
+14.3 Explicit Experimental Controls
+
+The use of negative controls, fresh seeds, ablations, and confirmation experiments improves scientific credibility.
+
+14.4 Preservation of Failed Experiments
+
+The project documents failed approaches instead of presenting only successful results.
+
+14.5 Developing Autonomous Research Architecture
+
+The proposer, grader, topic-picker, allocator, memory, exploration, and growth concepts describe a system that could eventually direct its own learning.
+
+14.6 Distinguishing Apparent Competence From Actual Capability
+
+The project repeatedly identifies differences between:
+
+Memorization and learning.
+Exploration and understanding.
+Representation formation and representation utilization.
+Prediction and effective action.
+Within-episode memory and persistent learning.
+
+These distinctions are essential to the research objective.
+
+15. Major Risks and Outstanding Issues
+15.1 Reproducibility
+
+Not all historical experimental claims have surviving machine-readable records.
+
+The repository should provide a unified reproduction procedure for its headline results.
+
+15.2 Integration
+
+Successful isolated experiments do not establish that the components will work together.
+
+The eventual integrated system must demonstrate all major capabilities within one coherent architecture.
+
+15.3 Persistent Memory
+
+This remains the most important unresolved Stage 2 question.
+
+The system must preserve useful information, correct incorrect information, avoid overreacting to noise, and adapt to environmental changes.
+
+15.4 Documentation Consistency
+
+The root README, historical gameplans, current architecture, results index, and implementation checklist should be aligned.
+
+In particular, completed stages should not remain described as proposals in newer documentation.
+
+15.5 Avoiding Endless Isolated Experiments
+
+The project should balance rigorous experimental investigation with eventual integration.
+
+It should not integrate unproven components prematurely, but it should also avoid indefinitely extending isolated benchmarks without demonstrating combined functionality.
+
+16. Recommended Next Priorities
+
+The following priorities are recommended.
+
+Priority	Objective	Reason
+1	Resolve Stage 2 persistent memory	Establish knowledge retention across episodes
+2	Improve reproducibility	Strengthen scientific credibility
+3	Complete Stage 3A	Demonstrate adaptation
+4	Complete Stage 3B	Demonstrate reusable learning
+5	Complete Stage 3C	Investigate novelty and model revision
+6	Begin architectural integration	Turn experimental capabilities into one system
+
+The immediate priority should be a convincing demonstration that persistent knowledge provides measurable benefits over a reset control.
+
+The next major scientific milestone should be adaptation to changing environments.
+
+Integration should follow once the relevant component interfaces and capabilities are sufficiently established.
+
+17. Recommended Repository Documentation Structure
+
+The public-facing documentation should clearly distinguish research history, current status, implementation, and intended architecture.
+
+Recommended structure:
+
+File	Responsibility
+README.md	Current project overview
+ROADMAP.md	Stage definitions and graduation criteria
+ARCHITECTURE.md	Current intended architecture
+RESULTS_INDEX.md	Experimental results and evidence status
+IMPLEMENTATION_STATUS.md	Implemented versus proposed components
+CHATLOG.md	Chronological research history
+REPRODUCIBILITY.md	Experiment reproduction instructions
+
+Recommended stage-status vocabulary:
+
+PROPOSED
+DESIGNED
+CALIBRATION
+CONFIRMATORY
+PASSED
+FAILED
+INTEGRATED
+INDEPENDENTLY REPRODUCED
+
+This would make the distinction between experimental success and implementation progress much clearer.
+
+18. The Long-Term Vision
+
+The central research question has evolved considerably.
+
+Initially:
+
+Can a small model learn a rule?
+
+Then:
+
+Can another model teach itself that rule through structured teaching?
+
+Then:
+
+Can learning compound across generations?
+
+Then:
+
+Can an agent explore and discover its own representations?
+
+Then:
+
+Can it use those representations when new evidence challenges them?
+
+Ultimately:
+
+Can a system independently decide what it needs to learn, acquire that knowledge, test its own understanding, retain useful discoveries, and continuously expand its capabilities?
+
+The final question represents the long-term ambition of Maieutics.
+
+A concise description of that ambition:
+
+Maieutics is an attempt to develop a self-directed learning architecture in which intelligence grows through exploration, structured knowledge formation, teaching, memory, experimentation, and adaptation rather than depending exclusively on static pretrained weights.
+19. Final Assessment
+
+Maieutics has progressed beyond an initial conceptual research project.
+
+It has developed:
+
+A neural learning laboratory.
+A teaching mechanism.
+Multi-generation learning experiments.
+An experimental evidence system.
+Controlled exploration environments.
+Internal representation experiments.
+Within-episode memory utilization.
+A developing architecture for autonomous research and learning.
+
+The most important unresolved question is whether the system can maintain useful knowledge over time and adapt that knowledge when its environment changes.
+
+The next major breakthrough does not necessarily require a more sophisticated neural-network architecture.
+
+It requires demonstrating that the capabilities already investigated can operate together as a persistent, adaptive, self-directed learning process.
+
+Current classification: Stage 2 research.
+
+Next major milestone: Demonstrated persistent memory across episodes, followed by adaptation and independent transfer.
+
+The project's ultimate objective is not simply to create a model that knows more.
+
+It is to create a system that can continuously discover what it does not know, learn what it needs, evaluate whether it has actually learned, and use that knowledge to become increasingly capable.
+
+20. Primary Repository References
+Main repository: https://github.com/Maieutics-Learning/maieutics
+Architecture and gameplan: https://github.com/Maieutics-Learning/maieutics/blob/main/index.html
+Results index: https://github.com/Maieutics-Learning/maieutics/blob/main/src/RESULTS_INDEX.md
+Research history: https://github.com/Maieutics-Learning/maieutics/blob/main/src/CHATLOG.md
+Research tools: https://github.com/Maieutics-Learning/maieutics/blob/main/src/tools/README.md
+Experimental evidence: https://github.com/Maieutics-Learning/maieutics/tree/main/src/evidence
+
+Prepared as a research and development assessment of Maieutics as of December 22, 2026.
+
+Experimental results are summarized from the repository's documented records and should be interpreted according to their stated controls, sample sizes, and evidence classifications. This document is an assessment, not an independent reproduction of the experiments.
