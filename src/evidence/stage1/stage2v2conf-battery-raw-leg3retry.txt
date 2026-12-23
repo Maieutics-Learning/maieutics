@@ -1,0 +1,9 @@
+1. **Sign-Flip Probability Failure**: The draft claims $p < .01$. Given FULL is correct everywhere and EF fails *only* the 6 WRONG seeds, the diff vector contains exactly 6 ones and 14 zeros. For a two-sided test, the smallest attainable $p$ is the probability of observing $\ge 6$ successes in 20 trials given $p=0.5$. Using binomial distribution: $P(X \ge 6)$ is trivial, but the specific permutation test $p$-value for 6 diffs in 20 is $\approx 0.035$. This is $> .01$. The claim is mathematically impossible. **Fatal: YES**
+
+2. **Gate 6 Band Arithmetic**: The draft cites $z=2.576$ for the 99% confidence interval. Calculation: $0.675 \pm 2.576 \times \sqrt{(0.675 \times 0.325)/40} \approx [0.57, 0.77]$. The draft's band $[0.405, 0.945]$ uses an incorrect $z$-score or an invalid variance assumption, creating an artificially wide window to force a "pass." **Fatal: YES**
+
+3. **Plausibility of FULL $\ge$ INCORRECT+3**: INCORRECT rate is $0.825$. In a sample of 20, the expected INCORRECT count is $16.5$. For FULL to be $\ge 18/20$ (as per Gate 1), the gap is $18 - 16.5 = 1.5$. While a gap of 3 is statistically plausible in a single instance, the structural dependency on the "WRONG" seeds (which EF fails but INCORRECT may not) suggests the delta is unstable. However, based strictly on $0.825$, a count of 15 or 16 is likely, making $\ge 18$ a plausible $+3$ delta. **Fatal: NO**
+
+4. **Status Conflict**: The draft is "UNCOUNTERSIGNED" yet attempts to validate against calibration data that proves the $p$-value threshold is unattainable.
+
+VERDICT: REJECT

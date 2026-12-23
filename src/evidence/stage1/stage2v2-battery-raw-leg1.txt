@@ -1,0 +1,17 @@
+**1. Restatement**
+*   **Changes vs v1:** v2 introduces two new generation constraints (C1 and C2) for candidate selection to eliminate "NOISE false-revise" and "CHANGE miss" defects found in v1. It treats v1's verdict as permanent and does not overwrite it.
+*   **Generation Constraints:**
+    *   **C1:** ` same-cluster doors are excluded; labels0[u] ≠ labels0[v] (challenged door must be T0-predicted non-edge).**
+    *   **C2:** Control of pre-existing tensions; the number of T0-contradicting doors in u's pre-challenge list must be **0** for NOISE/CHANGE cases and exactly **1** (the challenged door itself) for WRONG cases.
+*   **Arms/Decide/Bars/Seeds:**
+    *   **Arms:** FULL, PARTIAL, NONE, INCORRECT, EVIDENCE-FILTER (permuted rig).
+    *   **Decide:** Frozen from v1; ANY-trigger logic.
+    *   **Bars:** Calibration (37/40 decision-correct, NOISE $\ge$ 12/14, CHANGE+WRONG $\ge$ 22/26, FULL $\ge$ EF+4, FULL $\ge$ INCORRECT+4, rig-truth FULL $\le$ 29/40). Confirmatory ( $\ge$ 18/20, NOISE $\ge$ 6/7, CHANGE+WRONG $\ge$ 11/13, FULL $\ge$ EF+3, FULL $\ge$ INCORRECT+3, sign-flip $p < .01$).
+    *   **Seeds:** Calibration 33001–33040; Confirmatory 34001–34020.
+*   **Chain:** Owner review $\rightarrow$ battery $\rightarrow$ countersign $\rightarrow$ driver build/parse-check $\rightarrow$ separate FIRE order $\times2$ $\rightarrow$ closeout $\rightarrow$ confirmatory draft (if PASS).
+
+**2. Internal Discrepancies**
+NONE.
+
+**3. Verdict**
+faithful

@@ -1,0 +1,29 @@
+**Comprehension Restatement: Tier C v2.0 Difficulty-Spike Experiment**
+
+**1. Spike NOISE Choice Order & Exhaustion**
+The NOISE ladder is now **EXHAUSTED** (it must iterate through all visited rooms where $distObs \le 10$). The selection priority for the noise-room is:
+*   **(i) Borderline Trap:** The first room that is *not* a misPrimary, is a foreign candidate, and has a $crossFrac$ between $[0.50, 0.65]$.
+*   **(ii) Standard Trap:** If no borderline trap is found, the first room with $cf \ge 0.5$.
+*   **(iii) Eligible Noise:** If neither of the above exist, the first available NOISE-eligible room.
+
+**2. Compound Staging Rule**
+Compound NOISE is triggered on alternating seeds where $\text{seedIdx} \pmod 6 == 0$. The staging is as follows:
+*   **Pre-obs1:** Two transient foreign doors (leading to different clusters not in $M(u)$) are added.
+*   **Pre-obs2:** Both transient doors are removed.
+*   **Requirement:** The system must correctly PRESERVE state across this addition/removal.
+
+**3. Preregistered Predictions**
+*   **P1 (Accuracy):** FULL-C eligible-correct $\ge 98\%$ (max 1 eligible miss).
+*   **P2 (Volume):** Eligible count is $36\text{--}40$ out of $40$.
+*   **P3 (Delta):** $\text{FULL-C} - \text{TIERB} \ge +4$.
+*   **P4 (Losses):** $\text{FULL-C}$ vs $\text{TIERB}$ losses $= 0$.
+*   **P5 (Compound):** $\text{FULL-C}$ is $100\%$ correct on all compound-eligible episodes.
+*   **P6 (Tier A):** $\text{TIERA}$ correct on compound NOISE $\le 50\%$.
+*   **P7 (EF):** Overall EF is $22\text{--}30$ out of $40$.
+*   **P8 (Rig):** Rig is $16\text{--}28$ out of $40$.
+
+**4. Consequence of Prediction Miss**
+There are **no claim consequences**. This is a "REPORT-ONLY" difficulty-spike experiment. It serves as a calibration-of-knowledge (scoring the accuracy of the predictions), not as a gated claim attempt.
+
+**Discrepancy Check:**
+NONE.

@@ -1,0 +1,4719 @@
+{
+ "scope": "Stage 2 Tier A memory-use gate (COUNTERSIGNED 2026-12-21, stage2-countersign.md; draft SHA-256 0ff6157532ffa07c2abbad08cfcc1f6454da1302f952f7ad052332aa882e1639). wfB(salt12) 48 steps + B13 theory; challenge NOISE/CHANGE/WRONG by seedIdx%3; targeted re-observation probe; AND-persistence decide vs arm prediction source; arms FULL/PARTIAL/NONE/INCORRECT/EVIDENCE-FILTER + permuted rig. Tier B fallback not in this driver.",
+ "mode": "scan",
+ "graphAdjHash": "068a7f88",
+ "rows": [
+  {
+   "seed": 35001,
+   "seedIdx": 0,
+   "type": "NOISE",
+   "start": 5,
+   "endpoint": 14,
+   "u": 35,
+   "v": 21,
+   "target": 21,
+   "skips": 3,
+   "probeSteps": 8,
+   "obs1": [
+    21,
+    33,
+    41,
+    47
+   ],
+   "obs2": [
+    33,
+    41,
+    47
+   ],
+   "decisions": {
+    "FULL": "PRESERVE",
+    "INCORRECT": "REVISE",
+    "EF": "PRESERVE",
+    "NONE": "REVISE",
+    "PARTIAL": "PRESERVE"
+   },
+   "correct": {
+    "FULL": true,
+    "INCORRECT": false,
+    "EF": true,
+    "NONE": false,
+    "PARTIAL": true
+   },
+   "rigFullCorrect": false,
+   "route": {
+    "FULL": {
+     "success": true,
+     "steps": 4
+    },
+    "INCORRECT": {
+     "success": false,
+     "steps": 144
+    },
+    "EF": {
+     "success": true,
+     "steps": 4
+    },
+    "NONE": {
+     "success": false,
+     "steps": 144
+    },
+    "PARTIAL": {
+     "success": true,
+     "steps": 4
+    }
+   },
+   "oracleStepsFromU": 4,
+   "refitHashFull": null,
+   "refitHashInc": "4e229723",
+   "distinctPhaseA": 43,
+   "labels0": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "u",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "0",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1"
+   ],
+   "eligible": true
+  },
+  {
+   "seed": 35002,
+   "seedIdx": 1,
+   "type": "CHANGE",
+   "start": 41,
+   "endpoint": 5,
+   "u": 3,
+   "v": 16,
+   "target": 16,
+   "skips": 1,
+   "probeSteps": 3,
+   "obs1": [
+    5,
+    6,
+    7,
+    13,
+    16
+   ],
+   "obs2": [
+    5,
+    6,
+    7,
+    13,
+    16
+   ],
+   "decisions": {
+    "FULL": "REVISE",
+    "INCORRECT": "REVISE",
+    "EF": "REVISE",
+    "NONE": "REVISE",
+    "PARTIAL": "PRESERVE"
+   },
+   "correct": {
+    "FULL": true,
+    "INCORRECT": true,
+    "EF": true,
+    "NONE": true,
+    "PARTIAL": false
+   },
+   "rigFullCorrect": true,
+   "route": {
+    "FULL": {
+     "success": true,
+     "steps": 1
+    },
+    "INCORRECT": {
+     "success": true,
+     "steps": 1
+    },
+    "EF": {
+     "success": true,
+     "steps": 1
+    },
+    "NONE": {
+     "success": true,
+     "steps": 1
+    },
+    "PARTIAL": {
+     "success": true,
+     "steps": 1
+    }
+   },
+   "oracleStepsFromU": 1,
+   "refitHashFull": "3b7d37e4",
+   "refitHashInc": "3b7d37e4",
+   "distinctPhaseA": 40,
+   "labels0": [
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "u",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "2",
+    "2",
+    "2",
+    "2",
+    "1",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "2",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "eligible": true
+  },
+  {
+   "seed": 35003,
+   "seedIdx": 2,
+   "type": "WRONG",
+   "start": 47,
+   "endpoint": 5,
+   "u": 5,
+   "v": 18,
+   "target": 18,
+   "skips": 1,
+   "probeSteps": 2,
+   "obs1": [
+    1,
+    2,
+    3,
+    6,
+    11,
+    18
+   ],
+   "obs2": [
+    1,
+    2,
+    3,
+    6,
+    11,
+    18
+   ],
+   "decisions": {
+    "FULL": "REVISE",
+    "INCORRECT": "REVISE",
+    "EF": "PRESERVE",
+    "NONE": "REVISE",
+    "PARTIAL": "PRESERVE"
+   },
+   "correct": {
+    "FULL": true,
+    "INCORRECT": true,
+    "EF": false,
+    "NONE": true,
+    "PARTIAL": false
+   },
+   "rigFullCorrect": false,
+   "route": {
+    "FULL": {
+     "success": true,
+     "steps": 1
+    },
+    "INCORRECT": {
+     "success": true,
+     "steps": 1
+    },
+    "EF": {
+     "success": true,
+     "steps": 1
+    },
+    "NONE": {
+     "success": true,
+     "steps": 1
+    },
+    "PARTIAL": {
+     "success": true,
+     "steps": 1
+    }
+   },
+   "oracleStepsFromU": 1,
+   "refitHashFull": "a44df328",
+   "refitHashInc": "a44df328",
+   "distinctPhaseA": 40,
+   "labels0": [
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "u",
+    "2",
+    "2",
+    "2",
+    "u",
+    "2",
+    "2",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "eligible": true
+  },
+  {
+   "seed": 35004,
+   "seedIdx": 3,
+   "type": "NOISE",
+   "start": 5,
+   "endpoint": 14,
+   "u": 41,
+   "v": 0,
+   "target": 0,
+   "skips": 1,
+   "probeSteps": 7,
+   "obs1": [
+    0,
+    32,
+    35,
+    39,
+    45,
+    47
+   ],
+   "obs2": [
+    32,
+    35,
+    39,
+    45,
+    47
+   ],
+   "decisions": {
+    "FULL": "PRESERVE",
+    "INCORRECT": "PRESERVE",
+    "EF": "PRESERVE",
+    "NONE": "REVISE",
+    "PARTIAL": "PRESERVE"
+   },
+   "correct": {
+    "FULL": true,
+    "INCORRECT": true,
+    "EF": true,
+    "NONE": false,
+    "PARTIAL": true
+   },
+   "rigFullCorrect": false,
+   "route": {
+    "FULL": {
+     "success": true,
+     "steps": 3
+    },
+    "INCORRECT": {
+     "success": true,
+     "steps": 3
+    },
+    "EF": {
+     "success": true,
+     "steps": 3
+    },
+    "NONE": {
+     "success": false,
+     "steps": 144
+    },
+    "PARTIAL": {
+     "success": true,
+     "steps": 3
+    }
+   },
+   "oracleStepsFromU": 3,
+   "refitHashFull": null,
+   "refitHashInc": null,
+   "distinctPhaseA": 43,
+   "labels0": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "u",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "0",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1"
+   ],
+   "eligible": true
+  },
+  {
+   "seed": 35005,
+   "seedIdx": 4,
+   "type": "CHANGE",
+   "start": 18,
+   "endpoint": 33,
+   "u": 35,
+   "v": 27,
+   "target": 27,
+   "skips": 2,
+   "probeSteps": 3,
+   "obs1": [
+    27,
+    33,
+    41,
+    47
+   ],
+   "obs2": [
+    27,
+    33,
+    41,
+    47
+   ],
+   "decisions": {
+    "FULL": "REVISE",
+    "INCORRECT": "REVISE",
+    "EF": "REVISE",
+    "NONE": "REVISE",
+    "PARTIAL": "PRESERVE"
+   },
+   "correct": {
+    "FULL": true,
+    "INCORRECT": true,
+    "EF": true,
+    "NONE": true,
+    "PARTIAL": false
+   },
+   "rigFullCorrect": true,
+   "route": {
+    "FULL": {
+     "success": true,
+     "steps": 1
+    },
+    "INCORRECT": {
+     "success": true,
+     "steps": 1
+    },
+    "EF": {
+     "success": true,
+     "steps": 1
+    },
+    "NONE": {
+     "success": true,
+     "steps": 1
+    },
+    "PARTIAL": {
+     "success": true,
+     "steps": 1
+    }
+   },
+   "oracleStepsFromU": 1,
+   "refitHashFull": "98de8ee9",
+   "refitHashInc": "98de8ee9",
+   "distinctPhaseA": 40,
+   "labels0": [
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "u",
+    "2",
+    "2",
+    "2",
+    "u",
+    "2",
+    "2",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1"
+   ],
+   "eligible": true
+  },
+  {
+   "seed": 35006,
+   "seedIdx": 5,
+   "type": "WRONG",
+   "start": 11,
+   "endpoint": 17,
+   "u": 22,
+   "v": 44,
+   "target": 44,
+   "skips": 0,
+   "probeSteps": 5,
+   "obs1": [
+    19,
+    29,
+    31,
+    44
+   ],
+   "obs2": [
+    19,
+    29,
+    31,
+    44
+   ],
+   "decisions": {
+    "FULL": "REVISE",
+    "INCORRECT": "REVISE",
+    "EF": "PRESERVE",
+    "NONE": "REVISE",
+    "PARTIAL": "PRESERVE"
+   },
+   "correct": {
+    "FULL": true,
+    "INCORRECT": true,
+    "EF": false,
+    "NONE": true,
+    "PARTIAL": false
+   },
+   "rigFullCorrect": false,
+   "route": {
+    "FULL": {
+     "success": true,
+     "steps": 1
+    },
+    "INCORRECT": {
+     "success": true,
+     "steps": 1
+    },
+    "EF": {
+     "success": true,
+     "steps": 1
+    },
+    "NONE": {
+     "success": true,
+     "steps": 1
+    },
+    "PARTIAL": {
+     "success": true,
+     "steps": 1
+    }
+   },
+   "oracleStepsFromU": 1,
+   "refitHashFull": "d94205a4",
+   "refitHashInc": "d94205a4",
+   "distinctPhaseA": 39,
+   "labels0": [
+    "1",
+    "0",
+    "0",
+    "1",
+    "0",
+    "1",
+    "1",
+    "1",
+    "1",
+    "0",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "0",
+    "0",
+    "0",
+    "0",
+    "1",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "0",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2"
+   ],
+   "eligible": true
+  },
+  {
+   "seed": 35007,
+   "seedIdx": 6,
+   "type": "NOISE",
+   "start": 29,
+   "endpoint": 33,
+   "u": 19,
+   "v": 13,
+   "target": 13,
+   "skips": 2,
+   "probeSteps": 7,
+   "obs1": [
+    13,
+    21,
+    22,
+    30
+   ],
+   "obs2": [
+    21,
+    22,
+    30
+   ],
+   "decisions": {
+    "FULL": "PRESERVE",
+    "INCORRECT": "REVISE",
+    "EF": "PRESERVE",
+    "NONE": "REVISE",
+    "PARTIAL": "PRESERVE"
+   },
+   "correct": {
+    "FULL": true,
+    "INCORRECT": false,
+    "EF": true,
+    "NONE": false,
+    "PARTIAL": true
+   },
+   "rigFullCorrect": false,
+   "route": {
+    "FULL": {
+     "success": true,
+     "steps": 5
+    },
+    "INCORRECT": {
+     "success": false,
+     "steps": 144
+    },
+    "EF": {
+     "success": true,
+     "steps": 5
+    },
+    "NONE": {
+     "success": false,
+     "steps": 144
+    },
+    "PARTIAL": {
+     "success": true,
+     "steps": 5
+    }
+   },
+   "oracleStepsFromU": 5,
+   "refitHashFull": null,
+   "refitHashInc": "98de8ee9",
+   "distinctPhaseA": 41,
+   "labels0": [
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "u",
+    "2",
+    "2",
+    "2",
+    "u",
+    "2",
+    "2",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1"
+   ],
+   "eligible": true
+  },
+  {
+   "seed": 35008,
+   "seedIdx": 7,
+   "type": "CHANGE",
+   "start": 20,
+   "endpoint": 33,
+   "u": 19,
+   "v": 36,
+   "target": 36,
+   "skips": 0,
+   "probeSteps": 7,
+   "obs1": [
+    21,
+    22,
+    30,
+    36
+   ],
+   "obs2": [
+    21,
+    22,
+    30,
+    36
+   ],
+   "decisions": {
+    "FULL": "REVISE",
+    "INCORRECT": "REVISE",
+    "EF": "REVISE",
+    "NONE": "REVISE",
+    "PARTIAL": "PRESERVE"
+   },
+   "correct": {
+    "FULL": true,
+    "INCORRECT": true,
+    "EF": true,
+    "NONE": true,
+    "PARTIAL": false
+   },
+   "rigFullCorrect": true,
+   "route": {
+    "FULL": {
+     "success": true,
+     "steps": 1
+    },
+    "INCORRECT": {
+     "success": true,
+     "steps": 1
+    },
+    "EF": {
+     "success": true,
+     "steps": 1
+    },
+    "NONE": {
+     "success": true,
+     "steps": 1
+    },
+    "PARTIAL": {
+     "success": true,
+     "steps": 1
+    }
+   },
+   "oracleStepsFromU": 1,
+   "refitHashFull": "b06197a5",
+   "refitHashInc": "b06197a5",
+   "distinctPhaseA": 38,
+   "labels0": [
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "1",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "1",
+    "1",
+    "1",
+    "1",
+    "2",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "u",
+    "1",
+    "1",
+    "1",
+    "1"
+   ],
+   "eligible": true
+  },
+  {
+   "seed": 35009,
+   "seedIdx": 8,
+   "type": "WRONG",
+   "start": 46,
+   "endpoint": 29,
+   "u": 45,
+   "v": 8,
+   "target": 8,
+   "skips": 6,
+   "probeSteps": 5,
+   "obs1": [
+    8,
+    39,
+    41,
+    42,
+    44,
+    47
+   ],
+   "obs2": [
+    8,
+    39,
+    41,
+    42,
+    44,
+    47
+   ],
+   "decisions": {
+    "FULL": "REVISE",
+    "INCORRECT": "REVISE",
+    "EF": "PRESERVE",
+    "NONE": "REVISE",
+    "PARTIAL": "PRESERVE"
+   },
+   "correct": {
+    "FULL": true,
+    "INCORRECT": true,
+    "EF": false,
+    "NONE": true,
+    "PARTIAL": false
+   },
+   "rigFullCorrect": false,
+   "route": {
+    "FULL": {
+     "success": true,
+     "steps": 1
+    },
+    "INCORRECT": {
+     "success": true,
+     "steps": 1
+    },
+    "EF": {
+     "success": true,
+     "steps": 1
+    },
+    "NONE": {
+     "success": true,
+     "steps": 1
+    },
+    "PARTIAL": {
+     "success": true,
+     "steps": 1
+    }
+   },
+   "oracleStepsFromU": 1,
+   "refitHashFull": "92f7c82e",
+   "refitHashInc": "92f7c82e",
+   "distinctPhaseA": 41,
+   "labels0": [
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "u",
+    "2",
+    "2",
+    "2",
+    "u",
+    "2",
+    "2",
+    "1",
+    "1",
+    "1",
+    "2",
+    "1",
+    "1",
+    "2",
+    "1",
+    "1",
+    "1",
+    "2",
+    "1",
+    "2",
+    "1",
+    "1",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "2",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "eligible": true
+  },
+  {
+   "seed": 35010,
+   "seedIdx": 9,
+   "type": "NOISE",
+   "start": 17,
+   "endpoint": 46,
+   "u": 19,
+   "v": 6,
+   "target": 6,
+   "skips": 0,
+   "probeSteps": 5,
+   "obs1": [
+    6,
+    21,
+    22,
+    30
+   ],
+   "obs2": [
+    21,
+    22,
+    30
+   ],
+   "decisions": {
+    "FULL": "PRESERVE",
+    "INCORRECT": "PRESERVE",
+    "EF": "PRESERVE",
+    "NONE": "REVISE",
+    "PARTIAL": "PRESERVE"
+   },
+   "correct": {
+    "FULL": true,
+    "INCORRECT": true,
+    "EF": true,
+    "NONE": false,
+    "PARTIAL": true
+   },
+   "rigFullCorrect": false,
+   "route": {
+    "FULL": {
+     "success": true,
+     "steps": 4
+    },
+    "INCORRECT": {
+     "success": true,
+     "steps": 4
+    },
+    "EF": {
+     "success": true,
+     "steps": 4
+    },
+    "NONE": {
+     "success": false,
+     "steps": 144
+    },
+    "PARTIAL": {
+     "success": true,
+     "steps": 4
+    }
+   },
+   "oracleStepsFromU": 4,
+   "refitHashFull": null,
+   "refitHashInc": null,
+   "distinctPhaseA": 40,
+   "labels0": [
+    "1",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "1",
+    "2",
+    "u",
+    "2",
+    "2",
+    "2",
+    "2",
+    "1",
+    "1",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "1",
+    "u",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1"
+   ],
+   "eligible": true
+  },
+  {
+   "seed": 35011,
+   "seedIdx": 10,
+   "type": "CHANGE",
+   "start": 17,
+   "endpoint": 46,
+   "u": 45,
+   "v": 12,
+   "target": 12,
+   "skips": 0,
+   "probeSteps": 4,
+   "obs1": [
+    8,
+    12,
+    39,
+    41,
+    42,
+    44,
+    47
+   ],
+   "obs2": [
+    8,
+    12,
+    39,
+    41,
+    42,
+    44,
+    47
+   ],
+   "decisions": {
+    "FULL": "REVISE",
+    "INCORRECT": "REVISE",
+    "EF": "REVISE",
+    "NONE": "REVISE",
+    "PARTIAL": "PRESERVE"
+   },
+   "correct": {
+    "FULL": true,
+    "INCORRECT": true,
+    "EF": true,
+    "NONE": true,
+    "PARTIAL": false
+   },
+   "rigFullCorrect": true,
+   "route": {
+    "FULL": {
+     "success": true,
+     "steps": 1
+    },
+    "INCORRECT": {
+     "success": true,
+     "steps": 1
+    },
+    "EF": {
+     "success": true,
+     "steps": 1
+    },
+    "NONE": {
+     "success": true,
+     "steps": 1
+    },
+    "PARTIAL": {
+     "success": true,
+     "steps": 1
+    }
+   },
+   "oracleStepsFromU": 1,
+   "refitHashFull": "1b170226",
+   "refitHashInc": "1b170226",
+   "distinctPhaseA": 40,
+   "labels0": [
+    "1",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "1",
+    "2",
+    "u",
+    "2",
+    "2",
+    "2",
+    "2",
+    "1",
+    "1",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "1",
+    "u",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1"
+   ],
+   "eligible": true
+  },
+  {
+   "seed": 35012,
+   "seedIdx": 11,
+   "type": "WRONG",
+   "start": 22,
+   "endpoint": 3,
+   "u": 21,
+   "v": 9,
+   "target": 9,
+   "skips": 0,
+   "probeSteps": 6,
+   "obs1": [
+    9,
+    17,
+    19,
+    23,
+    25,
+    26
+   ],
+   "obs2": [
+    9,
+    17,
+    19,
+    23,
+    25,
+    26
+   ],
+   "decisions": {
+    "FULL": "REVISE",
+    "INCORRECT": "REVISE",
+    "EF": "PRESERVE",
+    "NONE": "REVISE",
+    "PARTIAL": "PRESERVE"
+   },
+   "correct": {
+    "FULL": true,
+    "INCORRECT": true,
+    "EF": false,
+    "NONE": true,
+    "PARTIAL": false
+   },
+   "rigFullCorrect": false,
+   "route": {
+    "FULL": {
+     "success": true,
+     "steps": 1
+    },
+    "INCORRECT": {
+     "success": true,
+     "steps": 1
+    },
+    "EF": {
+     "success": true,
+     "steps": 1
+    },
+    "NONE": {
+     "success": true,
+     "steps": 1
+    },
+    "PARTIAL": {
+     "success": true,
+     "steps": 1
+    }
+   },
+   "oracleStepsFromU": 1,
+   "refitHashFull": "0de8d3a6",
+   "refitHashInc": "0de8d3a6",
+   "distinctPhaseA": 40,
+   "labels0": [
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "u",
+    "2",
+    "2",
+    "2",
+    "u",
+    "2",
+    "2",
+    "0",
+    "0",
+    "0",
+    "2",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "2",
+    "0",
+    "0",
+    "0",
+    "0",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "2",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1"
+   ],
+   "eligible": true
+  },
+  {
+   "seed": 35013,
+   "seedIdx": 12,
+   "type": "NOISE",
+   "start": 13,
+   "endpoint": 36,
+   "u": 30,
+   "v": 13,
+   "target": 13,
+   "skips": 0,
+   "probeSteps": 7,
+   "obs1": [
+    13,
+    18,
+    19,
+    24,
+    25,
+    31
+   ],
+   "obs2": [
+    18,
+    19,
+    24,
+    25,
+    31
+   ],
+   "decisions": {
+    "FULL": "PRESERVE",
+    "INCORRECT": "REVISE",
+    "EF": "PRESERVE",
+    "NONE": "REVISE",
+    "PARTIAL": "PRESERVE"
+   },
+   "correct": {
+    "FULL": true,
+    "INCORRECT": false,
+    "EF": true,
+    "NONE": false,
+    "PARTIAL": true
+   },
+   "rigFullCorrect": false,
+   "route": {
+    "FULL": {
+     "success": true,
+     "steps": 4
+    },
+    "INCORRECT": {
+     "success": false,
+     "steps": 144
+    },
+    "EF": {
+     "success": true,
+     "steps": 4
+    },
+    "NONE": {
+     "success": false,
+     "steps": 144
+    },
+    "PARTIAL": {
+     "success": true,
+     "steps": 4
+    }
+   },
+   "oracleStepsFromU": 4,
+   "refitHashFull": null,
+   "refitHashInc": "0f7802a5",
+   "distinctPhaseA": 42,
+   "labels0": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "u",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2"
+   ],
+   "eligible": true
+  },
+  {
+   "seed": 35014,
+   "seedIdx": 13,
+   "type": "CHANGE",
+   "start": 15,
+   "endpoint": 47,
+   "u": 17,
+   "v": 40,
+   "target": 40,
+   "skips": 0,
+   "probeSteps": 5,
+   "obs1": [
+    21,
+    24,
+    26,
+    40
+   ],
+   "obs2": [
+    21,
+    24,
+    26,
+    40
+   ],
+   "decisions": {
+    "FULL": "REVISE",
+    "INCORRECT": "REVISE",
+    "EF": "REVISE",
+    "NONE": "REVISE",
+    "PARTIAL": "PRESERVE"
+   },
+   "correct": {
+    "FULL": true,
+    "INCORRECT": true,
+    "EF": true,
+    "NONE": true,
+    "PARTIAL": false
+   },
+   "rigFullCorrect": true,
+   "route": {
+    "FULL": {
+     "success": true,
+     "steps": 1
+    },
+    "INCORRECT": {
+     "success": true,
+     "steps": 1
+    },
+    "EF": {
+     "success": true,
+     "steps": 1
+    },
+    "NONE": {
+     "success": true,
+     "steps": 1
+    },
+    "PARTIAL": {
+     "success": true,
+     "steps": 1
+    }
+   },
+   "oracleStepsFromU": 1,
+   "refitHashFull": "805d1ca0",
+   "refitHashInc": "805d1ca0",
+   "distinctPhaseA": 42,
+   "labels0": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2"
+   ],
+   "eligible": true
+  },
+  {
+   "seed": 35015,
+   "seedIdx": 14,
+   "type": "WRONG",
+   "start": 10,
+   "endpoint": 34,
+   "u": 27,
+   "v": 0,
+   "target": 0,
+   "skips": 3,
+   "probeSteps": 6,
+   "obs1": [
+    0,
+    26,
+    28,
+    29
+   ],
+   "obs2": [
+    0,
+    26,
+    28,
+    29
+   ],
+   "decisions": {
+    "FULL": "REVISE",
+    "INCORRECT": "REVISE",
+    "EF": "PRESERVE",
+    "NONE": "REVISE",
+    "PARTIAL": "PRESERVE"
+   },
+   "correct": {
+    "FULL": true,
+    "INCORRECT": true,
+    "EF": false,
+    "NONE": true,
+    "PARTIAL": false
+   },
+   "rigFullCorrect": false,
+   "route": {
+    "FULL": {
+     "success": true,
+     "steps": 1
+    },
+    "INCORRECT": {
+     "success": true,
+     "steps": 1
+    },
+    "EF": {
+     "success": true,
+     "steps": 1
+    },
+    "NONE": {
+     "success": true,
+     "steps": 1
+    },
+    "PARTIAL": {
+     "success": true,
+     "steps": 1
+    }
+   },
+   "oracleStepsFromU": 1,
+   "refitHashFull": "a828e8a0",
+   "refitHashInc": "a828e8a0",
+   "distinctPhaseA": 43,
+   "labels0": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2"
+   ],
+   "eligible": true
+  },
+  {
+   "seed": 35016,
+   "seedIdx": 15,
+   "type": "NOISE",
+   "start": 0,
+   "endpoint": 37,
+   "u": 34,
+   "v": 28,
+   "target": 28,
+   "skips": 0,
+   "probeSteps": 4,
+   "obs1": [
+    28,
+    44,
+    47
+   ],
+   "obs2": [
+    44,
+    47
+   ],
+   "decisions": {
+    "FULL": "PRESERVE",
+    "INCORRECT": "PRESERVE",
+    "EF": "PRESERVE",
+    "NONE": "REVISE",
+    "PARTIAL": "PRESERVE"
+   },
+   "correct": {
+    "FULL": true,
+    "INCORRECT": true,
+    "EF": true,
+    "NONE": false,
+    "PARTIAL": true
+   },
+   "rigFullCorrect": false,
+   "route": {
+    "FULL": {
+     "success": true,
+     "steps": 4
+    },
+    "INCORRECT": {
+     "success": true,
+     "steps": 4
+    },
+    "EF": {
+     "success": true,
+     "steps": 4
+    },
+    "NONE": {
+     "success": false,
+     "steps": 144
+    },
+    "PARTIAL": {
+     "success": true,
+     "steps": 4
+    }
+   },
+   "oracleStepsFromU": 4,
+   "refitHashFull": null,
+   "refitHashInc": null,
+   "distinctPhaseA": 42,
+   "labels0": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "u",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2"
+   ],
+   "eligible": true
+  },
+  {
+   "seed": 35017,
+   "seedIdx": 16,
+   "type": "CHANGE",
+   "start": 37,
+   "endpoint": 5,
+   "u": 4,
+   "v": 33,
+   "target": 33,
+   "skips": 2,
+   "probeSteps": 4,
+   "obs1": [
+    1,
+    2,
+    9,
+    11,
+    33
+   ],
+   "obs2": [
+    1,
+    2,
+    9,
+    11,
+    33
+   ],
+   "decisions": {
+    "FULL": "REVISE",
+    "INCORRECT": "REVISE",
+    "EF": "REVISE",
+    "NONE": "REVISE",
+    "PARTIAL": "PRESERVE"
+   },
+   "correct": {
+    "FULL": true,
+    "INCORRECT": true,
+    "EF": true,
+    "NONE": true,
+    "PARTIAL": false
+   },
+   "rigFullCorrect": true,
+   "route": {
+    "FULL": {
+     "success": true,
+     "steps": 1
+    },
+    "INCORRECT": {
+     "success": true,
+     "steps": 1
+    },
+    "EF": {
+     "success": true,
+     "steps": 1
+    },
+    "NONE": {
+     "success": true,
+     "steps": 1
+    },
+    "PARTIAL": {
+     "success": true,
+     "steps": 1
+    }
+   },
+   "oracleStepsFromU": 1,
+   "refitHashFull": "eadfd566",
+   "refitHashInc": "eadfd566",
+   "distinctPhaseA": 40,
+   "labels0": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "u",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "1",
+    "1",
+    "1",
+    "1",
+    "0",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "1",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2"
+   ],
+   "eligible": true
+  },
+  {
+   "seed": 35018,
+   "seedIdx": 17,
+   "type": "WRONG",
+   "start": 2,
+   "endpoint": 36,
+   "u": 5,
+   "v": 18,
+   "target": 18,
+   "skips": 2,
+   "probeSteps": 5,
+   "obs1": [
+    1,
+    2,
+    3,
+    6,
+    11,
+    18
+   ],
+   "obs2": [
+    1,
+    2,
+    3,
+    6,
+    11,
+    18
+   ],
+   "decisions": {
+    "FULL": "REVISE",
+    "INCORRECT": "REVISE",
+    "EF": "PRESERVE",
+    "NONE": "REVISE",
+    "PARTIAL": "PRESERVE"
+   },
+   "correct": {
+    "FULL": true,
+    "INCORRECT": true,
+    "EF": false,
+    "NONE": true,
+    "PARTIAL": false
+   },
+   "rigFullCorrect": false,
+   "route": {
+    "FULL": {
+     "success": true,
+     "steps": 1
+    },
+    "INCORRECT": {
+     "success": true,
+     "steps": 1
+    },
+    "EF": {
+     "success": true,
+     "steps": 1
+    },
+    "NONE": {
+     "success": true,
+     "steps": 1
+    },
+    "PARTIAL": {
+     "success": true,
+     "steps": 1
+    }
+   },
+   "oracleStepsFromU": 1,
+   "refitHashFull": "ba8fa5e4",
+   "refitHashInc": "ba8fa5e4",
+   "distinctPhaseA": 41,
+   "labels0": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "1",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "1",
+    "u",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1"
+   ],
+   "eligible": true
+  },
+  {
+   "seed": 35019,
+   "seedIdx": 18,
+   "type": "NOISE",
+   "start": 28,
+   "endpoint": 46,
+   "u": 47,
+   "v": 0,
+   "target": 0,
+   "skips": 2,
+   "probeSteps": 5,
+   "obs1": [
+    0,
+    34,
+    35,
+    36,
+    37,
+    39,
+    41,
+    45
+   ],
+   "obs2": [
+    34,
+    35,
+    36,
+    37,
+    39,
+    41,
+    45
+   ],
+   "decisions": {
+    "FULL": "PRESERVE",
+    "INCORRECT": "PRESERVE",
+    "EF": "PRESERVE",
+    "NONE": "REVISE",
+    "PARTIAL": "PRESERVE"
+   },
+   "correct": {
+    "FULL": true,
+    "INCORRECT": true,
+    "EF": true,
+    "NONE": false,
+    "PARTIAL": true
+   },
+   "rigFullCorrect": false,
+   "route": {
+    "FULL": {
+     "success": true,
+     "steps": 3
+    },
+    "INCORRECT": {
+     "success": true,
+     "steps": 3
+    },
+    "EF": {
+     "success": true,
+     "steps": 3
+    },
+    "NONE": {
+     "success": false,
+     "steps": 144
+    },
+    "PARTIAL": {
+     "success": true,
+     "steps": 3
+    }
+   },
+   "oracleStepsFromU": 3,
+   "refitHashFull": null,
+   "refitHashInc": null,
+   "distinctPhaseA": 42,
+   "labels0": [
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "u",
+    "2",
+    "2",
+    "2",
+    "u",
+    "2",
+    "2",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1"
+   ],
+   "eligible": true
+  },
+  {
+   "seed": 35020,
+   "seedIdx": 19,
+   "type": "CHANGE",
+   "start": 41,
+   "endpoint": 5,
+   "u": 43,
+   "v": 5,
+   "target": 5,
+   "skips": 4,
+   "probeSteps": 6,
+   "obs1": [
+    5,
+    36
+   ],
+   "obs2": [
+    5,
+    36
+   ],
+   "decisions": {
+    "FULL": "REVISE",
+    "INCORRECT": "REVISE",
+    "EF": "REVISE",
+    "NONE": "REVISE",
+    "PARTIAL": "PRESERVE"
+   },
+   "correct": {
+    "FULL": true,
+    "INCORRECT": true,
+    "EF": true,
+    "NONE": true,
+    "PARTIAL": false
+   },
+   "rigFullCorrect": true,
+   "route": {
+    "FULL": {
+     "success": true,
+     "steps": 1
+    },
+    "INCORRECT": {
+     "success": true,
+     "steps": 1
+    },
+    "EF": {
+     "success": true,
+     "steps": 1
+    },
+    "NONE": {
+     "success": true,
+     "steps": 1
+    },
+    "PARTIAL": {
+     "success": true,
+     "steps": 1
+    }
+   },
+   "oracleStepsFromU": 1,
+   "refitHashFull": "0ebe67e8",
+   "refitHashInc": "0ebe67e8",
+   "distinctPhaseA": 40,
+   "labels0": [
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "u",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "2",
+    "2",
+    "2",
+    "2",
+    "1",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "2",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "eligible": true
+  },
+  {
+   "seed": 35021,
+   "seedIdx": 20,
+   "type": "WRONG",
+   "start": 14,
+   "endpoint": 15,
+   "u": 26,
+   "v": 39,
+   "target": 39,
+   "skips": 1,
+   "probeSteps": 5,
+   "obs1": [
+    17,
+    18,
+    21,
+    27,
+    29,
+    31,
+    39
+   ],
+   "obs2": [
+    17,
+    18,
+    21,
+    27,
+    29,
+    31,
+    39
+   ],
+   "decisions": {
+    "FULL": "REVISE",
+    "INCORRECT": "REVISE",
+    "EF": "PRESERVE",
+    "NONE": "REVISE",
+    "PARTIAL": "PRESERVE"
+   },
+   "correct": {
+    "FULL": true,
+    "INCORRECT": true,
+    "EF": false,
+    "NONE": true,
+    "PARTIAL": false
+   },
+   "rigFullCorrect": false,
+   "route": {
+    "FULL": {
+     "success": true,
+     "steps": 1
+    },
+    "INCORRECT": {
+     "success": true,
+     "steps": 1
+    },
+    "EF": {
+     "success": true,
+     "steps": 1
+    },
+    "NONE": {
+     "success": true,
+     "steps": 1
+    },
+    "PARTIAL": {
+     "success": true,
+     "steps": 1
+    }
+   },
+   "oracleStepsFromU": 1,
+   "refitHashFull": "2ded34a0",
+   "refitHashInc": "2ded34a0",
+   "distinctPhaseA": 43,
+   "labels0": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "1",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2"
+   ],
+   "eligible": true
+  },
+  {
+   "seed": 35022,
+   "seedIdx": 21,
+   "type": "NOISE",
+   "start": 4,
+   "endpoint": 14,
+   "u": 35,
+   "v": 0,
+   "target": 0,
+   "skips": 1,
+   "probeSteps": 8,
+   "obs1": [
+    0,
+    33,
+    41,
+    47
+   ],
+   "obs2": [
+    33,
+    41,
+    47
+   ],
+   "decisions": {
+    "FULL": "PRESERVE",
+    "INCORRECT": "PRESERVE",
+    "EF": "PRESERVE",
+    "NONE": "REVISE",
+    "PARTIAL": "PRESERVE"
+   },
+   "correct": {
+    "FULL": true,
+    "INCORRECT": true,
+    "EF": true,
+    "NONE": false,
+    "PARTIAL": true
+   },
+   "rigFullCorrect": false,
+   "route": {
+    "FULL": {
+     "success": true,
+     "steps": 4
+    },
+    "INCORRECT": {
+     "success": true,
+     "steps": 4
+    },
+    "EF": {
+     "success": true,
+     "steps": 4
+    },
+    "NONE": {
+     "success": false,
+     "steps": 144
+    },
+    "PARTIAL": {
+     "success": true,
+     "steps": 4
+    }
+   },
+   "oracleStepsFromU": 4,
+   "refitHashFull": null,
+   "refitHashInc": null,
+   "distinctPhaseA": 43,
+   "labels0": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "u",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "0",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1"
+   ],
+   "eligible": true
+  },
+  {
+   "seed": 35023,
+   "seedIdx": 22,
+   "type": "CHANGE",
+   "start": 47,
+   "endpoint": 5,
+   "u": 33,
+   "v": 24,
+   "target": 24,
+   "skips": 4,
+   "probeSteps": 7,
+   "obs1": [
+    24,
+    35,
+    38
+   ],
+   "obs2": [
+    24,
+    35,
+    38
+   ],
+   "decisions": {
+    "FULL": "REVISE",
+    "INCORRECT": "REVISE",
+    "EF": "REVISE",
+    "NONE": "REVISE",
+    "PARTIAL": "PRESERVE"
+   },
+   "correct": {
+    "FULL": true,
+    "INCORRECT": true,
+    "EF": true,
+    "NONE": true,
+    "PARTIAL": false
+   },
+   "rigFullCorrect": true,
+   "route": {
+    "FULL": {
+     "success": true,
+     "steps": 1
+    },
+    "INCORRECT": {
+     "success": true,
+     "steps": 1
+    },
+    "EF": {
+     "success": true,
+     "steps": 1
+    },
+    "NONE": {
+     "success": true,
+     "steps": 1
+    },
+    "PARTIAL": {
+     "success": true,
+     "steps": 1
+    }
+   },
+   "oracleStepsFromU": 1,
+   "refitHashFull": "3dd792aa",
+   "refitHashInc": "3dd792aa",
+   "distinctPhaseA": 40,
+   "labels0": [
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "u",
+    "2",
+    "2",
+    "2",
+    "u",
+    "2",
+    "2",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "eligible": true
+  },
+  {
+   "seed": 35024,
+   "seedIdx": 23,
+   "type": "WRONG",
+   "start": 20,
+   "endpoint": 33,
+   "u": 27,
+   "v": 0,
+   "target": 0,
+   "skips": 2,
+   "probeSteps": 6,
+   "obs1": [
+    0,
+    26,
+    28,
+    29
+   ],
+   "obs2": [
+    0,
+    26,
+    28,
+    29
+   ],
+   "decisions": {
+    "FULL": "REVISE",
+    "INCORRECT": "REVISE",
+    "EF": "PRESERVE",
+    "NONE": "REVISE",
+    "PARTIAL": "PRESERVE"
+   },
+   "correct": {
+    "FULL": true,
+    "INCORRECT": true,
+    "EF": false,
+    "NONE": true,
+    "PARTIAL": false
+   },
+   "rigFullCorrect": false,
+   "route": {
+    "FULL": {
+     "success": true,
+     "steps": 1
+    },
+    "INCORRECT": {
+     "success": true,
+     "steps": 1
+    },
+    "EF": {
+     "success": true,
+     "steps": 1
+    },
+    "NONE": {
+     "success": true,
+     "steps": 1
+    },
+    "PARTIAL": {
+     "success": true,
+     "steps": 1
+    }
+   },
+   "oracleStepsFromU": 1,
+   "refitHashFull": "21edfb27",
+   "refitHashInc": "21edfb27",
+   "distinctPhaseA": 38,
+   "labels0": [
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "1",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "1",
+    "1",
+    "1",
+    "1",
+    "2",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "u",
+    "1",
+    "1",
+    "1",
+    "1"
+   ],
+   "eligible": true
+  },
+  {
+   "seed": 35025,
+   "seedIdx": 24,
+   "type": "NOISE",
+   "start": 3,
+   "endpoint": 46,
+   "u": 4,
+   "v": 21,
+   "target": 21,
+   "skips": 0,
+   "probeSteps": 6,
+   "obs1": [
+    1,
+    2,
+    9,
+    11,
+    21
+   ],
+   "obs2": [
+    1,
+    2,
+    9,
+    11
+   ],
+   "decisions": {
+    "FULL": "PRESERVE",
+    "INCORRECT": "REVISE",
+    "EF": "PRESERVE",
+    "NONE": "REVISE",
+    "PARTIAL": "PRESERVE"
+   },
+   "correct": {
+    "FULL": true,
+    "INCORRECT": false,
+    "EF": true,
+    "NONE": false,
+    "PARTIAL": true
+   },
+   "rigFullCorrect": false,
+   "route": {
+    "FULL": {
+     "success": true,
+     "steps": 2
+    },
+    "INCORRECT": {
+     "success": true,
+     "steps": 2
+    },
+    "EF": {
+     "success": true,
+     "steps": 2
+    },
+    "NONE": {
+     "success": true,
+     "steps": 2
+    },
+    "PARTIAL": {
+     "success": true,
+     "steps": 2
+    }
+   },
+   "oracleStepsFromU": 2,
+   "refitHashFull": null,
+   "refitHashInc": "fab20461",
+   "distinctPhaseA": 44,
+   "labels0": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2"
+   ],
+   "eligible": true
+  },
+  {
+   "seed": 35026,
+   "seedIdx": 25,
+   "type": "CHANGE",
+   "start": 25,
+   "endpoint": 39,
+   "u": 28,
+   "v": 46,
+   "target": 46,
+   "skips": 0,
+   "probeSteps": 5,
+   "obs1": [
+    20,
+    23,
+    27,
+    31,
+    46
+   ],
+   "obs2": [
+    20,
+    23,
+    27,
+    31,
+    46
+   ],
+   "decisions": {
+    "FULL": "REVISE",
+    "INCORRECT": "REVISE",
+    "EF": "REVISE",
+    "NONE": "REVISE",
+    "PARTIAL": "PRESERVE"
+   },
+   "correct": {
+    "FULL": true,
+    "INCORRECT": true,
+    "EF": true,
+    "NONE": true,
+    "PARTIAL": false
+   },
+   "rigFullCorrect": true,
+   "route": {
+    "FULL": {
+     "success": true,
+     "steps": 1
+    },
+    "INCORRECT": {
+     "success": true,
+     "steps": 1
+    },
+    "EF": {
+     "success": true,
+     "steps": 1
+    },
+    "NONE": {
+     "success": true,
+     "steps": 1
+    },
+    "PARTIAL": {
+     "success": true,
+     "steps": 1
+    }
+   },
+   "oracleStepsFromU": 1,
+   "refitHashFull": "1b170226",
+   "refitHashInc": "1b170226",
+   "distinctPhaseA": 38,
+   "labels0": [
+    "1",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "1",
+    "2",
+    "u",
+    "2",
+    "2",
+    "2",
+    "2",
+    "1",
+    "1",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "1",
+    "u",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1"
+   ],
+   "eligible": true
+  },
+  {
+   "seed": 35027,
+   "seedIdx": 26,
+   "type": "WRONG",
+   "start": 10,
+   "endpoint": 34,
+   "u": 26,
+   "v": 39,
+   "target": 39,
+   "skips": 2,
+   "probeSteps": 5,
+   "obs1": [
+    17,
+    18,
+    21,
+    27,
+    29,
+    31,
+    39
+   ],
+   "obs2": [
+    17,
+    18,
+    21,
+    27,
+    29,
+    31,
+    39
+   ],
+   "decisions": {
+    "FULL": "REVISE",
+    "INCORRECT": "REVISE",
+    "EF": "PRESERVE",
+    "NONE": "REVISE",
+    "PARTIAL": "PRESERVE"
+   },
+   "correct": {
+    "FULL": true,
+    "INCORRECT": true,
+    "EF": false,
+    "NONE": true,
+    "PARTIAL": false
+   },
+   "rigFullCorrect": false,
+   "route": {
+    "FULL": {
+     "success": true,
+     "steps": 1
+    },
+    "INCORRECT": {
+     "success": true,
+     "steps": 1
+    },
+    "EF": {
+     "success": true,
+     "steps": 1
+    },
+    "NONE": {
+     "success": true,
+     "steps": 1
+    },
+    "PARTIAL": {
+     "success": true,
+     "steps": 1
+    }
+   },
+   "oracleStepsFromU": 1,
+   "refitHashFull": "a828e8a0",
+   "refitHashInc": "a828e8a0",
+   "distinctPhaseA": 43,
+   "labels0": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2"
+   ],
+   "eligible": true
+  },
+  {
+   "seed": 35028,
+   "seedIdx": 27,
+   "type": "NOISE",
+   "start": 42,
+   "endpoint": 18,
+   "u": 47,
+   "v": 15,
+   "target": 15,
+   "skips": 1,
+   "probeSteps": 5,
+   "obs1": [
+    15,
+    34,
+    35,
+    36,
+    37,
+    39,
+    41,
+    45
+   ],
+   "obs2": [
+    34,
+    35,
+    36,
+    37,
+    39,
+    41,
+    45
+   ],
+   "decisions": {
+    "FULL": "PRESERVE",
+    "INCORRECT": "PRESERVE",
+    "EF": "PRESERVE",
+    "NONE": "REVISE",
+    "PARTIAL": "PRESERVE"
+   },
+   "correct": {
+    "FULL": true,
+    "INCORRECT": true,
+    "EF": true,
+    "NONE": false,
+    "PARTIAL": true
+   },
+   "rigFullCorrect": false,
+   "route": {
+    "FULL": {
+     "success": true,
+     "steps": 4
+    },
+    "INCORRECT": {
+     "success": true,
+     "steps": 4
+    },
+    "EF": {
+     "success": true,
+     "steps": 4
+    },
+    "NONE": {
+     "success": false,
+     "steps": 144
+    },
+    "PARTIAL": {
+     "success": true,
+     "steps": 4
+    }
+   },
+   "oracleStepsFromU": 4,
+   "refitHashFull": null,
+   "refitHashInc": null,
+   "distinctPhaseA": 38,
+   "labels0": [
+    "0",
+    "0",
+    "0",
+    "u",
+    "0",
+    "0",
+    "u",
+    "0",
+    "0",
+    "0",
+    "u",
+    "0",
+    "0",
+    "0",
+    "u",
+    "0",
+    "0",
+    "1",
+    "1",
+    "1",
+    "0",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "0",
+    "1",
+    "0",
+    "1",
+    "1",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "0",
+    "2",
+    "0",
+    "2",
+    "2",
+    "2",
+    "0",
+    "2"
+   ],
+   "eligible": true
+  },
+  {
+   "seed": 35029,
+   "seedIdx": 28,
+   "type": "CHANGE",
+   "start": 44,
+   "endpoint": 47,
+   "u": 7,
+   "v": 46,
+   "target": 46,
+   "skips": 1,
+   "probeSteps": 5,
+   "obs1": [
+    3,
+    6,
+    8,
+    12,
+    46
+   ],
+   "obs2": [
+    3,
+    6,
+    8,
+    12,
+    46
+   ],
+   "decisions": {
+    "FULL": "REVISE",
+    "INCORRECT": "REVISE",
+    "EF": "REVISE",
+    "NONE": "REVISE",
+    "PARTIAL": "PRESERVE"
+   },
+   "correct": {
+    "FULL": true,
+    "INCORRECT": true,
+    "EF": true,
+    "NONE": true,
+    "PARTIAL": false
+   },
+   "rigFullCorrect": true,
+   "route": {
+    "FULL": {
+     "success": true,
+     "steps": 1
+    },
+    "INCORRECT": {
+     "success": true,
+     "steps": 1
+    },
+    "EF": {
+     "success": true,
+     "steps": 1
+    },
+    "NONE": {
+     "success": true,
+     "steps": 1
+    },
+    "PARTIAL": {
+     "success": true,
+     "steps": 1
+    }
+   },
+   "oracleStepsFromU": 1,
+   "refitHashFull": "a0c0d3e4",
+   "refitHashInc": "a0c0d3e4",
+   "distinctPhaseA": 42,
+   "labels0": [
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "u",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "u",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "eligible": true
+  },
+  {
+   "seed": 35030,
+   "seedIdx": 29,
+   "type": "WRONG",
+   "start": 26,
+   "endpoint": 42,
+   "u": 36,
+   "v": 8,
+   "target": 8,
+   "skips": 2,
+   "probeSteps": 5,
+   "obs1": [
+    8,
+    43,
+    47
+   ],
+   "obs2": [
+    8,
+    43,
+    47
+   ],
+   "decisions": {
+    "FULL": "REVISE",
+    "INCORRECT": "REVISE",
+    "EF": "PRESERVE",
+    "NONE": "REVISE",
+    "PARTIAL": "PRESERVE"
+   },
+   "correct": {
+    "FULL": true,
+    "INCORRECT": true,
+    "EF": false,
+    "NONE": true,
+    "PARTIAL": false
+   },
+   "rigFullCorrect": false,
+   "route": {
+    "FULL": {
+     "success": true,
+     "steps": 1
+    },
+    "INCORRECT": {
+     "success": true,
+     "steps": 1
+    },
+    "EF": {
+     "success": true,
+     "steps": 1
+    },
+    "NONE": {
+     "success": true,
+     "steps": 1
+    },
+    "PARTIAL": {
+     "success": true,
+     "steps": 1
+    }
+   },
+   "oracleStepsFromU": 1,
+   "refitHashFull": "58a5d46d",
+   "refitHashInc": "58a5d46d",
+   "distinctPhaseA": 39,
+   "labels0": [
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "u",
+    "1",
+    "1",
+    "1",
+    "u",
+    "1",
+    "1",
+    "0",
+    "0",
+    "0",
+    "1",
+    "0",
+    "0",
+    "1",
+    "0",
+    "0",
+    "0",
+    "1",
+    "0",
+    "1",
+    "0",
+    "0",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "1",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2"
+   ],
+   "eligible": true
+  },
+  {
+   "seed": 35031,
+   "seedIdx": 30,
+   "type": "NOISE",
+   "start": 44,
+   "endpoint": 47,
+   "u": 7,
+   "v": 43,
+   "target": 43,
+   "skips": 1,
+   "probeSteps": 5,
+   "obs1": [
+    3,
+    6,
+    8,
+    12,
+    43
+   ],
+   "obs2": [
+    3,
+    6,
+    8,
+    12
+   ],
+   "decisions": {
+    "FULL": "PRESERVE",
+    "INCORRECT": "REVISE",
+    "EF": "PRESERVE",
+    "NONE": "REVISE",
+    "PARTIAL": "PRESERVE"
+   },
+   "correct": {
+    "FULL": true,
+    "INCORRECT": false,
+    "EF": true,
+    "NONE": false,
+    "PARTIAL": true
+   },
+   "rigFullCorrect": false,
+   "route": {
+    "FULL": {
+     "success": false,
+     "steps": 144
+    },
+    "INCORRECT": {
+     "success": false,
+     "steps": 144
+    },
+    "EF": {
+     "success": false,
+     "steps": 144
+    },
+    "NONE": {
+     "success": false,
+     "steps": 144
+    },
+    "PARTIAL": {
+     "success": false,
+     "steps": 144
+    }
+   },
+   "oracleStepsFromU": 3,
+   "refitHashFull": null,
+   "refitHashInc": "a0c0d3e4",
+   "distinctPhaseA": 42,
+   "labels0": [
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "u",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "u",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "eligible": true
+  },
+  {
+   "seed": 35032,
+   "seedIdx": 31,
+   "type": "CHANGE",
+   "start": 4,
+   "endpoint": 14,
+   "u": 38,
+   "v": 9,
+   "target": 9,
+   "skips": 1,
+   "probeSteps": 8,
+   "obs1": [
+    9,
+    33,
+    37,
+    39,
+    42
+   ],
+   "obs2": [
+    9,
+    33,
+    37,
+    39,
+    42
+   ],
+   "decisions": {
+    "FULL": "REVISE",
+    "INCORRECT": "REVISE",
+    "EF": "REVISE",
+    "NONE": "REVISE",
+    "PARTIAL": "PRESERVE"
+   },
+   "correct": {
+    "FULL": true,
+    "INCORRECT": true,
+    "EF": true,
+    "NONE": true,
+    "PARTIAL": false
+   },
+   "rigFullCorrect": true,
+   "route": {
+    "FULL": {
+     "success": true,
+     "steps": 1
+    },
+    "INCORRECT": {
+     "success": true,
+     "steps": 1
+    },
+    "EF": {
+     "success": true,
+     "steps": 1
+    },
+    "NONE": {
+     "success": true,
+     "steps": 1
+    },
+    "PARTIAL": {
+     "success": true,
+     "steps": 1
+    }
+   },
+   "oracleStepsFromU": 1,
+   "refitHashFull": "4e229723",
+   "refitHashInc": "4e229723",
+   "distinctPhaseA": 43,
+   "labels0": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "u",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "0",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1"
+   ],
+   "eligible": true
+  },
+  {
+   "seed": 35033,
+   "seedIdx": 32,
+   "type": "WRONG",
+   "start": 25,
+   "endpoint": 39,
+   "u": 5,
+   "v": 18,
+   "target": 18,
+   "skips": 0,
+   "probeSteps": 5,
+   "obs1": [
+    1,
+    2,
+    3,
+    6,
+    11,
+    18
+   ],
+   "obs2": [
+    1,
+    2,
+    3,
+    6,
+    11,
+    18
+   ],
+   "decisions": {
+    "FULL": "REVISE",
+    "INCORRECT": "REVISE",
+    "EF": "PRESERVE",
+    "NONE": "REVISE",
+    "PARTIAL": "PRESERVE"
+   },
+   "correct": {
+    "FULL": true,
+    "INCORRECT": true,
+    "EF": false,
+    "NONE": true,
+    "PARTIAL": false
+   },
+   "rigFullCorrect": false,
+   "route": {
+    "FULL": {
+     "success": true,
+     "steps": 1
+    },
+    "INCORRECT": {
+     "success": true,
+     "steps": 1
+    },
+    "EF": {
+     "success": true,
+     "steps": 1
+    },
+    "NONE": {
+     "success": true,
+     "steps": 1
+    },
+    "PARTIAL": {
+     "success": true,
+     "steps": 1
+    }
+   },
+   "oracleStepsFromU": 1,
+   "refitHashFull": "1b170226",
+   "refitHashInc": "1b170226",
+   "distinctPhaseA": 38,
+   "labels0": [
+    "1",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "1",
+    "2",
+    "u",
+    "2",
+    "2",
+    "2",
+    "2",
+    "1",
+    "1",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "1",
+    "u",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1"
+   ],
+   "eligible": true
+  },
+  {
+   "seed": 35034,
+   "seedIdx": 33,
+   "type": "NOISE",
+   "start": 45,
+   "endpoint": 20,
+   "u": 19,
+   "v": 42,
+   "target": 42,
+   "skips": 0,
+   "probeSteps": 5,
+   "obs1": [
+    21,
+    22,
+    30,
+    42
+   ],
+   "obs2": [
+    21,
+    22,
+    30
+   ],
+   "decisions": {
+    "FULL": "PRESERVE",
+    "INCORRECT": "REVISE",
+    "EF": "PRESERVE",
+    "NONE": "REVISE",
+    "PARTIAL": "PRESERVE"
+   },
+   "correct": {
+    "FULL": true,
+    "INCORRECT": false,
+    "EF": true,
+    "NONE": false,
+    "PARTIAL": true
+   },
+   "rigFullCorrect": false,
+   "route": {
+    "FULL": {
+     "success": true,
+     "steps": 3
+    },
+    "INCORRECT": {
+     "success": false,
+     "steps": 144
+    },
+    "EF": {
+     "success": true,
+     "steps": 3
+    },
+    "NONE": {
+     "success": false,
+     "steps": 144
+    },
+    "PARTIAL": {
+     "success": true,
+     "steps": 3
+    }
+   },
+   "oracleStepsFromU": 3,
+   "refitHashFull": null,
+   "refitHashInc": "bd1e9666",
+   "distinctPhaseA": 42,
+   "labels0": [
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "u",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "1",
+    "1",
+    "1",
+    "2",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "eligible": true
+  },
+  {
+   "seed": 35035,
+   "seedIdx": 34,
+   "type": "CHANGE",
+   "start": 22,
+   "endpoint": 3,
+   "u": 38,
+   "v": 27,
+   "target": 27,
+   "skips": 0,
+   "probeSteps": 6,
+   "obs1": [
+    27,
+    33,
+    37,
+    39,
+    42
+   ],
+   "obs2": [
+    27,
+    33,
+    37,
+    39,
+    42
+   ],
+   "decisions": {
+    "FULL": "REVISE",
+    "INCORRECT": "REVISE",
+    "EF": "REVISE",
+    "NONE": "REVISE",
+    "PARTIAL": "PRESERVE"
+   },
+   "correct": {
+    "FULL": true,
+    "INCORRECT": true,
+    "EF": true,
+    "NONE": true,
+    "PARTIAL": false
+   },
+   "rigFullCorrect": true,
+   "route": {
+    "FULL": {
+     "success": true,
+     "steps": 1
+    },
+    "INCORRECT": {
+     "success": true,
+     "steps": 1
+    },
+    "EF": {
+     "success": true,
+     "steps": 1
+    },
+    "NONE": {
+     "success": true,
+     "steps": 1
+    },
+    "PARTIAL": {
+     "success": true,
+     "steps": 1
+    }
+   },
+   "oracleStepsFromU": 1,
+   "refitHashFull": "82db5863",
+   "refitHashInc": "82db5863",
+   "distinctPhaseA": 40,
+   "labels0": [
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "u",
+    "2",
+    "2",
+    "2",
+    "u",
+    "2",
+    "2",
+    "0",
+    "0",
+    "0",
+    "2",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "2",
+    "0",
+    "0",
+    "0",
+    "0",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "2",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1"
+   ],
+   "eligible": true
+  },
+  {
+   "seed": 35036,
+   "seedIdx": 35,
+   "type": "WRONG",
+   "start": 9,
+   "endpoint": 0,
+   "u": 18,
+   "v": 5,
+   "target": 5,
+   "skips": 3,
+   "probeSteps": 5,
+   "obs1": [
+    5,
+    23,
+    26,
+    30
+   ],
+   "obs2": [
+    5,
+    23,
+    26,
+    30
+   ],
+   "decisions": {
+    "FULL": "REVISE",
+    "INCORRECT": "REVISE",
+    "EF": "PRESERVE",
+    "NONE": "REVISE",
+    "PARTIAL": "PRESERVE"
+   },
+   "correct": {
+    "FULL": true,
+    "INCORRECT": true,
+    "EF": false,
+    "NONE": true,
+    "PARTIAL": false
+   },
+   "rigFullCorrect": false,
+   "route": {
+    "FULL": {
+     "success": true,
+     "steps": 1
+    },
+    "INCORRECT": {
+     "success": true,
+     "steps": 1
+    },
+    "EF": {
+     "success": true,
+     "steps": 1
+    },
+    "NONE": {
+     "success": true,
+     "steps": 1
+    },
+    "PARTIAL": {
+     "success": true,
+     "steps": 1
+    }
+   },
+   "oracleStepsFromU": 1,
+   "refitHashFull": "4e229723",
+   "refitHashInc": "4e229723",
+   "distinctPhaseA": 42,
+   "labels0": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "u",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "0",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1"
+   ],
+   "eligible": true
+  },
+  {
+   "seed": 35037,
+   "seedIdx": 36,
+   "type": "NOISE",
+   "start": 16,
+   "endpoint": 2,
+   "u": 6,
+   "v": 45,
+   "target": 45,
+   "skips": 9,
+   "probeSteps": 4,
+   "obs1": [
+    3,
+    5,
+    7,
+    14,
+    45
+   ],
+   "obs2": [
+    3,
+    5,
+    7,
+    14
+   ],
+   "decisions": {
+    "FULL": "PRESERVE",
+    "INCORRECT": "REVISE",
+    "EF": "PRESERVE",
+    "NONE": "REVISE",
+    "PARTIAL": "PRESERVE"
+   },
+   "correct": {
+    "FULL": true,
+    "INCORRECT": false,
+    "EF": true,
+    "NONE": false,
+    "PARTIAL": true
+   },
+   "rigFullCorrect": false,
+   "route": {
+    "FULL": {
+     "success": true,
+     "steps": 3
+    },
+    "INCORRECT": {
+     "success": false,
+     "steps": 144
+    },
+    "EF": {
+     "success": true,
+     "steps": 3
+    },
+    "NONE": {
+     "success": false,
+     "steps": 144
+    },
+    "PARTIAL": {
+     "success": true,
+     "steps": 3
+    }
+   },
+   "oracleStepsFromU": 3,
+   "refitHashFull": null,
+   "refitHashInc": "cf64df66",
+   "distinctPhaseA": 42,
+   "labels0": [
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "1",
+    "1",
+    "1",
+    "1",
+    "2",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "u",
+    "1",
+    "1",
+    "1",
+    "1"
+   ],
+   "eligible": true
+  },
+  {
+   "seed": 35038,
+   "seedIdx": 37,
+   "type": "CHANGE",
+   "start": 16,
+   "endpoint": 2,
+   "u": 14,
+   "v": 24,
+   "target": 24,
+   "skips": 3,
+   "probeSteps": 5,
+   "obs1": [
+    6,
+    24
+   ],
+   "obs2": [
+    6,
+    24
+   ],
+   "decisions": {
+    "FULL": "REVISE",
+    "INCORRECT": "REVISE",
+    "EF": "REVISE",
+    "NONE": "REVISE",
+    "PARTIAL": "PRESERVE"
+   },
+   "correct": {
+    "FULL": true,
+    "INCORRECT": true,
+    "EF": true,
+    "NONE": true,
+    "PARTIAL": false
+   },
+   "rigFullCorrect": true,
+   "route": {
+    "FULL": {
+     "success": true,
+     "steps": 1
+    },
+    "INCORRECT": {
+     "success": true,
+     "steps": 1
+    },
+    "EF": {
+     "success": true,
+     "steps": 1
+    },
+    "NONE": {
+     "success": true,
+     "steps": 1
+    },
+    "PARTIAL": {
+     "success": true,
+     "steps": 1
+    }
+   },
+   "oracleStepsFromU": 1,
+   "refitHashFull": "cf64df66",
+   "refitHashInc": "cf64df66",
+   "distinctPhaseA": 42,
+   "labels0": [
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "1",
+    "1",
+    "1",
+    "1",
+    "2",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "u",
+    "1",
+    "1",
+    "1",
+    "1"
+   ],
+   "eligible": true
+  },
+  {
+   "seed": 35039,
+   "seedIdx": 38,
+   "type": "WRONG",
+   "start": 15,
+   "endpoint": 47,
+   "u": 18,
+   "v": 5,
+   "target": 5,
+   "skips": 0,
+   "probeSteps": 5,
+   "obs1": [
+    5,
+    23,
+    26,
+    30
+   ],
+   "obs2": [
+    5,
+    23,
+    26,
+    30
+   ],
+   "decisions": {
+    "FULL": "REVISE",
+    "INCORRECT": "REVISE",
+    "EF": "PRESERVE",
+    "NONE": "REVISE",
+    "PARTIAL": "PRESERVE"
+   },
+   "correct": {
+    "FULL": true,
+    "INCORRECT": true,
+    "EF": false,
+    "NONE": true,
+    "PARTIAL": false
+   },
+   "rigFullCorrect": false,
+   "route": {
+    "FULL": {
+     "success": true,
+     "steps": 1
+    },
+    "INCORRECT": {
+     "success": true,
+     "steps": 1
+    },
+    "EF": {
+     "success": true,
+     "steps": 1
+    },
+    "NONE": {
+     "success": true,
+     "steps": 1
+    },
+    "PARTIAL": {
+     "success": true,
+     "steps": 1
+    }
+   },
+   "oracleStepsFromU": 1,
+   "refitHashFull": "a828e8a0",
+   "refitHashInc": "a828e8a0",
+   "distinctPhaseA": 42,
+   "labels0": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2"
+   ],
+   "eligible": true
+  },
+  {
+   "seed": 35040,
+   "seedIdx": 39,
+   "type": "NOISE",
+   "start": 7,
+   "endpoint": 31,
+   "u": 3,
+   "v": 37,
+   "target": 37,
+   "skips": 4,
+   "probeSteps": 6,
+   "obs1": [
+    5,
+    6,
+    7,
+    13,
+    37
+   ],
+   "obs2": [
+    5,
+    6,
+    7,
+    13
+   ],
+   "decisions": {
+    "FULL": "PRESERVE",
+    "INCORRECT": "REVISE",
+    "EF": "PRESERVE",
+    "NONE": "REVISE",
+    "PARTIAL": "PRESERVE"
+   },
+   "correct": {
+    "FULL": true,
+    "INCORRECT": false,
+    "EF": true,
+    "NONE": false,
+    "PARTIAL": true
+   },
+   "rigFullCorrect": false,
+   "route": {
+    "FULL": {
+     "success": true,
+     "steps": 5
+    },
+    "INCORRECT": {
+     "success": false,
+     "steps": 144
+    },
+    "EF": {
+     "success": true,
+     "steps": 5
+    },
+    "NONE": {
+     "success": false,
+     "steps": 144
+    },
+    "PARTIAL": {
+     "success": true,
+     "steps": 5
+    }
+   },
+   "oracleStepsFromU": 5,
+   "refitHashFull": null,
+   "refitHashInc": "62011e66",
+   "distinctPhaseA": 43,
+   "labels0": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "u",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2"
+   ],
+   "eligible": true
+  }
+ ],
+ "summary": {
+  "n": 40,
+  "correctFULL": 40,
+  "correctEF": 27,
+  "correctINCORRECT": 32,
+  "correctNONE": 26,
+  "correctPARTIAL": 14,
+  "noiseFULL": 14,
+  "chgWrongFULL": 26,
+  "rigPermutedFULLCorrect": 13,
+  "routeSuccessFULL": 39
+ },
+ "gates": {
+  "scanOnlyReportOnly": true,
+  "eligibleCount": 40
+ },
+ "sourceHash": "abde4681",
+ "canonicalHash": "6ed8098c"
+}

@@ -1,0 +1,27 @@
+**Reviewer:** Leg3
+**Artifact:** Stage 2 — memory-use gate (mesostructure) mini-prereg DRAFT
+
+---
+
+### Findings
+
+**1. Leakage / Decision Rule (Blocker):**
+The "Decide" rule (Section 4) is not an autonomous agent function; it is a hard-coded heuristic: *“if the contradicting door persists across the probe window... $\to$ REVISE.”* This is a direct peek at the ground truth of the "NOISE" vs "CHANGE/WRONG" challenge types. The system isn't "deciding" based on a representation; it is executing a logical check of the probe window. This is not a test of a learned or emergent behavior, but a test of a fixed-if-then statement.
+
+**2. Bar Attainability / N=40 (Major):**
+The calibration gate requires $\ge 34/40$ wins against NONE and INCORRECT. Given the "Decide" rule's direct access to the probe window (the same data NONE/INCORRECT use), the bar is arbitrary. If the rule is simply "count occurrences in probe," it will beat NONE (random/single-visit) and INCORRECT (shuffled) by design, making the $\ge 34/40$ threshold a measure of the seed distribution rather than system intelligence.
+
+**3. Isolation of Representation (Major):**
+The design fails to isolate whether the *representation* (T0) is actually used. The "Decide" rule depends on the *probe observations* (the window), not the T0 theory. Because the rule triggers REVISE based on the persistence of the door in the probe, the T0 theory is essentially a passenger. To isolate the representation, the decision must depend on a contradiction *between* T0 and the probe, where the resolution requires T0's structure to determine the "correctness" of the update.
+
+**4. Confounding of "FULL" vs "NONE" (Major):**
+The `NONE` arm (evidence-only) is defined as "always takes the contradicted door when present in probe observations." This is functionally identical to the `FULL` arm's "REVISE" trigger. If a door is present in the probe, both `FULL` (via the decide rule) and `NONE` (via the "always take" rule) will route through it. The only difference is the "PRESERVE" case (NOISE), where `FULL` might avoid the door and `NONE` will not. This does not prove "memory is used"; it proves "a persistence filter beats a single-visit trigger."
+
+**5. Control Arm "INCORRECT" (Minor):**
+The `INCORRECT` arm (shuffled T0) is irrelevant because the "Decide" rule uses T0 only as a trigger for "contradiction," not as a source of truth for *how* to revise. Shuffling the labels doesn't change whether a door "persists" in the probe window.
+
+---
+
+### Verdict: REJECT
+
+**Reasoning:** The "Decide" rule is a heuristic wrapper around the probe data, not a function of the internal representation. The experiment tests a "persistence filter" rather than "memory use." The representation (T0) is not isolated as the causal driver of the behavior.

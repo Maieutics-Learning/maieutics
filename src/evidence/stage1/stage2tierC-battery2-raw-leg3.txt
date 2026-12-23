@@ -1,0 +1,31 @@
+**ANALYSIS: TIER C BASELINE v1.1**
+
+**(A) Eligibility Mismatch:**
+Draft specifies `Scan48001-48040 >=35/40` for report-only status, but `Calib51001-51040 >=37/40` for TIERB/EF/INC thresholds. This creates a gap where a unit satisfies Scan eligibility (35+) but fails Calibration eligibility (37+). The draft fails to reconcile the 2-point delta for primary eligibility versus reporting.
+**Fatal: Yes**
+
+**(B) Foreign Supply / Ladder30:**
+Draft defines Picker: `NOISE/CHANGE foreign + not-misPrimary`. It fails to implement the `foreign+distTrue <= 8 + (CHANGE truth-crossing non-edge) ladder30` constraint. There is no mention of `distTrue` or the `ladder30` scalar.
+**Fatal: Yes**
+
+**(C) Split-Opposition / NOISE:**
+Draft specifies `NOISE >= 12` and `CHG+W >= 22`. It ignores the requirement for `split-opposition prevalence` or the specific `>=2 rescues in 14 NOISE` metric. The draft treats NOISE as a flat threshold rather than a rescue-conditional variable.
+**Fatal: Yes**
+
+**(D) Plurality Tie:**
+Draft states `q=plurality labelled doors (ties smallest)`. This aligns with the `smallest-id bias` requirement.
+**Fatal: No**
+
+**(E) Enumeration / FULL-C Error Cells:**
+Draft defines `FULL-C revise iff persisting foreign OR (misPrimary+persising known q-door)`. This contradicts the Process Brief's `FULL-C vs TIERB` distinction regarding `NOISE split-opposition rescues`. The draft treats FULL-C as a simple revision trigger rather than an enumeration of eligible loss cells.
+**Fatal: Yes**
+
+**(F) Rig/Route/Descriptive Handling:**
+Entirely absent from the draft. No logic provided for routing or descriptive handling of the battery.
+**Fatal: Yes**
+
+**Recomputation:**
+Target (A) Delta: $37 - 35 = 2$ units.
+Target (C) Ratio: $\frac{2}{14} \approx 14.3\%$ required; draft provides only absolute $12$.
+
+**VERDICT: REJECT**

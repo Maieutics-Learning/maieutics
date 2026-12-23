@@ -1,0 +1,32 @@
+### Hostile Rival Review: Tier D0.1 Draft
+
+#### (a) FULL-D1 vs. TIERD2 Divergence Enumeration Completeness
+* **Finding 1:** The enumeration of divergence cells is complete and structurally sound. 
+  * *Cell 1 (NOISE dissent rescue):* `mis_c` holds alone (`mis_s`, `mis_t` false $\implies \neg\text{mis\_maj}$). TIERD2 falsely revises on a known door because it only checks `mis_c`. FULL-D1 correctly preserves because $\neg\text{mis\_maj}$ blocks the multi-ruler condition. This eliminates a TIERD2 false positive (gain, not a loss).
+  * *Cell 2 (WRONG consensus rescue):* `mis_maj` holds via `{s, t}` while `mis_c` is false. TIERD2 preserves incorrectly because `mis_c` is false (it looks only for `q_c = p`). FULL-D1 correctly revises because `mis_maj` is true and a persisting known door matches `q_s` or `q_t`.
+  * *Structural losses:* **0**. FULL-D1 strictly tightens NOISE false alarms and broadens WRONG true positives. No scenario exists where TIERD2 gets a correct outcome that FULL-D1 structurally breaks, given the picker constraints.
+
+#### (b) Majority-of-3 Edge Cases & Coalition Logic
+* **Finding 2:** The majority-of-3 definition (`|C(u)| ≥ 2`) is mathematically precise for a 3-element set ({c, s, t}), yielding thresholds at exactly 2 or 3 dissenting rulers. 
+* *Edge Case Nuance:* The decide rule triggers on `∃ persisting known door to a room labelled q_r(u) for some r ∈ C(u)`. Note that `mis_maj` **does not require dissenting rulers to agree on the same alternative label**. If `q_s = A` and `q_t = B` (both $\neq p$), `C(u) = {s, t}` satisfies `mis_maj`, and a door to either $A$ or $B$ triggers REVISE. This is a loose coupling of "dissent against primary" rather than a unified "consensus alternative label," but it is explicitly and transparently defined in the draft text. **Non-fatal.**
+* *Traversal All-Zero:* Handled cleanly by the fallback rule (`all-zero traversal mass → q_r = p`), preventing NaN or division-by-zero failures.
+
+#### (c) Attainability of Gate 4 (+2) and WRONG Supply
+* **Finding 3:** The D0 scan descriptives showed traversal flips on 7/35 and semantic flips on 2/35. Achieving a net +2 margin over TIERD2 on claim seeds carries supply risk if `mis_maj` rooms are too scarce under the majority profile. However, **this risk is fully fenced by the pre-countersign feasibility scan (seeds 60001–60040)**, which explicitly mandates `FULL-D1 ≥ TIERD2 + 2` as a hard preregulated barrier *before* any claim seeds are touched. If supply fails, the draft returns to the owner without wasting claim seeds.
+
+#### (d) Coherence of Cost-Ruler Demotion
+* **Finding 4:** Dropping `w_cost` from the decide rulerset while keeping it stored and descriptive is **coherent**. Because `w_cost` yielded 0/35 flips in the D0 scan, including it in the decide rulerset would mathematically dilute the majority vector (acting as a persistent vote for `p`), artificially suppressing `mis_maj`. Keeping it stored preserves trace parity with D0 v1.0 without breaking the D0.1 semantic/traversal mechanism.
+
+#### (e) Tautology & Selection Bias Fencing
+* **Finding 5:** The draft explicitly owns its design iteration (using D0 throwaway seeds 58001–58040 to select the `{c, s, t}` rulerset, citing Tier C precedent). The separation between design iteration data and fresh claim seeds (62001–62020) is maintained. Tautology on picker conditions is fenced via explicit negative scope declarations.
+
+#### (f) Gate Arithmetic & Denominators
+* **Finding 6:** Denominators sum correctly:
+  * Gate 2 (NOISE): 12/14 (Total NOISE seeds = 14)
+  * Gate 3 (CHANGE + WRONG): 22/26 (Total CHANGE = 13, WRONG = 13; $13 + 13 = 26$)
+  * Total seeds = $14 + 13 + 13 = 40$ (matching Gates 1 and 4 denominators).
+  * Arithmetic is internally consistent.
+
+---
+
+### Verdict: ACCEPT (NON-FATAL findings noted)

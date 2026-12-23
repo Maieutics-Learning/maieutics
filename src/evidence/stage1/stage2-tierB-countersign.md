@@ -1,0 +1,15 @@
+# Stage 2 Tier B — countersign (EXECUTED 2026-12-21)
+
+**Draft frozen for countersign:** `stage2-tierB-prereg-DRAFT.md` **v1.2**, SHA-256 `a645a1bff6deeda1b4c013de490d94911a3916643daf46395803d69b122815f2` (10,124 chars). Driver: `stage2-tierB-driver.js` SHA-256 `367f8447b542ca2204d9201198cd787a3b22aaad4aa79dddb9fc56e34f10c170` (53,014 chars), parse PASS constructed-only; executed ONLY on throwaway scan seeds 45001–45040.
+
+**Battery (R1 + iteration):** `stage2tierB-battery-adjudication.md` — Leg1 faithful-restatement (3 flagged items adjudicated non-discrepancies); Leg3 REJECT adjudicated (paired enumeration adopted; tautology fenced; prevalence priced as scan-measurable); Groq ACCEPT (fabrications struck). Draft iterated v1.0→v1.1 (battery) →v1.2 (scan-R1 generation fix: ladder 10→30 draws, bars unchanged).
+
+**Feasibility scan (throwaway 45001–45040, spent, never claim):** R1 (ladder 10): eligible 35/40, WRONG 8/13, FULL-B 35, TIERA 29 (`stage2-tierB-feasibility-scan-R1.json`) → ladder widened to 30 pre-countersign. R2 final (`stage2-tierB-feasibility-scan.json`, hash `49412c28`): **eligible 39/40 (≥35 ✓), FULL-B 39/40, TIERA 33/40, diff +6 NOISE rescues (≥+2 ✓), EF 27, INCORRECT 25, permP 0.03125, WRONG eligibility 12/13, rig 26.** Both v1.1 scan criteria pass.
+
+**Pool election: COMPLETE, no waiver.** Leg1 ✓, Leg3 ✓, Groq ✓ (R1). Gemini: `gemini-3.5-flash-lite` unreachable 0-for-4 (high demand) and `gemini-flash-latest` high-demand fail — then **`gemini-3.5-flash` (non-lite) COMPLETED** the countersign-stage supplementary audit on v1.2+scan (ok:true, wallMs 51788.93, raw `stage2tierB-battery-raw-gemini-35flash.json`): ladder/scan affirmations accepted (feasibility + tautology questions answered); its sole Fatal (crossFrac "0.926" computed as INCORRECT 25 / EF 27 arm counts) **rejected — crossFrac is a per-room notebook-door fraction (0.926 is a ratio of two arm scores, meaningless)**. Owner word needed to execute countersign; this doc executes nothing by itself. (Owner countersign may also simply waive/retry, but waiver is no longer necessary.)
+
+**Frozen claim (v1.2):** calibration seeds 41001–41040; gates FULL-B ≥37/40, NOISE ≥12/14, CHANGE+WRONG ≥22/26, FULL-B ≥TIERA+2 / ≥EF+4 / ≥INCORRECT+4, rig ≤29 reported-collapsed, sign-flip descriptive (O1 at conf-draft). Confirmatory seeds 42001–42020 reserved unscored. **Claim seeds 41001–41040 UNSCORED; calib FIRE requires separate explicit order after countersign.**
+
+**COUNTERSIGNED (owner word "countersigned", 2026-12-21, in chat).** Draft v1.1→v1.2 text frozen at SHA-256 `a645a1bf…` above; election COMPLETE (4/4 legs incl. Gemini via `gemini-3.5-flash` supplementary). NEXT: separate calib FIRE order (seeds 41001–41040) → ×2 bit-identical → ledger `stage2-tierB-calibration.json` + closeout.
+
+**LESSON filed at countersign (owner-directed): check multiple Gemini models before declaring the leg unreachable** — lite/flash-latest/non-lite are separate quota buckets; `gemini-3.5-flash` completed after lite 0-for-4. Filed in `src/agents-augment.md` + `stage2tierB-battery-adjudication.md`.

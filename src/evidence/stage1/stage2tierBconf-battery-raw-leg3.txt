@@ -1,0 +1,36 @@
+**AUDIT REPORT: LEG 3**
+
+**(a) Gate 1 Attainability (FULL-B $\ge$ 18/20)**
+*   **Recomputation:** Total $N=20$. WRONG count is 6. 
+*   **Eligibility:** WRONG eligibility rate is 0.77. Expected ineligible count = $6 \times 0.77 \approx 4.6$. 
+*   **Net Eligible:** $20 - 4.6 = 15.4$ (rounded down to 15).
+*   **Analysis:** To hit $\ge 18$, the subject needs $\sim 3$ "saves" from the ineligible pool or a massive swing in noise. However, with $N=20$ and 6 WRONG, the maximum theoretical score is 14 if all WRONG are ineligible. Even with the $0.77$ rate, the probability of hitting 18 is negligible. The bar is not a coin flip; it is a wall.
+*   **Finding:** Gate 1 is mathematically oppressive given the WRONG rate.
+
+**(b) O1: Min-p and Rescues**
+*   **Rescue Rate:** 5/14 ($\approx 35.7\%$).
+*   **Sample:** $n=7$ (NOISE).
+*   **Binomial Check:** For $k \ge 2$, $P(X \ge 2)$ at $p=0.357$ is $\sim 0.83$. Claim "min $p \ge .25$" is consistent with the $5/14$ rate.
+*   **Critical Threshold:** For $p < .05$, $k$ must be $\ge 6$ (as claimed). Correct.
+*   **Sign-flip:** Dropping the sign-flip gate for descriptive purposes does not weaken the claim, as O1 is based on raw rescue counts, not gated eligibility.
+*   **Finding:** Valid.
+
+**(c) Band Arithmetic**
+*   **TIERA:** $0.8 \times [0.7125, 1.25]$? No. Calculation: $0.8 \times 0.7125 = 0.570$. Correct.
+*   **EF:** $0.675 \times [0.6, 1.4]$? $0.675 \times 0.6 = 0.405$; $0.675 \times 1.4 = 0.945$. Correct.
+*   **INC:** $0.575 \times [0.5, 1.5]$? $0.575 \times 0.5 = 0.2875 \approx 0.290$; $0.575 \times 1.5 = 0.8625 \approx 0.860$. Correct.
+*   **Finding:** Verified.
+
+**(d) Gate 4 Attainability**
+*   **Requirement:** $\text{FULL-B} \ge \text{TIERA}+2, \text{EF}+3, \text{INC}+3$.
+*   **Calib Rates:** TIERA(32), EF(27), INC(23).
+*   **Minimum Target:** $\max(32+2, 27+3, 23+3) = 34$.
+*   **Sourcing:** FULL-B is 37/40. This is attainable.
+*   **Finding:** Valid.
+
+**(e) Fatal Flaws**
+1. **Gate 1 vs. Eligibility:** The draft sets a Gate 1 requirement ($\ge 18$) that is virtually impossible to achieve given the WRONG rate ($0.77$ ineligible) and $N=20$. If 6 are WRONG, and $\sim 4.6$ are ineligible, the maximum possible score is $\sim 15.4$. The gap between the reality ($\sim 15$) and the gate ($\ge 1e18$) is a fatal design flaw or a calculation error in the draft.
+
+**Fatal: YES**
+
+**VERDICT: REJECT**

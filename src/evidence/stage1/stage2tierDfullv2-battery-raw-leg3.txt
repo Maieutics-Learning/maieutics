@@ -1,0 +1,27 @@
+### Hostile Rival Review: Stage 2 Tier D-full v2 Draft
+
+#### (a) Per-Ruler Firing Logic & Strict Mass Win
+*   **Tie-break immunity:** Requiring strict inequality (`mass_r(u, q_r(u)) > mass_r(u, L(u))`) successfully neutralizes arbitrary id-tiebreaks from forcing spurious relabels. This is a robust defense against churn.
+*   **Single-ruler false-revise hazard on NOISE:** As correctly anticipated in the draft, dropping the combined-mass requirement means *any single ruler* ($s$ or $t$) can now unilaterally force a relabel via strict dissent, provided its internal weight mass is higher than the incumbent's. On NOISE episodes, this dramatically inflates the risk of false positives. While the draft fences this with Gate 3 (`NOISE ≥ 66/80`), it walks a razor's edge. 
+*   **Ruler precedence order `(c, s, t)`:** Deterministic, but inherently gives count ($c$) ultimate veto/priority over semantic ($s$) and traversal ($t$). If $c$ doesn't fire, $s$ gets a shot; if $s$ doesn't fire, $t$ gets a shot. This lexical priority is defensible, though asymmetrical.
+
+#### (b) Room-Reuse Presentation & Pairing Integrity
+*   **Static genesis labels vs. dynamic state:** The presentation track evaluates rooms using *genesis labels0*, while FULL-MESO operates on evolving resident labels $L$. Because the presentation sequence is fixed in advance and fed identically to both arms, the pairing remains strictly clean. RESET and FULL-MESO see the exact same door presentation stream.
+*   **No double-counting:** Moving from room-exclusion to `(u,v)` door-pair exclusion means revisiting room $u$ via a *new* qualifying door $v'$ logs a fresh door observation into the notebook. This correctly gathers new structural evidence rather than artificially duplicating old observations.
+
+#### (c) & (e) Supply, Zero-Mis_Maj Seeds, and Gate Arithmetic (The Fatal Risk)
+*   **The Zero-Mis_Maj Seed Math Trap:** The draft explicitly notes that *“seeds with zero mis_maj rooms remain ineligible on those slots.”* In v1.0, **11 out of 40 seeds** had zero eligible WRONG episodes. Assuming a uniform type distribution across 6 episodes per seed (2 WRONG episodes per seed), those 11 seeds account for $11 \times 2 = \mathbf{22}$ permanently ineligible WRONG episodes.
+*   Let’s look at **Gate 1**: Requires **Eligible episodes $\ge 216/240$**. 
+    *   Total episodes = 240.
+    *   Maximum allowable ineligible episodes = $240 - 216 = \mathbf{24}$.
+    *   If zero-mis_maj seeds lock out 22 episodes automatically, you have a remaining budget of **only 2 ineligible episodes** across all remaining seeds, all NOISE types, and all CORRECT types combined (due to distance/noise constraints like `distObs > 10` or `cf_c < 0.5`). 
+    *   *Verdict:* Gate 1 is mathematically hyper-constrained. If even 3 non-zero seeds hit a distance constraint on a single episode, Gate 1 fails instantly before the algorithm even runs.
+
+#### (d) RESET Fairness Under Reuse
+*   RESET wipes its state every episode, treating a re-presented room $u$ as fresh, while FULL-MESO accumulates state. This cleanly isolates claim-edit persistence as intended. No structural unfairness here.
+
+---
+
+### Decision: PARTIAL
+
+**Reasoning:** The generation-side algorithmic fixes (per-ruler strict mass contest and `(u,v)` door-pair reuse) are conceptually sound and solve the specific diagnostic faults of v1.0. However, the draft walks into a severe **gate arithmetic trap**: leaving zero-mis_maj seeds ineligible while demanding an eligibility floor of $\ge 216/240$ leaves a razor-thin margin of error (at most 2 stray ineligible episodes across the entire sweep), making Gate 1 dangerously close to mathematically impossible depending on baseline distance distributions.

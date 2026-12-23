@@ -1,0 +1,26 @@
+**Comprehension Restatement**
+
+**1. Picker Logic: Ladder Exhaust vs. Caps**
+*   **WRONG:** The picker now **exhausts all candidate rooms** (visited rooms where $distObs \le 10$; typically 38–43 rooms) to find a qualifying seed. There is no draw cap.
+*   **NOISE & CHANGE:** These remain constrained by a **30-draw cap**. If no qualifying candidate is found within the first 30 draws, they fail to pick.
+
+**2. The "Rescue" Mechanics**
+*   **Draw-34/35 Class:** In v1.3, some WRONG seeds only qualified on the 34th or 35th draw, causing them to be marked ineligible due to the 30-draw cap. v2.0's exhaustion of the full candidate list rescues these seeds, moving them from "ineligible" to "WRONG."
+*   **Zero-misPrimary Seeds:** These cannot be rescued because the definition of a WRONG seed requires the condition `misPrimary`. If a seed has zero misPrimary rooms in the visited set, it is fundamentally ineligible regardless of how many draws are permitted.
+
+**3. Gates, Scan Criteria, and Seed Blocks**
+*   **Gates (v2):**
+    *   $\text{FULL-C} \ge 37/40$
+    *   $\text{NOISE} \ge 12/14$
+    *   $\text{CHANGE} + \text{WRONG} \ge 22/26$
+    *   $\text{FULL-C} \ge \text{TIERB} + 2$ AND $\ge \text{EF} + 4$ AND $\ge \text{INCORRECT} + 4$
+    *   $\text{rig} \le 29$
+*   **Scan (Fresh throwaway 53001-53040):** Report-only check. If $\text{eligible} \ge 37$ AND $\text{FULL-C} \ge \text{TIERB} + 2$, it proceeds; otherwise, it returns owner bars unchanged.
+*   **Seed Blocks:**
+    *   Calibration: 54001–54040 (N14/C13/W13).
+    *   Confirmatory: 55001–55020 (reserved, unscored until after calib PASS).
+
+**4. Chain of Custody**
+Battery $\rightarrow$ Driver amend + parse (not run on claim) $\rightarrow$ Scan $\rightarrow$ Owner countersign (separate) $\rightarrow$ FIRE (separate) $\rightarrow$ $\times 2$ bit-identical.
+
+**Discrepancies: NONE**

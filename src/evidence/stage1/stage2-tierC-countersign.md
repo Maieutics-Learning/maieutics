@@ -1,0 +1,13 @@
+# Stage 2 Tier C — countersign (EXECUTED 2026-12-21)
+
+**Draft frozen for countersign:** `stage2-tierC-baseline-prereg-DRAFT.md` **v1.3**, SHA-256 `ab21e37bfdd7fdf18f95a4d656f42d0029323ff8c8f553ca74abfdf3d3e96ed3` (9,875 chars). Driver: `stage2-tierC-driver.js` SHA-256 `6db88ff9c920501459c498f9b8e369014504f95c4288ef6cf207db6621aba966` (56,922 chars), parse PASS constructed-only; executed ONLY on throwaway scan seeds 48001–48040 (R1) and 49001–49040 (R2).
+
+**Battery (R1 + R2 + R3, all adjudicated in `stage2tierC-battery-adjudication.md`):** R1: theorem misPrimary⇒crossFrac≥0.5 adopted, paired enumeration (diff = NOISE split-opposition rescues only) adopted. R2: Leg1 FAITHFUL; Target-A kernel → scan bar harmonized ≥37/40 (v1.2). v1.3 picker amendment (owner-approved after scan R1): NOISE trap-seeking. R3: Leg1 FAITHFUL/NONE; Leg3 ACCEPT (stress-test framing); Gemini PARTIAL (kernel = negative-scope fencing sentence, added); Groq ACCEPT-conditional (prevalence slip rejected). Raws verbatim (`stage2tierC-battery*-raw-*`). One fencing sentence patched at R3; no claim gates/decide/seeds changed in v1.3.
+
+**Feasibility scans (throwaway, spent, never claim):** R1 (v1.2 picker, 48001–48040, `stage2-tierC-feasibility-scan.json`, hash `f8b79bdc`): eligible 39/40 ✓ but FULL-C 39 = TIERB 39, rescues 0 → criterion 2 FAIL (preserved). R2 (v1.3 picker, 49001–49040, `stage2-tierC-feasibility-scanR2.json`, canonical hash `91e1468b`): **eligible 39/40 (N14/C13/W12) ✓, FULL-C 39 vs TIERB 31 (+8) ✓, trap-chosen NOISE 8/14, rescues 8, losses 0, EF 27, INCORRECT 27, rig 26, route 39.** Both scan criteria pass.
+
+**Pool election: COMPLETE, no waiver.** Leg1 ✓ Leg3 ✓ Gemini ✓ (gemini-3.5-flash-lite, R3 attempt 1; R1/R2 legs also complete) Groq ✓. Multiple-id Gemini protocol satisfied across programme.
+
+**Frozen claim (v1.3):** calibration seeds 51001–51040; gates FULL-C ≥37/40, NOISE ≥12/14, CHANGE+WRONG ≥22/26, FULL-C ≥TIERB+2 / ≥EF+4 / ≥INCORRECT+4, rig ≤29 reported-collapsed, sign-flip FULL-C−TIERB descriptive (conf threshold set at conf-draft from calib diffs). **Picker-conditioned margin fenced:** +2 measured on picker-presented trap episodes only; no unconditioned-superiority claim; unconditioned prevalence 0/14 (scan R1) quoted wherever margin quoted. Confirmatory seeds 52001–52020 reserved unscored. **Claim seeds 51001–51040 UNSCORED; calib FIRE requires separate explicit order after countersign.**
+
+**COUNTERSIGNED (owner word "countersign", 2026-12-21, in chat).** Draft frozen at SHA-256 `ab21e37b…` above; election COMPLETE (R1+R2+R3, 4/4 legs each round). NEXT: separate calib FIRE order (seeds 51001–51040) → ×2 bit-identical → ledger `stage2-tierC-calibration.json` + closeout.

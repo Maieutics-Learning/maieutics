@@ -1,0 +1,26 @@
+**Verdict – Prediction‑by‑prediction review**
+
+| Prediction | Settled facts it must respect | Consistency check | Verdict |
+|------------|------------------------------|-------------------|---------|
+| **P1** | • Eligible episodes = 38/40 (settled).  <br>• “FULL‑C eligible‑correct ≥ 98 % (at most 1 eligible miss)” | 38 eligible → 1 miss = 37/38 = 97.4 % < 98 %.  <br>Thus the “≥ 98 %” requirement cannot be met with *at most* one miss. | **Contradiction** – P1 is internally inconsistent with the settled eligible count. |
+| **P2** | • Eligible episodes = 38/40 (settled). | 38 lies in the 36‑40 range. | Consistent |
+| **P3** | • FULL‑C perfect on 91/91 eligible claim episodes; TIERB had 0 losses vs FULL‑C anywhere. | “FULL‑C minus TIERB ≥ +4” is trivially satisfied if TIERB incurs any losses in this experiment. | Consistent |
+| **P4** | • FULL‑C perfect on 91/91 eligible claim episodes; TIERB had 0 losses vs FULL‑C anywhere. | “Losses FULL‑C vs TIERB exactly 0” matches the settled fact that FULL‑C never loses to TIERB. | Consistent |
+| **P5** | • Compound NOISE episodes are a subset of eligible episodes. | “FULL‑C correct on all compound‑eligible” is compatible with the earlier perfect performance. | Consistent |
+| **P6** | • TIERA is a different tier; no settled performance on compound NOISE. | “TIERA on compound NOISE ≤ 50 % correct” is a plausible expectation, not contradicted by any settled data. | Consistent |
+| **P7** | • Settled EF = 27/40. | 27 lies in the 22‑30 range. | Consistent |
+| **P8** | • Settled rig = 24/40. | 24 lies in the 16‑28 range. | Consistent |
+
+### Summary of findings
+
+- **P1** is the only prediction that conflicts with the settled facts.  
+  - The settled eligible count is 38/40.  
+  - “At most 1 eligible miss” would give 37/38 = 97.4 % correct, which is **below** the required ≥ 98 %.  
+  - Therefore P1 cannot simultaneously satisfy both the ≥ 98 % threshold and the “at most 1 miss” clause.
+
+- All other predictions (P2–P8) are internally consistent with the settled facts (eligible count, EF, rig, and the known perfect performance of FULL‑C vs TIERB).
+
+### Recommendation
+
+- **Flag P1** as inconsistent and request clarification or adjustment.  
+- The remaining predictions can be retained as they stand.

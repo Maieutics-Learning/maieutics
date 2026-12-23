@@ -1,0 +1,37 @@
+### Rival Review: Tier D0 Draft
+
+**Verdict: ACCEPT** (The design is logically tight, mathematically sound on the weighted theorem and tie-breaking, and aggressively fenced against tautologies and false loss claims. Minor technical risks exist regarding spectral embedding determinism, but they do not break the design as written.)
+
+---
+
+### Findings & Hostile Checks
+
+#### (a) Weighted Theorem Correctness ($\text{misPrimary\_w} \implies \text{crossFrac\_w} \ge 0.5$)
+* **Finding:** **Sound.** 
+* **Details:** Even with ties (broken by the smallest cluster ID), if $q_w \neq p$, then by definition of argmax (or tie-breaking), $W_{q_w}(u) \ge W_p(u)$. Total mass $T = W_p + \sum_{c \neq p} W_c \ge W_p + W_{q_w} \ge 2W_p$. Thus $W_p / T \le 0.5$, yielding $\text{crossFrac\_w} = 1 - W_p/T \ge 0.5$. The converse remains correctly false because opposition mass can split across 2+ minor clusters.
+
+#### (b) FULL-D0 vs. TIERD2 Divergence Completeness & "Losses = 0"
+* **Finding:** **Sound / Structurally Enforced.**
+* **Details:** The draft claims losses are 0 because divergences are strictly bound by picker eligibility:
+  1. NOISE episodes require $\neg \text{misPrimary\_w}(u)$, preventing FULL-D0 from triggering the $misPrimary\_w$ revision rule. Where count misPrimary is incorrectly true, TIERD2 falsely revises while FULL-D0 correctly preserves (NOISE rescue).
+  2. WRONG episodes require $\text{misPrimary\_w}(u)$, ensuring FULL-D0 triggers revision where count $\neg \text{misPrimary}$ causes TIERD2 to falsely preserve (WRONG rescue).
+  Because the decide rules diverge *only* on these picker-conditioned cells, FULL-D0 cannot make errors relative to TIERD2 on these populations.
+
+#### (c) Attainability of Flips & Gate 4
+* **Finding:** **Robustly Handled.**
+* **Details:** The draft explicitly embraces the worst-case scenario: if semantic weights produce zero flips ($q_w \equiv q$), Gate 4 fails by construction, killing the semantic ruler and returning the draft to the owner. This prevents tuning/p-hacking and treats a null result as a legitimate scientific outcome.
+
+#### (d) Mouse-Side Computability & Spectral Embedding
+* **Finding:** **Minor Technical Vulnerability (Non-Fatal).**
+* **Details:** The draft relies on the 2D spectral embedding ($d_{sem}$) and states: *"embedding determinism; the harness eigen routine is deterministic."* In spectral graph theory, eigenvectors suffer from **sign indeterminacy** ($\pm v$). If the harness eigen routine does not enforce a strict orientation convention (e.g., forcing the element with maximum absolute value to be positive), identical graph topologies across steps could yield sign-flipped eigenvectors, causing Euclidean distances $d_{sem}$ to jump discontinuously. However, since the harness is stipulated to be fully deterministic, this is assumed handled downstream by the implementation.
+
+#### (e) Tautology Fencing
+* **Finding:** **Air-tight.**
+* **Details:** The draft explicitly restricts margins and rescue claims to picker-presented episodes and disclaims any unconditioned superiority in natural exploratory walks. 
+
+#### (f) Gate Arithmetic & Denominators
+* **Finding:** **Correct.**
+* **Details:** 
+  * Total seeds = 40 (14 NOISE, 13 CHANGE, 13 WRONG).
+  * Gate 1 ($\ge 37/40$), Gate 2 ($\ge 14/14$ counts over ineligible seeds), Gate 3 ($\ge 22/26$ for CHANGE + WRONG, where $13+13=26$).
+  * Gate 4 margin (+2 vs TIERD2, +4 vs EF, +4 vs INCORRECT) correctly maps to net rescue counts on the enumerated divergence cells.

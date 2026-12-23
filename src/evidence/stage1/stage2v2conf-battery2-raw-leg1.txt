@@ -1,0 +1,9 @@
+(1) FULL>=18/20: `gates.totalGE18`
+(2) NOISE FULL>=6/7: `noiseGE6of7`
+(3) CHANGE+WRONG FULL>=11/13: `chgWrongGE11of13`
+(4) FULL>=EF+3 AND >=INCORRECT+3: `geEFplus3` AND `geINCplus3`
+(5) exact sign-flip FULL-EF p<.05 two-sided: `permPLT05` (permP < 0.05)
+(6) donor bands EF [0.405,0.945], INCORRECT [0.606,1.000]: `bandEF` and `bandINCORRECT`
+(7) twin-graph identity check: `gates.twinIsomorphic`
+
+VERDICT: FAITHFUL

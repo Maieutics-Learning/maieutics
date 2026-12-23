@@ -1,0 +1,35 @@
+**Rival Review: Stage 2 Tier D0 Draft**
+
+### 1. Gate Arithmetic & Denominators
+*   **Gate 2 (NOISE):** Denominator is 14. Target is $\ge 12/14$.
+*   **Gate 3 (CHANGE+WRONG):** Denominator is 26. Target is $\ge 22/26$.
+*   **Total Seeds:** $14 (\text{NOISE}) + 26 (\text{CHANGE/WRONG}) = 40$. This matches the total seed count (59001–59040) and the target for Gate 1 ($\ge 37/40$).
+*   **Consistency:** The arithmetic is internally consistent. The "ineligible seeds incorrect" clause in Gate 2 ensures that the denominator reflects the total seeds, not just those who passed the picker filter.
+
+### 2. The TIERD2 Loss Condition (Structural Analysis)
+The draft claims: **"losses = 0 is structural"** relative to TIERD2.
+*   **Logic Check:** TIERD2 is the "count plurality" rule. FULL-D0 is the "weighted plurality" rule.
+*   **The "Rescue" Mechanism:**
+    *   **NOISE:** If a room is $\neg \text{misPrimary}_w$ (weighted-primary) but $\text{misPrimary}$ (count-primary), TIERD2 revises (Wrong) while FULL-D0 preserves (Correct).
+    *   **WRONG:** If a room is $\text{misPrimary}_w$ (weighted-primary) but $\neg \text{misPrimary}$ (count-primary), TIERD2 preserves (Wrong) while FULL-D0 revises (Correct).
+*   **Can FULL-D0 lose?** In a "Ruler Flip" episode, the two rules disagree. Because the picker for D0 specifically selects rooms based on the *weighted* profile (e.g., picking a $\text{misPrimary}_w$ room for a WRONG challenge), the TIERD2 rule is mathematically forced to disagree with the weighted truth of that specific room.
+*   **Verdict:** The claim is correct. On the specific population presented by the D0 picker, FULL-D0 cannot "lose" to TIERD2; it can only tie (if no flip occurs) or win (if a flip occurs).
+
+### 3. Practicality of the Semantic Ruler
+*   **Mechanism:** $s(u,x) = 1/(1 + d_{sem}(u,x))$.
+*   **Flip Potential:** For a flip to occur, a room must have a few doors to a specific cluster that are "semantically very close" (low $d_{sem}$) while the raw count of doors to a different cluster is higher.
+*   **Example:** Room $u$ has 5 doors to Cluster A (dist=10) and 2 doors to Cluster B (dist=0.1).
+    *   Count: Cluster A wins.
+    *   Weighted: Cluster B mass $\approx 2 \times 0.99 = 1.98$; Cluster A mass $\approx 5 \times 0.09 = 0.45$. Cluster B wins.
+*   **Feasibility:** This is highly plausible in embedding-based graphs where "semantic proximity" often outweighs raw edge counts.
+
+### 4. Risks and Ambiguities
+*   **Picker Supply:** The draft admits "weighted plurality may supply misPrimary_w rooms at a different rate." There is a risk that the semantic ruler makes $\text{misPrimary}_w$ rooms too rare (or too common), potentially failing Gate 4 if the "rescue" count is too low.
+*   **Undefined Term:** `labels0` is used throughout but not explicitly defined in the draft (though it is implied to be the baseline label set from Tier C). This is a minor omission.
+*   **Tautology Fencing:** The draft is very careful to avoid claiming general superiority, limiting the claim to the "picker-presented population." This is a robust scientific safeguard.
+
+### Final Verdict
+
+**ACCEPT**
+
+The design is logically sound. The "structural win" over TIERD2 is not a cheat, but a result of the picker being conditioned on the same metric as the decide rule. The only remaining risk is empirical (whether enough "flips" exist in the specific graph to trigger Gate 4), which the "Feasibility Scan" is designed to catch.

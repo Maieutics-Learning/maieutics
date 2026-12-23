@@ -1,0 +1,22 @@
+**Restatement: Claim and Margin**
+Tier C Baseline tests the performance of a "FULL-C" logic against a "TIER B" logic. The core claim is that the FULL-C approach identifies more "rescues" (specific cases of split-opposition/noise) than the TIER B approach does. The "+2 paired margin" refers to the requirement that the FULL-C logic must identify at least two more eligible cells (specifically those categorized as NOISE) than the TIER B logic does across the same set of seeds, while maintaining the required distribution of other cell types (CHANGE/WRONG).
+
+**Restatement: Gates, Seeds, and Arms**
+*   **Seeds:** Calib51001-51040 (Calibration) and Scan48001-48040 (Scan).
+*   **Arms:** FULL-C, TIERB, TIERA, EF, INC, NONE, PARTIAL.
+*   **Gates (Calibration):**
+    *   Eligibility: $\ge 37/40$
+    *   NOISE: $\ge 12$
+    *   CHANGE + WRONG: $\ge 22$
+    *   Comparison: $\ge \text{TIERB} + 2$
+    *   Comparison: $\ge \text{EF} + 4$
+    *   Comparison: $\ge \text{INC} + 4$
+    *   Additional: Sign-flip descriptive; rig $\le 29$ reported.
+*   **Gates (Scan):**
+    *   Eligibility: $\ge 35/40$
+    *   Comparison: $\text{FULL-C} \ge \text{TIERB} + 2$ (report-only, pre-countersign).
+
+**Mismatches vs. Settled List**
+*   **Target (A) Mismatch:** The SETTLED list does not specify the scan eligibility bar, but the DRAFT text sets it at $\ge 35/40$, while the calibration gate is $\ge 37/40$. This creates a gap where the scan bar is weaker than the calibration bar.
+
+VERDICT: FAITHFUL

@@ -1,0 +1,64 @@
+Here is the hostile review of the **Stage 2 Tier D-full v3** preregistration draft.
+
+---
+
+### (a) Majority-of-strict-wins Firing Logic vs Plurality-Coalition Picker
+
+**Finding:** Structural mismatch between selection and firing triggers a severe WRONG under-fire failure mode. **[FATAL]**
+
+* **Analysis:** The presentation picker constructs WRONG episodes using a *plurality-coalition* rule across candidate labels. However, Change 1 requires $\ge 2$ *strict-wins* ($mass_r(u, q_r(u)) > mass_r(u, L(u))$ under each ruler’s own weighting scheme) for a relabel to fire. 
+  Consider a presented WRONG room $u$ where the picker identified a plurality target $Y$. Ruler $c$ (count) strictly prefers $Y$ over incumbent $L(u)$. Ruler $s$ (semantic similarity) assigns $Y$ a plurality, but due to tied or high background semantic similarity for $L(u)$, $mass_s(u, Y) \le mass_s(u, L(u))$. Ruler $t$ (traversal) supports incumbent $L(u)$. 
+  Here, the picker successfully selects $u$ as a valid WRONG episode, but FULL-MESO registers only 1 strict win (ruler $c$). The relabel fails to fire, defaulting to `PRESERVE`. Instead of dampening false revisions on NOISE, the system converts legitimate WRONG presentations into `PRESERVE` errors (under-firing), directly undercutting the target accuracy on WRONG episodes.
+* **Settling Evidence:** In scan 69001–69040, log the breakdown of all presented WRONG episodes where $C(u) \neq \emptyset$ but strict-wins $< 2$. If $> 5\%$ of eligible WRONG presentations fall into this gap and yield `PRESERVE`, the logic is fundamentally mismatched with the picker.
+
+---
+
+### (b) Distinct-Room WRONG Slots and Supply Bottlenecks
+
+**Finding:** Eliminating room reuse repairs persistence pairing integrity but creates a catastrophic supply shortage for single-room seeds. **[FATAL]**
+
+* **Analysis:** Change 2 mandates that no room can be presented in more than one WRONG episode per seed. While this fixes the persistence-punishing artifact of v2.0 (where FULL-MESO’s correct early edit caused later same-room WRONG episodes to fail), it severely constrains room supply. 
+  In a 6-episode seed schedule with 2 WRONG episodes, a seed containing exactly 1 visited majority-coalition room within reach will fill its first WRONG episode, but the second WRONG episode will find zero eligible rooms (since the single candidate is now burned). The second slot becomes `INELIGIBLE`. Rather than expanding eligibility, Change 2 actively burns available candidate rooms, accelerating eligibility failure across seeds with sparse majority structures.
+* **Settling Evidence:** Run a room-count census on genesis graphs across seeds 69001–69040. If $> 10$ seeds contain $\le 1$ majority-coalition room within Tier 1+2 reach, Change 2 mathematically guarantees an eligibility deficit exceeding the 24-episode budget.
+
+---
+
+### (c) Tier-2 Wider Reach Ladder & Traversal Ruler Contamination
+
+**Finding:** Dynamic traversal ruler state is systematically corrupted by long Tier-2 walks, destroying comparability. **[FATAL]**
+
+* **Analysis:** Change 3 extends search reach from $distObs \le 10$ to $10 < distObs \le 24$ when Tier 1 is exhausted. Walking up to 24 steps for observation/investigation severely alters the dynamic traversal counts $w_t(u,x) = trav(u,x)$ along the long probe path. 
+  Because $trav$ updates state cumulatively, a single Tier-2 WRONG episode in episode $k$ injects massive traversal weight into intermediate corridors. This drastically alters the $t$-ruler’s plurality votes $q_t(u)$ in episodes $k+1 \dots 6$ for rooms that were never intended to be impacted. Furthermore, because Tier 1 episodes (and earlier v1.0/v2.0 runs) do not incur these 24-step traversal updates, candidate evaluations between Tier-1-only seeds and Tier-2-rescued seeds become completely non-comparable.
+* **Settling Evidence:** Compare the $t$-ruler weight distribution $w_t$ across shared corridors in seeds with Tier-2 episodes versus Tier-1-only controls. A statistically significant divergence ($p < 0.01$) in subsequent non-Tier-2 decision points demonstrates state contamination.
+
+---
+
+### (d) RESET Fairness Under Coupling Breaks
+
+**Finding:** Inter-arm operational asymmetry invalidates RESET as a clean baseline. **[NON-FATAL]**
+
+* **Analysis:** RESET re-initializes labels, tensions, and superseded sets to genesis at every episode, but retains probe history and dynamic traversal state as defined by arm execution. Under Change 3, if FULL-MESO takes investigation walks or dynamic paths that differ from RESET (due to residual label state affecting exploration or door notebooks), the accumulated $trav$ counts between FULL-MESO and RESET will diverge over 24-step walks. 
+  Consequently, RESET is no longer merely isolating *claim-edit persistence*; it is operating on a disparate physical traversal history. This undermines the core claim that FULL-MESO vs RESET isolates state-persistence net of presentation.
+* **Settling Evidence:** Track `probeStepsShared` and exact $trav$ matrix equality between FULL-MESO and RESET prior to step 2 of each episode. Any divergence in $trav$ state prior to the decision point proves baseline contamination.
+
+---
+
+### (e) Gate Arithmetic & Attainability Analysis
+
+**Finding:** The calibration gates are mathematically unreachable given v2.0 empirical baselines and v3.0 rules. **[FATAL]**
+
+* **Analysis:**
+  1. **Gate 1 (Eligible $\ge 216/240$):** Allows at most 24 ineligible episodes. v2.0 had 27 ineligible episodes (213 eligible) primarily due to 13 zero-eligible-WRONG seeds. While Tier 2 reach (Change 3) attempts to rescue sparse seeds, Change 2 (distinct-room rule) forces single-room seeds to lock out their second WRONG episode. Net eligibility cannot reliably gain the +3 needed episodes.
+  2. **Gate 2 (FULL-MESO $\ge 205/240$):** Requires an overall accuracy of **85.4%**. In v2.0, FULL-MESO achieved only 159/240 (66.25%). To reach 205, v3.0 must recover **+46 net correct episodes**. 
+  3. **Gate 3 (NOISE $\ge 66/80$) & Gate 4 (CHANGE+WRONG $\ge 137/160$):** In v2.0, NOISE scored 48/80 and WRONG scored 33/53. Requiring NOISE $\ge 66$ (+18) via Change 1 (dampening) directly trades off against WRONG correct rates (which drop when $\ge 2$ strict wins under-fire). Expecting both NOISE to gain +18 and CHANGE+WRONG to hit $\ge 137$ simultaneously violates the inherent trade-off of the strict-win threshold.
+  4. **Gate 5 (FULL-MESO $\ge$ RESET + 6):** v2.0 produced FULL-MESO 159 vs RESET 168 (a **-9** deficit). Reversing a -9 deficit to a +6 margin requires a massive net shift (+15 relative to RESET) that the 3 minor patches cannot plausibly deliver.
+
+* **Settling Evidence:** The feasibility scan 69001–69040 results. If total FULL-MESO $< 205$ or total eligible $< 216$, Gate 1 and Gate 2 fail immediately.
+
+---
+
+### Final Verdict
+
+**REJECT**
+
+**Summary:** The v3.0 modifications introduce severe logic mismatches between selection and firing (Section a), create new supply bottlenecks for sparse seeds (Section b), introduce path-dependent traversal contamination via long probes (Section c), and leave the primary calibration gates mathematically unachievable relative to v2.0 baseline performance (Section e). The draft must be rejected prior to countersigning or compute allocation.

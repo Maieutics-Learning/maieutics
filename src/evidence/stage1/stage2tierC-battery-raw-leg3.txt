@@ -1,0 +1,26 @@
+**AUDIT REPORT: LEG 3**
+**SUBJECT:** Tier C Baseline Draft (Uncountersigned)
+**SENSITIVITY:** Ruthless
+
+**1. Divergence Logic Analysis (a, d):**
+The draft attempts to carve out a performance delta between FULL-C and TIERB via the `WRONG` clause (misPrimary + known door). However, the logic is tautological. If `misPrimary` is true and the door is `known`, TIERB already triggers a revision based on `crossFrac >= 0.5` (as per Facts). The draft fails to mathematically prove that a state exists where `misPrimary` is true but `crossFrac < 0.5` while remaining "known." 
+*Counterexample:* Door counts A5 B4 C4. $q=A$. If the picker hits B, it is `misPrimary`. The `crossFrac` is $6/8$ (0.75). To get `crossFrac < 0.5` with `misPrimary`, the $q$-cluster must be overwhelmingly dominant, which contradicts the "split-opposition" divergence claim. The divergence cell is a ghost; it doesn't exist.
+
+**2. Foreign Door Feasibility (b):**
+The draft relies on `NOISE/CHANGE` triggering a "foreign door" (label not touched before). In a `ladder30` environment within a dense notebook, the footprint covers nearly all available labels. The probability of encountering a truly *foreign* label is negligible. The draft assumes a supply of virgin labels that the spatial validity of the notebook does not support.
+
+**3. Attainability & Calibration (e):**
+The draft claims $\ge TIERB+2$ attainability. 
+- TIERB: 37/40.
+- FULL-C target: $\ge 39/40$.
+Given that the "divergence cell" is logically bankrupt and the "foreign door" supply is exhausted, there is no mechanism to gain those +2 points. You cannot outperform the control by utilizing a mechanism (foreign doors) that doesn't exist in the test set.
+
+**4. Fatal Flaws:**
+- **FATAL: YES.** Logical collapse of the `WRONG` clause. It describes a state that is either already covered by TIERB or physically impossible given the $q$-cluster definition.
+- **FATAL: YES.** Calibration targets ($\ge TIERB+2$) are mathematically decoupled from the actual mechanism. The draft is "wishful thinking" masquerading as a baseline.
+- **FATAL: YES.** The "foreign door" requirement for `NOISE` is incompatible with the "dense notebook" fact.
+
+**FINAL ANALYSIS:**
+The draft proposes a technical distinction between FULL-C and TIERB that vanishes upon inspection of the $q$-cluster math. It is a circular argument that provides no actual path to superiority over the control.
+
+**VERDICT: REJECT**

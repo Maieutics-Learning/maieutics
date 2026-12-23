@@ -1,0 +1,19 @@
+**VERDICT: PARTIAL**
+
+### FINDINGS
+
+1. **Gate 4 Joint-Variance and Additive Margin Fragility**
+   * *Issue:* Gate 4 mandates $\text{FULL-C} \ge \text{TIERB} + 2$, $\ge \text{EF} + 3$, and $\ge \text{INCORRECT} + 3$ simultaneously on a small sample of $N=20$ seeds. 
+   * *Critique:* Because all arms run on the exact same substrate seeds, performance is correlated. Scaling calibration proportions down to 20 seeds yields expected baselines of $\sim$15.5 (TIERB), $\sim$13.5 (EF), and $\sim$12.0 (INCORRECT). Adding strict absolute offsets (+2, +3, +3) pushes required thresholds to $\ge 17.5$, $\ge 16.5$, and $\ge 15.0$ out of 20. This creates an unacknowledged compounding joint-failure probability; a single variance dip across correlated arms will cascade-fail multiple sub-gates simultaneously, making the joint pass rate significantly lower than individual arm attainability suggests.
+
+2. **Gate 3 Denominator Ambiguity and Zero-misPrimary Ineligibility**
+   * *Issue:* Gate 3 requires $\text{CHANGE} + \text{WRONG} \ge 11/13$, while acknowledging an expected zero-misPrimary ineligibility rate of $\sim 0.8$ per 6 WRONG seeds (based on calibration's 2/13 ineligible rate).
+   * *Critique:* The draft fails to explicitly define whether the denominator of 13 is fixed or dynamic (i.e., whether ineligible seeds are excluded from the pool or automatically scored as failures). If ineligible seeds are dropped from the denominator, the target shifts; if they remain fixed in a 13-item denominator while yielding zero points, scoring 11/13 leaves zero margin for error across 7 CHANGE and remaining eligible WRONG seeds, contradicting the anticipated ineligibility dropouts.
+
+3. **Rig Gate Buffer Calibration**
+   * *Issue:* Rig gate is set to $\le 15/20$, scaled from a calibration rate of $24/40$ ($0.60 \rightarrow$ expected $12/20$).
+   * *Critique:* While the buffer ($\le 15$) appears safe relative to expectation (12), the draft lists rig as "reported-collapsed" but couples it with strict gating interactions. Given that rig fluctuations in prior tiers showed sensitivity to room-graph density, a $\pm 3$ buffer on $N=20$ is statistically narrow ($\sim 1.2$ standard deviations assuming binomial variance), exposing the confirmatory run to false-positive rig rejections from minor seed-draw variance.
+
+4. **NOISE Gate Attainability vs. Calibration Precedent**
+   * *Issue:* Gate 2 requires $\ge 6/7$ on NOISE. 
+   * *Critique:* This is mathematically sound and well-anchored: calibration achieved a perfect $14/14$ ($1.00$), and the expected rescue rate ($\sim 2.5$ rescues out of 7) combined with non-trap base solving makes $6/7$ highly attainable ($\sim 75\text{--}80\%$ iid). Unlike Gates 3 and 4, the NOISE gate appropriately accounts for sample-size variance.

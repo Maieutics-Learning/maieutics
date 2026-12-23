@@ -1,0 +1,27 @@
+**Comprehension Restatement: Tier C v2.0 Calibration Pass (34d710e7)**
+
+**1. Confirmation Gates & Donor Bands**
+The following six gates must be satisfied for confirmation:
+*   **Gate 1:** FULL-C $\ge$ 18/20.
+*   **Gate 2:** NOISE $\ge$ 6/7.
+*   **Gate 3:** CHANGE + WRONG $\ge$ 11/13.
+*   **Gate 4:** FULL-C $\ge$ TIERB + 2 (minimum 2 rescues), AND $\ge$ EF + 3, AND $\ge$ INCORRECT + 3.
+*   **Gate 5 (Donor Bands):** Proportions must fall within:
+    *   TIERA: $[0.475, 0.975]$
+    *   EF: $[0.425, 0.925]$
+    *   INCORRECT: $[0.350, 0.850]$
+    *   *Derivation:* These are derived from calibration proportions ($0.725, 0.675, 0.600$ respectively) with a $\pm 0.25$ variance, clipped to the specified ranges.
+*   **Gate 6:** Sign-flip (FULL-C minus TIERB) is descriptive and not gated; rig $\le 15/20$ is reported as collapsed; route is reported only.
+
+**2. Sign-Flip Attainability Arithmetic**
+The sign-flip is classified as descriptive rather than gated because the probability of it being a gated requirement is too low ($p < 0.05$). Based on pooled data, the trap-chosen NOISE rate is $\approx 0.36/\text{seed}$ (including calib $7/14$). In $7$ NOISE seeds, the expected number of rescues is $\approx 2.5$. While $P(\ge 2 \text{ rescues})$ is $\approx 75\text{--}80\%$, achieving $\ge 6$ rescues out of $7$ is statistically unlikely ($< 1\%$), rendering a gated sign-flip unattainable.
+
+**3. Rig $\le 15$ Rationale**
+The rationale is based on the calibration rig rate of $24/40$ ($0.60$). Applying this proportion to the confirmatory set of $20$ seeds results in an expected rig value of $12/20$, which fits within the $\le 15$ threshold.
+
+**4. Chain of Custody**
+The process follows this sequence:
+$\text{Battery} \rightarrow \text{Driver Conf Mode Added} \rightarrow \text{Parse-check (NOT run on claim seeds)} \rightarrow \text{Owner Countersign (separate word)} \rightarrow \text{FIRE (separate order)} \rightarrow \text{x2 bit-identical} \rightarrow \text{Ledger stage2-tierC-v2-confirmatory.json} \rightarrow \text{Closeout}$.
+*(Note: No feasibility scan for conf; follows Tier B conf precedent; Seeds 55001-55020 unscored).*
+
+**Discrepancies: NONE**

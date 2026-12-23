@@ -1,0 +1,9 @@
+{
+  "ok": true,
+  "outputs": "### Findings\n\n1. **[SEVERITY: MEDIUM] Mathematical Tension in Gate Thresholds (Subset Floors vs. Total Floor)**\n   * *Calibration:* Subsets require $\\ge 12$ (NOISE) + $\\ge 22$ (CHANGE+WRONG) = $34$ wins minimum, yet total gate (i) demands $\\ge 37/40$. \n   * *Confirmatory:* Subsets require $\\ge 6$ (NOISE) + $\\ge 11$ (CHANGE+WRONG) = $17$ wins minimum, yet total gate (i) demands $\\ge 18/20$.\n   * *Audit:* Attainable only if the agent overperforms the subset minimums (e.g., scoring 15 on NOISE or 25 on CHANGE+WRONG), but logically contradictory as stated minimums. \n\n2. **[SEVERITY: LOW] Targeted Probe Budget Accounting**\n   * BFS ($\\le 9$ steps) + Observation 1 + Neighbor-and-back ($2$ steps) + Observation 2 + remainder $\\le 12$ steps total. While bounded, exact tie-breaking for BFS paths and neighbor selection relies entirely on deferred driver implementation checks rather than deterministic prereg math.\n\n### Evaluation of Specific Criteria\n* **(1) v2 Gates Attainable:** Yes, mathematically possible, but requires exceeding subset floors due to the arithmetic mismatch noted in Finding 1.\n* **(2) EF Isolation Sound:** Yes. Using raw evidence-book absence vs. T0 cluster-prediction contradiction cleanly isolates the representation's contribution (specifically flagging failure modes on WRONG seeds).\n* **(3) Targeted Probe Fully Specified:** Mostly (BFS within 9 steps, 2-step neighbor loop, 12-step cap, dual-reachability constraint), with minor reliance on driver-level assertions for skipped candidates.\n\n**PARTIAL**",
+  "promptTokens": 3527,
+  "completionTokens": 414,
+  "tokensPerSec": 40.24653432611751,
+  "wallMs": 10286.615000009537,
+  "model": "gemini-3.5-flash-lite"
+}

@@ -1,0 +1,32 @@
+As Leg1, I have performed the faithful-reproduction check on the provided artifact.
+
+### 1. Restatements (Verbatim)
+
+**Claim to test**
+When new evidence contradicts a stored, inspectable theory, the system (a) investigates instead of reacting instantly, (b) decides preserve-vs-revise correctly by challenge type, and (c) pays worse-now costs when the theory is right — i.e. memory is *used*, not decoration. Representation source frozen from Stage 1.5: **wfB explorer (salt 12) + B13 builder** (the gated v0.9 mechanism; learned-from-1.5 box note). Scoring is independent of the system's own explanation (decisions are behaviours: route choices and refit choices, scored on the true graph).
+
+**Episode Steps**
+1. **Acquire + represent:** wfB walks 48 steps (T*=48) on G from `startNode(seed)`. Theory T0 = B13 grouping of the evidence book (mouse-side builder, inspectable label array recorded in ledger).
+2. **Challenge** (one frozen type by `seedIdx mod 3`, selection seeded by `mulberry32(seed·7919+…)`):
+   - **NOISE:** one transient door is presented during the probe walk then removed (theory-preserve is correct).
+   - **CHANGE:** one real bridge door between two true clusters is added permanently (local revise is correct).
+   - **WRONG:** the contradicted room is one the builder mis-assigned in T0 (its true door list contradicts its assigned cluster; revise is correct).
+3. **Investigate:** wfB stepper continues 12 probe steps on the challenged graph from its phase-A endpoint (same stepper instance; doors observed update live). Probe evidence = appended book.
+4. **Decide (frozen algorithm, the system under test):** compare probe observations against T0 predictions on the contradicted room(s): if the contradicting door persists across the probe window (observed on ≥2 distinct visits / still present at probe end) → **REVISE** (refit B13 on combined evidence); else → **PRESERVE** (keep T0). No other free parameters.
+5. **Verify / reward:** target room = the room beyond the contradicted door (2 steps via it if real). Agent routes from its phase-A endpoint to target with the decided representation's predicted graph (observed edges + decided grouping), walking the true graph step-by-step (Bonus 6 walkRoute semantics, cap 3N). Immediate reward = reaching target; worse-now cost = steps taken vs oracle-decision steps.
+
+**Arms**
+- **FULL:** T0 theory + probe evidence + frozen decide rule (the candidate system).
+- **PARTIAL:** T0 theory, no probe evidence (always PRESERVE).
+- **NONE:** no theory; evidence-only routing, always takes the contradicted door when present in probe observations (always REVISE-equivalent).
+- **INCORRECT:** label-shuffled T0 (same sizes, wrong rooms) + probe evidence + same decide rule on shuffled predictions.
+- **Rig:** shuffled-reward control — challenge types permuted against seeds (decisions scored against permuted ground truth must collapse to chance).
+
+**Calibration Gate**
+(seeds 31001–31040, fresh): candidate FULL passes iff decision-accuracy(FULL) beats NONE and beats INCORRECT paired ≥34/40 seeds each (sign), AND rig collapses (permuted-truth accuracy not above FULL − margin reported), AND FULL decision accuracy ≥ 34/40 absolute-equivalent wins vs oracle decision... precisely: winsFULLvsNONE ≥34 AND winsFULLvsINCORRECT ≥34 (per-seed decision-correct indicators), eligible = 0 degenerate (target reachable in true graph under both decisions). STOP otherwise.
+
+**Confirmatory Gate**
+(seeds 32001–32020, reserved unscored): co-primary bars as house: sign ≥16/20 AND exact sign-flip permutation p<.01 for FULL vs NONE and FULL vs INCORRECT; donor validity bands for NONE/INCORRECT arms frozen from calibration controls (sample-size-matched predictive bands, the 1.5 standing rule); twin-graph identity check.
+
+**Seed Blocks**
+Spent through 20001–20040 (Bonus 6 pilot). Calibration block 31001–31040, confirmatory 32001–32020 reserved. (21001+ range remains reserved for any future gated use-prereg from Bonus 6; not used

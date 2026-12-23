@@ -1,0 +1,25 @@
+**Rival Review: Stage 2 Tier D-full v2**
+
+### 1. Technical Analysis: Per-Ruler Contest (Change 1)
+*   **The "Strict Win" Logic:** The transition from combined-mass to per-ruler contests $\text{mass}_r(u, q_r(u)) > \text{mass}_r(u, L(u))$ correctly eliminates the "incumbent bias" found in v1.0. By requiring a strict plurality under a specific ruler's weights, the system ensures that a relabel only occurs if there is a clear, single-ruler mandate for change.
+*   **Edge Case: All-Zero Mass:** The draft specifies "all-zero mass $\to q_r=L(u)$." This prevents null-pointers in the plurality check. If all weights are zero, $q_r$ equals the incumbent, and the strict inequality ($0 > 0$) fails, correctly triggering **PRESERVE**.
+*   **Edge Case: Equal Masses (Ties):** The draft states "Tie under every dissenting ruler $\to$ PRESERVE." This is logically sound. If the challenger and incumbent have equal mass under ruler $r$, it is not a "strict win," and the incumbent holds.
+*   **NOISE Risk:** The reviewer notes a vulnerability: a single-ruler dissent now fires a relabel. In v1.0, a "combined mass" might have dampened a single ruler's erratic weight; now, if ruler $s$ (semantic similarity) has a momentary spike for a wrong label, it triggers a REVISE regardless of whether $c$ (count) or $t$ (traversal) disagree. This is a design trade-off, not a failure, as it was the explicit goal to fix "starvation."
+
+### 2. Technical Analysis: Presentation Supply (Change 2)
+*   **Pair-Exclusion vs. Room-Exclusion:** The shift from excluding room $u$ to excluding pair $(u, v)$ is physically plausible. It allows the "WRONG" slots to be filled by the same room if that room has multiple qualifying doors (e.g., a room with two different "wrong" entrances). 
+*   **Fencing:** The constraint "seeds with zero mis_maj rooms remain ineligible" ensures that the fix doesn't accidentally inflate eligibility for seeds that truly lack the structural capacity for WRONG episodes.
+
+### 3. Gate Arithmetic & Definitions
+*   **Denominators:** The use of $240$ for total episodes and $80$ for per-type subsets (e.g., $\text{NOISE} \ge 66/80$) is consistent across the draft.
+*   **Undefined Terms:** All terms ($\text{FULL-MESO}$, $\text{RESET}$, $\text{Tensions}$, $\text{Symmetric Risk}$) are either defined in the draft or carry over from the established v1.0 framework.
+*   **Symmetry:** The "Sign-flip FULL-MESO−RESET descriptive" gate is a high-bar requirement for the v2.0 fix to be considered a success.
+
+### Final Verdict
+
+1.  **Relabel Logic:** Valid. Strict inequality solves incumbent bias.
+2.  **Presentation Logic:** Valid. Pair-exclusion solves WRONG starvation.
+3.  **Gate Arithmetic:** Consistent.
+4.  **Undefined Terms:** None.
+
+**ACCEPT**

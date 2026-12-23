@@ -1,0 +1,35 @@
+### Rival Audit & Prediction Vulnerability Assessment
+
+#### 1. Prediction Rigor Analysis (Risky vs. Settled Guarantees)
+
+*   **P4 (Zero Losses vs. TIERB) & P1 (FULL-C $\ge 98\%$): HIGHLY SETTLED / LOW RISK.** 
+    *   *Audit:* Because FULL-C and TIERB share identical substrate, representations, and decide/arms/rig/route components, FULL-C’s mechanism is strictly an additive trap-rescue mechanism over TIERB. TIERB losses cannot occur unless FULL-C introduces a secondary misdecision from a trap rescue. Settled enumeration proves that misPrimary triggers $cf \ge 0.5$ label filters, preventing false rescues. Thus, P4 is structurally guaranteed ($0$ losses) and P1 has virtually zero margin of failure unless the borderline band alters door preference orders catastrophically.
+*   **P3 (FULL-C minus TIERB $\ge +4$): HIGH RISK (Vulnerable).**
+    *   *Audit:* P3 requires FULL-C to out-rescue TIERB by at least 4 episodes across a 40-episode sample. By exhausting the ladder to seek borderline traps ($crossFrac \in [0.50, 0.65]$), the picker prioritizes *weaker signal traps* over strong traps ($cf > 0.65$). Borderline traps carry higher variance in actual structural rescue utility. If the fresh sample 57001–57040 has a low empirical density of borderline traps (or if TIERB already resolves those episodes without noise rescue), FULL-C will fail to generate a $+4$ delta.
+*   **P5 (FULL-C Compound $\ge 100\%$) vs. P6 (TIERA Compound $\le 50\%$): MODERATE TO HIGH RISK.**
+    *   *Audit:* Seed condition `seedIdx % 6 == 0` yields exactly $\lfloor 40/6 \rfloor = 6$ or $7$ compound episodes in the 40-block sample. With $N \approx 7$, P5 has zero tolerance for error (1 miss drops accuracy to $\sim 85.7\%$, failing P5). 
+    *   Because the two transient foreign doors point to *different clusters not in $M(u)$* and are *both removed before obs2*, correct PRESERVE guarantees FULL-C's observation processing cleans the transient graph before decision. However, TIERA's failure rate (P6 $\le 50\%$) depends heavily on TIERA’s sensitivity to transient edge memory. If TIERA's baseline memory decay accidentally purges transient edges before decision, TIERA may over-perform $50\%$, invalidating P6.
+
+---
+
+#### 2. Soundness of Spike Mechanisms
+
+*   **Borderline Band $[0.50, 0.65]$ Assessment:**
+    *   *Design Flaw:* Prioritizing `(i) first borderline trap room` *before* `(ii) first trap room (cf >= 0.5)` forces the picker to pick a weak trap even when a definitive, high-confidence trap ($cf \ge 0.8$) is available in the exhausted ladder. 
+    *   *Impact:* This artificially depresses the noise rescue signal quality. While acceptable as a stress test, it introduces anti-monotonicity into the noise picker ladder (weaker signals selected over stronger signals), which may muddy calibration analysis.
+*   **Compound NOISE Design Assessment:**
+    *   *Soundness:* **EXCELLENT.** Injecting *two* transient foreign doors to *distinct foreign clusters* outside $M(u)$ prior to `obs1` and removing both before `obs2` perfectly isolates transient graph pollution. 
+    *   Because correct PRESERVE requires graph state reconciliation between observations, this test strictly isolates whether the decision engine leaks phantom reachability paths into its execution route.
+
+---
+
+#### 3. Verdict & Specific Findings
+
+**VERDICT: CONDITIONAL PASS WITH PREDICTION AMENDMENTS**
+The spike draft is structurally sound as a calibration stress test, but Predictions P3 and P5 are overly brittle due to low sample sizes and anti-monotonic ladder mechanics.
+
+##### Key Findings & Required Adjustments:
+
+1.  **Re-calibrate P3 (Delta Risk):** In a 40-episode block with $N_{\text{compound}} \approx 7$ and forced borderline selection, a $+4$ net rescue constraint is statistically tight. If borderline traps fail to resolve main-path ambiguity, delta will compress to $+2$ or $+3$. *Recommendation:* Relax P3 to $\ge +3$ or extend the block size to $N=60$.
+2.  **Sample-Size Sensitivity in P5/P6:** `seedIdx % 6 == 0` generates only 6 or 7 compound episodes in `57001-57040`. High sample noise means 1 random TIERA path recovery invalidates P6. *Recommendation:* Explicitly evaluate P5/P6 over an extended sample size ($N \ge 100$) or evaluate compound episodes deterministically across all 40 seeds if compound robustness is the primary target.
+3.  **Ladder Anti-Monotonicity Warning:** Document that priority rule `(i)` explicitly tests *pessimal trap selection* (weakest valid signal first) rather than natural noise distribution.

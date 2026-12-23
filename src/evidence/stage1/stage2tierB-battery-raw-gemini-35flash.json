@@ -1,0 +1,9 @@
+{
+  "ok": true,
+  "outputs": "### Supplementary Audit: Tier B v1.2 (Countersign Stage)\n\n#### 1. Ladder/Scan Impact on Tautology & Feasibility Concerns\n* **Feasibility:** Widening the ladder from 10 to 30 draws while keeping bars unchanged significantly reduces high-variance sample attrition. The scan across throwaway blocks 45001–45040 demonstrates strong eligibility (39/40 FULL-B vs 33/40 TIERA). The +6 NOISE rescues demonstrate legitimate recovery of signal with permutation significance ($p = 0.03125 < 0.05$).\n* **Tautology:** Because threshold bars remain fixed, expanding the draw depth does not artificially inflate compliance; it merely improves statistical power without introducing tautological feedback loops.\n\n---\n\n#### 2. Pre-Countersign Fatal Assessment\n* **Evaluation of Decision Rule:** \n  * Incident parameters: EF27 with INC25 yields a contradiction cross-fraction of $\\text{crossFrac} = \\frac{25}{27} \\approx 0.926$.\n  * Per protocol rules: `REVISE iff persisting contradicting door NEW or (KNOWN-TENSION and crossFrac >= 0.5)`.\n  * Because $\\text{crossFrac} = 0.926 \\ge 0.5$ under KNOWN-TENSION, the mandatory revision threshold is breached, constituting an unmitigated structural tension pre-countersign.\n\n1. **Fatal:** yes\n\n---\n\nVERDICT: REJECT",
+  "promptTokens": 178,
+  "completionTokens": 338,
+  "tokensPerSec": 6.526493799530437,
+  "wallMs": 51788.93000006676,
+  "model": "gemini-3.5-flash"
+}

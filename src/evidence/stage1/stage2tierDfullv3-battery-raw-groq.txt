@@ -1,0 +1,76 @@
+**Hostile Review of Stage 2 Tier D‑full v3 Preregistration Draft (2026‑12‑22)**  
+
+---
+
+### 1. Executive Summary
+
+The draft is a *tangled, un‑countersigned, compute‑free* document that proposes three sweeping changes to a highly‑complex, already‑failed experiment. The authors claim that the changes will “fix” the v2.0 scan failures, but the evidence is thin, the logic is circular, and the gate arithmetic is *broken*. In short, the preregistration is **unacceptable**.  
+
+---
+
+### 2. Major Concerns
+
+| # | Issue | Why it matters | Fatal / Non‑Fatal |
+|---|-------|----------------|-------------------|
+| **(a)** | **Majority‑of‑strict‑wins firing** | Requiring ≥ 2 strict‑wins to fire is a *heuristic* that will suppress NOISE false‑revise but will also suppress many legitimate WRONG relabels. The picker still uses a plurality coalition, so a WRONG room that only one ruler strictly wins will *never* fire, leading to *under‑fire* and persistence. The asymmetry between picker and relabel logic is a recipe for bias. | **Non‑Fatal** (but major design flaw) |
+| **(b)** | **Distinct‑room WRONG slots** | Forcing WRONG episodes to use distinct rooms within a seed eliminates the very coupling that the authors claim to fix, but it also *drains* the WRONG sample size. Seeds with a single majority‑coalition room will now have *zero* WRONG slots, reducing power and skewing the FULL‑MESO vs. RESET comparison. | **Non‑Fatal** (but major power issue) |
+| **(c)** | **Tier‑2 reach ladder (distObs ≤ 24)** | Extending WRONG candidate reach to 24 steps doubles the probe‑step budget (≤ 28). Longer probes inflate the trav‑ruler counts, biasing the dynamic traversal statistics that drive the policy. The authors claim “probe‑economy” but in reality they are *inflating* the cost of each WRONG episode. | **Non‑Fatal** (but major bias & cost issue) |
+| **(d)** | **RESET fairness** | RESET resets L, tensions, and superseded claims every episode, whereas FULL‑MESO carries over persistence. This asymmetry is *not* a fair comparison; RESET is essentially a “no‑learning” baseline. The authors treat it as a legitimate competitor, which is misleading. | **Non‑Fatal** (but major fairness issue) |
+| **(e)** | **Gate arithmetic & attainability** | The gates are *not* met in the v2.0 scan: < 216 eligible, 159 FULL‑MESO, 48 NOISE, 33 + 53 WRONG, etc. The draft claims the three changes will “fix” this, but no evidence is provided. The gate logic itself is flawed: the “≥ RESET + 6” and “≥ TIERD2 + 6” conditions are impossible to satisfy given the current numbers. | **Fatal** |
+
+---
+
+### 3. Detailed Attack
+
+#### 3.1 Majority‑of‑Strict‑Wins Firing
+
+- **Logic Gap**: The authors argue that a single strict‑win on a NOISE room is problematic, but they ignore that a *single* strict‑win on a WRONG room is *exactly* what the policy needs to correct a mislabel. By raising the bar to two strict‑wins, they *bias* the system toward the majority of the three rulers, which may not align with the true label distribution.
+- **Empirical Evidence**: No simulation results are provided to show that ≥ 2 strict‑wins actually reduces NOISE false‑revise *without* increasing WRONG under‑fire. The claim is purely speculative.
+- **Resulting Bias**: The system will preserve many WRONG labels, leading to *persistence* that the authors claim to have eliminated. This undermines the entire premise of the experiment.
+
+#### 3.2 Distinct‑Room WRONG Slots
+
+- **Power Loss**: By forbidding a room from appearing in more than one WRONG episode, the authors effectively *halve* the WRONG sample size in many seeds. For single‑room seeds, WRONG becomes impossible, which is precisely the scenario the authors were trying to address.
+- **Pairing Integrity**: The FULL‑MESO vs. RESET comparison relies on *paired* WRONG episodes. Distinct‑room rules break this pairing because RESET may still present the same room in a WRONG episode, while FULL‑MESO cannot. The authors claim this fixes a coupling, but it actually *creates* a new asymmetry.
+- **Statistical Consequence**: The reduction in WRONG episodes will inflate variance and reduce the ability to detect true effects. The authors do not provide a power analysis to justify this trade‑off.
+
+#### 3.3 Tier‑2 Reach Ladder
+
+- **Probe‑Step Inflation**: The probe‑step budget is raised from ≤ 14 to ≤ 28. This doubles the traversal cost for each tier‑2 WRONG episode, which is *not* a “probe‑economy” but a *probe‑expansion*. The trav‑ruler, which counts traversal steps, will now be biased toward longer walks, potentially skewing the dynamic weighting system.
+- **Computational Cost**: Longer probes mean more simulation steps per episode, increasing runtime dramatically. The authors do not discuss the impact on compute resources or runtime.
+- **Validity**: The trav‑ruler is a core component of the policy. By altering its input distribution (longer walks), the authors risk invalidating the entire learning mechanism.
+
+#### 3.4 RESET Fairness
+
+- **Asymmetry**: RESET resets to genesis every episode, effectively erasing all learning. FULL‑MESO, on the other hand, carries over persistence. Comparing a “no‑learning” arm to a “learning” arm is a *misleading* baseline. The authors treat RESET as a legitimate competitor, but it is fundamentally different in design.
+- **Interpretation**: Any advantage of FULL‑MESO over RESET is *trivial* because RESET cannot learn. The authors should have used a *learning* baseline (e.g., a policy that also carries over persistence) for a fair comparison.
+
+#### 3.5 Gate Arithmetic & Attainability
+
+- **Gate Failure**: The v2.0 scan already failed all gates (eligible 213/240, FULL‑MESO 159/240, NOISE 48/80, etc.). The draft claims the three changes will “fix” this, but no new scan results are provided. The gate logic itself is impossible: FULL‑MESO must be ≥ RESET + 6 and ≥ TIERD2 + 6, but FULL‑MESO is *below* both RESET and TIERD2 in the v2.0 data.
+- **Fatality**: Gate failure is a *fatal* issue. A preregistration that cannot meet its own gates is fundamentally invalid. The authors have no evidence that the changes will bring the numbers into compliance.
+
+---
+
+### 4. Findings
+
+| Finding | Description | Severity |
+|---------|-------------|----------|
+| 1 | Eligible episodes < 216/240 | **Fatal** |
+| 2 | FULL‑MESO episodes < 205/240 | **Fatal** |
+| 3 | NOISE episodes < 66/80 | **Fatal** |
+| 4 | CHANGE+WRONG episodes < 137/160 | **Fatal** |
+| 5 | FULL‑MESO < RESET + 6 and < TIERD2 + 6 | **Fatal** |
+| 6 | Majority‑of‑strict‑wins firing may under‑fire WRONG | **Non‑Fatal** (major design flaw) |
+| 7 | Distinct‑room WRONG slots reduce power & break pairing | **Non‑Fatal** (major power issue) |
+| 8 | Tier‑2 reach ladder inflates probe steps & trav‑ruler bias | **Non‑Fatal** (major bias & cost issue) |
+| 9 | RESET fairness asymmetry | **Non‑Fatal** (major fairness issue) |
+| 10 | Overall design complexity & lack of reproducibility | **Non‑Fatal** (major design issue) |
+
+---
+
+### 5. Verdict
+
+**REJECT**
+
+The preregistration fails to meet its own gating criteria, which is a *fatal* flaw. The proposed changes are speculative, poorly justified, and introduce new biases and power problems. The design is overly complex, asymmetrical, and lacks reproducibility. Until the authors provide a new scan that satisfies all gates and a rigorous justification for each change, the draft cannot be accepted.

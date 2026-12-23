@@ -1,0 +1,25 @@
+**Reviewer:** Leg3 (Round 2)
+**Artifact:** Stage 2 Mini-Prereg (2026-12-21)
+
+### Technical Findings
+
+**1. v2 Type-Aware Gates (Attainability):**
+**RESOLVED.** The transition from a "paired-wins" bar (v1) to specific subset-correctness thresholds (NOISE $\ge 12/14$; CHANGE+WRONG $\ge 22/26$) removes the mathematical ceiling imposed by the `NONE` arm. The logic now correctly differentiates between "correctly preserving" (Noise) and "correctly revising" (Change/Wrong), making the gates mathematically attainable.
+
+**2. EVIDENCE-FILTER (EF) Arm (Isolation):**
+**OPERATIONAL.** The EF arm removes the theory ($T_0$) but retains the targeted probe and AND-persistence rule. By defining contradiction solely against the evidence book, it creates a necessary baseline. If `FULL` outperforms `EF` on `WRONG` seeds, it proves the system is using the *representation* (the mis-assignment) to trigger the revision, rather than just reacting to the presence of a door. Isolation is achieved.
+
+**3. Targeted-Probe AND-Persistence (Operationalization):**
+**OPERATIONAL.** The ambiguity of "$\ge 2$ visits" is replaced by a strict sequence: Observation 1 $\rightarrow$ Step to neighbor $\rightarrow$ Observation 2. The rule "REVISE iff contradicting door is present in **both** targeted observations" is a closed-form logic gate. No undefined terms remain.
+
+**4. Leakage / Confound / Bar Defects:**
+- **Leakage:** None detected. Seeds are fresh ($31001+$) and strictly partitioned.
+- **Confound:** The "dual-reachability" constraint for candidates (reachable within 8 steps with/without the door) effectively kills the "accidental discovery" confounder.
+- **Bar Defect:** The "memory is decoration" fallback (FULL $\approx$ NONE or FULL $\approx$ PARTIAL) is a necessary semantic guardrail.
+
+### Severity Log
+- **S0 (Fatal):** None.
+- **S1 (Critical):** None.
+- **S2 (Minor):** The "lost run" backstory is included in the artifact; while technically irrelevant to the math, it provides the necessary context for why Tier B exists as a fallback.
+
+### Verdict: ACCEPT as drafted.

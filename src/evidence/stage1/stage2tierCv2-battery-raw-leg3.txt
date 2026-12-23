@@ -1,0 +1,33 @@
+**Rival Analysis: Tier C v2.0 Calibration**
+
+The transition from v1.3 to v2.0 centers on the "WRONG" picker logic: moving from a 30-draw cap to a full candidate exhaustion. While this appears to be a robustness upgrade, it introduces a specific structural asymmetry between the different failure modes.
+
+### (a) The "Lottery" Risk of Zero-misPrimary Seeds
+The v1.3 data shows that 6/13 (approx. 46%) of WRONG failures were caused by the 30-draw cap. However, 4/13 (approx. 31%) were "zero-misPrimary" seeds. 
+*   **Analysis:** Ladder-exhaustion solves the *reachability* problem for seeds with rare qualifying rooms, but it does nothing for seeds where $\text{misPrimary}$ is false for all visited rooms. 
+*   **Quantification:** If $\sim 30\%$ of the WRONG pool is fundamentally ineligible by design (fenced), Gate 1 remains a lottery. In a 13-seed sample, a variance of $\pm 2$ seeds in the "ineligible" category can swing the result from a PASS to a FAIL. Because the "zero-misPrimary" rate is pooled at $\sim 15\text{--}30\%$ of the total WRONG population, the "luck of the draw" regarding seed composition persists.
+
+### (b) Bias in Episode Selection
+In v1.3, the first qualifying room found within the first 30 random draws was selected. In v2.0, the *entire* candidate list (up to 43 rooms) is shuffled, and the first qualifying room is taken.
+*   **Impact:** This is mathematically identical to the v1.3 process *provided* at least one qualifying room exists within the first 30 draws.
+*   **Bias:** For seeds that only qualify at draw 34 or 35, v2.0 now captures them. However, because the selection is still "first in shuffled order," there is no systematic bias toward specific room types (e.g., distance or label) other than increasing the probability of a WRONG hit. This actually *stabilizes* the WRONG rate by removing the artificial cap, making the result more representative of the seed's true nature rather than the picker's luck.
+
+### (c) Picker-Conditioned Stacking
+There is a glaring asymmetry in the v2.0 logic:
+*   **NOISE:** Trap-seeking (prioritizes $\text{crossFrac} \ge 0.5$).
+*   **WRONG:** Exhaustive (prioritizes the first qualifying $\text{misPrimary}$ room).
+*   **Result:** The "Conditioned Cell" effect is compounded. NOISE is actively hunting for specific trap profiles, while WRONG is now a "vacuum" that catches any qualifying room regardless of how deep it is in the shuffle. This means the "Picker-Conditioned" nature of these cells is not just a side effect—it is the primary driver of the result.
+
+### (d) Fencing Honesty
+The claim that the WRONG cell is "picker-conditioned" is honest, but the "fencing" claim (that zero-misPrimary seeds are ineligible) is a double-edged sword. By admitting that some seeds are "fenced" (ineligible), the author admits that the test is not purely measuring the algorithm's performance, but rather the *seed's compatibility* with the picker's logic.
+
+***
+
+### FINAL VERDICT: $\text{PARTIAL ACCEPT}$
+
+The move to ladder-exhaustion is a technically sound improvement that reduces "random noise" failures. However, it does not solve the fundamental "lottery" aspect of seed selection.
+
+**Findings:**
+1.  **Severity Low:** Ladder-exhaustion removes the 30-draw bottleneck, making the WRONG rate more consistent across different runs of the same seed.
+2.  **Severity Medium:** The "Zero-misPrimary" pool ($\sim 15\text{--}30\%$) still renders the gate a lottery, as the success of a block depends heavily on the ratio of "fenced" seeds.
+3.  **Severity Medium:** The asymmetry between NOISE (trap-seeking) and WRONG (exhaustive) confirms that the results are heavily picker-conditioned, reducing the "generalizability" of the calibration.

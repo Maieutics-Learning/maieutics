@@ -1,0 +1,32 @@
+This is a formal attack on the **Tier C v2.0 Confirmatory Draft**. The objective is to identify statistical fragility and arbitrary gating that could lead to a "false negative" (failure to pass) or "false positive" (passing via noise) in the upcoming seed run (55001-55020).
+
+### Verdict: HIGH RISK / FRAGILE
+The draft relies on "pooled" averages to justify gates that are highly sensitive to block-level variance. The "attainability" claims are overly optimistic, masking a high probability of failure on Gate 4 (Rescues) and Gate 1 (Total Score) due to the observed volatility in trap prevalence.
+
+---
+
+### Findings
+
+#### 1. The "Donor Band" Arbitrariness (Severity: Medium)
+The donor bands are defined as $\text{calib prop} \pm 0.25$, clipped. This is a crude instrument.
+*   **The Issue:** A $\pm 0.25$ swing is massive for a $0.600$ baseline (covering $0.35$ to $0.85$), yet the draft cites a "fused-conf" failure on donor bands as precedent. If the bands are this wide, the "failure" of the previous run was likely not due to the band width, but to a fundamental shift in donor distribution.
+*   **The Risk:** By using a fixed $\pm 0.25$ rather than a proportional standard deviation (e.g., $2\sigma$ based on the 40-sample calib), the draft ignores the fact that $0.25$ is "too loose" for some metrics and "too tight" for others. It creates a facade of rigor while being mathematically arbitrary.
+
+#### 2. The Rescue Gate $\text{P}(\ge 2)$ Fallacy (Severity: High)
+The draft claims a $75\text{--}80\%$ probability of $\ge 2$ rescues based on a pooled rate of $0.36/\text{seed}$.
+*   **The Attack:** The pooled average is a lie. The provided block variance ($\text{8/14, 6/14, 1/14, 3/14, 7/14}$) shows the distribution is not IID (Independent and Identically Distributed).
+*   **The Reality:** If the seeds for the Confirmatory run are drawn from a "low-trap" block (like the $1/14$ or $3/14$ blocks), the expected rescues drop to $\approx 0.7\text{--}1.5$. In a $1/14$ block scenario, $\text{P}(\ge 2 \text{ rescues})$ collapses from $80\%$ to roughly $20\%$.
+*   **Conclusion:** Gate 4 is a "luck-of-the-draw" gate. Passing it doesn't prove TIER-C superiority; it only proves the seed range was "trap-dense."
+
+#### 3. Joint Attainability Crisis (Severity: Critical)
+The draft treats Gates 1, 2, and 3 as independent, but they are coupled via the "ineligible" rate.
+*   **The Math:** To pass Gate 1 ($\text{FULL-C} \ge 18/20$), the system can only afford $2$ misses.
+*   **The Conflict:** If the "Zero-misPrimary WRONG rate" is $0.14$, the expected number of ineligible WRONGs in 20 seeds is $\approx 2.8$.
+*   **The Result:** If the system hits the *average* ineligibility rate, it is statistically likely to fail Gate 1 regardless of the "Picker" performance. To pass $\text{FULL-C} \ge 18$, the run must be "lucky" regarding ineligibles. This makes the "Confirmatory" nature of the test invalid; it's not confirming performance, it's filtering for low-noise samples.
+
+#### 4. Rig Derivation Validity (Severity: Low)
+The derivation of $\text{rig} \le 15/20$ based on $\text{calib } 24/40$ is a simple linear projection ($0.60 \times 20 = 12$).
+*   **Verdict:** This is the only sound part of the draft. However, since it is not gated (only reported), it doesn't save the fragility of the other gates.
+
+### Summary of Attack
+The Confirmatory draft is **statistically unstable**. It mistakes "pooled averages" for "guaranteed rates," ignoring the high variance in trap prevalence and ineligibility.

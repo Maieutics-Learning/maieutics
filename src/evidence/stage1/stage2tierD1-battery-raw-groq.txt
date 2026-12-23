@@ -1,0 +1,35 @@
+### Rival Review: Tier D0.1 Draft
+
+**1. Gate Arithmetic & Denominators**
+- **Calibration Seeds (61001–61040):** The distribution is N14 (NOISE), C13 (CHANGE), W13 (WRONG). $14+13+13 = 40$. The math holds.
+- **Gate 4 Logic:** Requires $\text{FULL-D1} \ge \text{TIERD2} + 2$. Since the draft asserts "losses = 0 structural," this gain must come exclusively from the "rescue cells" (NOISE dissent and WRONG consensus). If the picker doesn't supply enough $\text{mis\_maj}$ rooms, this gate becomes a mathematical impossibility.
+
+**2. The "Losses = 0" Claim (Structural Analysis)**
+- The draft claims $\text{FULL-D1} \ge \text{TIERD2}$ structurally.
+- **NOISE rescue:** $\text{TiersD2}$ revises (incorrectly) $\to \text{FULL-D1}$ preserves (correctly). Gain: +1.
+- **WRONG rescue:** $\text{TiersD2}$ preserves (incorrectly) $\to \text{FULL-D1}$ revises (correctly). Gain: +1.
+- **The Risk:** If a room is $\text{mis\_maj}$ (majority dissent), $\text{FULL-D1}$ is programmed to REVISE if a persisting known door to a coalition ruler's plurality exists. If the "correct" action for a $\text{mis\_maj}$ room were actually PRESERVE, $\text{FULL-D1}$ would lose to $\text{TIERD2}$. However, per the "WRONG" picker definition, $\text{mis\_maj}$ rooms are explicitly designed to be "WRONG" (requiring REVISE). Thus, the structural claim holds *provided* the labels/truth are aligned with the $\text{mis\_maj}$ state.
+
+**3. Majority Coalition Edge Cases**
+- **All-zero traversal:** The draft handles this: "no labelled doors (or, for t, all-zero traversal mass) $\to q_r = p$." This prevents null-pointer errors in the traversal ruler.
+- **Tie Mass:** "Ties $\to$ smallest cluster id everywhere." This is a stable, deterministic tie-break.
+- **Coalition Door Availability:** $\text{FULL-D1}$ revises if $\exists$ persisting known door to a room labelled $q_r(u)$ for *some* $r \in C(u)$. This means if *any* of the dissenting rulers' favorites are present, the trigger fires. This is a high-sensitivity trigger.
+
+**4. Picker Supply vs. Eligibility (The 37/40 Problem)**
+- **The Tension:** $\text{NOISE}$ rooms require $\neg\text{mis\_maj}$. $\text{WRONG}$ rooms require $\text{mis\_maj}$.
+- To hit $37/40$ eligibility, the graph must consistently generate rooms that are either:
+    1. Purely aligned ($\text{mis\_maj}$ is false) and have a foreign door candidate.
+    2. Heavily conflicted ($\text{mis\_maj}$ is true) and have a persisting known door to a plurality cluster.
+- **The Danger:** If the "semantic ruler" and "traversal ruler" usually agree, $\text{mis\_maj}$ (requiring $\ge 2$ rulers to disagree with primary) will be rare. If $\text{mis\_maj}$ is rare, the $\text{WRONG}$ category may fail to produce eligible rooms, crashing the total eligibility below $37/40$.
+
+**5. Undefined/Ambiguous Terms**
+- **"labels0"**: Used throughout, but not explicitly defined (presumably the ground-truth labels of the rooms).
+- **"distObs≤10"**: Not explicitly defined if this is Manhattan, Euclidean, or graph-distance (though likely graph-distance given the context of "visited rooms").
+
+### Final Verdict
+
+**PARTIAL**
+
+**Findings:**
+1. **(Logic)** The "Losses = 0" claim is structurally sound because the picker explicitly filters for the conditions ($\text{mis\_maj}$ vs $\neg\text{mis\_maj}$) that separate $\text{FULL-D1}$'s behavior from $\text{TIERD2}$'s.
+2. **(Risk)** There is a high probability of **Eligibility Failure**. The requirement for $\text{mis\_maj}$ to trigger a `WRONG` room is a stringent condition. If the rulers are too consistent, the

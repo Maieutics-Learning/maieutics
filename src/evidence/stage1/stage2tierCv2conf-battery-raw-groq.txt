@@ -1,0 +1,25 @@
+**Verdict:** PARTIAL – the draft contains several mis‑specified or unrealistic gates that must be corrected before it can be accepted.
+
+---
+
+### Findings
+
+| # | Issue | Description | Severity |
+|---|-------|-------------|----------|
+| 1 | **Gate 2 (NOISE ≥ 6/7)** | The NOISE rescue rate is ≈ 0.32 per seed. The probability of ≥ 6 rescues out of 7 is only ~0.5 %. Requiring 6/7 rescues is therefore practically impossible and the gate is mis‑specified. | **High** |
+| 2 | **Gate 4 (FULL‑C ≥ TIERB+2 AND ≥ EF+3 AND ≥ INCORRECT+3)** | • “EF+3” and “INCORRECT+3” refer to donor‑prop bands, not to counts of successful seeds, so the comparison is nonsensical. <br>• “TIERB+2” is a trivial lower bound (≥ 2) and redundant with Gate 1. <br>• The gate mixes FULL‑C (a success count) with donor‑prop bands, violating the scoring convention that each gate must compare like‑type quantities. | **High** |
+| 3 | **Gate 4 (redundancy & inconsistency)** | Even if the band references were corrected, Gate 4 would still be redundant with Gate 1 (FULL‑C ≥ 18/20) unless the band‑derived thresholds exceed 18, which is unlikely. | **Medium** |
+| 4 | **Gate 6 (Rig ≤ 16/20)** | The rig threshold is set at 16/20, which is 80 % of the 20‑seed block. While the draft explains the rationale (≈ 1.8 σ above the calibration mean), the wording “reported‑collapsed check” could be clearer. The gate itself is consistent with the stated rig rate (24/40 = 0.60 → 12/20 expected). | **Low** |
+| 5 | **Denominator consistency** | All gates use fixed denominators (20, 7, 13) and ineligible seeds are counted as incorrect in every numerator, matching the calibration scoring convention. | **None** |
+| 6 | **Band definitions** | Donor‑prop bands are correctly derived as calib prop ± 0.25, clipped to [0, 1], and Gate 5 correctly enforces them. | **None** |
+
+---
+
+### Recommendations
+
+1. **Revise Gate 2** – either lower the threshold to a realistic value (e.g., ≥ 2/7) or remove the gate if it is not essential.
+2. **Re‑design Gate 4** – replace the band references with actual success counts for the relevant seed types, or remove the gate if it duplicates Gate 1.
+3. **Clarify Gate 6 wording** – ensure the “reported‑collapsed check” terminology is unambiguous.
+4. **Re‑validate all gates** against the latest calibration data to confirm that the thresholds are attainable and statistically justified.
+
+Once these corrections are made, the preregistration can be considered for full acceptance.

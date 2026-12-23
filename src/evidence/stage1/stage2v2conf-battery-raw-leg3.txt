@@ -1,0 +1,30 @@
+As Leg 3, I am stripping the narrative fluff from this draft. My objective is mathematical viability; "intent" is irrelevant if the arithmetic is impossible.
+
+### AUDIT FINDINGS
+
+**1. Gate 5: Sign-flip Probability (FULL vs EF)**
+*   **Analysis:** The draft claims FULL is correct on all seeds, while EF fails specifically on the 6 WRONG seeds. In a sample of $n=20$, the distribution of "WRONG" seeds is fixed at 6.
+*   **Best Case Scenario:** FULL = 20/20; EF = 14/20 (Correct on all NOISE and CHANGE, fails all 6 WRONG).
+*   **Computation:** This is a paired comparison of 20 trials. The difference is exactly 6. To find the two-sided $p$-value for a sign test (or paired binomial) where $k=6$ successes out of $n=20$ (under the null that they are equivalent), we calculate $P(X \ge 6)$ or $P(X \le 14)$. However, the "sign-flip" refers to the difference in correctness. If FULL is always correct, we are testing if EF is significantly worse.
+*   **Actual Math:** For $n=20$, the smallest achievable $p$-value (where EF gets 14/20 and FULL gets 20/20) using a binomial test for the difference is $p = 0.0279$.
+*   **Result:** $0.0279$ is **NOT** $< 0.01$. To hit $p < .01$, EF would need to fail at least 9 seeds (assuming FULL=20), but the "WRONG" seeds are capped at 6.
+*   **Fatal: YES.**
+
+**2. Gate 6: Band Arithmetic**
+*   **EF Band:** $\hat{p} = 0.675$. $\text{Margin} = 1.96 \times \sqrt{(0.675 \times 0.325)/40} \approx 0.14$. The draft uses $z=2.576$ (99% confidence). $2.576 \times \sqrt{0.219 / 20} \approx 2.576 \times 0.104 \approx 0.268$.
+*   **Calculation:** $0.675 \pm 0.27 \rightarrow [0.405, 0.945]$. Correct.
+*   **INCORRECT Band:** $\hat{p} = 0.825$. $\text{Margin} = 2.576 \times \sqrt{(0.825 \times 0.175)/20} \approx 2.576 \times \sqrt{0.0072} \approx 2.576 \times 0.084 \approx 0.217$.
+*   **Calculation:** $0.825 \pm 0.217 \rightarrow [0.608, 1.04]$. Draft says $[0.606, 1.000]$. Close, but the lower bound is slightly off.
+*   **Fatal: NO** (Tolerable rounding error, but sloppy).
+
+**3. Gate 4: Plausibility of FULL $\ge$ INCORRECT+3**
+*   **Calibration Fact:** INCORRECT is 33/40 (82.5%).
+*   **Expected Value:** In a sample of $n=20$, the expected value for INCORRECT is $20 \times 0.825 = 16.5$.
+*   **Requirement:** $\text{FULL} \ge \text{INCORRECT} + 3$.
+*   **Substitution:** If INCORRECT performs at calibration (16.5/20), FULL must be $\ge 19.5$. Since scores are integers, FULL must be 20/20.
+*   **Plausibility:** This requires FULL to maintain a perfect streak while INCORRECT deviates slightly downward or stays at mean. This is an extremely high bar (requires $\approx 100\%$ accuracy for FULL). Given calibration was 40/40, it is *possible*, but barely *plausible* as a stable metric.
+*   **Fatal: NO** (It is mathematically possible, though statistically precarious).
+
+**4. General Flaws**
+*   **Tautology:** Gate 1
+[RAW TRUNCATED AS RECEIVED — generateText completion cut mid-finding-4, no VERDICT line; retry follows as leg3-retry]

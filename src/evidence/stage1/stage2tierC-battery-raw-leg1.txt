@@ -1,0 +1,41 @@
+**Membership/Plurality/misPrimary/Foreign Definitions:**
+*   Membership $M(u) = \{p(u)\} \cup \{\text{labels0}[x] : x \in \text{notebook}(u) \text{ labelled}\}$
+*   Plurality $q(u) = \text{cluster with most labelled notebook doors from } u$ (ties: smallest cluster id; none $\to q=p$)
+*   misPrimary: $q \neq p$
+*   Foreign door: $\text{labels0}[x] \notin M(u)$
+
+**Picker Eligibility per Type:**
+*   All rooms ladder30 $\text{distObs} \le 10$, $\text{distTrue} \le 8$.
+*   Ineligible: incorrect-all (reason-coded).
+*   NOISE/CHANGE: foreign candidate door (CHANGE also true non-edge cross-truth) AND not misPrimary.
+*   WRONG: misPrimary AND known notebook door to $q$-labelled room.
+
+**FULL-C Decide:**
+*   REVISE iff persisting foreign door OR (misPrimary AND persisting known door to $q$-cluster room); else PRESERVE.
+
+**Arms:**
+*   FULL-C, TIERB (TierB lineage verbatim control), TIERA flat, EF, INCORRECT, NONE, PARTIAL; rig shuffled FULL-C reported.
+
+**Seeds/Rotation:**
+*   Calib seeds 51001-51040.
+*   Scan throwaway 48001-48040.
+*   Conf 52001-52020 (reserved).
+
+**Calib Gates:**
+*   N14/C13/W13 gates:
+    *   FULL-C $\ge 37/40$
+    *   NOISE $\ge 12/14$
+    *   CHG+WRONG $\ge 22/26$
+    *   FULL-C $\ge \text{TIERB}+2$ AND $\ge \text{EF}+4$ AND $\ge \text{INC}+4$
+*   Sign-flip descriptive; rig $\le 29$ reported; route reported-only.
+*   Scan (pre-countersign): eligible $\ge 35/40$ AND FULL-C $\ge \text{TIERB}+2$ (report-only).
+
+**Chain Order:**
+*   baseline $\to$ bigger $\to$ harder.
+*   (Note: edge-weights deferred to Tier D is not in draft).
+
+**MISMATCHES VS TIER B FACTS:**
+*   **FULL-C Decide Logic:** Draft states REVISE iff persisting foreign door OR (misPrimary AND persisting known door to $q$-cluster room). TIER B FACTS state REVISE iff persisting labels0-crossing NEW door or KNOWN-TENSION with $\text{crossFrac} \ge 0.5$. These logic sets are not identical.
+*   **Calib/Conf State:** Draft defines gates for FULL-C $\ge 37/40$. TIER B FACTS confirm FULL-B 37/40 (37/37 eligible), but note TIERB conf STOP (+1 vs needed +2).
+
+VERDICT: DISCREPANCIES FOUND

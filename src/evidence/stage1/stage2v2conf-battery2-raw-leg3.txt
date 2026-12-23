@@ -1,0 +1,11 @@
+1. **Sign Pattern Recompute**: $k=5$ all-positive $\implies p = 1/2^5 = 0.03125$ (Pass). $k=6$ with one sign flip $\implies$ the sum of signs is $4$ (or $-4$). The number of patterns with $|\text{sum}| \ge 4$ is $2 \times \binom{6}{5} + 2 \times \binom{6}{6} = 12 + 2 = 14$. $p = 14/64 = 0.21875$ (Fail). The gate is attainable only if $k \le 5$ or the pattern is highly skewed. **Fatal: No.**
+
+2. **Null Case**: `pairedPermP` filters nonzero diffs. If all diffs are zero, the filtered list is empty, $k=0$. The loop `2^0` executes once, $|0| \ge |0|$ is true, $p = 1/1 = 1.0$. `permPLT05` returns `false`. Handled. **Fatal: No.**
+
+3. **Twin Check**: Sorting neighborhoods only verifies that the *degree sequence* of each node's neighborhood matches. This is a necessary but **insufficient** condition for graph isomorphism. It fails to detect non-isomorphic graphs with identical sorted neighborhood profiles (e.g., certain strongly regular graphs). It does not strictly verify isomorphism. **Fatal: Yes.**
+
+4. **PASS Logic**: Driver states "band+twin added before PASS line." Boolean values are maintained. No non-boolean injection detected. **Fatal: No.**
+
+5. **Residuals**: The "Calibration pattern" specifies EF fails 6 seeds. With $N=20$, $k = 20 - 6 = 14$ (if only 6 failed) or $k=6$ (if 6 were the only non-zeros). If $k=14$, the sign-flip gate (5) is statistically impossible to pass unless the data is perfectly monotonic. The gap between the calibration pattern (EF fails 6) and the gate requirement ($p < .05$) suggests the "best case" is actually a failure case. **Fatal: Yes.**
+
+VERDICT: REJECT

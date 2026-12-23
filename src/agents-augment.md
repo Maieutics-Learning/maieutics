@@ -96,3 +96,5 @@ absolute bars miscalibrated, null has a nonzero floor), `src/evidence/stage0/sta
   absolute meter levels; report effect sizes, never gate them.
 - File bit-identical reruns + a full seed trace (seed-7-class = the filed per-seed
   trace file, e.g. the seed-7 1000-step trace) with the ledger.
+
+- GEMINI POOL LESSON (2026-12-21, Tier B countersign): when a Gemini model id fails (high-demand/timeout/retired), ALWAYS probe multiple ids before declaring the leg unreachable: try gemini-3.5-flash-lite (needs thinkingBudget>0, e.g. 1024), gemini-flash-latest (pool MODEL_DEFAULT), AND gemini-3.5-flash (non-lite; slow ~50s but live when lite/latest are saturated). Retired ids (2.5-flash/2.5-flash-lite/2.0-flash) error as unavailable-to-new-users — do not retry those. Save every attempt raw verbatim.

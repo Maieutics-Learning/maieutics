@@ -1,0 +1,12 @@
+{
+  "leg": "lite",
+  "res": {
+    "ok": true,
+    "outputs": "**INDEPENDENT AUDITOR REPORT (GEMINI TIER B CONF)**\n\n**(a) P(FULL-B $\\ge$ 18/20) & Expected Total:**\n* **Expected Eligible Total:** $7 (\\text{NOISE}) + 7 (\\text{CHG}) + 6 \\times (10/13) (\\text{WRONG}) = 14 + 4.615 = 18.615 / 20$. \n* Given FULL-B is 100% perfect on eligible seeds in calibration ($37/37$), the effective success probability $p \\approx 18.615/20 = 0.9308$. \n* Using a binomial distribution ($n=20, p=0.9308$), $P(\\text{FULL-B} \\ge 18/20) = P(18) + P(19) + P(20) \\approx 0.245 + 0.347 + 0.233 = \\mathbf{0.825}$ (82.5%). Expected score is **18.6**.\n\n**(b) O1 Sign-Flip & Rescues:**\n* **$P(\\ge 2 \\text{ rescues})$:** For $n=7$ NOISE seeds with rate $5/14 \\approx 0.357$, expected rescues = $2.5$. $P(\\ge 2) = 1 - [P(0) + P(1)] = 1 - [0.043 + 0.171] = \\mathbf{0.786}$ (78.6%).\n* **Min Two-Sided $p$-values ($n=7$, null $p=0.5$):**\n  * $k=2$: $58/128 = \\mathbf{0.453}$\n  * $k=3$: $128/128 = \\mathbf{1.000}$ (CDF $\\le 3$ is $0.5$, two-sided doubles to 1.0)\n  * $k=5$: $58/128 = \\mathbf{0.453}$\n  * $k=6$: $16/128 = \\mathbf{0.125}$\n\n**(c) Bands Verification ($z=2.576, n=20$):**\nUsing Wald/Normal approximation SE formula $\\sqrt{p(1-p)/20}$:\n* **TIERA (0.8):** $0.8 \\pm 2.576(0.0894) = [0.5699, 1.03] \\rightarrow \\mathbf{[0.570, 1.000]}$ (Verified).\n* **EF (0.675):** $0.675 \\pm 2.576(0.1047) = [0.4047, 0.9453] \\rightarrow \\mathbf{[0.405, 0.945]}$ (Verified).\n* **INC (0.575):** $0.575 \\pm 2.576(0.1105) = [0.2897, 0.8603] \\rightarrow \\mathbf{[0.290, 0.860]}$ (Verified).\n\n**(d) EF+3 / INC+3 / TIERA+2 Feasibility:**\nBased on calibration baselines (FULL-B: 37, TIERA: 32, EF: 27, INC: 23 out of 40):\n* FULL-B vs TIERA margin: $37 - 32 = +5$ (Required $\\ge 2$) — **Feasible**.\n* FULL-B vs EF margin: $37 - 27 = +10$ (Required $\\ge 3$) — **Feasible**.\n* FULL-B vs INC margin: $37 - 23 = +14$ (Required $\\ge 3$) — **Feasible**.\n\n**(e) Fatals:**\n* Numbered Fatal: no. (All gate thresholds, statistical margins, and band calculations check out within acceptable stochastic bounds).\n\nVERDICT: ACCEPT",
+    "promptTokens": 471,
+    "completionTokens": 985,
+    "tokensPerSec": 71.41779920047847,
+    "wallMs": 13792.115000009537,
+    "model": "gemini-3.5-flash-lite"
+  }
+}

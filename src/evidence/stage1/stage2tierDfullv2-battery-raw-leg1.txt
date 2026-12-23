@@ -1,0 +1,31 @@
+### Comprehension Audit
+
+**1. The two v2.0 changes (verbatim):**
+*   **Change 1 — per-ruler relabel contest (replaces combined-mass contest):** "For room u under arm labels L, ruler r ∈ {c,s,t}, cluster γ: mass_r(u,γ) = Σ_{x∈doors(u), L(x)=γ} w_r(u,x), with w_c=1 (count), w_s=s(u,x) (semantic similarity), w_t=trav(u,x) (dynamic traversal count). Coalition C(u) = {r : q_r(u) ≠ L(u)} as v1.0 (q_r plurality under ruler r's own weights; ties smallest id; all-zero mass → q_r=L(u)). **Relabel fires iff ∃ r ∈ C(u) with mass_r(u, q_r(u)) > mass_r(u, L(u))** (strict, under ruler r's own weights). Among firing rulers, r* = first in fixed order (c, s, t); new label = q_{r*}(u). Tie under every dissenting ruler → PRESERVE (incumbent inertia, unchanged)."
+*   **Change 2 — presentation supply fix (room reuse with different door):** "The presentation track no longer excludes already-presented **rooms**; it excludes already-presented **(u,v) door pairs**. A room may be presented again in a later episode provided a different qualifying door v exists (all other picker rules unchanged: majority profile on genesis labels0, current-position distObs≤10/distTrue≤8, NOISE trap-first cf_c≥0.5 ≤30 draws fallback first-eligible, WRONG exhausts, rng stream mulberry32(seed*7919+31337))."
+
+**2. Unchanged from v1.0:**
+*   **Mesostructure state:** {L[48]; doors[u] notebooks; entered set; dynamic trav; genesis-fixed semSim maps + on-demand s for adopted doors; genesis costDist0; tensions[]; superseded[]; investigations}.
+*   **Decide — FULL-MESO steps:**
+    1.  Foreign present: cheapest x* (min costDist0, ties smallest id); if costDist0[x*]≤3 INVESTIGATE (walk u→x*→u, trav recorded, doors(x*) observed into notebook, x* entered; step total ≤14 asserted). REVISE-adopt: add (u,x*) to doors[u] if absent; tension recorded resolved. Action REVISE.
+    2.  No foreign, C(u)≠∅: per-ruler contest (Change 1) $\rightarrow$ REVISE-relabel with supersede edit, else PRESERVE.
+    3.  No foreign, no dissent (or L(u)='u'): PRESERVE.
+*   **RESET:** "identical policy/investigations/book-retained; L/tensions/superseded reset to genesis every episode."
+*   **Arms:** FULL-MESO (champion), RESET, TIERD2, TIERB, TIERA, EF, INCORRECT, NONE, PARTIAL, RIG.
+
+**3. Gates, Seeds, and Scan:**
+*   **Calibration Gates:**
+    1. Eligible episodes $\ge 216/240$.
+    2. FULL-MESO $\ge 205/240$.
+    3. NOISE $\ge 66/80$.
+    4. CHANGE+WRONG $\ge 137/160$.
+    5. FULL-MESO $\ge$ RESET+6 AND $\ge$ TIERD2+6.
+    6. Sign-flip FULL-MESO−RESET descriptive. Rig $\le 200/240$ reported-collapsed.
+*   **Seed Blocks:**
+    *   Calibration: 67001–67040.
+    *   Confirmatory: 68001–68020.
+    *   Feasibility scan: 66001–66040.
+*   **Feasibility Scan Criteria:** "eligible $\ge 216/240$ AND FULL-MESO $\ge$ RESET+4 (report-only)."
+
+**Inconsistencies/Ambiguities:**
+*   None detected. The transition from v1.0 (combined-mass) to v2.0 (per-ruler strict win) is clearly

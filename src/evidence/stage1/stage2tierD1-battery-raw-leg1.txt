@@ -1,0 +1,37 @@
+### Comprehension Audit
+
+**1. Run/Episode Structure & Presentation Track**
+*   **Run Structure:** Per seed, one run consists of Genesis (episode 0 setup) followed by 6 episodes (ep = 0..5).
+*   **Presentation Track:** The sequence of (u_ep, v_ep, type_ep) is fixed in advance from the genesis book/labels0 for all arms. It uses a D0.1 majority-profile picker (¬mis_maj for NOISE/CHANGE; mis_maj + coalition door for WRONG; distObs≤10 from genesis endpoint; door candidates distTrue≤8; NOISE trap-first cf≥0.5 within ≤30 draws; WRONG exhausts). Rooms already presented in a seed are excluded from later episodes. RNG is `mulberry32(seed*7919+31337)`.
+*   **Arm-Independence:** Arms run as separate simulations with their own resident states over this shared presentation sequence; divergence of state is the measured persistence.
+
+**2. Mesostructure State, Lineage, Kill-Conditions, and Masses**
+*   **State:** `{ L same as: L[48] current labels, doors[u] notebook door lists, entered set, trav counts, semSim maps, costDist, tensions[], superseded[], investigations count }`.
+*   **Lineage/Dependents:**
+    *   **Theory Nodes:** Membership claims `member(u → L(u))`.
+    *   **Provenance Edges:** Door observations supporting a claim; `lineage(u)` = supporting doors with trav/sem masses per cluster.
+    *   **Dependents:** `dependents(u)` = entered rooms $v \neq u$ (where $L(v)$ is labelled) whose notebook doors include $u$.
+    *   **Blast Radius:** `blast(u)` = $|dependents(u)|$.
+*   **Kill-Conditions:** A claim `member(u→c)` is killed by:
+    1.  A persisting foreign door at $u$ (confirmed by investigation if cheap, else double observation obs1∩obs2).
+    2.  A challenger cluster whose combined provenance mass at $u$ strictly exceeds the incumbent's.
+    *   *Result:* Supersede edge recorded; claim replaced; old edge retained as superseded history.
+*   **Masses:**
+    *   `support(u) = Σ_{x∈doors(u), L(x)=L(u)} ( trav(u,x) + s(u,x) )`
+    *   `challenger_r(u) = Σ_{x∈doors(u), L(x)=q_r(u)} ( trav(u,x) + s(u,x) )` for ruler $r \in C(u)$.
+    *   Weights for travelling provenance and geometric similarity are unit weight (1) each.
+
+**3. FULL-MESO Decide Policy**
+*   **Step 1 (Foreign Door):** If a persisting door $x$ exists where $L(x)$ is labelled and $L(x) \notin M_L(u)$:
+    *   Identify cheapest door $x^* = \text{argmin costDist0}[x]$.
+    *   If $\text{costDist0}[x^*] \le 3 \rightarrow$ **INVESTIGATE**: walk $u \rightarrow x^* \rightarrow u$, record trav pairs, observe doors($x^*$) into notebook. (Total probe-step $\le 14$).
+    *   **REVISE-adopt**: Add $(u, x^*)$ to `doors[u]`, record provenance, resolve tensions. Action: REVISE.
+*   **Step 2 (Dissent):** If no foreign door but $C(u)$ is non-empty:
+    *   **REVISE-relabel** iff $\max_r \text{ challenger\_r}(u) > \text{support}(u)$.
+    *   *Edit:* Supersede `member(u→L(u))` by `member(u→q_r*)` where $r^*$ is argmax challenger. Record superseded edge and resolved tensions.
+    *   Else $\rightarrow$ **PRESERVE** (record unresolved tensions).
+*   **Step 3 (Clean):** No foreign door and no dissent $\rightarrow$ **PRESERVE**.
+
+**4. Arms and RESET Definition**
+*   **Arms:** FULL-MESO, RESET, TIERD2, TIERB, TIERA, EF, INCORRECT, NONE, PARTIAL, RIG.
+*   **RESET:** Uses identical policy to FULL-MESO (including investigations and book growth), but

@@ -1,0 +1,29 @@
+### Independent Rival Audit: Tier C v2.0 Generation Fix
+
+#### Verdict
+**PASS WITH RESERVATION (Fenced Structural Risk).** 
+The v2.0 generation-side fix is analytically sound for its targeted failure mode, but leaves an unmitigated structural floor of ineligible seeds that must remain strictly governed by the stated negative scope and fencing protocols.
+
+---
+
+### Numbered Findings
+
+#### 1. Principled vs. Threshold-Fitting (Exhaust-Ladder for WRONG)
+* **Finding:** **Principled.** 
+* **Rationale:** The 30-draw cap in v1.3 acted as an arbitrary truncation artifact. Because the candidate pool (visited rooms with `distObs <= 10`) naturally contains 38–43 rooms, capping draws at 30 meant valid WRONG candidates residing later in the randomized permutation were artificially clipped (specifically accounting for the 2/13 calibration failures at draws 34/35). Exhausting the candidate list aligns the picker mechanics with the true bounds of the local explored neighborhood rather than chasing a specific numerical metric.
+
+#### 2. Quantification of Residual Eligibility Risk
+* **Finding:** **Bounded at 7.7% to 30.8% depending on the block profile, driven entirely by structural zero-misPrimary seeds.**
+* **Quantification:**
+  * **Calibration block (v1.3 baseline):** 6/13 total WRONG failures. 
+    * *Fixed by v2.0:* 2/13 (beyond-30 draws).
+    * *Residual risk:* 4/13 (30.8%) due to zero misPrimary rooms in the visited set.
+  * **Scan blocks:** 1/13 (7.7%) zero-misPrimary failure rate.
+  * **Conclusion:** The v2.0 exhaust-ladder completely resolves truncation-induced dropouts. The remaining residual eligibility risk is entirely composed of zero-misPrimary seeds. Per the supply diagnosis, these are *profile-unmet by design (fenced)* and cannot be captured without violating the picker-conditioned warrant.
+
+#### 3. Consistency Check (Picker / Gates / Chain)
+* **Finding:** **Internally consistent, with asymmetric draw caps explicitly accounted for.**
+* **Details:**
+  * *Picker vs. Gates:* The asymmetry between NOISE/CHANGE (`<=30` draws) and WRONG (`exhaust`) is intentional, owner-approved, and scoped strictly to address the WRONG picker's specific failure mode without altering trap-seeking mechanics.
+  * *Gates & Fencing:* Gate thresholds (FULL-C $\ge$ 37/40, Scan eligible $\ge$ 37) properly account for the expected yield post-exhaustion. The negative scope (prohibiting unconditioned-superiority claims) correctly fences the picker-conditioned nature of the fix.
+  * *Chain:* The execution chain (battery $\rightarrow$ scan $\rightarrow$ owner countersign $\rightarrow$ FIRE $\rightarrow$ x2 bit-identical) enforces strict separation of duties, though auditors must verify that driver amend/parse was bypassed as noted ("NOT run on claim").

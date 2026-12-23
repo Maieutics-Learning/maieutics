@@ -1,0 +1,43 @@
+### Comprehension Audit
+
+**(1) Changes vs Tier C v2.0**
+*   **Change:** "door-traffic plurality is computed with **semantic-similarity weights** instead of raw door counts."
+*   **Unchanged:** "Substrate, walk, probe, challenge types, picker ladders/caps, foreign-door definition, and all bars are unchanged from Tier C v2.0 unless stated verbatim below."
+
+**(2) Weight Component Definitions**
+*   **$w_{hop}(u,x) = 1$**
+*   **$w_{sem}(u,x) = d_{sem}(u,x)$**: "the Euclidean distance between u's and x's points in the B13 embedding." (Note: The decide ruler uses the transform $s(u,x) = 1/(1 + d_{sem}(u,x))$).
+*   **$w_{trav}(u,x)$**: "number of times the mouse walked the door between u and x during phase A (consecutive trace pairs, both directions summed)."
+*   **$w_{cost}(u,x) = 1 + dist$**: "where dist is the BFS hop distance in the mouse's observed (sparse notebook) graph from x to the nearest *entered* room $y \neq x$ with $labels0[y] = labels0[x]$; dist = 48 if no such room is reachable."
+
+**(3) Picker Rules**
+*   **General:** "rng-shuffled visited rooms $distObs \leq 10$"; "door candidates rng-shuffled $distTrue(endpoint,v) \leq 8$ with $labels0[v]$ labelled."
+*   **NOISE:** Eligible if room is labelled, $\neg misPrimary\_w(u)$, and has a foreign door candidate. If "weighted split-opposition trap room" ($\text{crossFrac}_w(u) \geq 0.5$), it is prioritized. Picker chooses first trap room in draw order within $\leq 30$ draws; if none, the first NOISE-eligible room in draw order.
+*   **CHANGE:** Candidate door must be foreign to $u$, a true non-edge with $truth3[v] \neq truth3[u]$, AND $\neg misPrimary\_w(u)$. $\leq 30$ draws.
+*   **WRONG:** Room must be $misPrimary\_w(u)$ and challenged door is a "KNOWN notebook door to a room $v$ with $labels0[v] = q\_w(u)$." Ladder exhausts all candidates; first qualifying room in draw order.
+
+**(4) FULL-D0 Decide Rule**
+*   **REVISE** iff:
+    1.  $\exists$ persisting **foreign** door ($labels0[x] \notin M(u)$), **OR**
+    2.  ($misPrimary\_w(u)$ AND $\exists$ persisting known door to a $q\_w(u)$-labelled room).
+*   **PRESERVE** otherwise.
+
+**(5) Calibration Gates (Seeds 59001–59040)**
+1.  FULL-D0 $\geq 37/40$.
+2.  NOISE $\geq 12/14$.
+3.  CHANGE+WRONG $\geq 22/26$.
+4.  FULL-D0 $\geq$ TIERD2+2 **AND** $\geq$ EF+4 **AND** $\geq$ INCORRECT+4.
+5.  Sign-flip FULL-D0$-$TIERD2 reported descriptive.
+6.  Rig $\leq 29$ reported-collapsed.
+
+**(6) Divergence Cells (FULL-D0 vs TIERD2)**
+1.  **NOISE rescue:** $\neg misPrimary\_w$ (picker) but $misPrimary$ (count) with persisting known door to $q(u)$-labelled room $\rightarrow$ TIERD2 revises, FULL-D0 preserves.
+2.  **WRONG rescue:** $misPrimary\_w$ + known $q\_w$ door (picker) but $\neg misPrimary$ (count) $\rightarrow$ TIERD2 preserves, FULL-D0 revises.
+
+**(7) Scan Criteria (Seeds 58001–58040)**
+*   Eligible $\geq 37/40$ **AND** FULL-D0 $\geq$ TIERD2+2.
+
+***
+
+### Internal Audit
+*   **Ambiguity:** The draft defines $w_{sem}(u,x) = d_{sem}(u,x)$ (distance), but then says the decide ruler uses $

@@ -1,0 +1,33 @@
+### Comprehension Restatement
+
+**1. The v1.3 NOISE Picker**
+The picker scans rooms based on a shuffled ladder (limited to rooms visited within 10 observations, capped at 30 draws). For NOISE seeds:
+*   **Eligibility:** A room must be labelled, **not** `misPrimary(u)`, and possess a foreign door candidate.
+*   **Trap-Seeking Logic:** The picker specifically searches for "split-opposition trap rooms," defined as NOISE-eligible rooms where `crossFrac(u) >= 0.5`.
+*   **Selection Process:** It selects the **first** trap room encountered in the draw order. If no trap room with a foreign door candidate exists within the 30-draw limit, it falls back to selecting the **first** generally NOISE-eligible room encountered.
+
+**2. The NOISE Trap Rescue Mechanism**
+In a trap scenario, a room is NOT `misPrimary` (so $p(u) = q(u)$), but it has a high `crossFrac` ($\ge 0.5$) due to persisting known tension doors.
+*   **TIERB's Failure:** TIERB revises if a "KNOWN-TENSION door persists with $\text{crossFrac} \ge 0.5$." Because the trap room meets this condition, TIERB triggers a REVISE action. This is incorrect because the challenge is NOISE (a transient fake door), which requires PRESERVE.
+*   **FULL-C's Success:** FULL-C only revises if there is a persisting *foreign* door OR (`misPrimary(u)` AND a persisting known door to a $q(u)$-labelled room). In this trap: (a) the NOISE door is transient (not persisting), and (b) the room is NOT `misPrimary`. Therefore, neither condition is met, and FULL-C correctly chooses PRESERVE.
+
+**3. Calibration Gates and Scan R2 Criteria**
+*   **Calibration Gates (Seeds 51001-51040):**
+    *   Overall Accuracy: $\text{FULL-C} \ge 37/40$.
+    *   Type-Specific: $\text{NOISE} \ge 12/14$; $\text{CHANGE} + \text{WRONG} \ge 22/26$.
+    *   Comparative Performance: $\text{FULL-C} \ge \text{TIERB} + 2$ AND $\ge \text{EF} + 4$ AND $\ge \text{INCORRECT} + 4$.
+    *   Rig Constraint: $\text{rig} \le 29$ reported.
+    *   Note: The difference between FULL-C and TIERB must be described as a "sign-flip."
+*   **Scan R2 (Seeds 49001-49040):** The draft is only valid if $\text{eligible} \ge 37/40$ AND $\text{FULL-C} \ge \text{TIERB} + 2$. Otherwise, the draft is returned unchanged.
+
+**4. Chain of Custody**
+The required sequence is:
+1.  Battery verification.
+2.  Driver amend + parse-check (which must NOT be run on claim seeds).
+3.  Scan R2.
+4.  Owner countersign (using a separate word).
+5.  Separate FIRE order.
+6.  Production of two bit-identical ledgers.
+
+**Discrepancies:**
+NONE

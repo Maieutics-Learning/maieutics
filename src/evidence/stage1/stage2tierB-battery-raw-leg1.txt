@@ -1,0 +1,24 @@
+Mesostructure components: M built at T0: L1 clusters (B13 labels), door edges with first-seen provenance, tension edges (notebook doors crossing labels) with kill-condition 'superseded iff endpoint reassigned', room profile crossFrac(u)=fraction of u notebook doors crossing label boundary.
+
+Picker eligibility per type: ALL rooms; C1 challenged door labels differ; ladder distObs<=10, distTrue<=8, <=10 draws, ineligible=incorrect all arms. NOISE/CHANGE require crossFrac(u)<0.5; WRONG requires challenged door IN notebook AND crossFrac(u)>=0.5.
+
+FULL-B decide rule: For persisting door x in obs1&obs2 with labels differ: NEW if x not in notebook(u), KNOWN-TENSION if in notebook. REVISE iff exists NEW persisting, OR KNOWN-TENSION with crossFrac(u)>=0.5. Else PRESERVE.
+
+Arms: FULL-B, TIERA-FULL (any persisting contradiction->revise), EF (persisting not-in-notebook->revise), INCORRECT (TIERA decide shuffled labels), NONE (v in obs1->revise), PARTIAL (never).
+
+Seeds/rotation: Calib seeds 41001-41040 (NOISE14/CHANGE13/WRONG13), conf 42001-42020 reserved, scan throwaway 45001-45040 eligible>=35/40 pre-countersign.
+
+Calib gates with numbers: FULL-B>=37/40; NOISE>=12/14; CHG+WRONG>=22/26; FULL-B>=TIERA+2 and >=EF+4 and >=INCORRECT+4; sign-flip FULL-B-TIERA descriptive at calib (O1: conf threshold attainability-checked at conf-draft); rig<=29 reported.
+
+Scan requirement: Throwaway 45001-45040 eligible>=35/40 pre-countersign.
+
+Chain: Route reported only.
+
+***
+
+**Mismatches vs TIER A FACTS:**
+- **Seed Counts:** Draft claims NOISE14/CHANGE13/WRONG13 (Total 40). Facts indicate NOISE14 and CHG+WRONG26 (Total 40), but the draft split for CHANGE/WRONG (13/13) is not explicitly verified/supported by the Facts panel.
+- **Gate Numbers:** Draft requires FULL-B>=37/40. Facts v1 shows FULL35/40 and v2 shows FULL40/40. The threshold of 37 is an external constraint not mirrored in the provided Facts.
+- **Gate Numbers:** Draft requires NOISE>=12/14. Facts v1 shows NOISE10/14 (Fail).
+
+VERDICT: DISCREPANCIES FOUND

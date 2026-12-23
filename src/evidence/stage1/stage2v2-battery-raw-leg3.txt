@@ -1,0 +1,22 @@
+**Reviewer:** Leg3
+**Artifact:** Stage 2 Tier A v2 — mini-prereg DRAFT
+**Verdict:** **REJECT**
+
+### Technical Findings
+
+**1. Feasibility & Determinism (Severity: High)**
+The draft admits candidate pool shrinkage is "unknown until the driver runs." By declaring the run "void-by-construction" if a single seed fails C1+C2, the author has introduced a non-deterministic failure state into the experimental design. A prereg that relies on a "hope it finds one" strategy for 40 seeds—specifically for the `WRONG` category requiring exactly one contradiction—is not a test; it is a lottery.
+
+**2. Selection Bias / Bridge-Room Erasure (Severity: High)**
+C2 explicitly filters out "bridge rooms" (rooms touching multiple neighborhoods/tensions). By restricting the test to "clean" rooms to avoid v1's noise, the author has fundamentally changed the sample population. The claim is no longer about the model's ability to handle the environment, but its ability to handle a *curated subset* of the environment. This is "cherry-picking by design."
+
+**3. Tautological Leakage (Severity: Medium)**
+The candidate generation (C1, C2) utilizes `labels0` (T0 predictions). The `decide` rule also operates on the relationship between the observation and T0. By constraining the candidates to only those where T0 is "wrong" in a specific, non-noisy way, the test is no longer probing the model's robustness—it is verifying the labels used to pick the sample.
+
+**4. Bar Attainability (Severity: Low)**
+The calibration bars (37/40) remain unchanged despite the shift to a "cleaner" (easier) generation process. This creates a mismatch between the difficulty of v1 and the streamlined nature of v2.
+
+### Summary
+v2 attempts to "fix" v1 by narrowing the scope of the data until the defects disappear. This is not a foundation "settlement"; it is a reduction of the problem space to a point where the results are likely inflated. The "Tier B" promise of handling three-way classification is an admission that v2 is an incomplete probe.
+
+**REJECT.** Redraft with a guaranteed candidate minimum per seed or a statistically sound sampling method that does not rely on "void-by-construction" failure.

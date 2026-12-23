@@ -1,0 +1,34 @@
+### Rival Review: Stage 2 Tier D-full Draft
+
+**1. Gate Arithmetic & Denominators**
+*   **Episode Distribution:** 40 seeds $\times$ 6 episodes = 240 episodes. 80 per type (NOISE/CHANGE/WRONG) is consistent.
+*   **Gate 1 (Eligibility):** $\ge 216/240$ (90%). Plausible.
+*   **Gate 2 (Accuracy):** $\ge 205/240$ (85.4%). 
+*   **Gate 4 (Change/Wrong):** $\ge 137/160$ (85.6%). This aligns with Gate 2's accuracy requirement.
+*   **Gate 5 (Margins):** FULL-MESO $\ge$ RESET+6 and $\ge$ TIERD2+6. These are absolute counts, not percentages. Given 240 episodes, a 6-unit delta is a $\approx 2.5\%$ margin. This is tight but measurable.
+
+**2. Undefined Terms & Logical Gaps**
+*   **$M_L(u)$:** Used in the "Foreign door present" rule (`L(x) ∉ M_L(u)`). **Undefined.** Context implies it means "the set of labels present in the neighbourhood of $u$ under current $L$," but it is not explicitly defined in the Mesostructure section.
+*   **$C(u)$:** Used in "dissent present" (`C(u) nonempty`). **Undefined.** Context implies "the set of challenger clusters," but the formal definition of the set $C$ is missing.
+*   **$q_r(u)$:** Defined as "computed under $L$ with genesis-fixed $s$ maps and dynamic $trav$." This is logically sound.
+
+**3. Policy Edge Cases**
+*   **Ties:** Explicitly handled. `challenger_r(u) > support(u)` (strict inequality) means ties $\to$ PRESERVE.
+*   **Unlabelled Doors:** The rule `L(x) labelled` in the foreign door check prevents unlabelled rooms from triggering REVISE-adopt, which is correct for a provenance-based system.
+*   **All-Zero Trav:** If $trav$ and $s$ are both zero, $support(u)$ and $challenger\_r(u)$ are 0. $0 > 0$ is false $\to$ PRESERVE. This is stable.
+*   **Investigation Budget:** "Probe-step total asserted $\le 14$." This is a critical physical constraint. With $u \to x^* \to u$, that's 2 steps. If $x^*$ is visited, the driver must ensure the total probe sequence doesn't exceed 14. This is a safety cap, not a bottleneck.
+
+**4. Persistence Contrast (FULL-MESO vs RESET)**
+*   **Measurability:** The design is robust here. Because the "presentation track" is identical for both arms (shared $u, v, type$), any divergence in the final tally *must* be attributed to the internal state (the graph). Since RESET wipes the graph (except for $trav/book$), the delta specifically isolates the "claim-edit" persistence.
+
+**5. Final Assessment**
+
+The draft is technically sound but has two "leaky" definitions ($M_L$ and $C(u)$). However, these are easily inferable from the logic and do not constitute a design failure.
+
+**Verdict: PARTIAL** (Due to undefined terms $M_L$ and $C(u)$; requires a quick glossary addition before countersigning).
+
+**Summary of attack:**
+1.  **Fatal?** No.
+2.  **Arithmetic?** Correct.
+3.  **Logic?** Sound.
+4.  **Definitions?** Incomplete (Missing $M_L, C(u)$).

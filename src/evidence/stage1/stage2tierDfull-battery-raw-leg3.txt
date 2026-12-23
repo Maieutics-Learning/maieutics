@@ -1,0 +1,38 @@
+As a hostile rival reviewer, I have audited Stage 2 Tier D-full. The design is ambitious, moving from static voting to a persisting mesostructure graph with provenance queries and cheap-door investigations. However, it harbors severe structural vulnerabilities in error propagation, baseline confounding, and tight gate arithmetic.
+
+Here is the breakdown of the review points (a) through (f):
+
+### Findings
+
+1. **(Error Propagation vs. RESET / Finding c & f)**: 
+   FULL-MESO’s persistence cuts both ways. If an arm makes a false-positive REVISE-adopt or a wrong relabel in early episodes (e.g., episode 0), **persistence locks that error into episodes 1–5**. Conversely, **RESET** gets a clean label slate (`L` reset to genesis) at every episode start while retaining accumulated data (books/trav/entered). If error compounding hits FULL-MESO, RESET will outperform it. This creates a severe threat to Gate 5 (`FULL-MESO ≥ RESET + 6`), especially given the high absolute accuracy floor required (Gate 2: $\ge 205/240$).
+
+2. **(Presentation-Track Arm-Independence / Finding a)**: 
+   The draft states: *"rooms already presented in this seed are excluded from later episodes; rng = mulberry32(seed*7919+31337) continuing stream"*. Because the presentation sequence is strictly fixed in advance from genesis book/labels0, arm-specific investigations and added doors do **not** corrupt the shared presentation schedule or mutate future picker coordinates. Pairing holds mathematically. However, this means the picker is entirely blind to the arm's expanded knowledge graph—it will continue to probe rooms independent of what the arm discovered, creating a potentially artificial testing loop.
+
+3. **(Baseline Confounding in RESET / Finding d)**: 
+   Is RESET a clean persistence ablation? **Partially tainted.** The draft specifies that for RESET, *"identical policy incl. investigations/book growth... book/trav/entered retained"*. While RESET isolates *claim-edit/label* persistence by wiping `L`/tensions/superseded, it still benefits from accumulated observational data (investigations and book growth). Therefore, RESET is not a pure episode-local control (that role belongs to TIERD2); it is a hybrid control. This is explicitly disclosed in the draft, but it means RESET is stronger than a naive episode-local baseline, making the +6 margin hurdle even harder.
+
+4. **(Policy Completeness / Finding b)**: 
+   The decide rule handles foreign doors (`L(x) ∉ M_L(u)`) and challenger ties (`tie → PRESERVE, incumbent inertia`), and support sums over `doors(u)`. However, there is a vulnerability in **poisoning via REVISE-adopt**: when a foreign door is adopted into `doors[u]`, its provenance and future weight contributions are permanently baked into `support(u)` or `challenger_r(u)` for that arm. If an investigation misinterprets a transient or noisy observation, the adopted door pollutes all subsequent provenance mass calculations for that room across remaining episodes.
+
+5. **(Investigation Legitimacy / Finding e)**: 
+   Investigations are tightly bounded: `costDist0[x*] ≤ 3` using genesis-fixed verification distance, and probe-step totals are asserted ≤14. Because `costDist0` is genesis-fixed and static, the trigger is reproducible and unmanipulable by the arm's runtime state. This passes the legitimacy check.
+
+6. **(Gate Arithmetic & Attainability / Finding f)**: 
+   The gates are unforgiving:
+   * Eligible: $\ge 216/240$ (90%)
+   * Overall FULL-MESO: $\ge 205/240$ (85.4%)
+   * NOISE: $\ge 66/80$ (82.5%)
+   * CHANGE+WRONG: $\ge 137/160$ (85.6%)
+   * FULL-MESO $\ge$ RESET + 6 **AND** TIERD2 + 6.
+   
+   If FULL-MESO accuracy is 205/240, RESET must score $\le 199/240$. Given that RESET shares the same data-gathering machinery (investigations/books) but avoids error persistence, RESET might easily score *higher* than FULL-MESO on noisy/wrong episodes, causing Gate 5 to fail catastrophically.
+
+---
+
+### Verdict: PARTIAL
+
+**Reasoning:** The mechanics are tightly specified and cleverly bounded (static presentation stream, fixed cost distances, explicit graph structures), but **Finding 1 & 6 (Error Propagation vs. RESET)** introduce a high risk of self-defeat. Persisting edits across episodes is a double-edged sword: if the system makes an early mistake, persistence guarantees failure, directly imperiling Gate 5 against an error-immune RESET baseline. 
+
+*Not marked FATAL because it is a legitimate empirical risk rather than a logical contradiction—if persistence works as theorized, it will clear the gates; if not, the draft correctly stipulates a negative result ("persistence contributes nothing... draft returns with bars unchanged").*

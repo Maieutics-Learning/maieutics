@@ -1,0 +1,22 @@
+### Comprehension Audit
+
+**1. The three v3.0 changes (verbatim):**
+*   **Change 1:** "majority-of-strict-wins firing (replaces single-ruler firing). For room u under arm labels L, ruler r ∈ {c,s,t}, cluster γ: mass_r(u,γ) = Σ_{x∈doors(u), L(x)=γ} w_r(u,x), with w_c=1 (count), w_s=s(u,x) (semantic similarity), w_t=trav(u,x) (dynamic traversal count). Coalition C(u) = {r : q_r(u) ≠ L(u)} as v2.0 (q_r plurality under ruler r's own weights; ties smallest id; all-zero mass → q_r=L(u)). A ruler r ∈ C(u) strict-wins iff mass_r(u, q_r(u)) > mass_r(u, L(u)) (strict, under ruler r's own weights). Relabel fires iff ≥2 rulers strict-win. Among strict-winning rulers, r* = first in fixed order (c, s, t); new label = q_{r*}(u). Fewer than 2 strict-wins (0 or 1), or tie under every dissenting ruler → PRESERVE (incumbent inertia; tensions recorded unresolved)."
+*   **Change 2:** "distinct-room WRONG slots (replaces same-room WRONG reuse). The presentation track keeps (u,v)-pair exclusion for all types (a presented door pair never repeats within a seed). Additionally, within a seed, WRONG episodes must present distinct rooms: once a room has been presented in a WRONG episode, it is ineligible for any later WRONG episode of that seed (with any door). Reuse of a WRONG-presented room in NOISE or CHANGE episodes remains allowed (different (u,v) pair rules still apply)."
+*   **Change 3:** "wider WRONG candidate universe (tier-2 reach ladder; bigger episode change, owned). WRONG slot selection runs two tiers against current position (genesis endpoint ep0, previous presented room thereafter), both with the majority profile and distinct-room rule unchanged:
+- Tier 1 (unchanged reach): candidate rooms = visited rooms with distObs ≤ 10 from current position (BFS in book0 observed adjacency), rng-key order as v2.0, exhausts.
+- Tier 2 (only if Tier 1 yields no WRONG candidate): candidate rooms = visited rooms with 10 < distObs ≤ 24 from current position (same BFS), fresh rng keys drawn from the same stream (mulberry32(seed*7919+31337)) in visitedSet0 iteration order, sorted by key, exhausts."
+
+**2. Unchanged from v2.0:**
+*   **Mesostructure state:** {L[48]; doors[u] notebooks; entered set; dynamic trav; genesis-fixed semSim maps + on-demand s for adopted doors; genesis costDist0; tensions[]; superseded[]; investigations}.
+*   **FULL-MESO decide steps:**
+    1. Foreign present: cheapest x* (min costDist0, ties smallest id); if costDist0[x*]≤3 INVESTIGATE (walk u→x*→u, trav recorded, doors(x*) observed into notebook, x* entered; step total asserted per Change 3). REVISE-adopt: add (u,x*) to doors[u] if absent; tension recorded resolved. Action REVISE.
+    2. No foreign, C(u)≠∅: majority-of-strict-wins contest (Change 1) → REVISE-relabel with supersede edit (member(u→L(u)) replaced by member(u→q_{r*}), old retained), else PRESERVE (tensions unresolved).
+    3. No foreign, no dissent (or L(u)='u'): PRESERVE.
+*   **RESET:** identical policy/investigations/book-retained; L/tensions/superseded reset to genesis every episode.
+*   **Full arm list:** FULL-MESO (champion), RESET, TIERD2, TIERB, TIERA, EF, INCORRECT, NONE, PARTIAL, RIG.
+
+**3. Picker/presentation:**
+*   **WRONG Tiers (end to end):**
+    *   **Tier 1:** Reach distObs ≤ 10 from current position (BFS in book0 observed adjacency). RNG-key order per v2.0. Exhausts.
+    *   **Tier 2:** Triggered only

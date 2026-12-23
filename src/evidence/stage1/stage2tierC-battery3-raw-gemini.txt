@@ -1,0 +1,19 @@
+**VERDICT: PARTIAL**
+
+### Numbered Findings
+
+**1. Critical: Picker-Manufactured Gate & Circular Validation**
+*   **Observation:** Scan R1 proved that under a standard random-eligible picker, natural trap prevalence is **0/14**, because rooms with `crossFrac >= 0.5` and persisting known tension are rarely selected by chance. To satisfy Gate 4 (`FULL-C >= TIERB + 2`), the v1.3 amendment rewrites the picker to *actively hunt* for these exact trap rooms. 
+*   **Audit Impact:** Gate 4 is no longer an empirical measure of natural algorithmic superiority in exploratory walks; it is a **forced-encounter stress test**. By engineering the picker to supply the exact counter-example condition where Tier B fails and FULL-C succeeds, the gate validates the picker's search efficacy rather than the model's unconditioned operating advantage.
+
+**2. High: Ladder Supply and Truncation Risk**
+*   **Observation:** The picker protocol restricts the search for NOISE traps to a ladder of `<=30` draws per seed, requiring a visited room to meet multiple simultaneous constraints: labelled, not `misPrimary`, possessing a foreign door candidate, and satisfying `crossFrac(u) >= 0.5`.
+*   **Audit Impact:** Given the 0/14 baseline in R1, forcing the picker to find these specific traps within 30 draws risks high rates of "profile-unmet" fallbacks. If the ladder frequently exhausts its 30 draws without finding a genuine trap, the calibration set (N14) may be artificially truncated, or the fallback mechanism will silently dilute the intended stress test.
+
+**3. Medium: Fencing Transparency vs. Claim Inflation**
+*   **Observation:** The v1.3 fencing explicitly discloses that the NOISE trap cell is picker-conditioned ("*picker seeks rooms where Tier B lineage rule false-alarms*"). 
+*   **Audit Impact:** While this technical disclosure prevents outright scientific fraud (hiding the picker rewrite), it shifts the epistemological status of the claim. The non-tautological content is reduced to proving that *if* a trap room is found, FULL-C handles it correctly. It abandons any claim that FULL-C enjoys a natural superiority in typical exploratory environments, rendering the calibration gate a synthetic pass/fail check for a bespoke edge case.
+
+**4. Low: Logical Tension in Chain Requirements**
+*   **Observation:** The protocol mandates that the driver amend/parse-check is *not* run on claim seeds, relying instead on pre-countersign scans (R2) and fixed calibration gates. 
+*   **Audit Impact:** Coupled with a picker that is explicitly tuned to satisfy a numerical threshold (+2 rescues), bypassing dynamic parse-checks on claim seeds removes a vital safeguard against overfitting the picker logic to the test suite.

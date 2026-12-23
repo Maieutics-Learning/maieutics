@@ -1,0 +1,15 @@
+seeds/rotation: 42001-42020 reserved; rotation NOISE7/CHANGE7/WRONG6.
+Gates:
+(1) FULL-B>=18/20
+(2) NOISE>=6/7
+(3) CHANGE+WRONG>=11/13
+(4) FULL-B>=TIERA+2 and >=EF+3 and >=INCORRECT+3
+(5) O1: diffs=NOISE rescues only; conf NOISE=7 seeds, calib rescue rate 5/14=0.36 => expected k~2-3, min two-sided p>=0.25; p<.05 needs k>=6 (descriptive-not-gated)
+(6) TIERA 0.800->[0.570,1.000], EF 0.675->[0.405,0.945], INCORRECT 0.575->[0.290,0.860], outside=void
+(7) twin identity (bijection+neighborhood)
+Eligibility rule: ladder30; ineligible=incorrect all arms reason-coded.
+Chain: TIER B CONFIRMATORY DRAFT (UNCOUNTERSIGNED).
+
+*Mismatch Flag: Gate (6) Band calculation for TIERA: 0.800 * 0.7125 (approx) = 0.570; 0.800 * 1.25 = 1.000. Calculation is consistent with 71% lower/25% upper variance. No arithmetic mismatches found against provided CALIB FACTS.*
+
+VERDICT: FAITHFUL

@@ -1,0 +1,9 @@
+{
+  "ok": true,
+  "outputs": "**Findings:**\n\n1. **[Severity: Low / Resolved] Feasibility & Pool Dry-Up:** The combination of the widened ladder ($\\le 10$), the ineligible-seed fallback rule (marking empty-pool seeds incorrect for all arms), and the pre-flight throwaway scan (seeds 35001–35040) adequately closes the v1 feasibility loop without introducing silent dropouts. \n2. **[Severity: None / Bounded] Population Scoping:** The restriction of the claim strictly to clean (non-bridge) rooms and the deferral of three-way classification to Tier B are explicitly stated and logically fence off generalization overreach.\n3. **[Severity: None / Quarantined] Picker-Side Circularity:** The use of `labels0`/truth in constraints C1 and C2 is restricted strictly to experimenter-side test case generation (picker). The mouse-side decision engine remains isolated, operating exclusively on localized observations and frozen T0 outputs. No leakage into the evaluation loop detected.\n4. **[Severity: Low] Procedural Dependency:** The throwaway scan gate requires an un-scored driver dry-run before calibration firing; failure to execute this procedurally could invalidate the block, but the prereg mandates the stop condition clearly.\n\n**Verdict:** ACCEPT",
+  "promptTokens": 1923,
+  "completionTokens": 274,
+  "tokensPerSec": 37.907112356892775,
+  "wallMs": 7228.209999918938,
+  "model": "gemini-3.5-flash-lite"
+}

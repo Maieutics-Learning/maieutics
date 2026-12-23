@@ -1,0 +1,65 @@
+**1.  Attainability of the “≥ 37/40” FULL‑C target**
+
+| Item | Data | Estimate |
+|------|------|----------|
+| # of blocks | 40 | – |
+| # of FULL‑C successes in the 54001‑54040 calibration set | 37 | – |
+| Empirical success rate | 37/40 = 0.925 | – |
+| Binomial model (p = 0.925, n = 40) |  |  |
+| P(eligible ≥ 37/40) |  | ≈ 0.57 (≈ 57 %) |
+
+*Interpretation* – With the current design the probability that a fresh 40‑block set will hit the ≥ 37/40 FULL‑C bar is only about 57 %.  The remaining ~43 % of the time the scan would fail the bar and the whole run would be aborted.  In practice the 54001‑54040 run was the *only* run that hit the bar, so the empirical success rate is a very rough upper bound; the true probability is likely lower.
+
+---
+
+**2.  Attainability of the “≥ 11/13” WRONG target with the new ladder‑exhaust rule**
+
+| Item | Data | Estimate |
+|------|------|----------|
+| # of WRONG seeds in the 54001‑54040 set | 13 | – |
+| # of WRONG failures in that set | 6 | – |
+|  – 4 failures were “zero‑misPrimary” (fenced) | – | – |
+|  – 2 failures were “qualifying‑only‑at‑draw‑34/35” (fixed by ladder‑exhaust) | – | – |
+| Guaranteed successes (with exhaust) | 9 | – |
+| Max possible successes | 9 | – |
+| P(eligible ≥ 11/13) |  | **0 %** |
+
+*Interpretation* – Because the four “zero‑misPrimary” seeds are fenced out by design, the best we can do is 9/13 eligible WRONG rooms.  The requirement of ≥ 11/13 is therefore unattainable with the current rule set.
+
+---
+
+**3.  Is “scan ≥ 37” an adequate de‑risk?**
+
+The scan is a *fresh throw‑away* 40‑block set that must satisfy two conditions:
+
+1. **eligible ≥ 37/40** – probability ≈ 57 %  
+2. **FULL‑C ≥ TIERB + 2** – not quantified here, but the scan is only used if (1) holds.
+
+Because the first condition is only met a little more than half the time, the scan does **not** provide a robust de‑risk.  In a real‑world deployment you would expect roughly 1 in 2 runs to be aborted at the scan stage, which is unacceptable for a production‑grade calibration.
+
+---
+
+**4.  Fencing honesty**
+
+The fences are *design‑derived*:
+
+* **WRONG** – conditioned on plurality traffic contradicting the primary (i.e., a foreign door that is not mis‑primary).  
+* **NOISE** – conditioned on the trap‑seeking rule (cf ≥ 0.5, not‑misPrimary).
+
+Because they are based on the formal definition of the picker’s decision logic, the fences are *honest* – they do not introduce any hidden bias or “cheating” beyond what the specification already requires.
+
+---
+
+**5.  Verdict & Findings**
+
+| Verdict | Rationale |
+|---------|-----------|
+| **REJECT** | The new ladder‑exhaust rule cannot satisfy the WRONG ≥ 11/13 requirement (only 9/13 possible).  The scan’s ≥ 37/40 bar is only met ~57 % of the time, so it is an inadequate de‑risk.  The fences are honest but do not compensate for the fundamental shortfall in the WRONG rule. |
+
+**Key findings**
+
+1. **WRONG rule shortfall** – The design guarantees at most 9/13 eligible WRONG rooms; the target of 11/13 is impossible.  
+2. **Scan reliability** – With a 57 % chance of passing the ≥ 37/40 bar, the scan does not provide a statistically sound safety net.  
+3. **Fencing** – The fences are correctly derived from the specification and do not introduce bias, but they cannot rescue the WRONG rule.  
+
+**Recommendation** – Either relax the WRONG eligibility requirement (e.g., to ≥ 9/13) or redesign the picker logic so that the zero‑misPrimary seeds can be handled without being fenced out.  Until that change is made, the current configuration should be rejected.

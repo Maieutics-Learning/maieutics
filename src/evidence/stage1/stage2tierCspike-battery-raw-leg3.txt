@@ -1,0 +1,34 @@
+This is a high-fidelity technical audit of the Tier C v2.0 "Spike" experiment. The core of the critique rests on whether the transition from "Random Shuffle" to "Exhaustive Search" in the NOISE picker creates a synthetic advantage that is mathematically guaranteed rather than empirically discovered.
+
+### Rival Attack Analysis
+
+**A. The "Theatricality" of P1, P4, and P5 (Unfalsifiability)**
+The predictions P1 ( $\ge 98\%$ accuracy), P4 (0 losses), and P5 (100% compound success) are dangerously close to being tautologies. 
+*   **The Mechanism:** By moving to an **EXHAUSTED** ladder (searching all visited rooms within distance 10), the system eliminates the "rng-shuffle luck" factor. In v2.0, a "miss" often occurred because the picker hit the draw limit before finding the target. By exhausting the list, you have removed the primary failure mode.
+*   **Verdict:** These predictions are not testing the *intelligence* of the agent, but rather the *completeness* of the search algorithm. If the target is in the room list and the list is exhausted, the "correct" choice is guaranteed as long as the label logic holds. This makes the scorecard theatrical; you are predicting that a search function will find a value that is explicitly present in the search space.
+
+**B. P3 ($\ge +4$ Delta) Attainability**
+The claim that FULL-C will outperform TIERB by $\ge 4$ units is the only "honest" part of the scorecard, but it is likely rigged by the **Borderline Band** logic.
+*   **The Trap:** By prioritizing rooms with `crossFrac [0.50, 0.65]` (Borderline) over standard traps (`cf >= 0.5`), you have created a specific "win condition" for FULL-C that TIERB (which lacks this granular priority) will naturally miss or misidentify.
+*   **The Rig:** The delta isn't coming from better navigation, but from a picker specifically tuned to a narrow frequency band of "borderline" cases. This isn't a general intelligence increase; it's a specialized filter.
+
+**C. Compound Staging & Contamination**
+The alternating seed (`seedIdx%6==0`) introducing two transient foreign doors creates a "phantom" environment.
+*   **The Probe-Walk Problem:** Since these doors are added *before* obs1 and removed *before* obs2, the agent is essentially being tested on its "short-term memory" of a non-existent path.
+*   **Contamination:** If the route target is the first door, the second transient door acts as a distractor. However, since they are removed before obs2, there is no "physical" penalty for the agent's failure to track them. The "Correct PRESERVE" prediction is trivial because the environment resets itself, erasing the evidence of any agent confusion.
+
+**D. P7 (EF Range 22-30/40) Derivation**
+This range is suspiciously specific. It suggests a "regression to the mean" based on previous runs rather than a derivation from the new Spike variables.
+*   **The Flaw:** If the NOISE picker is now EXHAUSTED, the EF (Execution Failures) should theoretically *drop* significantly compared to previous versions. If you are predicting a 55-75% success rate (22-30/40), you are admitting that the "Exhaustive Search" doesn't actually solve the underlying navigation errors, only the "picker luck" errors.
+
+### Final Verdict
+
+**Severity: MEDIUM-HIGH (Methodological Inflation)**
+
+The "Spike" is not a stress test; it is a **buffered test**. By changing the picker from random to exhaustive, you have removed the "noise" that previously caused failures, then claimed the resulting perfection as a "success" of the agent. 
+
+**Findings:**
+1.  **P1/P4/P5** are essentially guaranteed by the change to "Exhaustive" search.
+2.  **P3** is a result of a specific "borderline" filter, not emergent capability.
+3.  **The Compound NOISE** is a "flash-in-the-pan" test—since the doors vanish before the second observation, the agent cannot be meaningfully penalized for losing track of them.
+4.  **The Scorecard** is a measurement of a "rigged" environment designed to produce a PASS result.

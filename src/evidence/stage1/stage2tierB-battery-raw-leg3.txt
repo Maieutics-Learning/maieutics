@@ -1,0 +1,22 @@
+**AUDIT REPORT: TIER B DRAFT**
+**AUDITOR: LEG 3**
+
+**1. Attainability of $\text{FULL-B} \ge \text{TIERA} + 2$: [FATAL: YES]**
+The claim that FULL-B "rescues" NOISE false-revises is mathematically suspect. In TierA v1, 4 NOISE rooms failed due to "other persisting pre-existing tension doors." To achieve $\text{FULL-B} \ge \text{TIERA} + 2$, the system must not only avoid these 4 errors but also recover at least 2 additional rooms that TierA failed. However, if the "noise" in TierA v1 was caused by high-tension labels ($\text{crossFrac} \ge 0.5$), those rooms are reclassified as **WRONG** in Tier B, not **NOISE**. Thus, the "rescue" is a label migration, not a correctness gain. The draft fails to enumerate which specific $\text{Type} \times \text{Class}$ cells (e.g., $\text{Bridge-NOISE}$ vs $\text{Symmetry-NOISE}$) are actually recovered.
+
+**2. $\text{crossFrac} \ge 0.5$ Eligibility: [FATAL: YES]**
+The requirement for $\text{WRONG}$ eligibility ($\text{crossFrac} \ge 0.5$) is overly restrictive. In most standard notebook topologies, majority-crossing is rare; most tension is distributed. If $\text{crossFrac}$ rarely hits $0.5$, the pool of $\text{WRONG}$ candidates collapses, making the target $\text{CHG+WRONG} \ge 22/26$ statistically improbable unless the "noise" is artificially concentrated. Furthermore, a scan gate of $35/40$ is implausibly high for a system relying on a threshold that likely excludes the majority of "wrong" labels.
+
+**3. Tie-Breaking for $\text{crossFrac} = 0.5$: [FATAL: NO]**
+The draft fails to define the boundary for even door counts. While logically sloppy, it is not "fatal" if the data shows no exact $0.5$ ties, but it renders the $\text{WRONG}$ classification non-deterministic.
+
+**4. Circularity and Tautology: [FATAL: YES]**
+There is a blatant logical loop:
+$\text{Picker} \to \text{crossFrac} \ge 0.5 \to \text{Labelled WRONG} \to \text{FULL-B REVISE}$.
+If the picker only selects rooms where $\text{crossFrac} \ge 0.5$ to be "WRONG," and the FULL-B logic says "REVISE if $\text{crossFrac} \ge 0.5$," then the correctness of WRONG is **tautological**. The system isn't "correctly" identifying a wrong door; it is simply executing a filter it already applied.
+*Comparison to TierA v2:* The "clean-picker" in v2 attempted to solve this, but Tier B re-introduces the tautology. The only non-tautological content remaining is the $\text{NOISE}$ cells ($\text{crossFrac} < 0.5$), which are essentially "trash-can" labels.
+
+**5. Other Fatalities: [FATAL: YES]**
+The $\text{FULL-B} \ge \text{TIERA} + 2$ metric is meaningless because it compares a "Flat" TierA (which is a baseline) to a "Filtered" TierB. You cannot claim a performance gain when the eligibility criteria for the samples have changed. It is an apples-to-oranges comparison.
+
+**VERDICT: REJECT**
