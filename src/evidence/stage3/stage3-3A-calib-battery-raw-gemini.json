@@ -1,0 +1,10 @@
+{
+ "leg": "gemini-pool",
+ "ok": false,
+ "attempts": [
+  {"model": "gemma-4-26b-a4b-it", "kind": "probe", "ok": false, "reason": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."},
+  {"model": "gemini-flash-latest", "kind": "probe", "ok": false, "reason": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."},
+  {"model": "gemma-4-26b-a4b-it", "kind": "battery", "ok": false, "wallMs": 765.26, "promptChars": 1143, "reason": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."}
+ ],
+ "disposition": "WAIVED documented (3 attempts, 2026-12-24). Precedent: Stage 3 prereg battery Gemini leg initially waived identically, later completed via ladder on owner order; Stage 2 aftermath waivers documented identically. Countersign may waive or owner may order retry."
+}
