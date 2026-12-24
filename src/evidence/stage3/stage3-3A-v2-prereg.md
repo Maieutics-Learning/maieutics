@@ -53,6 +53,8 @@ Identity assert 120/120 and GM0 hash assert retained. x2 bit-identical.
 - Perm: exact DP one-sided p < .01
 - Retention: FULL >= FROZEN - 0.05
 - Rig: pooled nb+B13 > rand+B13; rig fail VOIDs block, bars unmoved
+- Conf2 gates = calib2 gate VALUES unchanged: pooled bar carries the same
+  numeric threshold derived at calib2; sign formula above applies as-is
 
 ## Seeds (all fresh, UNSCORED at this draft)
 
