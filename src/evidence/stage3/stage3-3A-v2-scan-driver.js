@@ -1,0 +1,692 @@
+// Stage 3A V2 SCAN driver — derived from stage3-3A-calib-driver.js per stage3-3A-v2-prereg.md (battery complete 3/3).
+// NOT RUN at build: parse-checked constructed-only. Fires only on separate owner fire order after countersign.
+// SCAN2 REPORT-ONLY: records W/L/T + v2 sign diagnostic (n'>=36 AND W>=ceil(0.85*n')), pooled gap, DP perm, rig totals.
+// Asserts NO PASS/FAIL. Calib2 draft derives pooled bar = scan2 pooled - 5 (v2 prereg rule); calib2 driver gates then.
+// DIFFS vs calib driver (only these): (1) seeds 108001-108040 scan2 block; (2) mode/scope strings;
+// (3) gates block replaced by signV2 diagnostic + verdict SCAN2-REPORT-ONLY. DP perm + rig arm inherited unchanged.
+// Stage 3A CALIB driver — derived from stage3-3A-driver-v02.js (scan, ledger 4a6118b5) per stage3-3A-calib-prereg.md.
+// NOT RUN at build: parse-checked constructed-only. Fires only on owner countersign naming this hash + separate fire order.
+// GATES (all must pass): pooled FULL-FROZEN changed gap >= +102 probes; sign >=34/40; exact perm p<.01 (DP, one-sided);
+// retention FULL>=FROZEN-0.05; rig pooled nb+B13 > rand+B13 (changed+unchanged probes). Verdict CALIB-PASS/CALIB-FAIL in ledger.
+// DIFFS vs scan driver (only these): (1) exactPermP overflow (1<<40) replaced by exact DP sign-flip over scaled-integer sums
+// (counts <2^53 for n=40); (2) rig arm added: rand policy trace48 adj1 evidence + B13, pooled accuracy vs nb arm rigNb/rigRand;
+// (3) seeds 106001-106040; (4) mode/scope/verdict+gates summary. Frozen components, arms, probes, metrics otherwise identical.
+// Scan driver D2a door-list fix already present in the source file and inherited unchanged.
+// Stage 3A driver v0.2 — SCAN mode (report-only). Bound to stage3-prereg-v0.2-DRAFT.md (battery-complete, countersign PENDING).
+// NOT RUN by construction of this build step: parse-checked constructed-only (AsyncFunction compile, never invoked).
+// FIRES only on separate explicit owner fire order after countersign naming this file hash.
+// Frozen components embedded verbatim (documented diffs only): graph utils + spectral section extracted from
+// stage1-driver-v4.0.js; buildModelFor(B13) + runArmWF + continuePolicy + evidence/score from stage1.5-driver-v09conf.js.
+// Run as async function body with workspace fs; returns ledger object. Caller writes ledger file.
+// DOCUMENTED DIFFS vs frozen components (Stage 3 additions, all in the Stage3Logic section at file end):
+//  D1 rewiring generator (seed-deterministic, 6 removed + 6 added = 3 intra-cluster-A + 3 inter A-B each way;
+//     probe truth mix 6 same-cluster / 6 different by construction — draft v0.2 'cluster pair' operationalised here).
+//  D2 evidenceTimed: evidence() twin taking per-entry adjacency (first-entry doors frozen at entry-time graph).
+//     FULL = timed evidence over full walk (adj1 steps0-24, adj2 steps25-48); FROZEN = timed evidence steps0-24 adj1;
+//     RESET = timed evidence trace[24..] adj2. FULL vs RESET differ by pre-change evidence retention (battery-corrected).
+//  D3 continuation semantics: continuePolicy replays door knowledge under adj2 (same convention as 1.5 H2 continuation).
+//  D4 missing-endpoint prediction = 'different cluster' (predeclared); steps-to-flip diagnostic NOT recorded in scan v1
+//     (report-only in draft; calib driver may add online refits). Twin check deferred to calib/conf driver versions.
+//  D5 SCAN-REPORT-ONLY gates: this driver computes directions/means; it asserts NO PASS/FAIL. Calib gates derived per draft rule.
+//  D2a CRASH FIX (2026-12-24, pre-scan, seeds still unscored): evidenceTimed stored adjOfIndex(idx) (whole adjacency)
+//     instead of adjOfIndex(idx)[room] (the room door list) -> buildModel threw 'Unobserved frontier edge' on seed 105001
+//     FULL arm. One-line fix in Stage3Logic only; frozen components, spec, seeds unchanged. Driver hash therefore differs
+//     from the countersigned hash (see stage3-3A-countersign.md + RESULTS_INDEX row).
+const N = 48, PER_CLUSTER = 16, P_IN = .22, P_OUT = .022, MASTER_BASE = 20261214, TWIN_SEED = 20261216;
+const SIGMA_SALT = 12; // wfB salt frozen from 1.5 confirmatory (policies wfB salt 12)
+function mulberry32(a) {
+  return function () {
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    var t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+function choiceIndex(seed, step, salt, len) {
+  return Math.floor(mulberry32(seed * 1000003 + step * 131 + salt)() * len);
+}
+function startNode(seed) {
+  return Math.floor(mulberry32(seed * 131 + 7)() * N);
+}
+function clusterOf(i) { return Math.floor(i / PER_CLUSTER); }
+function buildGraph() {
+  for (var attempt = 0; attempt < 1000; attempt++) {
+    var seed = MASTER_BASE + attempt, rng = mulberry32(seed);
+    var adj = []; for (var i = 0; i < N; i++) adj.push([]);
+    var edges = 0;
+    for (var a = 0; a < N; a++) for (var b = a + 1; b < N; b++) {
+      var p = clusterOf(a) === clusterOf(b) ? P_IN : P_OUT;
+      if (rng() < p) { adj[a].push(b); adj[b].push(a); edges++; }
+    }
+    var seen = [0], vis = {}; vis[0] = 1;
+    for (var q = 0; q < seen.length; q++) {
+      var nb = adj[seen[q]];
+      for (var k = 0; k < nb.length; k++) if (!vis[nb[k]]) { vis[nb[k]] = 1; seen.push(nb[k]); }
+    }
+    if (seen.length === N) {
+      var degs = adj.map(function (x) { return x.length; });
+      return { adj: adj, clusterIds: adj.map(function (_, i) { return clusterOf(i); }),
+        masterSeedUsed: seed, attempts: attempt + 1, edges: edges,
+        degMean: +(degs.reduce(function (x, y) { return x + y; }, 0) / N).toFixed(6),
+        degMin: Math.min.apply(null, degs), degMax: Math.max.apply(null, degs) };
+    }
+  }
+  throw new Error("buildGraph: no connected candidate in 1000 attempts");
+}
+function djb2(str) {
+  var h = 5381;
+  for (var i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) >>> 0;
+  return ("0000000" + h.toString(16)).slice(-8);
+}
+function buildTwin(G) {
+  var perm = []; for (var i = 0; i < N; i++) perm.push(i);
+  var rng = mulberry32(TWIN_SEED);
+  for (var k = N - 1; k > 0; k--) { var j = Math.floor(rng() * (k + 1)); var t = perm[k]; perm[k] = perm[j]; perm[j] = t; }
+  var adjP = []; for (var a = 0; a < N; a++) adjP.push([]);
+  var clusP = new Array(N);
+  for (var old = 0; old < N; old++) {
+    adjP[perm[old]] = G.adj[old].map(function (x) { return perm[x]; });
+    clusP[perm[old]] = G.clusterIds[old];
+  }
+  return { adj: adjP, clusterIds: clusP, perm: perm };
+}
+function runArm(seed, adj, arm, salt, start, steps) {
+  var counts = new Array(N).fill(0), disc = new Array(N).fill(-1), dc = 0;
+  var trace = [start]; counts[start] = 1;
+  function discover(node) {
+    if (disc[node] < 0) disc[node] = dc++;
+    var nb = adj[node];
+    for (var i = 0; i < nb.length; i++) if (disc[nb[i]] < 0) disc[nb[i]] = dc++;
+  }
+  discover(start);
+  var cur = start, prev = -1;
+  for (var step = 0; step < steps; step++) {
+    var nbrs = adj[cur], next;
+    if (arm === "nav") {
+      var mn = Infinity;
+      for (var i2 = 0; i2 < nbrs.length; i2++) if (counts[nbrs[i2]] < mn) mn = counts[nbrs[i2]];
+      var tied = nbrs.filter(function (x) { return counts[x] === mn; });
+      tied.sort(function (a, b) { return disc[a] - disc[b]; });
+      next = tied[choiceIndex(seed, step, salt, tied.length)];
+    } else if (arm === "nb") {
+      var cands = prev < 0 ? nbrs.slice() : nbrs.filter(function (x) { return x !== prev; });
+      if (!cands.length) cands = nbrs.slice();
+      next = cands[choiceIndex(seed, step, salt, cands.length)];
+    } else {
+      next = nbrs[choiceIndex(seed, step, salt, nbrs.length)];
+    }
+    counts[next]++; trace.push(next); prev = cur; cur = next; discover(cur);
+  }
+  return trace;
+}
+
+const spectral = "function jacobiEigen(Ain) {\n  var n = Ain.length;\n  var A = Ain.map(function (r) { return r.slice(); });\n  var V = [];\n  for (var i = 0; i < n; i++) { V.push(new Array(n).fill(0)); V[i][i] = 1; }\n  for (var sweep = 0; sweep < 200; sweep++) {\n    var off = 0;\n    for (var p = 0; p < n; p++) for (var q = p + 1; q < n; q++) off += A[p][q] * A[p][q];\n    if (off < 1e-20) break;\n    for (var pp = 0; pp < n - 1; pp++) for (var qq = pp + 1; qq < n; qq++) {\n      var apq = A[pp][qq]; if (Math.abs(apq) < 1e-13) continue;\n      var app = A[pp][pp], aqq = A[qq][qq];\n      var tau = (aqq - app) / (2 * apq);\n      var t = (tau >= 0 ? 1 : -1) / (Math.abs(tau) + Math.sqrt(1 + tau * tau));\n      var c = 1 / Math.sqrt(1 + t * t), s = t * c;\n      for (var k = 0; k < n; k++) { var akp = A[k][pp], akq = A[k][qq]; A[k][pp] = c * akp - s * akq; A[k][qq] = s * akp + c * akq; }\n      for (var k2 = 0; k2 < n; k2++) { var apk = A[pp][k2], aqk = A[qq][k2]; A[pp][k2] = c * apk - s * aqk; A[qq][k2] = s * apk + c * aqk; }\n      for (var k3 = 0; k3 < n; k3++) { var vkp = V[k3][pp], vkq = V[k3][qq]; V[k3][pp] = c * vkp - s * vkq; V[k3][qq] = s * vkp + c * vkq; }\n    }\n  }\n  var idx = []; for (var i2 = 0; i2 < n; i2++) idx.push(i2);\n  idx.sort(function (x, y) { return A[x][x] - A[y][y]; });\n  var vecs = idx.map(function (col) {\n    var v = []; for (var r = 0; r < n; r++) v.push(V[r][col]);\n    return v;\n  });\n  return { vals: idx.map(function (i) { return A[i][i]; }), vecs: vecs };\n}\nfunction dist2(a, b) { var d = 0; for (var j = 0; j < a.length; j++) { var df = a[j] - b[j]; d += df * df; } return d; }\nfunction farthestGreedy(pts, startIdx, K) {\n  var centers = [pts[startIdx].slice()];\n  while (centers.length < K) {\n    var bi = -1, bd = -1;\n    for (var i = 0; i < pts.length; i++) { var md = Infinity; for (var c = 0; c < centers.length; c++) { var d = dist2(pts[i], centers[c]); if (d < md) md = d; } if (md > bd) { bd = md; bi = i; } }\n    centers.push(pts[bi].slice());\n  }\n  return centers;\n}\nfunction kmeansRun(pts, centers0) {\n  var n = pts.length, dim = pts[0].length, K = centers0.length;\n  var centers = centers0.map(function (c) { return c.slice(); });\n  var lab = new Array(n).fill(-1);\n  for (var it = 0; it < 200; it++) {\n    var changed = false;\n    for (var i = 0; i < n; i++) { var bc = 0, bd = Infinity; for (var c = 0; c < K; c++) { var d = dist2(pts[i], centers[c]); if (d < bd) { bd = d; bc = c; } } if (lab[i] !== bc) { lab[i] = bc; changed = true; } }\n    var nc = centers.map(function () { return new Array(dim).fill(0); }), cnt = new Array(K).fill(0);\n    for (var i2 = 0; i2 < n; i2++) { cnt[lab[i2]]++; for (var j = 0; j < dim; j++) nc[lab[i2]][j] += pts[i2][j]; }\n    for (var c2 = 0; c2 < K; c2++) if (cnt[c2]) for (var j2 = 0; j2 < dim; j2++) centers[c2][j2] = nc[c2][j2] / cnt[c2];\n    if (!changed) break;\n  }\n  var inertia = 0; for (var i3 = 0; i3 < n; i3++) inertia += dist2(pts[i3], centers[lab[i3]]);\n  return { lab: lab, inertia: inertia };\n}\nfunction kmeansMulti(pts) {\n  var n = pts.length, dim = pts[0].length;\n  var cen = new Array(dim).fill(0);\n  pts.forEach(function (p) { for (var j = 0; j < dim; j++) cen[j] += p[j]; });\n  for (var j2 = 0; j2 < dim; j2++) cen[j2] /= n;\n  var farC = 0, nearC = 0, bdF = -1, bdN = Infinity;\n  for (var i = 0; i < n; i++) { var d = dist2(pts[i], cen); if (d > bdF) { bdF = d; farC = i; } if (d < bdN) { bdN = d; nearC = i; } }\n  var starts = [0, n - 1, Math.floor(n / 2), Math.floor(n / 3), Math.floor(2 * n / 3), farC, nearC];\n  var seenS = {}, best = null;\n  for (var si = 0; si < starts.length; si++) { var st = starts[si]; if (seenS[st]) continue; seenS[st] = 1; var r = kmeansRun(pts, farthestGreedy(pts, st, 3)); if (!best || r.inertia < best.inertia) best = r; }\n  return best.lab;\n}\nfunction spectralLabels(adj, nodes) {\n  var n = nodes.length;\n  if (n < 6) { var s = []; for (var i = 0; i < n; i++) s.push(i); return s; } // singleton convention, guard only\n  var pos = {}; nodes.forEach(function (v, i) { pos[v] = i; });\n  var L = [];\n  for (var i2 = 0; i2 < n; i2++) { L.push(new Array(n).fill(0)); }\n  for (var i3 = 0; i3 < n; i3++) {\n    var deg = 0;\n    var nbrs = adj[nodes[i3]];\n    for (var k = 0; k < nbrs.length; k++) if (pos[nbrs[k]] !== undefined) { L[i3][pos[nbrs[k]]] -= 1; deg++; }\n    L[i3][i3] = deg;\n  }\n  var vecs = jacobiEigen(L).vecs; // vecs[0]=constant; use next 3 nontrivial\n  var pts = nodes.map(function (v, i) {\n    var r = [vecs[1][i], vecs[2][i], vecs[3][i]];\n    var norm = Math.sqrt(r[0] * r[0] + r[1] * r[1] + r[2] * r[2]) || 1;\n    return r.map(function (x) { return x / norm; });\n  });\n  return kmeansMulti(pts, 3);\n}\n";
+function buildModelFor(variant) {
+  return new Function('"use strict";\n' + spectral + `
+function adjacencyMatrix(adj, nodes) {
+  const pos = new Map(nodes.map((v, i) => [v, i]));
+  const A = Array.from({length: nodes.length}, () => new Array(nodes.length).fill(0));
+  nodes.forEach((v, i) => { for (const nb of adj[v]) if (pos.has(nb)) A[i][pos.get(nb)] = 1; });
+  return A;
+}
+function sbmModelFromA(A, labels) {
+  const n = A.length, K = 3;
+  const counts = [0, 0, 0];
+  labels.forEach(l => { counts[l]++; });
+  const pi = counts.map(c => Math.max(1e-12, c / n));
+  const E = [[0,0,0],[0,0,0],[0,0,0]], D = [[0,0,0],[0,0,0],[0,0,0]];
+  for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) if (i !== j) {
+    D[labels[i]][labels[j]]++;
+    if (A[i][j]) E[labels[i]][labels[j]]++;
+  }
+  const theta = Array.from({length: K}, () => new Array(K).fill(0));
+  for (let k = 0; k < K; k++) for (let l = 0; l < K; l++) {
+    theta[k][l] = Math.min(0.9999, Math.max(0.0001, (E[k][l] + 0.5) / (D[k][l] + 1)));
+  }
+  return {theta, pi};
+}
+function normalizedEmbedding(adj, nodes, dims) {
+  const n = nodes.length;
+  const A = adjacencyMatrix(adj, nodes);
+  const deg = A.map(row => row.reduce((a, b) => a + b, 0));
+  const L = Array.from({length: n}, () => new Array(n).fill(0));
+  for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+    const di = deg[i] > 0 ? 1 / Math.sqrt(deg[i]) : 0;
+    const dj = deg[j] > 0 ? 1 / Math.sqrt(deg[j]) : 0;
+    L[i][j] = (i === j ? 1 : 0) - di * A[i][j] * dj;
+  }
+  const vecs = jacobiEigen(L).vecs;
+  return nodes.map((v, i) => {
+    const r = [];
+    for (let d = 1; d <= dims; d++) r.push(vecs[d] ? vecs[d][i] : 0);
+    const norm = Math.sqrt(r.reduce((a, b) => a + b * b, 0)) || 1;
+    return r.map(x => x / norm);
+  });
+}
+function normalizedSpectralLabels(adj, nodes, dims) {
+  const n = nodes.length;
+  if (n < 6) { const s = []; for (let i = 0; i < n; i++) s.push(i); return s; }
+  return kmeansMulti(normalizedEmbedding(adj, nodes, dims), 3);
+}
+function normalizedTauEmbedding(adj, nodes, dims) {
+  const n = nodes.length;
+  const A = adjacencyMatrix(adj, nodes);
+  const deg = A.map(row => row.reduce((a, b) => a + b, 0));
+  const tau = n ? deg.reduce((a, b) => a + b, 0) / n : 0;
+  const L = Array.from({length: n}, () => new Array(n).fill(0));
+  for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+    const di = 1 / Math.sqrt(deg[i] + tau);
+    const dj = 1 / Math.sqrt(deg[j] + tau);
+    L[i][j] = (i === j ? 1 : 0) - di * A[i][j] * dj;
+  }
+  const vecs = jacobiEigen(L).vecs;
+  return nodes.map((v, i) => {
+    const r = [];
+    for (let d = 1; d <= dims; d++) r.push(vecs[d] ? vecs[d][i] : 0);
+    const norm = Math.sqrt(r.reduce((a, b) => a + b * b, 0)) || 1;
+    return r.map(x => x / norm);
+  });
+}
+function normalizedTauSpectralLabels(adj, nodes, dims) {
+  const n = nodes.length;
+  if (n < 6) { const s = []; for (let i = 0; i < n; i++) s.push(i); return s; }
+  return kmeansMulti(normalizedTauEmbedding(adj, nodes, dims), 3);
+}
+function consensusFromPts(pts) {
+  const n = pts.length;
+  if (n < 6) { const s = []; for (let i = 0; i < n; i++) s.push(i); return s; }
+  const dim = pts[0].length;
+  const cen = new Array(dim).fill(0);
+  pts.forEach(p => { for (let j = 0; j < dim; j++) cen[j] += p[j]; });
+  for (let j = 0; j < dim; j++) cen[j] /= n;
+  let farC = 0, nearC = 0, bdF = -1, bdN = Infinity;
+  for (let i = 0; i < n; i++) {
+    const d = dist2(pts[i], cen);
+    if (d > bdF) { bdF = d; farC = i; }
+    if (d < bdN) { bdN = d; nearC = i; }
+  }
+  const starts = [0, n - 1, Math.floor(n / 2), Math.floor(n / 3), Math.floor(2 * n / 3), farC, nearC];
+  const seenS = {}, labs = [];
+  for (const st of starts) {
+    if (seenS[st]) continue;
+    seenS[st] = 1;
+    labs.push(kmeansRun(pts, farthestGreedy(pts, st, 3)).lab);
+  }
+  const C = Array.from({length: n}, () => new Array(n).fill(0));
+  for (const lab of labs) for (let x = 0; x < n; x++) for (let y = 0; y < n; y++) {
+    if (lab[x] === lab[y]) C[x][y]++;
+  }
+  for (let x = 0; x < n; x++) for (let y = 0; y < n; y++) C[x][y] /= labs.length;
+  const clusters = [];
+  for (let i = 0; i < n; i++) clusters.push([i]);
+  const avgDist = (A, B) => {
+    let s = 0;
+    for (const i of A) for (const j of B) s += 1 - C[i][j];
+    return s / (A.length * B.length);
+  };
+  const minIdx = (A) => Math.min(...A);
+  while (clusters.length > 3) {
+    let ba = -1, bb = -1, bd = Infinity, bt1 = Infinity, bt2 = Infinity;
+    for (let a = 0; a < clusters.length; a++) for (let b = a + 1; b < clusters.length; b++) {
+      const dd = avgDist(clusters[a], clusters[b]);
+      const t1 = Math.min(minIdx(clusters[a]), minIdx(clusters[b]));
+      const t2 = Math.max(minIdx(clusters[a]), minIdx(clusters[b]));
+      if (dd < bd - 1e-12 || (Math.abs(dd - bd) <= 1e-12 && (t1 < bt1 || (t1 === bt1 && t2 < bt2)))) {
+        bd = dd; bt1 = t1; bt2 = t2; ba = a; bb = b;
+      }
+    }
+    clusters[ba] = clusters[ba].concat(clusters[bb]);
+    clusters.splice(bb, 1);
+  }
+  clusters.sort((x, y) => Math.min(...x) - Math.min(...y));
+  const out = new Array(n).fill(0);
+  clusters.forEach((cl, ci) => cl.forEach(node => { out[node] = ci; }));
+  return out;
+}
+return function buildModel(evidence) {
+  if (!Object.isFrozen(evidence) || Object.keys(evidence).join(',') !== 'trace,counts,order,doors') {
+    throw Error('Unexpected evidence');
+  }
+  const {trace, counts, order, doors} = evidence;
+  const entered = new Set(trace);
+  if (![trace, counts, order, doors].every(Object.isFrozen) ||
+      order.length !== new Set(order).size ||
+      Object.keys(doors).length !== entered.size || Object.keys(counts).length !== entered.size) {
+    throw Error('Unexpected evidence support');
+  }
+  const discovered = new Set(order);
+  const observed = new Set(entered);
+  const sparse = Object.fromEntries(order.map(room => [room, new Set()]));
+  for (const room of entered) {
+    if (!Object.hasOwn(doors, room) || !Object.isFrozen(doors[room]) ||
+        counts[room] !== trace.filter(v => v === room).length) throw Error('Invalid entered room');
+    for (const other of doors[room]) {
+      if (!discovered.has(other) || other === room) throw Error('Invalid observed door');
+      observed.add(other);
+      sparse[room].add(other);
+      sparse[other].add(room);
+    }
+  }
+  if (observed.size !== order.length || order.some(room => !observed.has(room))) throw Error('Unobserved room');
+  const adjacency = Object.fromEntries(order.map(room => [room, [...sparse[room]]]));
+  const visited = order.filter(room => entered.has(room));
+  const frontier = order.filter(room => !entered.has(room));
+  const groups = new Map();
+  const VARIANT = ${JSON.stringify(variant)};
+  let fit = null, useLikelihood = false;
+  if (VARIANT === 'B1') {
+    const labels = spectralLabels(adjacency, visited);
+    visited.forEach((room, i) => groups.set(room, labels[i]));
+  } else if (VARIANT === 'B8') {
+    const labels = normalizedSpectralLabels(adjacency, visited, 3);
+    visited.forEach((room, i) => groups.set(room, labels[i]));
+  } else if (VARIANT === 'B9') {
+    const labels = normalizedSpectralLabels(adjacency, visited, 3);
+    visited.forEach((room, i) => groups.set(room, labels[i]));
+    fit = sbmModelFromA(adjacencyMatrix(adjacency, visited), labels);
+    useLikelihood = true;
+  } else if (VARIANT === 'B10') {
+    const labels = visited.length < 6
+      ? visited.map((_, i) => i)
+      : consensusFromPts(normalizedEmbedding(adjacency, visited, 3));
+    visited.forEach((room, i) => groups.set(room, labels[i]));
+  } else if (VARIANT === 'B11') {
+    const labels = normalizedSpectralLabels(adjacency, visited, 2);
+    visited.forEach((room, i) => groups.set(room, labels[i]));
+  } else if (VARIANT === 'B12') {
+    const labels = normalizedSpectralLabels(adjacency, visited, 5);
+    visited.forEach((room, i) => groups.set(room, labels[i]));
+  } else if (VARIANT === 'B13') {
+    const labels = normalizedTauSpectralLabels(adjacency, visited, 2);
+    visited.forEach((room, i) => groups.set(room, labels[i]));
+  } else if (VARIANT === 'B14') {
+    const labelsAll = normalizedSpectralLabels(adjacency, order, 2);
+    visited.forEach((room) => groups.set(room, labelsAll[order.indexOf(room)]));
+  } else if (VARIANT === 'B15') {
+    const labels = visited.length < 6
+      ? visited.map((_, i) => i)
+      : consensusFromPts(normalizedEmbedding(adjacency, visited, 2));
+    visited.forEach((room, i) => groups.set(room, labels[i]));
+  } else {
+    throw Error('Unknown builder variant ' + VARIANT);
+  }
+  if (useLikelihood) {
+    const totals = [0, 0, 0];
+    visited.forEach(r => { totals[groups.get(r)]++; });
+    const firstIdx = [Infinity, Infinity, Infinity];
+    visited.forEach((r, i) => { const c = groups.get(r); if (i < firstIdx[c]) firstIdx[c] = i; });
+    const candOrder = [0, 1, 2].sort((a, b) => (firstIdx[a] - firstIdx[b]) || (a - b));
+    for (const room of frontier) {
+      const eCounts = [0, 0, 0];
+      for (const nb of sparse[room]) eCounts[groups.get(nb)]++;
+      let bestC = candOrder[0], bestScore = -Infinity;
+      for (const c of candOrder) {
+        let score = Math.log(Math.max(fit.pi[c], 1e-12));
+        for (let l = 0; l < 3; l++) {
+          const th = Math.min(0.9999, Math.max(0.0001, fit.theta[c][l]));
+          score += eCounts[l] * Math.log(th) + (totals[l] - eCounts[l]) * Math.log(1 - th);
+        }
+        if (score > bestScore) { bestScore = score; bestC = c; }
+      }
+      groups.set(room, bestC);
+    }
+    return {visited, frontier, groups};
+  }
+  const clusterOrder = [...new Set(groups.values())];
+  for (const room of frontier) {
+    const votes = new Map(clusterOrder.map(group => [group, 0]));
+    for (const neighbor of sparse[room]) {
+      const group = groups.get(neighbor);
+      if (!entered.has(neighbor)) throw Error('Unobserved frontier edge');
+      votes.set(group, votes.get(group) + 1);
+    }
+    const winner = clusterOrder.reduce((best, group) => votes.get(group) > votes.get(best) ? group : best);
+    groups.set(room, winner);
+  }
+  return {visited, frontier, groups};
+};`)();
+}
+const buildModel = buildModelFor('B13');
+function runArmWF(seed, adj, arm, salt, start, steps) {
+  // v0.9 draft section 2 verbatim: mouse-side counts/disc/doorsObserved only; discover() as runArm.
+  var counts = new Array(48).fill(0), disc = new Array(48).fill(-1), dc = 0;
+  var doorsObserved = {};
+  var trace = [start]; counts[start] = 1;
+  function discover(node) {
+    if (disc[node] < 0) disc[node] = dc++;
+    if (!doorsObserved[node]) doorsObserved[node] = adj[node].slice();
+    var nb = adj[node];
+    for (var i = 0; i < nb.length; i++) if (disc[nb[i]] < 0) disc[nb[i]] = dc++;
+  }
+  discover(start);
+  var cur = start, prev = -1;
+  function navRule(nbrs, step) {
+    var mn = Infinity;
+    for (var i2 = 0; i2 < nbrs.length; i2++) if (counts[nbrs[i2]] < mn) mn = counts[nbrs[i2]];
+    var tied = nbrs.filter(function (x) { return counts[x] === mn; });
+    tied.sort(function (a, b) { return disc[a] - disc[b]; });
+    return tied[choiceIndex(seed, step, salt, tied.length)];
+  }
+  for (var step = 0; step < steps; step++) {
+    var nbrs = adj[cur], next;
+    var unvisited = nbrs.filter(function (x) { return counts[x] === 0; });
+    if (unvisited.length) {
+      if (arm === 'wfB') {
+        unvisited.sort(function (a, b) { return disc[a] - disc[b]; });
+        next = unvisited[0];
+      } else {
+        unvisited.sort(function (a, b) { return (counts[a] - counts[b]) || (disc[a] - disc[b]); });
+        var tiedA = unvisited.filter(function (x) { return counts[x] === counts[unvisited[0]] && disc[x] === disc[unvisited[0]]; });
+        next = tiedA[choiceIndex(seed, step, salt, tiedA.length)];
+      }
+    } else {
+      var entered = [];
+      for (var r = 0; r < 48; r++) if (counts[r] > 0) entered.push(r);
+      var sources = entered.filter(function (room) {
+        return doorsObserved[room].some(function (x) { return counts[x] === 0; });
+      });
+      if (!sources.length) {
+        next = navRule(nbrs, step);
+      } else if (arm === 'wfA') {
+        var td = new Array(48).fill(Infinity), queue = [];
+        sources.forEach(function (s) { td[s] = 0; queue.push(s); });
+        for (var qi = 0; qi < queue.length; qi++) {
+          var roomQ = queue[qi];
+          var dns = doorsObserved[roomQ];
+          for (var di = 0; di < dns.length; di++) {
+            var dn = dns[di];
+            if (counts[dn] > 0 && td[dn] > td[roomQ] + 1) { td[dn] = td[roomQ] + 1; queue.push(dn); }
+          }
+        }
+        var candsA = nbrs.filter(function (x) { return counts[x] > 0 && td[x] === td[cur] - 1; });
+        if (!candsA.length) candsA = nbrs.filter(function (x) { return counts[x] > 0; });
+        candsA.sort(function (a, b) { return (counts[a] - counts[b]) || (disc[a] - disc[b]); });
+        var tiedA2 = candsA.filter(function (x) { return counts[x] === counts[candsA[0]] && disc[x] === disc[candsA[0]]; });
+        next = tiedA2[choiceIndex(seed, step, salt, tiedA2.length)];
+      } else {
+        var distB = new Array(48).fill(Infinity), srcDisc = new Array(48).fill(-1);
+        sources.forEach(function (s) { distB[s] = 0; srcDisc[s] = disc[s]; });
+        var changed = true, passes = 0;
+        while (changed && passes < 48) {
+          changed = false; passes++;
+          for (var pi = 0; pi < entered.length; pi++) {
+            var roomP = entered[pi];
+            if (distB[roomP] === Infinity) continue;
+            var pns = doorsObserved[roomP];
+            for (var pj = 0; pj < pns.length; pj++) {
+              var pn = pns[pj];
+              if (counts[pn] <= 0) continue;
+              var candD = distB[roomP] + 1;
+              if (candD < distB[pn] || (candD === distB[pn] && srcDisc[roomP] > srcDisc[pn])) {
+                distB[pn] = candD; srcDisc[pn] = srcDisc[roomP]; changed = true;
+              }
+            }
+          }
+        }
+        var candsB = nbrs.filter(function (x) { return counts[x] > 0; });
+        candsB.sort(function (a, b) {
+          return (distB[a] - distB[b]) || (srcDisc[b] - srcDisc[a]) || (counts[a] - counts[b]) || (disc[a] - disc[b]);
+        });
+        var k0 = candsB[0];
+        var tiedB = candsB.filter(function (x) {
+          return distB[x] === distB[k0] && srcDisc[x] === srcDisc[k0] && counts[x] === counts[k0] && disc[x] === disc[k0];
+        });
+        next = tiedB[choiceIndex(seed, step, salt, tiedB.length)];
+      }
+    }
+    counts[next]++; trace.push(next); prev = cur; cur = next; discover(cur);
+  }
+  return trace;
+}
+function continuePolicy(traceIn, adj, arm, seed, salt, moves) {
+  // v0.9conf H2 continuation (primary arm wfB): replay mouse-side state (counts/disc/
+  // doorsObserved) from traceIn exactly as runArmWF maintained it, then continue with
+  // the frozen wfB rule (v0.9 draft section 2) for `moves` steps.
+  const trace = traceIn.slice();
+  const counts = new Array(48).fill(0);
+  const disc = new Array(48).fill(-1);
+  let dc = 0;
+  const doorsObserved = {};
+  function discover(node) {
+    if (disc[node] < 0) disc[node] = dc++;
+    if (!doorsObserved[node]) doorsObserved[node] = adj[node].slice();
+    for (const nb of adj[node]) if (disc[nb] < 0) disc[nb] = dc++;
+  }
+  for (const node of trace) { counts[node]++; discover(node); }
+  let cur = trace[trace.length - 1];
+  let prev = trace.length > 1 ? trace[trace.length - 2] : -1;
+  for (let m = 0; m < moves; m++) {
+    const step = trace.length - 1;
+    const nbrs = adj[cur];
+    let next;
+    const unvisited = nbrs.filter(x => counts[x] === 0);
+    if (unvisited.length) {
+      unvisited.sort((a, b) => disc[a] - disc[b]);
+      next = unvisited[0];
+    } else {
+      const entered = [];
+      for (let r = 0; r < 48; r++) if (counts[r] > 0) entered.push(r);
+      const sources = entered.filter(room => doorsObserved[room].some(x => counts[x] === 0));
+      if (!sources.length) {
+        let mn = Infinity;
+        for (const x of nbrs) if (counts[x] < mn) mn = counts[x];
+        const tied = nbrs.filter(x => counts[x] === mn);
+        tied.sort((a, b) => disc[a] - disc[b]);
+        next = tied[choiceIndex(seed, step, salt, tied.length)];
+      } else {
+        const distB = new Array(48).fill(Infinity), srcDisc = new Array(48).fill(-1);
+        sources.forEach(s => { distB[s] = 0; srcDisc[s] = disc[s]; });
+        let changed = true, passes = 0;
+        while (changed && passes < 48) {
+          changed = false; passes++;
+          for (const roomP of entered) {
+            if (distB[roomP] === Infinity) continue;
+            for (const pn of doorsObserved[roomP]) {
+              if (counts[pn] <= 0) continue;
+              const candD = distB[roomP] + 1;
+              if (candD < distB[pn] || (candD === distB[pn] && srcDisc[roomP] > srcDisc[pn])) {
+                distB[pn] = candD; srcDisc[pn] = srcDisc[roomP]; changed = true;
+              }
+            }
+          }
+        }
+        const candsB = nbrs.filter(x => counts[x] > 0);
+        candsB.sort((a, b) => (distB[a] - distB[b]) || (srcDisc[b] - srcDisc[a]) || (counts[a] - counts[b]) || (disc[a] - disc[b]));
+        const k0 = candsB[0];
+        const tiedB = candsB.filter(x => distB[x] === distB[k0] && srcDisc[x] === srcDisc[k0] && counts[x] === counts[k0] && disc[x] === disc[k0]);
+        next = tiedB[choiceIndex(seed, step, salt, tiedB.length)];
+      }
+    }
+    trace.push(next);
+    counts[next]++;
+    prev = cur;
+    cur = next;
+    discover(cur);
+  }
+  return trace;
+}
+function evidence(trace, adj) {
+  const counts = Object.create(null);
+  const doors = Object.create(null);
+  const seen = new Set();
+  for (const room of trace) {
+    counts[room] = (counts[room] ?? 0) + 1;
+    if (counts[room] !== 1) continue;
+    const list = Object.freeze(adj[room].slice());
+    doors[room] = list;
+    seen.add(room);
+    for (const neighbor of list) seen.add(neighbor);
+  }
+  return Object.freeze({trace: Object.freeze(trace.slice()), counts: Object.freeze(counts),
+    order: Object.freeze([...seen]), doors: Object.freeze(doors)});
+}
+function modelPairs(model) {
+  return model.visited.flatMap(v => model.frontier.map(u => [v, u, model.groups.get(v) === model.groups.get(u)]));
+}
+function scorePairs(pairs, truth) {
+  let correct = 0, positive = 0;
+  for (const [v, u, prediction] of pairs) {
+    const actual = truth[v] === truth[u];
+    positive += Number(actual);
+    correct += Number(actual === prediction);
+  }
+  return {pairs: pairs.length, positive, correct, accuracy: pairs.length ? correct / pairs.length : null,
+    degenerate: positive === 0 || positive === pairs.length};
+}
+function exactPermP(diffs) {
+  // Exact sign-flip perm p (one-sided) by DP over scaled-integer sums (scale 1e9).
+  // Replaces scan-driver 1<<n enumeration, which overflowed 32-bit at n=40.
+  const xs = diffs.map(x => Math.round(x * 1e9));
+  const obs = xs.reduce((a, b) => a + b, 0);
+  let dist = new Map([[0, 1]]);
+  for (const x of xs) {
+    const nx = new Map();
+    for (const [s, c] of dist) {
+      nx.set(s + x, (nx.get(s + x) || 0) + c);
+      nx.set(s - x, (nx.get(s - x) || 0) + c);
+    }
+    dist = nx;
+  }
+  let ge = 0, tot = 0;
+  for (const [s, c] of dist) { tot += c; if (s >= obs) ge += c; }
+  return ge / tot;
+}
+
+function assert(condition, message) { if (!condition) throw Error(message); }
+const mean = values => values.length ? values.reduce((sum, n) => sum + n, 0) / values.length : null;
+const winsOf = diffs => diffs.filter(x => x > 0).length;
+function pickK(rng, list, k) {
+  const a = list.slice();
+  for (let i = 0; i < k; i++) { const j = i + Math.floor(rng() * (a.length - i)); const t = a[i]; a[i] = a[j]; a[j] = t; }
+  return a.slice(0, k);
+}
+function rewiringFor(seed, adj1, clusterIds) {
+  const rng = mulberry32(555000 + seed);
+  const A = Math.floor(rng() * 3);
+  const B = (A + 1 + Math.floor(rng() * 2)) % 3;
+  const inA = [], crossAB = [], nonInA = [], nonCrossAB = [];
+  for (let u = 0; u < 48; u++) for (let v = u + 1; v < 48; v++) {
+    const sameA = clusterIds[u] === A && clusterIds[v] === A;
+    const cross = (clusterIds[u] === A && clusterIds[v] === B) || (clusterIds[u] === B && clusterIds[v] === A);
+    const isEdge = adj1[u].indexOf(v) >= 0;
+    if (sameA && isEdge) inA.push([u, v]); else if (sameA && !isEdge) nonInA.push([u, v]);
+    else if (cross && isEdge) crossAB.push([u, v]); else if (cross && !isEdge) nonCrossAB.push([u, v]);
+  }
+  const removed = pickK(rng, inA, 3).concat(pickK(rng, crossAB, 3));
+  const added = pickK(rng, nonInA, 3).concat(pickK(rng, nonCrossAB, 3));
+  const removedSet = new Set(removed.map(p => p[0] + '-' + p[1]));
+  const adj2 = adj1.map(list => list.slice());
+  for (const p of removed) { adj2[p[0]] = adj2[p[0]].filter(x => x !== p[1]); adj2[p[1]] = adj2[p[1]].filter(x => x !== p[0]); }
+  for (const p of added) { adj2[p[0]].push(p[1]); adj2[p[1]].push(p[0]); }
+  adj2.forEach(list => list.sort((x, y) => x - y));
+  const unchanged = [];
+  for (let u = 0; u < 48; u++) for (const v of adj1[u]) if (u < v && !removedSet.has(u + '-' + v)) unchanged.push([u, v]);
+  return {A: A, B: B, removed: removed, added: added, adj2: adj2, unchanged: unchanged};
+}
+function evidenceTimed(traceSlice, adjOfIndex) {
+  const counts = Object.create(null);
+  const doors = Object.create(null);
+  const seen = new Set();
+  traceSlice.forEach(function (room, idx) {
+    counts[room] = (counts[room] ?? 0) + 1;
+    if (counts[room] !== 1) return;
+    const list = Object.freeze(adjOfIndex(idx)[room].slice());
+    doors[room] = list;
+    seen.add(room);
+    for (const neighbor of list) seen.add(neighbor);
+  });
+  return Object.freeze({trace: Object.freeze(traceSlice.slice()), counts: Object.freeze(counts),
+    order: Object.freeze([...seen]), doors: Object.freeze(doors)});
+}
+function pairAcc(model, pairs, clusterIds) {
+  let correct = 0;
+  for (const p of pairs) {
+    const a = p[0], b = p[1];
+    const ga = model.groups.get(a), gb = model.groups.get(b);
+    const pred = (ga !== undefined && gb !== undefined) ? (ga === gb) : false;
+    const actual = clusterIds[a] === clusterIds[b];
+    if (pred === actual) correct++;
+  }
+  return pairs.length ? correct / pairs.length : null;
+}
+// ===== Stage3Logic (3A scan) =====
+const graph = buildGraph();
+const hash = djb2(JSON.stringify(graph.adj));
+assert(hash === '068a7f88', 'Primary graph hash mismatch');
+const twin = buildTwin(graph);
+const official = JSON.parse(await fs.readTextFile('src/evidence/stage1/stage1-wave1-v4.json'));
+let identityMatched = 0;
+for (const row of official.rows) {
+  const policy = row.arm.replace('Prime', '');
+  const salt = {nav: 1, nb: 2, rand: 3}[policy];
+  assert(salt, 'Unknown historical policy');
+  const isTwin = row.arm.endsWith('Prime');
+  const start = isTwin ? twin.perm[startNode(row.seed)] : startNode(row.seed);
+  const trace = runArm(row.seed, isTwin ? twin.adj : graph.adj, policy, salt, start, 48);
+  assert(djb2(JSON.stringify(trace)) === row.traceHash, 'Historical identity mismatch ' + row.seed + ' ' + row.arm);
+  identityMatched++;
+}
+const seeds = Array.from({length: 40}, function (_, i) { return 108001 + i; }); // 3A v2 scan2 block
+const rows = [];
+for (const seed of seeds) {
+  const rw = rewiringFor(seed, graph.adj, graph.clusterIds);
+  const start = startNode(seed);
+  const tracePre = runArmWF(seed, graph.adj, 'wfB', SIGMA_SALT, start, 24);
+  assert(tracePre.length === 25, 'tracePre length');
+  const traceFull = continuePolicy(tracePre, rw.adj2, 'wfB', seed, SIGMA_SALT, 24);
+  assert(traceFull.length === 49, 'traceFull length');
+  assert(JSON.stringify(traceFull.slice(0, 25)) === JSON.stringify(tracePre), 'continuation prefix');
+  const probes = rw.removed.concat(rw.added);
+  const fullEv = evidenceTimed(traceFull, function (i) { return i <= 24 ? graph.adj : rw.adj2; });
+  const frozenEv = evidenceTimed(traceFull.slice(0, 25), function () { return graph.adj; });
+  const resetEv = evidenceTimed(traceFull.slice(24), function () { return rw.adj2; });
+  const traceNb = runArm(seed, graph.adj, 'nb', 2, start, 48);
+  const nbEv = evidence(traceNb, graph.adj);
+  const traceRand = runArm(seed, graph.adj, 'rand', 3, start, 48);
+  const randEv = evidence(traceRand, graph.adj);
+  const arms = {};
+  const defs = [['FULL', fullEv], ['FROZEN', frozenEv], ['RESET', resetEv], ['NONE', nbEv]];
+  for (const d of defs) {
+    const model = buildModel(d[1]);
+    arms[d[0]] = {changedAcc: pairAcc(model, probes, graph.clusterIds), retentionAcc: pairAcc(model, rw.unchanged, graph.clusterIds)};
+  }
+  const rigPairs = probes.concat(rw.unchanged);
+  const rigNb = pairAcc(buildModel(nbEv), rigPairs, graph.clusterIds);
+  const rigRand = pairAcc(buildModel(randEv), rigPairs, graph.clusterIds);
+  rows.push({seed: seed, clusterA: rw.A, clusterB: rw.B, removed: rw.removed, added: rw.added,
+    enteredAt48: new Set(traceFull).size, arms: arms,
+    diffFullFrozenChanged: arms.FULL.changedAcc - arms.FROZEN.changedAcc,
+    diffFullResetChanged: arms.FULL.changedAcc - arms.RESET.changedAcc,
+    diffFullFrozenRetention: arms.FULL.retentionAcc - arms.FROZEN.retentionAcc, rigNbCorrect: Math.round(rigNb * rigPairs.length), rigRandCorrect: Math.round(rigRand * rigPairs.length), rigPairs: rigPairs.length});
+}
+const dFF = rows.map(r => r.diffFullFrozenChanged);
+const dFR = rows.map(r => r.diffFullResetChanged);
+const dRet = rows.map(r => r.diffFullFrozenRetention);
+const ledger = {
+  scope: 'Stage 3A V2 SCAN (report-only; v2 sign diagnostic recorded, no verdict asserted)',
+  mode: '3A-SCAN2', seeds: seeds, adjHash: hash, identityMatched: identityMatched,
+  spec: 'step24 rewiring 6+6 (3 intra-A + 3 inter AB each way); FULL timed-all evidence; FROZEN pre-change steps0-24; RESET post-only trace[24..]; NONE nb trace48 adj1; probes=all 12 rewired pairs + unchanged doors',
+  rows: rows,
+  summary: {
+    meanFullChanged: mean(rows.map(r => r.arms.FULL.changedAcc)),
+    meanFrozenChanged: mean(rows.map(r => r.arms.FROZEN.changedAcc)),
+    meanResetChanged: mean(rows.map(r => r.arms.RESET.changedAcc)),
+    meanNoneChanged: mean(rows.map(r => r.arms.NONE.changedAcc)),
+    signsFullVsFrozenChanged: winsOf(dFF), permPFullVsFrozenChanged: exactPermP(dFF),
+    signsFullVsResetChanged: winsOf(dFR), permPFullVsResetChanged: exactPermP(dFR),
+    signsRetentionFullVsFrozen: winsOf(dRet), meanRetentionDiff: mean(dRet)
+  },
+  verdict: 'SCAN-REPORT-ONLY'
+};
+const pooledFF = rows.reduce((a, r) => a + r.diffFullFrozenChanged * 12, 0);
+const rigNbTot = rows.reduce((a, r) => a + r.rigNbCorrect, 0);
+const rigRandTot = rows.reduce((a, r) => a + r.rigRandCorrect, 0);
+let signW = 0, signL = 0, signT = 0;
+for (const x of dFF) { if (x > 1e-12) signW++; else if (x < -1e-12) signL++; else signT++; }
+const nPrime = signW + signL;
+const signBarV2 = Math.ceil(0.85 * nPrime);
+ledger.signV2 = {W: signW, L: signL, T: signT, nPrime: nPrime, bar: signBarV2, signPassV2: (nPrime >= 36 && signW >= signBarV2), pooledFF: pooledFF, rigNb: rigNbTot, rigRand: rigRandTot};
+ledger.verdict = 'SCAN2-REPORT-ONLY';
+const canonical = djb2(JSON.stringify(ledger));
+ledger.canonicalHash = canonical;
+return ledger;
