@@ -14,6 +14,10 @@
 //  D4 missing-endpoint prediction = 'different cluster' (predeclared); steps-to-flip diagnostic NOT recorded in scan v1
 //     (report-only in draft; calib driver may add online refits). Twin check deferred to calib/conf driver versions.
 //  D5 SCAN-REPORT-ONLY gates: this driver computes directions/means; it asserts NO PASS/FAIL. Calib gates derived per draft rule.
+//  D2a CRASH FIX (2026-12-24, pre-scan, seeds still unscored): evidenceTimed stored adjOfIndex(idx) (whole adjacency)
+//     instead of adjOfIndex(idx)[room] (the room door list) -> buildModel threw 'Unobserved frontier edge' on seed 105001
+//     FULL arm. One-line fix in Stage3Logic only; frozen components, spec, seeds unchanged. Driver hash therefore differs
+//     from the countersigned hash (see stage3-3A-countersign.md + RESULTS_INDEX row).
 const N = 48, PER_CLUSTER = 16, P_IN = .22, P_OUT = .022, MASTER_BASE = 20261214, TWIN_SEED = 20261216;
 const SIGMA_SALT = 12; // wfB salt frozen from 1.5 confirmatory (policies wfB salt 12)
 function mulberry32(a) {
@@ -566,7 +570,7 @@ function evidenceTimed(traceSlice, adjOfIndex) {
   traceSlice.forEach(function (room, idx) {
     counts[room] = (counts[room] ?? 0) + 1;
     if (counts[room] !== 1) return;
-    const list = Object.freeze(adjOfIndex(idx).slice());
+    const list = Object.freeze(adjOfIndex(idx)[room].slice());
     doors[room] = list;
     seen.add(room);
     for (const neighbor of list) seen.add(neighbor);
