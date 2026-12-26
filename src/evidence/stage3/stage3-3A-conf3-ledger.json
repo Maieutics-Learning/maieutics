@@ -1,0 +1,3372 @@
+{
+  "scope": "Stage 3A V3 CONF3 (gates per stage3-3A-conf3-prereg.md, calib3 values carried; fires only after countersign naming this driver hash)",
+  "mode": "3A-CONF3",
+  "seeds": [
+    113001,
+    113002,
+    113003,
+    113004,
+    113005,
+    113006,
+    113007,
+    113008,
+    113009,
+    113010,
+    113011,
+    113012,
+    113013,
+    113014,
+    113015,
+    113016,
+    113017,
+    113018,
+    113019,
+    113020,
+    113021,
+    113022,
+    113023,
+    113024,
+    113025,
+    113026,
+    113027,
+    113028,
+    113029,
+    113030,
+    113031,
+    113032,
+    113033,
+    113034,
+    113035,
+    113036,
+    113037,
+    113038,
+    113039,
+    113040
+  ],
+  "adjHash": "068a7f88",
+  "identityMatched": 120,
+  "spec": "step24 rewiring 6+6 (3 intra-A + 3 inter AB each way); FULL timed-all evidence; FROZEN pre-change steps0-24; RESET post-only trace[24..]; NONE nb trace48 adj1; probes=all 12 rewired pairs + unchanged doors",
+  "rows": [
+    {
+      "seed": 113001,
+      "clusterA": 2,
+      "clusterB": 0,
+      "removed": [
+        [
+          39,
+          47
+        ],
+        [
+          36,
+          43
+        ],
+        [
+          44,
+          45
+        ],
+        [
+          0,
+          42
+        ],
+        [
+          8,
+          45
+        ],
+        [
+          8,
+          36
+        ]
+      ],
+      "added": [
+        [
+          38,
+          41
+        ],
+        [
+          46,
+          47
+        ],
+        [
+          34,
+          39
+        ],
+        [
+          15,
+          36
+        ],
+        [
+          10,
+          35
+        ],
+        [
+          3,
+          47
+        ]
+      ],
+      "enteredAt48": 43,
+      "arms": {
+        "FULL": {
+          "changedAcc": 0.6666666666666666,
+          "retentionAcc": 0.9555555555555556
+        },
+        "FROZEN": {
+          "changedAcc": 0.6666666666666666,
+          "retentionAcc": 0.5222222222222223
+        },
+        "RESET": {
+          "changedAcc": 0.8333333333333334,
+          "retentionAcc": 0.6555555555555556
+        },
+        "NONE": {
+          "changedAcc": 0.5833333333333334,
+          "retentionAcc": 0.5777777777777777
+        }
+      },
+      "diffFullFrozenChanged": 0,
+      "diffFullResetChanged": -0.16666666666666674,
+      "diffFullFrozenRetention": 0.43333333333333335,
+      "rigNbCorrect": 59,
+      "rigRandCorrect": 67,
+      "rigPairs": 102
+    },
+    {
+      "seed": 113002,
+      "clusterA": 2,
+      "clusterB": 0,
+      "removed": [
+        [
+          33,
+          35
+        ],
+        [
+          35,
+          41
+        ],
+        [
+          32,
+          41
+        ],
+        [
+          0,
+          42
+        ],
+        [
+          8,
+          36
+        ],
+        [
+          8,
+          45
+        ]
+      ],
+      "added": [
+        [
+          41,
+          43
+        ],
+        [
+          40,
+          45
+        ],
+        [
+          32,
+          46
+        ],
+        [
+          10,
+          47
+        ],
+        [
+          4,
+          46
+        ],
+        [
+          11,
+          40
+        ]
+      ],
+      "enteredAt48": 42,
+      "arms": {
+        "FULL": {
+          "changedAcc": 0.75,
+          "retentionAcc": 0.9222222222222223
+        },
+        "FROZEN": {
+          "changedAcc": 0.5,
+          "retentionAcc": 0.6222222222222222
+        },
+        "RESET": {
+          "changedAcc": 0.5,
+          "retentionAcc": 0.6555555555555556
+        },
+        "NONE": {
+          "changedAcc": 0.9166666666666666,
+          "retentionAcc": 0.9444444444444444
+        }
+      },
+      "diffFullFrozenChanged": 0.25,
+      "diffFullResetChanged": 0.25,
+      "diffFullFrozenRetention": 0.30000000000000004,
+      "rigNbCorrect": 96,
+      "rigRandCorrect": 55,
+      "rigPairs": 102
+    },
+    {
+      "seed": 113003,
+      "clusterA": 1,
+      "clusterB": 2,
+      "removed": [
+        [
+          21,
+          26
+        ],
+        [
+          25,
+          31
+        ],
+        [
+          20,
+          24
+        ],
+        [
+          16,
+          40
+        ],
+        [
+          22,
+          44
+        ],
+        [
+          16,
+          42
+        ]
+      ],
+      "added": [
+        [
+          17,
+          23
+        ],
+        [
+          17,
+          27
+        ],
+        [
+          25,
+          28
+        ],
+        [
+          19,
+          32
+        ],
+        [
+          24,
+          32
+        ],
+        [
+          20,
+          35
+        ]
+      ],
+      "enteredAt48": 41,
+      "arms": {
+        "FULL": {
+          "changedAcc": 0.9166666666666666,
+          "retentionAcc": 0.8777777777777778
+        },
+        "FROZEN": {
+          "changedAcc": 0.75,
+          "retentionAcc": 0.5333333333333333
+        },
+        "RESET": {
+          "changedAcc": 0.5,
+          "retentionAcc": 0.43333333333333335
+        },
+        "NONE": {
+          "changedAcc": 0.75,
+          "retentionAcc": 0.7
+        }
+      },
+      "diffFullFrozenChanged": 0.16666666666666663,
+      "diffFullResetChanged": 0.41666666666666663,
+      "diffFullFrozenRetention": 0.34444444444444444,
+      "rigNbCorrect": 72,
+      "rigRandCorrect": 48,
+      "rigPairs": 102
+    },
+    {
+      "seed": 113004,
+      "clusterA": 2,
+      "clusterB": 1,
+      "removed": [
+        [
+          44,
+          46
+        ],
+        [
+          37,
+          47
+        ],
+        [
+          39,
+          45
+        ],
+        [
+          26,
+          39
+        ],
+        [
+          16,
+          42
+        ],
+        [
+          16,
+          40
+        ]
+      ],
+      "added": [
+        [
+          38,
+          40
+        ],
+        [
+          41,
+          46
+        ],
+        [
+          36,
+          42
+        ],
+        [
+          18,
+          36
+        ],
+        [
+          28,
+          47
+        ],
+        [
+          21,
+          35
+        ]
+      ],
+      "enteredAt48": 39,
+      "arms": {
+        "FULL": {
+          "changedAcc": 1,
+          "retentionAcc": 0.9444444444444444
+        },
+        "FROZEN": {
+          "changedAcc": 0.25,
+          "retentionAcc": 0.5333333333333333
+        },
+        "RESET": {
+          "changedAcc": 0.6666666666666666,
+          "retentionAcc": 0.4
+        },
+        "NONE": {
+          "changedAcc": 0.8333333333333334,
+          "retentionAcc": 0.6888888888888889
+        }
+      },
+      "diffFullFrozenChanged": 0.75,
+      "diffFullResetChanged": 0.33333333333333337,
+      "diffFullFrozenRetention": 0.4111111111111111,
+      "rigNbCorrect": 72,
+      "rigRandCorrect": 81,
+      "rigPairs": 102
+    },
+    {
+      "seed": 113005,
+      "clusterA": 0,
+      "clusterB": 1,
+      "removed": [
+        [
+          10,
+          15
+        ],
+        [
+          6,
+          14
+        ],
+        [
+          7,
+          12
+        ],
+        [
+          1,
+          29
+        ],
+        [
+          0,
+          27
+        ],
+        [
+          9,
+          21
+        ]
+      ],
+      "added": [
+        [
+          1,
+          13
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          10,
+          28
+        ],
+        [
+          14,
+          23
+        ],
+        [
+          2,
+          27
+        ]
+      ],
+      "enteredAt48": 40,
+      "arms": {
+        "FULL": {
+          "changedAcc": 0.8333333333333334,
+          "retentionAcc": 0.9111111111111111
+        },
+        "FROZEN": {
+          "changedAcc": 0.3333333333333333,
+          "retentionAcc": 0.5333333333333333
+        },
+        "RESET": {
+          "changedAcc": 0.75,
+          "retentionAcc": 0.4666666666666667
+        },
+        "NONE": {
+          "changedAcc": 0.5,
+          "retentionAcc": 0.7888888888888889
+        }
+      },
+      "diffFullFrozenChanged": 0.5,
+      "diffFullResetChanged": 0.08333333333333337,
+      "diffFullFrozenRetention": 0.37777777777777777,
+      "rigNbCorrect": 77,
+      "rigRandCorrect": 77,
+      "rigPairs": 102
+    },
+    {
+      "seed": 113006,
+      "clusterA": 0,
+      "clusterB": 2,
+      "removed": [
+        [
+          4,
+          9
+        ],
+        [
+          8,
+          11
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          0,
+          42
+        ],
+        [
+          8,
+          45
+        ],
+        [
+          8,
+          36
+        ]
+      ],
+      "added": [
+        [
+          6,
+          8
+        ],
+        [
+          3,
+          12
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          11,
+          42
+        ],
+        [
+          3,
+          37
+        ],
+        [
+          5,
+          47
+        ]
+      ],
+      "enteredAt48": 43,
+      "arms": {
+        "FULL": {
+          "changedAcc": 1,
+          "retentionAcc": 0.9222222222222223
+        },
+        "FROZEN": {
+          "changedAcc": 0.9166666666666666,
+          "retentionAcc": 0.5555555555555556
+        },
+        "RESET": {
+          "changedAcc": 0.4166666666666667,
+          "retentionAcc": 0.6111111111111112
+        },
+        "NONE": {
+          "changedAcc": 0.3333333333333333,
+          "retentionAcc": 0.7111111111111111
+        }
+      },
+      "diffFullFrozenChanged": 0.08333333333333337,
+      "diffFullResetChanged": 0.5833333333333333,
+      "diffFullFrozenRetention": 0.3666666666666667,
+      "rigNbCorrect": 68,
+      "rigRandCorrect": 85,
+      "rigPairs": 102
+    },
+    {
+      "seed": 113007,
+      "clusterA": 0,
+      "clusterB": 2,
+      "removed": [
+        [
+          0,
+          13
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          6,
+          14
+        ],
+        [
+          8,
+          36
+        ],
+        [
+          0,
+          42
+        ],
+        [
+          8,
+          45
+        ]
+      ],
+      "added": [
+        [
+          4,
+          5
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          12,
+          35
+        ],
+        [
+          1,
+          40
+        ],
+        [
+          14,
+          46
+        ]
+      ],
+      "enteredAt48": 41,
+      "arms": {
+        "FULL": {
+          "changedAcc": 0.9166666666666666,
+          "retentionAcc": 0.9777777777777777
+        },
+        "FROZEN": {
+          "changedAcc": 0.75,
+          "retentionAcc": 0.5333333333333333
+        },
+        "RESET": {
+          "changedAcc": 0.4166666666666667,
+          "retentionAcc": 0.5333333333333333
+        },
+        "NONE": {
+          "changedAcc": 0.5,
+          "retentionAcc": 0.8666666666666667
+        }
+      },
+      "diffFullFrozenChanged": 0.16666666666666663,
+      "diffFullResetChanged": 0.49999999999999994,
+      "diffFullFrozenRetention": 0.4444444444444444,
+      "rigNbCorrect": 84,
+      "rigRandCorrect": 36,
+      "rigPairs": 102
+    },
+    {
+      "seed": 113008,
+      "clusterA": 1,
+      "clusterB": 0,
+      "removed": [
+        [
+          23,
+          28
+        ],
+        [
+          27,
+          29
+        ],
+        [
+          20,
+          28
+        ],
+        [
+          1,
+          23
+        ],
+        [
+          9,
+          21
+        ],
+        [
+          11,
+          16
+        ]
+      ],
+      "added": [
+        [
+          20,
+          31
+        ],
+        [
+          16,
+          27
+        ],
+        [
+          24,
+          28
+        ],
+        [
+          1,
+          21
+        ],
+        [
+          0,
+          30
+        ],
+        [
+          9,
+          30
+        ]
+      ],
+      "enteredAt48": 44,
+      "arms": {
+        "FULL": {
+          "changedAcc": 1,
+          "retentionAcc": 1
+        },
+        "FROZEN": {
+          "changedAcc": 0.6666666666666666,
+          "retentionAcc": 0.5111111111111111
+        },
+        "RESET": {
+          "changedAcc": 0.5,
+          "retentionAcc": 0.5111111111111111
+        },
+        "NONE": {
+          "changedAcc": 0.4166666666666667,
+          "retentionAcc": 0.9
+        }
+      },
+      "diffFullFrozenChanged": 0.33333333333333337,
+      "diffFullResetChanged": 0.5,
+      "diffFullFrozenRetention": 0.48888888888888893,
+      "rigNbCorrect": 86,
+      "rigRandCorrect": 54,
+      "rigPairs": 102
+    },
+    {
+      "seed": 113009,
+      "clusterA": 2,
+      "clusterB": 1,
+      "removed": [
+        [
+          40,
+          44
+        ],
+        [
+          35,
+          41
+        ],
+        [
+          34,
+          44
+        ],
+        [
+          22,
+          44
+        ],
+        [
+          16,
+          42
+        ],
+        [
+          26,
+          39
+        ]
+      ],
+      "added": [
+        [
+          34,
+          41
+        ],
+        [
+          35,
+          44
+        ],
+        [
+          37,
+          40
+        ],
+        [
+          30,
+          40
+        ],
+        [
+          22,
+          36
+        ],
+        [
+          21,
+          36
+        ]
+      ],
+      "enteredAt48": 43,
+      "arms": {
+        "FULL": {
+          "changedAcc": 0.75,
+          "retentionAcc": 0.9555555555555556
+        },
+        "FROZEN": {
+          "changedAcc": 0.75,
+          "retentionAcc": 0.7222222222222222
+        },
+        "RESET": {
+          "changedAcc": 0.5833333333333334,
+          "retentionAcc": 0.5444444444444444
+        },
+        "NONE": {
+          "changedAcc": 1,
+          "retentionAcc": 0.8555555555555555
+        }
+      },
+      "diffFullFrozenChanged": 0,
+      "diffFullResetChanged": 0.16666666666666663,
+      "diffFullFrozenRetention": 0.2333333333333334,
+      "rigNbCorrect": 89,
+      "rigRandCorrect": 36,
+      "rigPairs": 102
+    },
+    {
+      "seed": 113010,
+      "clusterA": 0,
+      "clusterB": 1,
+      "removed": [
+        [
+          10,
+          15
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          5,
+          18
+        ],
+        [
+          9,
+          21
+        ],
+        [
+          11,
+          16
+        ]
+      ],
+      "added": [
+        [
+          9,
+          12
+        ],
+        [
+          13,
+          15
+        ],
+        [
+          6,
+          12
+        ],
+        [
+          7,
+          27
+        ],
+        [
+          13,
+          30
+        ],
+        [
+          8,
+          30
+        ]
+      ],
+      "enteredAt48": 40,
+      "arms": {
+        "FULL": {
+          "changedAcc": 0.5,
+          "retentionAcc": 0.8111111111111111
+        },
+        "FROZEN": {
+          "changedAcc": 0.6666666666666666,
+          "retentionAcc": 0.4
+        },
+        "RESET": {
+          "changedAcc": 0.5,
+          "retentionAcc": 0.3333333333333333
+        },
+        "NONE": {
+          "changedAcc": 0.9166666666666666,
+          "retentionAcc": 0.8888888888888888
+        }
+      },
+      "diffFullFrozenChanged": -0.16666666666666663,
+      "diffFullResetChanged": 0,
+      "diffFullFrozenRetention": 0.4111111111111111,
+      "rigNbCorrect": 91,
+      "rigRandCorrect": 50,
+      "rigPairs": 102
+    },
+    {
+      "seed": 113011,
+      "clusterA": 2,
+      "clusterB": 1,
+      "removed": [
+        [
+          33,
+          35
+        ],
+        [
+          44,
+          46
+        ],
+        [
+          32,
+          37
+        ],
+        [
+          16,
+          40
+        ],
+        [
+          26,
+          39
+        ],
+        [
+          22,
+          44
+        ]
+      ],
+      "added": [
+        [
+          46,
+          47
+        ],
+        [
+          37,
+          43
+        ],
+        [
+          32,
+          39
+        ],
+        [
+          26,
+          36
+        ],
+        [
+          24,
+          43
+        ],
+        [
+          20,
+          36
+        ]
+      ],
+      "enteredAt48": 41,
+      "arms": {
+        "FULL": {
+          "changedAcc": 0.9166666666666666,
+          "retentionAcc": 0.9444444444444444
+        },
+        "FROZEN": {
+          "changedAcc": 0.75,
+          "retentionAcc": 0.7
+        },
+        "RESET": {
+          "changedAcc": 0.8333333333333334,
+          "retentionAcc": 0.5
+        },
+        "NONE": {
+          "changedAcc": 0.5,
+          "retentionAcc": 0.5555555555555556
+        }
+      },
+      "diffFullFrozenChanged": 0.16666666666666663,
+      "diffFullResetChanged": 0.08333333333333326,
+      "diffFullFrozenRetention": 0.24444444444444446,
+      "rigNbCorrect": 56,
+      "rigRandCorrect": 73,
+      "rigPairs": 102
+    },
+    {
+      "seed": 113012,
+      "clusterA": 1,
+      "clusterB": 0,
+      "removed": [
+        [
+          26,
+          27
+        ],
+        [
+          22,
+          31
+        ],
+        [
+          26,
+          29
+        ],
+        [
+          1,
+          29
+        ],
+        [
+          11,
+          16
+        ],
+        [
+          1,
+          23
+        ]
+      ],
+      "added": [
+        [
+          25,
+          26
+        ],
+        [
+          18,
+          19
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          9,
+          28
+        ],
+        [
+          13,
+          25
+        ],
+        [
+          13,
+          20
+        ]
+      ],
+      "enteredAt48": 43,
+      "arms": {
+        "FULL": {
+          "changedAcc": 0.8333333333333334,
+          "retentionAcc": 0.9222222222222223
+        },
+        "FROZEN": {
+          "changedAcc": 0.5833333333333334,
+          "retentionAcc": 0.7111111111111111
+        },
+        "RESET": {
+          "changedAcc": 0.6666666666666666,
+          "retentionAcc": 0.6888888888888889
+        },
+        "NONE": {
+          "changedAcc": 0.8333333333333334,
+          "retentionAcc": 0.7111111111111111
+        }
+      },
+      "diffFullFrozenChanged": 0.25,
+      "diffFullResetChanged": 0.16666666666666674,
+      "diffFullFrozenRetention": 0.21111111111111114,
+      "rigNbCorrect": 74,
+      "rigRandCorrect": 58,
+      "rigPairs": 102
+    },
+    {
+      "seed": 113013,
+      "clusterA": 2,
+      "clusterB": 0,
+      "removed": [
+        [
+          36,
+          47
+        ],
+        [
+          37,
+          47
+        ],
+        [
+          41,
+          47
+        ],
+        [
+          8,
+          36
+        ],
+        [
+          8,
+          45
+        ],
+        [
+          0,
+          42
+        ]
+      ],
+      "added": [
+        [
+          36,
+          39
+        ],
+        [
+          40,
+          42
+        ],
+        [
+          35,
+          45
+        ],
+        [
+          12,
+          32
+        ],
+        [
+          13,
+          40
+        ],
+        [
+          2,
+          32
+        ]
+      ],
+      "enteredAt48": 41,
+      "arms": {
+        "FULL": {
+          "changedAcc": 0.75,
+          "retentionAcc": 0.9444444444444444
+        },
+        "FROZEN": {
+          "changedAcc": 0.6666666666666666,
+          "retentionAcc": 0.6666666666666666
+        },
+        "RESET": {
+          "changedAcc": 0.75,
+          "retentionAcc": 0.6222222222222222
+        },
+        "NONE": {
+          "changedAcc": 0.8333333333333334,
+          "retentionAcc": 0.7
+        }
+      },
+      "diffFullFrozenChanged": 0.08333333333333337,
+      "diffFullResetChanged": 0,
+      "diffFullFrozenRetention": 0.2777777777777778,
+      "rigNbCorrect": 73,
+      "rigRandCorrect": 55,
+      "rigPairs": 102
+    },
+    {
+      "seed": 113014,
+      "clusterA": 0,
+      "clusterB": 1,
+      "removed": [
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          29
+        ],
+        [
+          1,
+          23
+        ],
+        [
+          5,
+          18
+        ]
+      ],
+      "added": [
+        [
+          4,
+          7
+        ],
+        [
+          4,
+          12
+        ],
+        [
+          0,
+          12
+        ],
+        [
+          6,
+          24
+        ],
+        [
+          14,
+          18
+        ],
+        [
+          7,
+          26
+        ]
+      ],
+      "enteredAt48": 42,
+      "arms": {
+        "FULL": {
+          "changedAcc": 0.9166666666666666,
+          "retentionAcc": 0.9777777777777777
+        },
+        "FROZEN": {
+          "changedAcc": 0.4166666666666667,
+          "retentionAcc": 0.4444444444444444
+        },
+        "RESET": {
+          "changedAcc": 0.75,
+          "retentionAcc": 0.5111111111111111
+        },
+        "NONE": {
+          "changedAcc": 1,
+          "retentionAcc": 0.8777777777777778
+        }
+      },
+      "diffFullFrozenChanged": 0.49999999999999994,
+      "diffFullResetChanged": 0.16666666666666663,
+      "diffFullFrozenRetention": 0.5333333333333333,
+      "rigNbCorrect": 91,
+      "rigRandCorrect": 35,
+      "rigPairs": 102
+    },
+    {
+      "seed": 113015,
+      "clusterA": 0,
+      "clusterB": 2,
+      "removed": [
+        [
+          2,
+          5
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          8,
+          11
+        ],
+        [
+          8,
+          45
+        ],
+        [
+          8,
+          36
+        ],
+        [
+          0,
+          42
+        ]
+      ],
+      "added": [
+        [
+          2,
+          8
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          12,
+          46
+        ],
+        [
+          6,
+          41
+        ],
+        [
+          5,
+          33
+        ]
+      ],
+      "enteredAt48": 42,
+      "arms": {
+        "FULL": {
+          "changedAcc": 1,
+          "retentionAcc": 0.9888888888888889
+        },
+        "FROZEN": {
+          "changedAcc": 0.75,
+          "retentionAcc": 0.5222222222222223
+        },
+        "RESET": {
+          "changedAcc": 0.3333333333333333,
+          "retentionAcc": 0.43333333333333335
+        },
+        "NONE": {
+          "changedAcc": 0.9166666666666666,
+          "retentionAcc": 0.7888888888888889
+        }
+      },
+      "diffFullFrozenChanged": 0.25,
+      "diffFullResetChanged": 0.6666666666666667,
+      "diffFullFrozenRetention": 0.4666666666666667,
+      "rigNbCorrect": 82,
+      "rigRandCorrect": 59,
+      "rigPairs": 102
+    },
+    {
+      "seed": 113016,
+      "clusterA": 1,
+      "clusterB": 2,
+      "removed": [
+        [
+          16,
+          23
+        ],
+        [
+          20,
+          24
+        ],
+        [
+          18,
+          30
+        ],
+        [
+          22,
+          44
+        ],
+        [
+          16,
+          42
+        ],
+        [
+          16,
+          40
+        ]
+      ],
+      "added": [
+        [
+          23,
+          27
+        ],
+        [
+          22,
+          24
+        ],
+        [
+          22,
+          23
+        ],
+        [
+          29,
+          40
+        ],
+        [
+          17,
+          39
+        ],
+        [
+          24,
+          35
+        ]
+      ],
+      "enteredAt48": 42,
+      "arms": {
+        "FULL": {
+          "changedAcc": 0.6666666666666666,
+          "retentionAcc": 0.9
+        },
+        "FROZEN": {
+          "changedAcc": 0.6666666666666666,
+          "retentionAcc": 0.7111111111111111
+        },
+        "RESET": {
+          "changedAcc": 0.5833333333333334,
+          "retentionAcc": 0.5444444444444444
+        },
+        "NONE": {
+          "changedAcc": 0.4166666666666667,
+          "retentionAcc": 0.7444444444444445
+        }
+      },
+      "diffFullFrozenChanged": 0,
+      "diffFullResetChanged": 0.08333333333333326,
+      "diffFullFrozenRetention": 0.18888888888888888,
+      "rigNbCorrect": 72,
+      "rigRandCorrect": 55,
+      "rigPairs": 102
+    },
+    {
+      "seed": 113017,
+      "clusterA": 1,
+      "clusterB": 2,
+      "removed": [
+        [
+          17,
+          24
+        ],
+        [
+          20,
+          24
+        ],
+        [
+          16,
+          23
+        ],
+        [
+          22,
+          44
+        ],
+        [
+          26,
+          39
+        ],
+        [
+          16,
+          42
+        ]
+      ],
+      "added": [
+        [
+          24,
+          28
+        ],
+        [
+          25,
+          26
+        ],
+        [
+          17,
+          30
+        ],
+        [
+          17,
+          41
+        ],
+        [
+          23,
+          42
+        ],
+        [
+          26,
+          41
+        ]
+      ],
+      "enteredAt48": 42,
+      "arms": {
+        "FULL": {
+          "changedAcc": 0.8333333333333334,
+          "retentionAcc": 0.9555555555555556
+        },
+        "FROZEN": {
+          "changedAcc": 0.5833333333333334,
+          "retentionAcc": 0.5888888888888889
+        },
+        "RESET": {
+          "changedAcc": 0.8333333333333334,
+          "retentionAcc": 0.5
+        },
+        "NONE": {
+          "changedAcc": 0.5833333333333334,
+          "retentionAcc": 0.5555555555555556
+        }
+      },
+      "diffFullFrozenChanged": 0.25,
+      "diffFullResetChanged": 0,
+      "diffFullFrozenRetention": 0.3666666666666667,
+      "rigNbCorrect": 57,
+      "rigRandCorrect": 61,
+      "rigPairs": 102
+    },
+    {
+      "seed": 113018,
+      "clusterA": 2,
+      "clusterB": 1,
+      "removed": [
+        [
+          38,
+          42
+        ],
+        [
+          45,
+          47
+        ],
+        [
+          35,
+          47
+        ],
+        [
+          16,
+          42
+        ],
+        [
+          22,
+          44
+        ],
+        [
+          26,
+          39
+        ]
+      ],
+      "added": [
+        [
+          32,
+          36
+        ],
+        [
+          32,
+          34
+        ],
+        [
+          36,
+          41
+        ],
+        [
+          22,
+          45
+        ],
+        [
+          20,
+          38
+        ],
+        [
+          25,
+          40
+        ]
+      ],
+      "enteredAt48": 43,
+      "arms": {
+        "FULL": {
+          "changedAcc": 0.9166666666666666,
+          "retentionAcc": 0.9444444444444444
+        },
+        "FROZEN": {
+          "changedAcc": 0.6666666666666666,
+          "retentionAcc": 0.7111111111111111
+        },
+        "RESET": {
+          "changedAcc": 0.4166666666666667,
+          "retentionAcc": 0.5777777777777777
+        },
+        "NONE": {
+          "changedAcc": 0.3333333333333333,
+          "retentionAcc": 0.5666666666666667
+        }
+      },
+      "diffFullFrozenChanged": 0.25,
+      "diffFullResetChanged": 0.49999999999999994,
+      "diffFullFrozenRetention": 0.23333333333333328,
+      "rigNbCorrect": 55,
+      "rigRandCorrect": 94,
+      "rigPairs": 102
+    },
+    {
+      "seed": 113019,
+      "clusterA": 1,
+      "clusterB": 0,
+      "removed": [
+        [
+          23,
+          28
+        ],
+        [
+          21,
+          23
+        ],
+        [
+          18,
+          26
+        ],
+        [
+          11,
+          16
+        ],
+        [
+          1,
+          23
+        ],
+        [
+          11,
+          20
+        ]
+      ],
+      "added": [
+        [
+          18,
+          20
+        ],
+        [
+          16,
+          30
+        ],
+        [
+          22,
+          25
+        ],
+        [
+          2,
+          24
+        ],
+        [
+          10,
+          23
+        ],
+        [
+          2,
+          25
+        ]
+      ],
+      "enteredAt48": 44,
+      "arms": {
+        "FULL": {
+          "changedAcc": 0.8333333333333334,
+          "retentionAcc": 0.9666666666666667
+        },
+        "FROZEN": {
+          "changedAcc": 0.6666666666666666,
+          "retentionAcc": 0.7111111111111111
+        },
+        "RESET": {
+          "changedAcc": 0.75,
+          "retentionAcc": 0.6666666666666666
+        },
+        "NONE": {
+          "changedAcc": 0.8333333333333334,
+          "retentionAcc": 0.6111111111111112
+        }
+      },
+      "diffFullFrozenChanged": 0.16666666666666674,
+      "diffFullResetChanged": 0.08333333333333337,
+      "diffFullFrozenRetention": 0.25555555555555554,
+      "rigNbCorrect": 65,
+      "rigRandCorrect": 80,
+      "rigPairs": 102
+    },
+    {
+      "seed": 113020,
+      "clusterA": 2,
+      "clusterB": 1,
+      "removed": [
+        [
+          39,
+          45
+        ],
+        [
+          38,
+          39
+        ],
+        [
+          38,
+          42
+        ],
+        [
+          16,
+          42
+        ],
+        [
+          26,
+          39
+        ],
+        [
+          16,
+          40
+        ]
+      ],
+      "added": [
+        [
+          38,
+          47
+        ],
+        [
+          35,
+          42
+        ],
+        [
+          40,
+          46
+        ],
+        [
+          31,
+          44
+        ],
+        [
+          26,
+          36
+        ],
+        [
+          18,
+          47
+        ]
+      ],
+      "enteredAt48": 39,
+      "arms": {
+        "FULL": {
+          "changedAcc": 1,
+          "retentionAcc": 0.8444444444444444
+        },
+        "FROZEN": {
+          "changedAcc": 0.5833333333333334,
+          "retentionAcc": 0.5555555555555556
+        },
+        "RESET": {
+          "changedAcc": 0.16666666666666666,
+          "retentionAcc": 0.4444444444444444
+        },
+        "NONE": {
+          "changedAcc": 0.8333333333333334,
+          "retentionAcc": 0.8777777777777778
+        }
+      },
+      "diffFullFrozenChanged": 0.41666666666666663,
+      "diffFullResetChanged": 0.8333333333333334,
+      "diffFullFrozenRetention": 0.28888888888888886,
+      "rigNbCorrect": 89,
+      "rigRandCorrect": 53,
+      "rigPairs": 102
+    },
+    {
+      "seed": 113021,
+      "clusterA": 2,
+      "clusterB": 1,
+      "removed": [
+        [
+          40,
+          44
+        ],
+        [
+          41,
+          47
+        ],
+        [
+          32,
+          37
+        ],
+        [
+          16,
+          40
+        ],
+        [
+          16,
+          42
+        ],
+        [
+          26,
+          39
+        ]
+      ],
+      "added": [
+        [
+          40,
+          42
+        ],
+        [
+          36,
+          45
+        ],
+        [
+          38,
+          46
+        ],
+        [
+          19,
+          43
+        ],
+        [
+          31,
+          43
+        ],
+        [
+          18,
+          47
+        ]
+      ],
+      "enteredAt48": 42,
+      "arms": {
+        "FULL": {
+          "changedAcc": 0.8333333333333334,
+          "retentionAcc": 0.9555555555555556
+        },
+        "FROZEN": {
+          "changedAcc": 0.8333333333333334,
+          "retentionAcc": 0.5666666666666667
+        },
+        "RESET": {
+          "changedAcc": 0.5,
+          "retentionAcc": 0.4888888888888889
+        },
+        "NONE": {
+          "changedAcc": 0.75,
+          "retentionAcc": 0.7111111111111111
+        }
+      },
+      "diffFullFrozenChanged": 0,
+      "diffFullResetChanged": 0.33333333333333337,
+      "diffFullFrozenRetention": 0.38888888888888895,
+      "rigNbCorrect": 73,
+      "rigRandCorrect": 37,
+      "rigPairs": 102
+    },
+    {
+      "seed": 113022,
+      "clusterA": 0,
+      "clusterB": 1,
+      "removed": [
+        [
+          11,
+          13
+        ],
+        [
+          7,
+          12
+        ],
+        [
+          0,
+          11
+        ],
+        [
+          11,
+          20
+        ],
+        [
+          1,
+          29
+        ],
+        [
+          5,
+          18
+        ]
+      ],
+      "added": [
+        [
+          9,
+          13
+        ],
+        [
+          2,
+          15
+        ],
+        [
+          3,
+          12
+        ],
+        [
+          8,
+          20
+        ],
+        [
+          15,
+          20
+        ],
+        [
+          7,
+          22
+        ]
+      ],
+      "enteredAt48": 42,
+      "arms": {
+        "FULL": {
+          "changedAcc": 1,
+          "retentionAcc": 0.9444444444444444
+        },
+        "FROZEN": {
+          "changedAcc": 0.5,
+          "retentionAcc": 0.5222222222222223
+        },
+        "RESET": {
+          "changedAcc": 0.4166666666666667,
+          "retentionAcc": 0.4222222222222222
+        },
+        "NONE": {
+          "changedAcc": 0.6666666666666666,
+          "retentionAcc": 0.7666666666666667
+        }
+      },
+      "diffFullFrozenChanged": 0.5,
+      "diffFullResetChanged": 0.5833333333333333,
+      "diffFullFrozenRetention": 0.42222222222222217,
+      "rigNbCorrect": 77,
+      "rigRandCorrect": 53,
+      "rigPairs": 102
+    },
+    {
+      "seed": 113023,
+      "clusterA": 2,
+      "clusterB": 1,
+      "removed": [
+        [
+          38,
+          42
+        ],
+        [
+          39,
+          45
+        ],
+        [
+          42,
+          44
+        ],
+        [
+          16,
+          42
+        ],
+        [
+          16,
+          40
+        ],
+        [
+          22,
+          44
+        ]
+      ],
+      "added": [
+        [
+          34,
+          39
+        ],
+        [
+          34,
+          41
+        ],
+        [
+          36,
+          45
+        ],
+        [
+          28,
+          42
+        ],
+        [
+          26,
+          44
+        ],
+        [
+          21,
+          45
+        ]
+      ],
+      "enteredAt48": 40,
+      "arms": {
+        "FULL": {
+          "changedAcc": 1,
+          "retentionAcc": 0.9333333333333333
+        },
+        "FROZEN": {
+          "changedAcc": 0.5833333333333334,
+          "retentionAcc": 0.6
+        },
+        "RESET": {
+          "changedAcc": 1,
+          "retentionAcc": 0.6
+        },
+        "NONE": {
+          "changedAcc": 0.3333333333333333,
+          "retentionAcc": 0.6888888888888889
+        }
+      },
+      "diffFullFrozenChanged": 0.41666666666666663,
+      "diffFullResetChanged": 0,
+      "diffFullFrozenRetention": 0.33333333333333337,
+      "rigNbCorrect": 66,
+      "rigRandCorrect": 58,
+      "rigPairs": 102
+    },
+    {
+      "seed": 113024,
+      "clusterA": 2,
+      "clusterB": 1,
+      "removed": [
+        [
+          39,
+          41
+        ],
+        [
+          39,
+          47
+        ],
+        [
+          39,
+          45
+        ],
+        [
+          26,
+          39
+        ],
+        [
+          22,
+          44
+        ],
+        [
+          16,
+          42
+        ]
+      ],
+      "added": [
+        [
+          33,
+          44
+        ],
+        [
+          32,
+          45
+        ],
+        [
+          36,
+          41
+        ],
+        [
+          16,
+          33
+        ],
+        [
+          27,
+          39
+        ],
+        [
+          30,
+          41
+        ]
+      ],
+      "enteredAt48": 40,
+      "arms": {
+        "FULL": {
+          "changedAcc": 1,
+          "retentionAcc": 0.9666666666666667
+        },
+        "FROZEN": {
+          "changedAcc": 1,
+          "retentionAcc": 0.5222222222222223
+        },
+        "RESET": {
+          "changedAcc": 0.75,
+          "retentionAcc": 0.8444444444444444
+        },
+        "NONE": {
+          "changedAcc": 0.8333333333333334,
+          "retentionAcc": 0.7888888888888889
+        }
+      },
+      "diffFullFrozenChanged": 0,
+      "diffFullResetChanged": 0.25,
+      "diffFullFrozenRetention": 0.4444444444444444,
+      "rigNbCorrect": 81,
+      "rigRandCorrect": 52,
+      "rigPairs": 102
+    },
+    {
+      "seed": 113025,
+      "clusterA": 2,
+      "clusterB": 0,
+      "removed": [
+        [
+          36,
+          47
+        ],
+        [
+          44,
+          46
+        ],
+        [
+          37,
+          38
+        ],
+        [
+          8,
+          45
+        ],
+        [
+          0,
+          42
+        ],
+        [
+          8,
+          36
+        ]
+      ],
+      "added": [
+        [
+          32,
+          43
+        ],
+        [
+          32,
+          36
+        ],
+        [
+          34,
+          41
+        ],
+        [
+          3,
+          46
+        ],
+        [
+          3,
+          34
+        ],
+        [
+          12,
+          38
+        ]
+      ],
+      "enteredAt48": 40,
+      "arms": {
+        "FULL": {
+          "changedAcc": 0.6666666666666666,
+          "retentionAcc": 0.8888888888888888
+        },
+        "FROZEN": {
+          "changedAcc": 0.5,
+          "retentionAcc": 0.7333333333333333
+        },
+        "RESET": {
+          "changedAcc": 0.5,
+          "retentionAcc": 0.6
+        },
+        "NONE": {
+          "changedAcc": 0.75,
+          "retentionAcc": 0.8888888888888888
+        }
+      },
+      "diffFullFrozenChanged": 0.16666666666666663,
+      "diffFullResetChanged": 0.16666666666666663,
+      "diffFullFrozenRetention": 0.15555555555555556,
+      "rigNbCorrect": 89,
+      "rigRandCorrect": 71,
+      "rigPairs": 102
+    },
+    {
+      "seed": 113026,
+      "clusterA": 0,
+      "clusterB": 2,
+      "removed": [
+        [
+          3,
+          6
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          8,
+          45
+        ],
+        [
+          0,
+          42
+        ],
+        [
+          8,
+          36
+        ]
+      ],
+      "added": [
+        [
+          11,
+          15
+        ],
+        [
+          8,
+          14
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          40
+        ],
+        [
+          3,
+          41
+        ],
+        [
+          13,
+          32
+        ]
+      ],
+      "enteredAt48": 43,
+      "arms": {
+        "FULL": {
+          "changedAcc": 0.9166666666666666,
+          "retentionAcc": 0.9333333333333333
+        },
+        "FROZEN": {
+          "changedAcc": 0.4166666666666667,
+          "retentionAcc": 0.7333333333333333
+        },
+        "RESET": {
+          "changedAcc": 0.16666666666666666,
+          "retentionAcc": 0.6222222222222222
+        },
+        "NONE": {
+          "changedAcc": 0.5,
+          "retentionAcc": 0.5333333333333333
+        }
+      },
+      "diffFullFrozenChanged": 0.49999999999999994,
+      "diffFullResetChanged": 0.75,
+      "diffFullFrozenRetention": 0.20000000000000007,
+      "rigNbCorrect": 54,
+      "rigRandCorrect": 80,
+      "rigPairs": 102
+    },
+    {
+      "seed": 113027,
+      "clusterA": 2,
+      "clusterB": 1,
+      "removed": [
+        [
+          44,
+          45
+        ],
+        [
+          33,
+          38
+        ],
+        [
+          32,
+          44
+        ],
+        [
+          16,
+          40
+        ],
+        [
+          16,
+          42
+        ],
+        [
+          22,
+          44
+        ]
+      ],
+      "added": [
+        [
+          34,
+          43
+        ],
+        [
+          41,
+          43
+        ],
+        [
+          35,
+          36
+        ],
+        [
+          17,
+          39
+        ],
+        [
+          16,
+          45
+        ],
+        [
+          20,
+          39
+        ]
+      ],
+      "enteredAt48": 41,
+      "arms": {
+        "FULL": {
+          "changedAcc": 0.9166666666666666,
+          "retentionAcc": 0.9444444444444444
+        },
+        "FROZEN": {
+          "changedAcc": 0.25,
+          "retentionAcc": 0.5888888888888889
+        },
+        "RESET": {
+          "changedAcc": 0.4166666666666667,
+          "retentionAcc": 0.45555555555555555
+        },
+        "NONE": {
+          "changedAcc": 0.5833333333333334,
+          "retentionAcc": 0.43333333333333335
+        }
+      },
+      "diffFullFrozenChanged": 0.6666666666666666,
+      "diffFullResetChanged": 0.49999999999999994,
+      "diffFullFrozenRetention": 0.3555555555555555,
+      "rigNbCorrect": 46,
+      "rigRandCorrect": 74,
+      "rigPairs": 102
+    },
+    {
+      "seed": 113028,
+      "clusterA": 2,
+      "clusterB": 1,
+      "removed": [
+        [
+          32,
+          44
+        ],
+        [
+          32,
+          37
+        ],
+        [
+          33,
+          35
+        ],
+        [
+          16,
+          40
+        ],
+        [
+          26,
+          39
+        ],
+        [
+          16,
+          42
+        ]
+      ],
+      "added": [
+        [
+          42,
+          43
+        ],
+        [
+          35,
+          46
+        ],
+        [
+          37,
+          39
+        ],
+        [
+          30,
+          42
+        ],
+        [
+          18,
+          38
+        ],
+        [
+          17,
+          41
+        ]
+      ],
+      "enteredAt48": 42,
+      "arms": {
+        "FULL": {
+          "changedAcc": 0.9166666666666666,
+          "retentionAcc": 0.9888888888888889
+        },
+        "FROZEN": {
+          "changedAcc": 0.3333333333333333,
+          "retentionAcc": 0.35555555555555557
+        },
+        "RESET": {
+          "changedAcc": 0.75,
+          "retentionAcc": 0.4777777777777778
+        },
+        "NONE": {
+          "changedAcc": 1,
+          "retentionAcc": 0.9222222222222223
+        }
+      },
+      "diffFullFrozenChanged": 0.5833333333333333,
+      "diffFullResetChanged": 0.16666666666666663,
+      "diffFullFrozenRetention": 0.6333333333333333,
+      "rigNbCorrect": 95,
+      "rigRandCorrect": 62,
+      "rigPairs": 102
+    },
+    {
+      "seed": 113029,
+      "clusterA": 2,
+      "clusterB": 0,
+      "removed": [
+        [
+          32,
+          44
+        ],
+        [
+          41,
+          47
+        ],
+        [
+          34,
+          44
+        ],
+        [
+          8,
+          36
+        ],
+        [
+          0,
+          42
+        ],
+        [
+          8,
+          45
+        ]
+      ],
+      "added": [
+        [
+          35,
+          42
+        ],
+        [
+          32,
+          43
+        ],
+        [
+          42,
+          47
+        ],
+        [
+          3,
+          32
+        ],
+        [
+          9,
+          43
+        ],
+        [
+          3,
+          46
+        ]
+      ],
+      "enteredAt48": 42,
+      "arms": {
+        "FULL": {
+          "changedAcc": 0.8333333333333334,
+          "retentionAcc": 0.9444444444444444
+        },
+        "FROZEN": {
+          "changedAcc": 0.75,
+          "retentionAcc": 0.5555555555555556
+        },
+        "RESET": {
+          "changedAcc": 0.5,
+          "retentionAcc": 0.4888888888888889
+        },
+        "NONE": {
+          "changedAcc": 0.4166666666666667,
+          "retentionAcc": 0.5777777777777777
+        }
+      },
+      "diffFullFrozenChanged": 0.08333333333333337,
+      "diffFullResetChanged": 0.33333333333333337,
+      "diffFullFrozenRetention": 0.38888888888888884,
+      "rigNbCorrect": 57,
+      "rigRandCorrect": 81,
+      "rigPairs": 102
+    },
+    {
+      "seed": 113030,
+      "clusterA": 1,
+      "clusterB": 2,
+      "removed": [
+        [
+          21,
+          26
+        ],
+        [
+          23,
+          28
+        ],
+        [
+          21,
+          23
+        ],
+        [
+          16,
+          40
+        ],
+        [
+          26,
+          39
+        ],
+        [
+          16,
+          42
+        ]
+      ],
+      "added": [
+        [
+          25,
+          27
+        ],
+        [
+          18,
+          29
+        ],
+        [
+          24,
+          29
+        ],
+        [
+          19,
+          46
+        ],
+        [
+          27,
+          33
+        ],
+        [
+          25,
+          46
+        ]
+      ],
+      "enteredAt48": 43,
+      "arms": {
+        "FULL": {
+          "changedAcc": 0.8333333333333334,
+          "retentionAcc": 0.9333333333333333
+        },
+        "FROZEN": {
+          "changedAcc": 0.9166666666666666,
+          "retentionAcc": 0.5777777777777777
+        },
+        "RESET": {
+          "changedAcc": 0.5,
+          "retentionAcc": 0.5444444444444444
+        },
+        "NONE": {
+          "changedAcc": 1,
+          "retentionAcc": 0.8222222222222222
+        }
+      },
+      "diffFullFrozenChanged": -0.08333333333333326,
+      "diffFullResetChanged": 0.33333333333333337,
+      "diffFullFrozenRetention": 0.3555555555555556,
+      "rigNbCorrect": 86,
+      "rigRandCorrect": 57,
+      "rigPairs": 102
+    },
+    {
+      "seed": 113031,
+      "clusterA": 2,
+      "clusterB": 0,
+      "removed": [
+        [
+          32,
+          37
+        ],
+        [
+          42,
+          45
+        ],
+        [
+          37,
+          38
+        ],
+        [
+          0,
+          42
+        ],
+        [
+          8,
+          45
+        ],
+        [
+          8,
+          36
+        ]
+      ],
+      "added": [
+        [
+          41,
+          43
+        ],
+        [
+          34,
+          38
+        ],
+        [
+          36,
+          46
+        ],
+        [
+          1,
+          34
+        ],
+        [
+          14,
+          35
+        ],
+        [
+          7,
+          36
+        ]
+      ],
+      "enteredAt48": 42,
+      "arms": {
+        "FULL": {
+          "changedAcc": 1,
+          "retentionAcc": 0.9555555555555556
+        },
+        "FROZEN": {
+          "changedAcc": 0.4166666666666667,
+          "retentionAcc": 0.5222222222222223
+        },
+        "RESET": {
+          "changedAcc": 0.5833333333333334,
+          "retentionAcc": 0.4444444444444444
+        },
+        "NONE": {
+          "changedAcc": 0.6666666666666666,
+          "retentionAcc": 0.6777777777777778
+        }
+      },
+      "diffFullFrozenChanged": 0.5833333333333333,
+      "diffFullResetChanged": 0.41666666666666663,
+      "diffFullFrozenRetention": 0.43333333333333335,
+      "rigNbCorrect": 69,
+      "rigRandCorrect": 60,
+      "rigPairs": 102
+    },
+    {
+      "seed": 113032,
+      "clusterA": 1,
+      "clusterB": 2,
+      "removed": [
+        [
+          25,
+          30
+        ],
+        [
+          19,
+          30
+        ],
+        [
+          21,
+          23
+        ],
+        [
+          26,
+          39
+        ],
+        [
+          16,
+          40
+        ],
+        [
+          16,
+          42
+        ]
+      ],
+      "added": [
+        [
+          26,
+          28
+        ],
+        [
+          24,
+          29
+        ],
+        [
+          24,
+          25
+        ],
+        [
+          19,
+          42
+        ],
+        [
+          28,
+          47
+        ],
+        [
+          24,
+          41
+        ]
+      ],
+      "enteredAt48": 42,
+      "arms": {
+        "FULL": {
+          "changedAcc": 1,
+          "retentionAcc": 1
+        },
+        "FROZEN": {
+          "changedAcc": 0.8333333333333334,
+          "retentionAcc": 0.5111111111111111
+        },
+        "RESET": {
+          "changedAcc": 0.75,
+          "retentionAcc": 0.5111111111111111
+        },
+        "NONE": {
+          "changedAcc": 0.5,
+          "retentionAcc": 0.4666666666666667
+        }
+      },
+      "diffFullFrozenChanged": 0.16666666666666663,
+      "diffFullResetChanged": 0.25,
+      "diffFullFrozenRetention": 0.48888888888888893,
+      "rigNbCorrect": 48,
+      "rigRandCorrect": 47,
+      "rigPairs": 102
+    },
+    {
+      "seed": 113033,
+      "clusterA": 2,
+      "clusterB": 1,
+      "removed": [
+        [
+          41,
+          45
+        ],
+        [
+          33,
+          38
+        ],
+        [
+          36,
+          43
+        ],
+        [
+          22,
+          44
+        ],
+        [
+          16,
+          42
+        ],
+        [
+          26,
+          39
+        ]
+      ],
+      "added": [
+        [
+          35,
+          40
+        ],
+        [
+          33,
+          43
+        ],
+        [
+          32,
+          47
+        ],
+        [
+          20,
+          44
+        ],
+        [
+          28,
+          36
+        ],
+        [
+          31,
+          41
+        ]
+      ],
+      "enteredAt48": 42,
+      "arms": {
+        "FULL": {
+          "changedAcc": 0.5833333333333334,
+          "retentionAcc": 0.9111111111111111
+        },
+        "FROZEN": {
+          "changedAcc": 0.4166666666666667,
+          "retentionAcc": 0.34444444444444444
+        },
+        "RESET": {
+          "changedAcc": 0.5,
+          "retentionAcc": 0.5555555555555556
+        },
+        "NONE": {
+          "changedAcc": 0.75,
+          "retentionAcc": 0.7888888888888889
+        }
+      },
+      "diffFullFrozenChanged": 0.16666666666666669,
+      "diffFullResetChanged": 0.08333333333333337,
+      "diffFullFrozenRetention": 0.5666666666666667,
+      "rigNbCorrect": 80,
+      "rigRandCorrect": 43,
+      "rigPairs": 102
+    },
+    {
+      "seed": 113034,
+      "clusterA": 2,
+      "clusterB": 0,
+      "removed": [
+        [
+          33,
+          35
+        ],
+        [
+          42,
+          44
+        ],
+        [
+          36,
+          43
+        ],
+        [
+          8,
+          36
+        ],
+        [
+          8,
+          45
+        ],
+        [
+          0,
+          42
+        ]
+      ],
+      "added": [
+        [
+          32,
+          38
+        ],
+        [
+          36,
+          38
+        ],
+        [
+          33,
+          36
+        ],
+        [
+          8,
+          47
+        ],
+        [
+          15,
+          39
+        ],
+        [
+          11,
+          44
+        ]
+      ],
+      "enteredAt48": 42,
+      "arms": {
+        "FULL": {
+          "changedAcc": 0.5833333333333334,
+          "retentionAcc": 0.9222222222222223
+        },
+        "FROZEN": {
+          "changedAcc": 0.5833333333333334,
+          "retentionAcc": 0.5222222222222223
+        },
+        "RESET": {
+          "changedAcc": 0.5833333333333334,
+          "retentionAcc": 0.5777777777777777
+        },
+        "NONE": {
+          "changedAcc": 0.5,
+          "retentionAcc": 0.8222222222222222
+        }
+      },
+      "diffFullFrozenChanged": 0,
+      "diffFullResetChanged": 0,
+      "diffFullFrozenRetention": 0.4,
+      "rigNbCorrect": 80,
+      "rigRandCorrect": 61,
+      "rigPairs": 102
+    },
+    {
+      "seed": 113035,
+      "clusterA": 2,
+      "clusterB": 0,
+      "removed": [
+        [
+          33,
+          38
+        ],
+        [
+          36,
+          47
+        ],
+        [
+          44,
+          45
+        ],
+        [
+          8,
+          45
+        ],
+        [
+          0,
+          42
+        ],
+        [
+          8,
+          36
+        ]
+      ],
+      "added": [
+        [
+          34,
+          37
+        ],
+        [
+          41,
+          44
+        ],
+        [
+          35,
+          43
+        ],
+        [
+          11,
+          40
+        ],
+        [
+          11,
+          38
+        ],
+        [
+          12,
+          38
+        ]
+      ],
+      "enteredAt48": 41,
+      "arms": {
+        "FULL": {
+          "changedAcc": 0.6666666666666666,
+          "retentionAcc": 0.9777777777777777
+        },
+        "FROZEN": {
+          "changedAcc": 0.3333333333333333,
+          "retentionAcc": 0.35555555555555557
+        },
+        "RESET": {
+          "changedAcc": 0.5,
+          "retentionAcc": 0.5111111111111111
+        },
+        "NONE": {
+          "changedAcc": 0.75,
+          "retentionAcc": 0.6555555555555556
+        }
+      },
+      "diffFullFrozenChanged": 0.3333333333333333,
+      "diffFullResetChanged": 0.16666666666666663,
+      "diffFullFrozenRetention": 0.6222222222222222,
+      "rigNbCorrect": 68,
+      "rigRandCorrect": 51,
+      "rigPairs": 102
+    },
+    {
+      "seed": 113036,
+      "clusterA": 0,
+      "clusterB": 1,
+      "removed": [
+        [
+          7,
+          12
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          0,
+          15
+        ],
+        [
+          1,
+          29
+        ],
+        [
+          0,
+          27
+        ],
+        [
+          11,
+          16
+        ]
+      ],
+      "added": [
+        [
+          11,
+          14
+        ],
+        [
+          6,
+          13
+        ],
+        [
+          5,
+          15
+        ],
+        [
+          13,
+          31
+        ],
+        [
+          1,
+          20
+        ],
+        [
+          12,
+          17
+        ]
+      ],
+      "enteredAt48": 37,
+      "arms": {
+        "FULL": {
+          "changedAcc": 0.8333333333333334,
+          "retentionAcc": 0.7777777777777778
+        },
+        "FROZEN": {
+          "changedAcc": 0.8333333333333334,
+          "retentionAcc": 0.7222222222222222
+        },
+        "RESET": {
+          "changedAcc": 0.6666666666666666,
+          "retentionAcc": 0.5777777777777777
+        },
+        "NONE": {
+          "changedAcc": 0.4166666666666667,
+          "retentionAcc": 0.7888888888888889
+        }
+      },
+      "diffFullFrozenChanged": 0,
+      "diffFullResetChanged": 0.16666666666666674,
+      "diffFullFrozenRetention": 0.05555555555555558,
+      "rigNbCorrect": 76,
+      "rigRandCorrect": 75,
+      "rigPairs": 102
+    },
+    {
+      "seed": 113037,
+      "clusterA": 2,
+      "clusterB": 0,
+      "removed": [
+        [
+          35,
+          47
+        ],
+        [
+          45,
+          47
+        ],
+        [
+          36,
+          43
+        ],
+        [
+          8,
+          45
+        ],
+        [
+          0,
+          42
+        ],
+        [
+          8,
+          36
+        ]
+      ],
+      "added": [
+        [
+          36,
+          38
+        ],
+        [
+          32,
+          45
+        ],
+        [
+          33,
+          37
+        ],
+        [
+          11,
+          46
+        ],
+        [
+          1,
+          33
+        ],
+        [
+          14,
+          46
+        ]
+      ],
+      "enteredAt48": 41,
+      "arms": {
+        "FULL": {
+          "changedAcc": 0.75,
+          "retentionAcc": 0.8666666666666667
+        },
+        "FROZEN": {
+          "changedAcc": 1,
+          "retentionAcc": 0.8888888888888888
+        },
+        "RESET": {
+          "changedAcc": 0.6666666666666666,
+          "retentionAcc": 0.6888888888888889
+        },
+        "NONE": {
+          "changedAcc": 1,
+          "retentionAcc": 0.9
+        }
+      },
+      "diffFullFrozenChanged": -0.25,
+      "diffFullResetChanged": 0.08333333333333337,
+      "diffFullFrozenRetention": -0.022222222222222143,
+      "rigNbCorrect": 93,
+      "rigRandCorrect": 82,
+      "rigPairs": 102
+    },
+    {
+      "seed": 113038,
+      "clusterA": 2,
+      "clusterB": 0,
+      "removed": [
+        [
+          44,
+          46
+        ],
+        [
+          32,
+          41
+        ],
+        [
+          33,
+          38
+        ],
+        [
+          8,
+          45
+        ],
+        [
+          8,
+          36
+        ],
+        [
+          0,
+          42
+        ]
+      ],
+      "added": [
+        [
+          32,
+          43
+        ],
+        [
+          41,
+          42
+        ],
+        [
+          32,
+          47
+        ],
+        [
+          6,
+          35
+        ],
+        [
+          3,
+          41
+        ],
+        [
+          0,
+          36
+        ]
+      ],
+      "enteredAt48": 42,
+      "arms": {
+        "FULL": {
+          "changedAcc": 1,
+          "retentionAcc": 0.9888888888888889
+        },
+        "FROZEN": {
+          "changedAcc": 0.4166666666666667,
+          "retentionAcc": 0.5333333333333333
+        },
+        "RESET": {
+          "changedAcc": 0.6666666666666666,
+          "retentionAcc": 0.45555555555555555
+        },
+        "NONE": {
+          "changedAcc": 0.5,
+          "retentionAcc": 0.8
+        }
+      },
+      "diffFullFrozenChanged": 0.5833333333333333,
+      "diffFullResetChanged": 0.33333333333333337,
+      "diffFullFrozenRetention": 0.4555555555555556,
+      "rigNbCorrect": 78,
+      "rigRandCorrect": 47,
+      "rigPairs": 102
+    },
+    {
+      "seed": 113039,
+      "clusterA": 2,
+      "clusterB": 0,
+      "removed": [
+        [
+          41,
+          47
+        ],
+        [
+          42,
+          44
+        ],
+        [
+          39,
+          47
+        ],
+        [
+          8,
+          36
+        ],
+        [
+          0,
+          42
+        ],
+        [
+          8,
+          45
+        ]
+      ],
+      "added": [
+        [
+          36,
+          44
+        ],
+        [
+          40,
+          42
+        ],
+        [
+          39,
+          46
+        ],
+        [
+          6,
+          33
+        ],
+        [
+          13,
+          32
+        ],
+        [
+          8,
+          37
+        ]
+      ],
+      "enteredAt48": 42,
+      "arms": {
+        "FULL": {
+          "changedAcc": 0.9166666666666666,
+          "retentionAcc": 0.9666666666666667
+        },
+        "FROZEN": {
+          "changedAcc": 0.6666666666666666,
+          "retentionAcc": 0.7111111111111111
+        },
+        "RESET": {
+          "changedAcc": 0.6666666666666666,
+          "retentionAcc": 0.43333333333333335
+        },
+        "NONE": {
+          "changedAcc": 0.4166666666666667,
+          "retentionAcc": 0.7
+        }
+      },
+      "diffFullFrozenChanged": 0.25,
+      "diffFullResetChanged": 0.25,
+      "diffFullFrozenRetention": 0.25555555555555554,
+      "rigNbCorrect": 68,
+      "rigRandCorrect": 66,
+      "rigPairs": 102
+    },
+    {
+      "seed": 113040,
+      "clusterA": 1,
+      "clusterB": 2,
+      "removed": [
+        [
+          22,
+          31
+        ],
+        [
+          27,
+          28
+        ],
+        [
+          17,
+          26
+        ],
+        [
+          16,
+          42
+        ],
+        [
+          22,
+          44
+        ],
+        [
+          26,
+          39
+        ]
+      ],
+      "added": [
+        [
+          28,
+          29
+        ],
+        [
+          17,
+          25
+        ],
+        [
+          23,
+          30
+        ],
+        [
+          31,
+          37
+        ],
+        [
+          16,
+          39
+        ],
+        [
+          20,
+          34
+        ]
+      ],
+      "enteredAt48": 38,
+      "arms": {
+        "FULL": {
+          "changedAcc": 1,
+          "retentionAcc": 0.9666666666666667
+        },
+        "FROZEN": {
+          "changedAcc": 0.8333333333333334,
+          "retentionAcc": 0.7333333333333333
+        },
+        "RESET": {
+          "changedAcc": 0.6666666666666666,
+          "retentionAcc": 0.6222222222222222
+        },
+        "NONE": {
+          "changedAcc": 0.5833333333333334,
+          "retentionAcc": 0.5444444444444444
+        }
+      },
+      "diffFullFrozenChanged": 0.16666666666666663,
+      "diffFullResetChanged": 0.33333333333333337,
+      "diffFullFrozenRetention": 0.2333333333333334,
+      "rigNbCorrect": 56,
+      "rigRandCorrect": 82,
+      "rigPairs": 102
+    }
+  ],
+  "summary": {
+    "meanFullChanged": 0.8562499999999998,
+    "meanFrozenChanged": 0.625,
+    "meanResetChanged": 0.5875000000000001,
+    "meanNoneChanged": 0.6687500000000001,
+    "signsFullVsFrozenChanged": 30,
+    "permPFullVsFrozenChanged": 1.223525032401085e-7,
+    "signsFullVsResetChanged": 34,
+    "permPFullVsResetChanged": 8.731149137020111e-10,
+    "signsRetentionFullVsFrozen": 39,
+    "meanRetentionDiff": 0.3511111111111111
+  },
+  "verdict": "CONF3-FAIL",
+  "signV3": {
+    "W": 30,
+    "L": 3,
+    "T": 7,
+    "nPrime": 33,
+    "score": 33.5,
+    "winsNeeded": 31,
+    "signPassV3diag": false,
+    "pooledFF": 111,
+    "rigNb": 2948,
+    "rigRand": 2451
+  },
+  "gates": {
+    "pooledFF": 111,
+    "pooledGate": true,
+    "signW": 30,
+    "signL": 3,
+    "signT": 7,
+    "nPrime": 33,
+    "signScoreV3": 33.5,
+    "signGate": false,
+    "permGate": true,
+    "retentionGate": true,
+    "rigNb": 2948,
+    "rigRand": 2451,
+    "rigGate": true
+  },
+  "canonicalHash": "a8a457cf"
+}
