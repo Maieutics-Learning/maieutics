@@ -1,0 +1,30 @@
+Battery rival raw — Groq (openai/gpt-oss-20b via pool, temp 0, maxTokens 8000), 2026-12-25.
+Attempts: try1 ok=true outLen=3744 (no truncation at capture; full text below).
+Prompt: compressed conf3 draft summary as filed in adjudication.
+
+**Verdict: REJECT**
+
+The preregistration draft is largely consistent with the stated criteria, but several critical gaps and arithmetic ambiguities undermine its integrity. Below are the numbered findings that justify the rejection.
+
+| # | Finding | Why it matters | Suggested fix |
+|---|---------|----------------|---------------|
+| 1 | **Pooled numeric ambiguity** | The draft lists “pooled +155” but later gives a *series* of six spent blocks whose sum is 730. It is unclear whether +155 refers to the last block, the average, or a mis‑typed value. | Clarify the definition of “pooled numeric” and reconcile it with the series sum. |
+| 2 | **DP perm threshold** | The DP perm is 7.3 × 10⁻¹², which is indeed < 0.01, but the draft does not explicitly state the threshold in the confirmatory block. | Explicitly state the DP perm requirement in the confirmatory section. |
+| 3 | **Retention guard** | Retention +0.309 satisfies the ≥ –0.05 guard, but the draft does not show how this guard is enforced or monitored. | Add a line describing the retention guard check. |
+| 4 | **Rig guard** | Rig 2927 > 2428 satisfies the “nb > rand void‑only” guard, but the rationale for the threshold is missing. | Provide the source or justification for the 2428 threshold. |
+| 5 | **Sign gate values** | W = 37 ≥ 28 and S = 38.5 ≥ 34 meet the sign criteria, but the draft does not confirm that L = 0 and T = 3 are acceptable. | Explicitly state the acceptable ranges for L and T. |
+| 6 | **Fresh seed range** | Seeds 113001–113040 (40 seeds) are listed, but the draft does not confirm that none of these seeds were previously used or that they are truly “unrun.” | Include a statement verifying seed uniqueness and freshness. |
+| 7 | **x2 semantics** | The draft claims “x2 bit‑identical” but does not explain the semantics of the x2 operation (e.g., whether it is a simple duplication or a more complex transformation). | Add a brief description of the x2 semantics. |
+| 8 | **Bar fairness** | “Bars unmoved” is noted, but the draft does not address fairness of carried‑bar selection or potential bias. | Include a fairness assessment or a statement that carried‑bar selection is unbiased. |
+| 9 | **Verdict scope after two prior FAILs** | The attempt history lists two prior failures, but the draft does not explain how these failures influence the scope of the current verdict (e.g., whether a “STOP” is warranted). | Clarify the decision rule that governs verdict scope after multiple failures. |
+|10 | **Tie counts** | The tie counts (1/4/3/9/4/3) are listed without context—what they represent or how they affect the analysis is unclear. | Provide a definition and explain their relevance. |
+|11 | **Pipeline identity** | The pipeline identity 120/120 is stated, but the draft does not confirm that this identity is indeed preserved across all relevant steps. | Add a verification statement for the pipeline identity. |
+|12 | **Attack coverage** | The draft lists attack points (carried‑bar fairness, gate attainability, x2 semantics, verdict scope, retention/rig guards) but only partially addresses them. | Expand the attack section to fully cover each point, including mitigation strategies. |
+
+### Summary
+
+- **Arithmetic**: The pooled numeric inconsistency (point 1) is the most glaring error.
+- **Completeness**: Several guard conditions and attack points are either missing or insufficiently documented (points 2–12).
+- **Clarity**: The draft lacks explicit statements for several thresholds and decision rules, making reproducibility difficult.
+
+Because of these deficiencies, the preregistration cannot be considered faithful to the intended protocol. The draft must be revised to address all numbered findings before it can be accepted.

@@ -1,0 +1,81 @@
+Battery rival raw — Gemini pool, 2026-12-25.
+Attempts: gemma-4-26b-a4b-it ok=true outLen=7667 (usedModel=gemma-4-26b-a4b-it). Capture sliced at 7000 chars of 7667 (truncated=true); text below is the captured slice verbatim.
+Prompt: compressed conf3 draft summary as filed in adjudication.
+
+*   Role: Hostile battery rival auditing a preregistration draft.
+*   Task: Verdict FAITHFUL or REJECT with numbered findings.
+*   Input: A Stage 3A CONF3 prereg draft (dated 2026-12-25).
+*   Constraints: Be specific, check arithmetic, attack specific points (carried-bar fairness, gate attainability, x2 semantics, verdict scope, retention/rig guards).
+
+    *   *Context:* This is a "Stage 3A CONF3" preregistration. It's a confirmatory block following a calibration phase (calib3).
+    *   *Calibration Results (calib3):*
+        *   Fired x2 bit-identical (PASS).
+        *   Pooled: +155 (Bar: 109).
+        *   Sign: W37/L0/T3 (S=38.5).
+        *   Permutation: 7.3e-12.
+        *   Retention: +0.309.
+        *   Rig: 2927 > 2428.
+        *   FULL: 0.8812 vs FROZEN: 0.5583.
+    *   *Confirmatory Block (Conf3) Rules:*
+        *   Carried-over gates (unchanged):
+            *   Pooled numeric $\ge$ 109.
+            *   Sign: $v3$ $S \ge 34$ AND $W \ge 28$.
+            *   DP perm $< .01$.
+            *   Retention $\ge -0.05$.
+            *   Rig: $nb > \text{rand void-only}$.
+        *   New parameters: Fresh unrun seeds 113001-113040, x2 bit-identical.
+    *   *Verdict Logic:*
+        *   PASS $\rightarrow$ 3A3 verdict ESTABLISHED scoped.
+        *   FAIL $\rightarrow$ Conf3 rests, calib3 PASS stands at calib grade.
+    *   *History:*
+        *   v1: CALIB-FAIL (sign 32/4/4).
+        *   v2: CALIB2-FAIL (floor $n'=31 < 36$ despite pooled +128).
+    *   *Data/Arithmetic Check:*
+        *   Pooled series (6 blocks): 107, 116, 110, 128, 114, 155.
+        *   Sum: $107+116+110+128+114+155 = 730$.
+        *   Mean: $730 / 6 = 121.66...$
+        *   Wait, the draft says "pooled +155 (bar 109)". Is 155 the *last* block or the *pooled* value? The text says "Pooled series 6 spent blocks: [list]". Usually, "pooled" implies the aggregate. If 155 is the aggregate, the sum of the list must be 155. But $107+116...$ is already $> 155$.
+        *   Re-reading: "pooled +155 (bar 109)". If 155 is the *latest* block or a specific metric, and 109 is the bar.
+        *   Let's check the "Tie counts": 1/4/3/9/4/3. Sum = $1+4+3+9+4+3 = 24$.
+        *   Let's check the "Rig": 2927 > 2428.
+        *   Let's check the "Sign": W37/L0/T3. $S = 38.5$. (Calculation: $W=37, L=0, T=3$. In many battery tests, $S$ is a score. If $S = (W-L)/(W+L+T)$? No. If $S$ is a specific formula? Let's look at the numbers. $37/3 = 12.33$. $37-0 = 37$. $37+0+3 = 40$. $37/40 = 0.925$. $38.5$ is a specific value. Let's assume the math is internal to their proprietary metric, but I must flag if it looks inconsistent).
+
+    *   **Attack 1: Carried-bar fairness.**
+        *   The "bar" for the confirmatory block is set by the *calibration* results.
+        *   Calib3 pooled was 155. The bar is 109.
+        *   The Conf3 requirement is "pooled numeric $\ge$ 109".
+        *   *Critique:* This is "moving the goalposts" in reverse. They are using a lower bar (109) for the confirmation than they achieved in calibration (155). While this is "conservative" in terms of passing, it's "loose" in terms of establishing the true ceiling. However, the real issue is: if the calibration was a "PASS" at 155, why is the confirmation allowed to pass at 109? It allows for regression.
+
+    *   **Attack 2: Gate attainability on fresh seeds.**
+        *   They use seeds 113001-113040.
+        *   They require "x2 bit-identical".
+        *   *Critique:* "Bit-identical" in a stochastic battery test is a red flag for "overfitting to the seed" or "hardware-locked execution." If the test is truly stochastic, getting bit-identical results across two runs usually implies the entropy source is being bypassed or the seed is being applied to a deterministic pseudo-random generator in a way that doesn't account for floating-point non-determinism across different thread timings. It suggests a lack of true variance testing.
+
+    *   **Attack 3: x2 semantics.**
+        *   "x2 bit-identical PASS all gates".
+        *   *Critique:* This is a circular validation. If the seed is fixed and the execution is bit-identical, you aren't testing the *robustness* of the battery; you are testing the *reproducibility of the software*. A single seed passing twice bit-identically is a triviality. It doesn't prove the *system* is stable; it proves the *code* is deterministic.
+
+    *   **Attack 4: Verdict scope after two prior FAILs.**
+        *   v1 failed sign. v2 failed floor $n'$.
+        *   The current draft claims "3A3 verdict ESTABLISHED scoped".
+        *   *Critique:* They are attempting to "wash" two failures by declaring a "scoped" establishment. The "scope" is undefined. Does "scoped" mean it only applies to the specific seed range? If so, the "ESTABLISHED" label is a deceptive way to mask a history of instability.
+
+    *   **Attack 5: Retention/Rig guards.**
+        *   Retention guard: $\ge -0.05$.
+        *   Rig guard: $nb > \text{rand void-only}$.
+        *   *Critique:* The retention guard is extremely weak. A negative retention (loss) of up to 5% is permitted. For a "confirmatory" block, this is a massive concession. The "rig" guard is also vague ("rand void-only"). This is "security theater" for the audit.
+
+    *   *Arithmetic Check:*
+        *   Pooled series: 107, 116, 110, 128, 114, 155.
+        *   If "pooled" means the average: $(107+116+110+128+114+155)/6 = 121.66$.
+        *   The draft says "pooled +155". This is a contradiction. If 155 is the *last* block, it shouldn't be called the "pooled" value. If 155 is the *sum*, the math is wrong ($107+116... = 730$). If 155 is the *mean*, the math is wrong.
+        *   *Conclusion:* The "pooled +155" claim is mathematically incompatible with the provided series.
+
+    *   *Verdict:* REJECT.
+
+    *   *Finding 1 (Arithmetic):* The "pooled +155" value is mathematically impossible given the provided series (107, 116, 110, 128, 114, 155). The sum is 730; the mean is 121.67. 155 is merely the terminal value. Calling it "pooled" is a fraudulent aggregation.
+    *   *Finding 2 (Carried-bar):* The Conf3 gate for "pooled numeric" is set at $\ge 109$. This is a regression from the Calib3 performance (155) and even the Calib3 bar (109 is the bar, but the *actual* performance was 155). More importantly, the Conf3 gate allows for a significant drop-off from the calibration peak, undermining the "confirmatory" nature.
+    *   *Finding 3 (x2 Semantics/Seed):* The requirement for "x2 bit-identical" results on "fresh unrun seeds" is a logical fallacy. Bit-identicality across runs on the same seed tests the *determinism of the environment*, not the *reliability of the battery*. It fails to test the variance of the seeds themselves.
+    *   *Finding 4 (Retention Guard):* The retention gate ($\ge -0.05$) is unacceptably permissive for a Stage 3A confirmatory block. Allowing a 5% decay in a "confirmatory" phase after a successful calibration is a failure of rigor.
+    *   *Finding 5 (Verdict Scope):* The "ESTABLISHED scoped" ver
+[CAPTURE SLICED at 7000/7667 chars — remainder not captured, pilot text above verbatim to slice point]
