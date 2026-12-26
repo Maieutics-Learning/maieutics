@@ -1,0 +1,45 @@
+Context-free box audit raw — Gemini pool, 2026-12-25.
+Method: rival received ONLY the Stage 3 box text (6331 chars, extracted from live DOM), no other context.
+Attempts: gemma-4-26b-a4b-it ok=false (high demand); gemini-3.6-flash ok=true outLen=4378 (full text below).
+
+### 1. Plain-Language Restatement
+
+* **The Stages Defined:**
+  * **Stage 3** evaluates three distinct behaviors evaluated in separate sub-stages.
+  * **Stage 3A (Adaptation):** Tests whether an agent can autonomously notice when the world changes (in a maze where doors change halfway through), update its knowledge on its own, keep still-valid information, and discard outdated information.
+  * **Stage 3B (Transfer):** Tests whether an agent can take a learned theory and apply it to an independently designed, entirely fresh task family (identifying which old assumptions apply and which do not, rather than just memorizing a similar maze). Not yet started.
+  * **Stage 3C (Novelty):** Tests three separate skills: (i) noticing unfamiliar things, (ii) revising an explanation based on new facts, and (iii) inventing a new approach unprompted. Not yet started.
+
+* **What Was Measured:**
+  * Performance of an agent coping with a changed maze map compared to baselines (specifically comparing an active self-updating model `FULL` against a stale-map model `FROZEN`).
+  * Metrics included a pooled score gap, a maze-by-maze "sign gate" win count, exact statistical permutation tests, retention of valid prior knowledge, and a rig check against a random explorer.
+
+* **What is Currently Proven vs. Not Proven:**
+  * **Proven:** The core tracking effect itself is proven (direction held across all 7 test blocks, showing positive performance gaps with statistically significant permutation results $p < 0.01$). **Calibration-grade success** for 3A was achieved in test `v3 calib3 PASS`.
+  * **Not Proven:** **Claim-grade (confirmation-grade) 3A is NOT established** because the final confirmation test (`conf3`) failed the strict sign gate by 0.5 points. Stages 3B and 3C have not been started or tested at all.
+
+---
+
+### 2. Unclear Terms, Apparent Contradictions, and Potential Misreadings
+
+#### Unclear Terms / Abbreviations / Claims (Lacking In-Text Context)
+* **Technical Jargon & Codes:** `conf3 FAIL`, `ledger 2fbdcea4`, `878ad51a`, `663e63f7`, `9a29aeb5`, `4a6118b5`, `c62a2fcf`, `56888dbe`, `rests STOP`, `3A3`, `seeds (≥114001)`.
+* **Undefined Architectural References:** `Stage 1.5`, `Stage 2`, `H2: 5/20 eligible`, `Tier D0.12`, `NOISE-late rescues`, `CHANGE/WRONG friction`, `carrying cell`, `reset rival`, `picker-conditioned selection`, `wfB+B13 joint explorer-builder constraint`, `decider-level / decider-grade behavior`, `auditor keep/retire step`, `identity assert (120/120) inside the driver`.
+* **Undefined Rules/Metrics:** `scan-minus-5` threshold, `rig check`, `fire order`, `countersign`, `battery`.
+
+#### Apparent Contradictions
+* **Pass vs. Fail Status for 3A:** The text repeatedly states `calib3 PASS` and highlights that "the tracking effect itself has never failed" in all 7 blocks. However, it simultaneously marks the overall status as `CONF FAIL`, `3A3 is NOT established`, and `rests STOP`. A reader might be confused about whether 3A as a whole passed or failed.
+* **"Direction held in all 7 blocks" vs. 3 Permanent Failures:** The text claims 7 out of 7 blocks showed strong positive direction ($p < .01$), yet claims three distinct official failures (`v1 calib`, `v2 calib2`, `v3 conf3`).
+
+#### Potential Misreadings for First-Time Readers
+* **Confusing Novelty/Transfer with Simple Variants:** Readers might assume 3B/3C just involve harder mazes; the text notes that look-alike variants only measure memorization, not genuine transfer or novelty.
+* **Misinterpreting the Cause of Failure:** Readers might think the AI agent performed poorly or failed to adapt. In reality, the algorithm succeeded at tracking the maze; the failures were caused entirely by how human evaluators handled and scored "tied" outcomes in the evaluation rules.
+* **Assuming 3A, 3B, and 3C Run Together:** A reader might assume 3A, 3B, and 3C are parts of a single benchmark run, whereas they are strictly separate behavior gates, with 3B and 3C having zero code or drafts written yet.
+
+---
+
+### 3. Verdict & Single Most Important Fix
+
+**Verdict:** NEEDS-FIXES
+
+**Single Most Important Fix:** Define the external framework dependencies—specifically clarifying what "claim-grade" vs. "calibration-grade" means, what "rests STOP" requires, and defining undefined stage codes (`Stage 1.5`, `Stage 2`, `Tier D0.12`) so an isolated reader understands the gating criteria.

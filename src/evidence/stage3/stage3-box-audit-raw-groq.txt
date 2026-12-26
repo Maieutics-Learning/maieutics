@@ -1,0 +1,57 @@
+Context-free box audit raw — Groq (openai/gpt-oss-20b via pool, temp 0, maxTokens 8000), 2026-12-25.
+Method: rival received ONLY the Stage 3 box text (6331 chars, extracted from live DOM), no other context. Attempts: try1 ok=true outLen=3422 (full text below).
+
+**1. Restatement**
+
+- **Stage 3** is a set of three independent behavioural tests:
+  - **3A – Adaptation** (already run).
+  - **3B – Transfer** (not yet started).
+  - **3C – Novelty** (not yet started).
+
+- **What was measured in 3A**:
+  - *Calibration grade* – a baseline test of the agent’s ability to learn the maze before any change.
+  - *Confirmation grade* – a stricter test that checks whether the agent’s learned theory survives a “sign gate” (a formal claim‑grade check).
+  - *Sign‑gate outcome* – the only part that failed.
+
+- **Current status**:
+  - **Proven** – The agent consistently adapts to the maze change (tracking effect) in all 7 blocks; calibration (calib3) passed.
+  - **Not proven** – The sign‑gate (claim‑grade) failed three times, so the full 3A3 claim is not established.
+  - **3B & 3C** – No data yet; they are pending design and execution.
+
+---
+
+**2. Unclear terms / contradictions / likely misreads**
+
+| Item | Why it’s unclear or contradictory |
+|------|------------------------------------|
+| Stage 1.5, Tier D0.12, wfB+B13 | No definition given. |
+| “sign gate” | Role in confirmation vs calibration is ambiguous. |
+| Calibration grade / Confirmation grade / conf3 | How they differ and why one passes while the other fails. |
+| v1, v2, v3, ledger IDs (e.g., 878ad51a) | Purpose of these version/ledger references. |
+| “frozen claim‑grade sign gate” | What “frozen” means here. |
+| “pool”, “scan‑minus‑5”, “exact permutation check”, “retention guard”, “rig check” | These are metrics or gates but not explained. |
+| “Stage‑1 identity assert” | What it asserts. |
+| “countersign”, “fire order” | Operational steps, but their meaning is not spelled out. |
+| “driver defects”, “one‑line door‑list crash fix”, “permutation overflow” | Technical bugs, but their impact is not clarified. |
+| “floor”, “tie rule”, “half‑win scoring”, “score = wins + ties/2” | Scoring logic is not fully transparent. |
+| “perm 1.2e‑7” | What this permutation value represents. |
+| “bars unmoved” | What bars are and why they stay unmoved. |
+| “park it at calib grade”, “order a v4 on fresh seeds (≥114001) with any change predeclared” | Next‑step instructions are vague. |
+| “chain”, “auditor keep/retire step” | Workflow terms without context. |
+| “Part IV §2”, “Stage 3 prereg v0.2”, “results table (all ledgers)”, “fresh‑eyes consult”, “gemini consult”, “external review” | References to documents or reviews that are not provided. |
+
+**Contradictions / potential misreads**
+
+- “3A Adaptation reached calib grade” could be read as adaptation *achieved* calibration, but the text says only calibration passed; confirmation failed.
+- “conf3 FAIL on the sign gate only” might be misread as only the sign gate failed, but the sign gate is part of the confirmation test.
+- “The tracking effect itself has never failed” vs “the sign gate failed three times” – the former refers to adaptation, the latter to the claim‑grade check.
+- “bars unmoved” and “park it at calib grade” are ambiguous; it’s unclear what action is required.
+
+---
+
+**3. Verdict**
+
+**NEEDS‑FIXES**
+
+*Most important fix:*
+Provide a clear, standalone definition of the **sign gate** (its purpose, how it differs from calibration, why it failed while calibration passed) and explain the status of 3A3 and the meaning of “bars unmoved.” This will eliminate the key contradiction and make the current results understandable.
