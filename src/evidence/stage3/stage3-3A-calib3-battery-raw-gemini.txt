@@ -1,0 +1,37 @@
+Battery rival raw — Gemini pool, 2026-12-25.
+Attempts: gemma-4-26b-a4b-it ok=false (high demand); gemini-3.6-flash ok=true outLen=4696 (usedModel=gemini-3.6-flash, no truncation at capture; full text below).
+Prompt: compressed calib3 draft summary (~1400 chars) as filed in adjudication.
+
+VERDICT: **REJECT**
+
+As a rival auditor evaluating this draft prior to execution, I find multiple fatal flaws in the mathematical derivation, gate logic, and empirical disclosures. The draft relies on an arithmetic error to lower its gate, selectively counts ties to pass its own historical data, and obfuscates execution semantics.
+
+Below are the numbered findings detailing why this preregistration draft must be rejected:
+
+### 1. Arithmetic Error in Bar Derivation (Invalid Minus-5 Rule)
+* **Finding:** The draft defines the Calib3 pooled bar as `pooled >= +109 (=scan3 114 minus 5 identical-process allowance)`.
+* **Proof:** $114 - 5 = 109$. However, the draft's own historic block data explicitly lists the Scan3 pooled gap as **$+114$ probes of 480** while reporting the 5 spent blocks as: `107/116/110/128/114`.
+* **Impact:** The draft claims a baseline Scan3 value of 114, but applies an arbitrary "identical-process allowance" of 5 to set a lower threshold of $\ge +109$. Allowing a post-hoc baseline subtraction of 5 probes without a pre-specified theoretical variance bound is arbitrary gate-lowering. Furthermore, block 1 (107) fails even this lowered bar ($\ge 109$), proving the bar derivation is tailored specifically to accommodate recent runs rather than standard statistical noise.
+
+### 2. Inconsistent Sign Gate Formula & Selective Tie-Breaking
+* **Finding:** The v3 Sign Gate is defined as $S = W + T/2 \ge 34.0$ with $W \ge 28$. The draft claims: *"All spent blocks pass v3 sign (S=35.5/34.0/35.5/34.5/35.0) disclosed in v3 draft."*
+* **Proof:** Let us recalculate $S = W + T/2$ for the 5 spent blocks using the disclosed Tie counts (`1/4/3/9/4`) and total probes ($N=40$ per block):
+  * **Block 2:** $T = 4$. For $S = 34.0$, $W$ must be $34.0 - 4/2 = 32.0$. Wins + Losses + Ties = $32 + 4 + 4 = 40$. $W=32 \ge 28$. Passes $S=34.0$.
+  * **Block 4:** $T = 9$. For $S = 34.5$, $W$ must be $34.5 - 9/2 = 30.0$. Wins + Losses + Ties = $30 + 1 + 9 = 40$. $W=30 \ge 28$. Passes $S=34.5$.
+  * **Block 3:** $T = 3$. If $S = 35.5$, $W = 35.5 - 3/2 = 34.0$. Wins + Losses + Ties = $34 + 3 + 3 = 40$. $W=34 \ge 28$. Passes $S=35.5$.
+  * **Block 1:** $T = 1$. The draft claims $S = 35.5$. $W = 35.5 - 1/2 = 35.0$. Losses $L = 40 - 35 - 1 = 4$. $W=35 \ge 28$.
+  * **Scan3 (Block 5):** The text explicitly states: `sign diagnostic W33/L3/T4`. Applying the formula: $S = 33 + 4/2 = 35.0$. $W = 33 \ge 28$.
+* **Defect:** In v1, the team failed under the old rule ($W \ge 34$, where v1 achieved `32/4/4`, $S=34.0$). By introducing $S = W + T/2 \ge 34.0$, the team retroactively converted their historical failure in v1 into a pass ($S=34.0$) by counting ties as half-wins. Redefining success criteria across iterations to retroactively clear previously failed blocks invalidates the independence of the battery audit.
+
+### 3. Ambiguous Execution Semantics ("x2 Bit-Identical")
+* **Finding:** The draft specifies `x2 bit-identical on fresh unrun seeds 112001-112040`.
+* **Defect:** "Bit-identical" is a property of deterministic execution across identical runs, whereas seeds `112001-112040` are defined as *fresh unrun seeds*. A run on fresh seeds *cannot* be bit-identical to a run on previous seeds (`111001-111040`) unless the seeds have zero effect on the system state (which would render seeding useless). If "x2" means running the *same* new seeds `112001-112040` twice to verify pipeline determinism, the draft fails to state whether the gate parameters must be passed on *both* runs independently or averaged across the two.
+
+### 4. Asymmetric Non-Inferiority Retention Bound
+* **Finding:** The draft requires `retention FULL>=FROZEN-0.05`.
+* **Proof:** In Scan3, `FULL = 0.8354` and `FROZEN = 0.5979`.
+* **Defect:** $FROZEN - 0.05 = 0.5479$. Since $0.8354 \gg 0.5479$, this bound is completely non-binding and uninformative. Setting a non-inferiority bound where FULL is tested against a severely degraded FROZEN baseline (which sits at 0.5979) creates a trivial pass condition that fails to test whether the candidate model retains performance against a true un-frozen baseline.
+
+### 5. Lack of Multiple-Testing Adjustment After Repeated Failures
+* **Finding:** The protocol admits to two prior sequential failures: `v1 CALIB-FAIL` and `v2 CALIB2-FAIL`.
+* **Defect:** The draft demands an `exact DP perm one-sided <.01`, but performs no alpha-adjustment (e.g., Bonferroni or Dunnett's correction) for the third attempt (v3/CALIB3) on the same underlying system (`GM0 wfB12+B13 step-24 rewiring`). Repeatedly tweaking gate definitions ($W \to W + T/2$, floor $n'$ removals, post-hoc probe allowances) after observed failures invalidates the nominal type I error rate of $<.01$.

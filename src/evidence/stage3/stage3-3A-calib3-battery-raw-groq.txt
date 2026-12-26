@@ -1,0 +1,34 @@
+Battery rival raw — Groq (openai/gpt-oss-20b via pool, temp 0, maxTokens 8000), 2026-12-25.
+Attempts: try1 ok=true outLen=3674 (no truncation at capture; full text below).
+Prompt: compressed calib3 draft summary (~1400 chars) as filed in adjudication.
+
+**Verdict: REJECT**
+
+Below is a line‑by‑line audit of the Stage 3A CALIB3 preregistration draft.
+All arithmetic, logical, and procedural checks that fail are numbered and
+explained.  The draft does not satisfy the v3 rule set and contains
+inconsistencies that would render the battery non‑faithful.
+
+| # | Issue | Why it fails | Evidence |
+|---|-------|--------------|----------|
+| 1 | **Pooled‑gap rule** | The draft requires *pooled* ≥ +109 (scan3 114 – 5 allowance).  The pooled series for the five spent blocks is 107/116/110/128/114.  The first block (107) is **below 109**. | “Pooled series across 5 spent blocks: 107/116/110/128/114.” |
+| 2 | **Tie‑count consistency** | The tie counts 1/4/3/9/4 do not sum to the total number of ties implied by the pooled series (which would be 5 blocks × 5 ties each = 25).  The reported sum is 21, leaving 4 ties unaccounted for. | “Tie counts 1/4/3/9/4.” |
+| 3 | **x2 semantics** | The draft states “x2 bit‑identical on fresh unrun seeds 112001‑112040.”  However, “fresh unrun” implies new, independent seeds, whereas “bit‑identical” implies they are copies of the x1 seeds (111001‑111040).  The two statements are mutually exclusive. | “x2 bit‑identical on fresh unrun seeds 112001‑112040.” |
+| 4 | **Gate attainability** | The gate condition is *S = W + T/2 ≥ 34* and *W ≥ 28*.  With W = 33, T = 4, S = 35, both conditions are satisfied.  (No failure here.) | “sign diagnostic W33/L3/T4” → S = 35. |
+| 5 | **Retention rule** | FULL = 0.8354, FROZEN = 0.5979.  FROZEN – 0.05 = 0.5479; FULL ≥ 0.5479 holds. | “FULL 0.8354 vs FROZEN 0.5979, retention FULL≥FROZEN‑0.05.” |
+| 6 | **Exact DP permutation** | The draft claims “exact DP perm one‑sided < .01” but provides no numeric evidence or test statistic.  The claim cannot be verified. | “exact DP perm one‑sided <.01.” |
+| 7 | **Rig pooled nb > rand** | The rule “rig pooled nb > rand (fail voids)” is asserted but no data are supplied to confirm that the number of pooled blocks exceeds the random expectation. | “rig pooled nb>rand (fail voids).” |
+| 8 | **Prior v1 verdict** | v1 CALIB‑FAIL used the old rule “sign 32/4/4 under old ≥ 34 wins rule”.  With W = 32, T = 4, S = 34, the old rule would actually pass (S = 34 meets ≥ 34).  The draft’s claim that it failed is inconsistent with the arithmetic. | “v1 CALIB‑FAIL (sign 32/4/4 under old ≥ 34 wins rule).” |
+| 9 | **Prior v2 verdict** | v2 CALIB2‑FAIL states “floor n' ≥ 36 failed at n' = 31 despite pooled +128”.  Since 31 < 36, the failure is correct, but the “despite pooled +128” is irrelevant to the floor rule. | “v2 CALIB2‑FAIL (floor n'>=36 failed at n'=31 despite pooled +128).” |
+|10| **Attack points not addressed** | The draft lists attack vectors (bar derivation, gate attainability, tie rule, minus‑5 rule, x2 semantics, fairness after two FAILs) but does not provide any counter‑measures or clarifications.  The lack of response leaves the battery vulnerable. | “Attack: bar derivation, gate attainability, tie rule, minus‑5 rule, x2 semantics, fairness after two FAILs.” |
+
+### Summary of Failures
+1. **Pooled‑gap violation** (107 < 109).
+2. **Tie‑count mismatch** (reported 21 vs expected 25).
+3. **Contradictory x2 definition** (bit‑identical vs fresh).
+4. **Unverified DP permutation** (< .01).
+5. **Unverified rig‑pool comparison**.
+6. **Inconsistent prior v1 verdict** (would actually pass).
+7. **Unaddressed attack vectors**.
+
+Because the draft fails to meet the v3 rule set on multiple critical fronts and contains logical contradictions, it cannot be considered faithful.  The preregistration must be rejected and rewritten to resolve the above issues before any battery can be run.
