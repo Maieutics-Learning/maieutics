@@ -1,0 +1,20 @@
+Battery rival raw — Groq (openai/gpt-oss-20b via pool, temp 0, maxTokens 8000), 2026-12-25.
+Attempts: try1 ok=true outLen=0 (empty, retried); try2 ok=false reason=http-413; try3 ok=true outLen=2829 (used, full text below).
+Prompt: compressed v4 draft summary as filed in adjudication (note: prompt table row for n'=39 was mistyped; see adjudication).
+
+**Verdict: REJECT**
+
+The draft is **not** faithful.  While the arithmetic for the new sign‑gate is correct, the specification contains several logical, procedural and security gaps that invalidate the preregistration.  The numbered findings below detail each problem.
+
+| # | Finding | Why it matters |
+|---|---------|----------------|
+| 1 | **Alpha is derived from the very gate it is meant to test** | The new sign‑gate uses α = P(X ≥ 34 | 40, p = ½) – the same tail probability that defined the old conf3 score gate.  This circularity means the gate is *tuned* to the previous test, opening a clear attack vector (the draft even acknowledges it). |
+| 2 | **Required‑wins table is correct but redundant** | The table of thresholds (n′ → W) matches the binomial tail ≤ α for all n′ ≥ 28.  However, the extra “W ≥ 28” clause is unnecessary because every threshold already guarantees W ≥ 28.  It adds no safety margin and could mislead reviewers. |
+| 3 | **All 7 spent blocks pass v4 sign, but v3 conf3 fails** | The draft correctly lists the 7 p‑values (1.68 × 10⁻⁷ … 7.01 × 10⁻⁷) – all < α.  Yet v3 conf3 failed the sign gate (S = 33.5 < 34).  The new gate is *less* stringent, so the battery would pass v4 sign even though it failed v3 conf3.  This inconsistency undermines the claim that the new gate is a genuine improvement. |
+| 4 | **Pooled rule “calib4 = scan4‑5” is incomplete** | The draft says “calib4 = scan4‑5” but only scan4 data are provided.  Without scan5, the rule cannot be evaluated, making the calibration step untestable. |
+| 5 | **“perm DP < .01” is undefined** | The term “perm DP” is not explained.  Is it permutation differential privacy?  If so, the required bound and how it is computed are missing.  This leaves a critical safety check unverified. |
+| 6 | **“retention ≥ ‑0.05” is ambiguous** | Retention is not defined in the draft.  Is it the mean difference between two groups?  Without a definition, the rule cannot be applied. |
+| 7 | **“rig nb > rand” is unclear** | The comparison between rig number and random number is not justified or quantified.  It is impossible to judge whether this condition is satisfied. |
+| 8 | **Chain description is vague** | “scan4 report‑only → calib4 draft/battery/driver/countersign/fire × 2 → conf4 same values × 2 = 3A4 verdict” is cryptic.  What does “fire × 2” mean?  How many times is the battery run?  The workflow is not reproducible. |
+| 9 | **No explicit pass/fail outcome for the final verdict** | The draft ends with “3A4 verdict” but does not state whether that verdict is a pass or fail.  The reader cannot determine the battery’s status. |
+| 10 | **Potential for “iteration‑to‑pass after 3 FAILs” attack** | The draft acknowledges that the gate may be engineered to pass after three failures.  This is a serious security flaw that is not mitigated. |

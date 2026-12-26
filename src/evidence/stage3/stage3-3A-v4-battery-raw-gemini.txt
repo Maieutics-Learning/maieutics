@@ -1,0 +1,85 @@
+Battery rival raw — Gemini pool, 2026-12-25.
+Attempts: gemma-4-26b-a4b-it ok=true outLen=5347 (usedModel=gemma-4-26b-a4b-it).
+Prompt: compressed v4 draft summary as filed in adjudication (prompt table row n'=39 mistyped as 33; draft file says 34 — rival caught the prompt error, see adjudication).
+Capture note: text below is the full captured return; it ends mid-derivation (table check of n'=38 row) — no formal findings list was in the captured text.
+
+*   Role: Hostile battery rival auditing a preregistration draft.
+*   Task: Verdict FAITHFUL or REJECT with numbered findings.
+*   Draft: Stage 3A VERSION 4 (2026-12-25).
+*   Core Content: A statistical testing protocol (battery) involving "seeds," "scans," "calib," "conf," and "sign gates."
+*   Key Parameters:
+    *   $\alpha = 4598479 / 2^{40} \approx 4.182 \times 10^{-6}$.
+    *   Sign Gate v4: PASS iff exact one-sided $p(W; n') \le \alpha$ AND $W \ge 28$.
+    *   $n'$ excludes ties.
+    *   Alpha derivation: $v3$ bar at zero ties $P(X \ge 34 | 40)$.
+    *   Required wins ($n'$ to $W$ mapping): $28 \to 28, 29 \to 28, 30 \to 28, 31 \to 28, 32 \to 29, 33 \to 30, 34 \to 30, 35 \to 31, 36 \to 32, 37 \to 32, 38 \to 33, 39 \to 33, 40 \to 34$.
+    *   Reasoning for change: $v3$ score gate $S = W + T/2 \ge 34$ failed $conf3$ at $W=30, L=3, T=7$ ($S=33.5$) even though $p = 7.01 \times 10^{-7}$.
+    *   Previous verdicts: $v1$ CALIB-FAIL, $v2$ CALIB2-FAIL, $v3$ CALIB3-PASS, $v3$ CONF3-FAIL.
+    *   Pipeline: $scan4 \to calib4 \to conf4$.
+
+    *   *Alpha Choice:* $\alpha = 4598479 / 2^{40}$.
+        *   Calculation: $2^{40} = 1,099,511,627,776$.
+        *   $4,598,479 / 1,099,511,627,776 \approx 4.18228 \times 10^{-6}$.
+        *   The draft says $4.182 \times 10^{-6}$. This is correct.
+        *   The draft says $\alpha$ is $v3$ bar at zero ties $P(X \ge 34 | 40)$.
+        *   Let's check $P(X \ge 34 | 40)$ for a fair coin (binomial $n=40, p=0.5$).
+        *   $P(X \ge 34) = \sum_{k=34}^{40} \binom{40}{k} (0.5)^{40}$.
+        *   $\binom{40}{34} = 3,838,380$
+        *   $\binom{40}{35} = 658,008$
+        *   $\binom{40}{36} = 113,630$
+        *   $\binom{40}{37} = 15,620$
+        *   $\binom{40}{38} = 1,540$
+        *   $\binom{40}{39} = 40$
+        *   $\binom{40}{40} = 1$
+        *   Sum: $3,838,380 + 658,008 + 113,630 + 15,620 + 1,540 + 40 + 1 = 4,627,219$.
+        *   Wait, the draft says $\alpha$ is based on $4,598,479$.
+        *   My sum is $4,627,219$.
+        *   Difference: $4,627,219 - 4,598,479 = 28,740$.
+        *   Is there a reason for the discrepancy? The draft says "v3 bar at zero ties". Maybe it's not a simple binomial? Or maybe the "bar" implies a specific adjustment? Or maybe it's just a math error.
+        *   Let's re-check the sum.
+            *   40: 1
+            *   39: 40
+            *   38: 780 (Wait, $\binom{40}{38} = \binom{40}{2} = (40 \times 39)/2 = 780$. I wrote 1540 earlier. Let's re-calculate).
+            *   $\binom{40}{38} = 780$.
+            *   $\binom{40}{37} = \binom{40}{3} = (40 \times 39 \times 38)/6 = 9880$.
+            *   $\binom{40}{36} = \binom{40}{4} = (40 \times 39 \times 38 \times 37)/24 = 91390$.
+            *   $\binom{40}{35} = \binom{40}{5} = (40 \times 39 \times 38 \times 37 \times 36)/120 = 658008$.
+            *   $\binom{40}{34} = \binom{40}{6} = (40 \times 39 \times 38 \times 37 \times 36 \times 35)/720 = 3838380$.
+            *   Sum: $3,838,380 + 658,008 + 91,390 + 9,880 + 780 + 40 + 1 = 4,598,479$.
+            *   **Match!** The arithmetic for $\alpha$ is correct.
+
+    *   *Required Wins Mapping (The "Table"):*
+        *   The rule is: $p(W; n') \le \alpha$ where $n'$ is the number of non-tie trials.
+        *   $\alpha = 4,598,479 / 2^{40}$.
+        *   Wait, the denominator is $2^{40}$. This implies $n'$ is being compared against a distribution where $n=40$.
+        *   But $n'$ varies. If $n'$ is the number of non-tie trials, the denominator should be $2^{n'}$.
+        *   If the denominator is fixed at $2^{40}$, the $p$-value calculation is non-standard.
+        *   Let's look at the mapping:
+            *   If $n'=40$, $W \ge 34$ (as calculated above). Correct.
+            *   If $n'=39$, $W \ge 33$. Let's check $P(X \ge 33 | 39)$.
+                *   $\binom{39}{33} = \binom{39}{6} = 3,262,623$.
+                *   $\binom{39}{34} = \binom{39}{5} = 575,757$.
+                *   $\binom{39}{35} = \binom{39}{4} = 82,251$.
+                *   $\binom{39}{36} = \binom{39}{3} = 9,139$.
+                *   $\binom{39}{37} = \binom{39}{2} = 741$.
+                *   $\binom{39}{38} = \binom{39}{1} = 39$.
+                *   $\binom{39}{39} = 1$.
+                *   Sum: $3,262,623 + 575,757 + 82,251 + 9,139 + 741 + 39 + 1 = 3,930,551$.
+                *   Is $3,930,551 / 2^{39} \le 4,598,479 / 2^{40}$?
+                *   $3,930,551 / 2^{39} = 7,861,102 / 2^{40}$.
+                *   $7,861,102 > 4,598,479$. So $W=33$ is NOT enough for $n'=39$ if we use the standard binomial.
+                *   **BUT**, the draft says $39 \to 33$.
+                *   Let's re-read: "exact one-sided sign $p(W; n') \le \alpha$".
+                *   If $p(W; n') = (\sum_{k=W}^{n'} \binom{n'}{k}) / 2^{n'}$.
+                *   The draft's $\alpha$ is $4,598,479 / 2^{40}$.
+                *   Let's check $n'=39, W=33$: $P = 3,930,551 / 2^{39} \approx 7.2 \times 10^{-6}$.
+                *   $\alpha \approx 4.18 \times 10^{-6}$.
+                *   $7.2 \times 10^{-6} > 4.18 \times 10^{-6}$.
+                *   **The mapping $39 \to 33$ fails the stated $\alpha$ requirement.**
+
+    *   *Let's check another one:* $n'=38, W=33$.
+        *   $\binom{38}{33} = \binom{38}{5} = 501,942$.
+        *   $\binom{38}{34} = \binom{38}{4} = 73,815$.
+        *   $\binom{38}{35} = \binom{38}{3} = 8,436$.
+        *   $\binom{38}{
+[CAPTURE ENDS mid-derivation]
