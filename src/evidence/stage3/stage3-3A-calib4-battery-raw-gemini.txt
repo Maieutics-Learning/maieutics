@@ -1,0 +1,80 @@
+Battery R1 rival leg — compressed prompt (2362 chars, draft facts compressed; see adjudication for disclosed omissions).
+Attempts: gemma-4-26b-a4b-it: len=0; gemini-3.6-flash: len=0; gemini-3.5-flash: len=6800 USED (maxTokens 2500 via pool ladder).
+
+Here is the hostile review of the CALIB4 preregistration draft.
+
+---
+
+### **F1: Arithmetic Error in Alpha Formula / Threshold Derivation**
+* **Claim:** The draft states $\alpha = 4598479 / 2^{40} = 4.182292\times 10^{-6}$, but the exact decimal valuation of $4598479 / 2^{40}$ is $4.1822927284\times 10^{-6}$ (or $4.182293\times 10^{-6}$ rounded). More critically, the declared exact alpha does not match the sum of binomial probabilities for any standard cutoff.
+* **Evidence/Numbers:** 
+  $2^{40} = 1,099,511,627,776$. 
+  $4598479 / 1099511627776 \approx 4.182292728\times 10^{-6}$.
+  Furthermore, for $n=40$ under $p=0.5$:
+  $\sum_{k=33}^{40} \binom{40}{k} = 4,598,479$.
+  Dividing this by $2^{40}$ gives $4598479 / 2^{40} \approx 4.182293\times 10^{-6}$.
+  However, the draft sets $n'$ (ties excluded) to variable sizes ($n'=28 \dots 40$). Evaluating $\text{BinomialTail}(W; n', 0.5) \le 4.182292\times 10^{-6}$ yields the required wins for each $n'$:
+  - For $n'=40$: $\sum_{k=33}^{40} \binom{40}{k} / 2^{40} = 4.182293\times 10^{-6} \le \alpha \implies W=33$ required.
+  - For $n'=39$: $\sum_{k=33}^{39} \binom{39}{k} / 2^{39} = 1.3411\times 10^{-5} > \alpha$. So $W=34$ is required for $n'=39$.
+  - For $n'=28$: $\sum_{k=26}^{28} \binom{28}{k} / 2^{28} = 1.44\times 10^{-6} \le \alpha$. So $W=26$ is required for $n'=28$.
+  The draft's required wins table for $n'=28 \dots 40$ specifies: `28,28,28,28,29,30,30,31,32,32,33,34,34`.
+  - For $n'=40$, the draft specifies required wins = $34$, which corresponds to $\alpha \le 8.52\times 10^{-7}$ (or $936055 / 2^{40}$), NOT $4.182292\times 10^{-6}$. 
+  - For $n'=28$, the draft requires $W=28$, which yields $p = 1/2^{28} = 3.725\times 10^{-9} \ll \alpha$.
+  The lookup table provided in the draft does NOT implement the stated formula `exact one-sided sign p(W;n') <= alpha`.
+* **Severity:** FATAL.
+* **Invalidates Draft?** YES. The statutory mathematical condition `p(W;n') <= alpha` directly contradicts the explicit integer lookup vector `28,28,28,28,29,30,30,31,32,32,33,34,34`. Executing a test against this draft will lead to irreconcilable disputes over whether a borderline outcome passed or failed.
+
+---
+
+### **F2: Scan4 Accuracy Gap vs. Probe Difference Discrepancy**
+* **Claim:** The reported changed-door accuracy values (FULL 0.8479 vs FROZEN 0.5646) do not mathematically yield $+136$ probes over 480 total probes.
+* **Evidence/Numbers:** 
+  Total probes $= 40 \text{ seeds} \times 12 \text{ probes/seed} = 480 \text{ probes}$.
+  - Accuracy difference $= 0.84791666... - 0.56458333... = 0.283333...$
+  - Probes difference $= 480 \times (0.8479 - 0.5646) = 480 \times 0.2833 = 135.984 \approx 136$.
+  However, exact integer probe counts over 480 probes must be exact multiples of $1/480 \approx 0.00208333...$:
+  - $407 / 480 = 0.84791666... \approx 0.8479$
+  - $271 / 480 = 0.56458333... \approx 0.5646$
+  - Difference $= 407 - 271 = 136$ probes.
+  While $407/480$ and $271/480$ round to $0.8479$ and $0.5646$, the reported retention difference in the text is given as `retention diff +0.3475`, which contradicts the change-door gap of $+0.2833$. If retention measures overall accuracy retention (or a different subset), its definition is omitted, creating an ambiguous baseline metric.
+* **Severity:** MINOR.
+* **Invalidates Draft?** NO (re-computed probe counts 407 and 271 align with +136).
+
+---
+
+### **F3: Post-Hoc Target Over-Fitting via Hindsight Alpha Selection**
+* **Claim:** The sign gate threshold ($\alpha$) was reverse-engineered *after* observing all 8 historical spent blocks to ensure $100\%$ historical pass rate, eliminating the structural validity of the calibration stage.
+* **Evidence/Numbers:** 
+  The draft explicitly admits: *"v4 sign gate was designed AFTER conf3 fail was visible; all 8 spent blocks pass v4 sign..."*
+  Historical p-values for the 8 spent blocks under v4 rule:
+  `1.68e-7, 9.71e-7, 6.17e-8, 1.49e-8, 1.14e-7, 7.28e-12, 7.01e-7, 1.42e-9`.
+  The largest p-value among all 8 historical spent blocks is $9.71\times 10^{-7}$ (Block 2).
+  By setting $\alpha = 4.182292\times 10^{-6}$ (or setting the explicit lookup table requiring $W \ge 34$ for $n'=40$), the author selected a threshold strictly larger than the historical max p-value to ensure every single historical block retroactively passes. Calibration under identical post-hoc tuned bounds on fresh seeds provides zero guardrails against alpha-inflation.
+* **Severity:** MAJOR.
+* **Invalidates Draft?** NO (per strict preregistration rules, provided it is declared), but severely reduces scientific credibility.
+
+---
+
+### **F4: Unbounded Multiplicity via Automated "Conf4 Draft Same Gate" Escalation**
+* **Claim:** The draft embeds an automatic trigger: `PASS -> conf4 draft same gate values... seeds 116001-116040, fire x2 = verdict`. This establishes a sequential testing scheme without adjusting the family-wise error rate ($\alpha$) across stages.
+* **Evidence/Numbers:** 
+  If CALIB4 (seeds 115001–115040) passes, CONF4 (seeds 116001–116040) is fired automatically using the identical gate values. If CALIB4 has nominal type-I error rate $\alpha$, evaluating two sequential runs under nominal $\alpha$ increases overall Type I error. Furthermore, if CALIB4 fails, the protocol states `rests STOP, bars unmoved`, leaving open the possibility of issuing a `v5` draft with another retrofitted gate.
+* **Severity:** MAJOR.
+* **Invalidates Draft?** YES. An automated multi-stage pipeline must declare a joint stopping rule or adjusted cumulative significance threshold (e.g., Pocock/O'Brien-Fleming boundary).
+
+---
+
+### **F5: Rig Arm Check Metric Is Incompletely Specified**
+* **Claim:** The sanity gate `rig pooled nb > rand (rig fail voids block)` lacks a defined numerical tolerance or statistical threshold.
+* **Evidence/Numbers:** 
+  The draft reports `rig nb 3035 > rand 2532` for Scan4. However, for CALIB4, it states only `rig pooled nb>rand`. It does not specify whether $nb > rand$ requires a simple strict inequality ($nb - rand \ge 1$), a specific integer margin (e.g., $\ge 500$), or a statistical hypothesis test (e.g., $\chi^2$ or binomial test). A single random seed anomaly yielding $nb = 2501, rand = 2500$ would pass under strict inequality but fail under any standard effect-size margin.
+* **Severity:** MAJOR.
+* **Invalidates Draft?** YES. Undefined pass/fail criteria on a protocol-voiding check allow post-hoc operational discretion.
+
+---
+
+### **VERDICT**
+
+**REJECT**
+
+*Summary of Rejection:* The preregistration draft contains a fatal mathematical conflict between its declared symbolic alpha formula ($p \le \alpha$) and its explicit integer lookup table for required wins (F1). Additionally, the execution pipeline suffers from unadjusted multi-stage testing error (F4) and an underspecified protocol-voiding gate (F5).

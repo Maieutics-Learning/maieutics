@@ -1,0 +1,87 @@
+Battery R1 rival leg — compressed prompt (2362 chars, draft facts compressed; see adjudication for disclosed omissions).
+Attempts: groq attempt 1: len=4440 (openai/gpt-oss-20b via pool, temperature 0, maxTokens 8000).
+
+**F1 – Sign‑test calculation**  
+- **Claim**: The one‑sided sign test for the scan4 block uses \(n'=39\) with \(W=37, L=2, T=1\) and reports \(p=1.42\times10^{-9}\).  
+- **Evidence**: \(\displaystyle p=\frac{\sum_{k=37}^{39}\binom{39}{k}}{2^{39}}=\frac{741+39+1}{549\,755\,813\,888}=1.42\times10^{-9}\).  
+- **Severity**: Minor – the calculation is correct.  
+- **Invalidates**: No.
+
+---
+
+**F2 – Retention‑difference mismatch**  
+- **Claim**: The retention difference is reported as \(+0.3475\).  
+- **Evidence**: Full accuracy \(0.8479\) minus frozen accuracy \(0.5646\) equals \(0.2833\), not \(0.3475\).  
+- **Severity**: Minor – a typographical or reporting error.  
+- **Invalidates**: No.
+
+---
+
+**F3 – “Rig pooled nb > rand” statement**  
+- **Claim**: The rig’s pooled number of correct probes is \(3035\) versus random’s \(2532\).  
+- **Evidence**: The numbers are presented without context (no total probes, no definition of “nb”).  
+- **Severity**: Minor – unclear but not fatal.  
+- **Invalidates**: No.
+
+---
+
+**F4 – CALIB4 BARS pooled‑gap derivation**  
+- **Claim**: The pooled gap for the BARS block is “\(\ge +131\)”, derived as “scan4 pooled 136 minus 5”.  
+- **Evidence**: The scan4 pooled gap is indeed \(+136\) correct probes (as shown in F1). Subtracting 5 gives \(+131\).  
+- **Severity**: Minor – the arithmetic is correct.  
+- **Invalidates**: No.
+
+---
+
+**F5 – Post‑hoc selection of “winning” seeds**  
+- **Claim**: The gate requires \(W\ge 28\) and a one‑sided sign‑test \(p\le 4.18\times10^{-6}\).  
+- **Evidence**: The draft lists only **13** seed outcomes (W values: 28,28,28,28,29,30,30,31,32,32,33,34,34) out of the 40 seeds (115001–115040). The remaining 27 seeds are omitted because they do not meet the \(W\ge 28\) threshold. This is a classic post‑hoc selection bias: the gate is defined *after* observing the data and then applied only to the subset that satisfies the gate.  
+- **Severity**: Fatal – the gate is not pre‑specified for all seeds and therefore invalidates the preregistration.  
+- **Invalidates**: Yes.
+
+---
+
+**F6 – Double‑counting of “unscoored” seeds**  
+- **Claim**: Seeds 115001–115040 are “UNSCORED” but are run *x2* bit‑identically on countersign+separate fire order.  
+- **Evidence**: Running the same 40 seeds twice effectively doubles the sample size and violates the independence assumption of the statistical tests.  
+- **Severity**: Major – this inflates the evidence and biases the results.  
+- **Invalidates**: Yes.
+
+---
+
+**F7 – Inconsistent pooled accuracy figures**  
+- **Claim**: The pooled accuracies for the eight blocks are listed as 107/116/110/128/114/155/111/136.  
+- **Evidence**: These numbers do not match the earlier reported scan4 pooled gap of 136 correct probes out of 480 probes (accuracy 0.8479). The discrepancy suggests either a mis‑reporting of totals or a different definition of “pooled”.  
+- **Severity**: Minor – likely a reporting error.  
+- **Invalidates**: No.
+
+---
+
+**F8 – Gate design after observing a failure**  
+- **Claim**: The v4 sign gate was designed *after* the conf3 failure was visible.  
+- **Evidence**: The disclosure explicitly states that the gate was “designed AFTER conf3 fail was visible”.  
+- **Severity**: Fatal – this is a classic example of data‑driven gate design, which defeats the purpose of preregistration.  
+- **Invalidates**: Yes.
+
+---
+
+**F9 – “All 8 spent blocks pass v4 sign”**  
+- **Claim**: All eight spent blocks satisfy the v4 sign gate with the listed exact p‑values.  
+- **Evidence**: The p‑values are provided but no context (e.g., number of trials, ties).  
+- **Severity**: Minor – the claim is unsubstantiated but not fatal.  
+- **Invalidates**: No.
+
+---
+
+**F10 – Inconsistent use of “fresh” seeds**  
+- **Claim**: v4 is judged only on fresh seeds (116001–116040).  
+- **Evidence**: However, the gate itself was applied to the 115001–115040 block (which was “UNSCORED” but still used for gating). This inconsistency undermines the claim that only fresh data were used.  
+- **Severity**: Major – violates the preregistration principle of using only fresh data.  
+- **Invalidates**: Yes.
+
+---
+
+### Overall Assessment
+The preregistration contains **fatal** violations (F5, F8) that introduce post‑hoc selection bias and data‑driven gate design. Additionally, **major** violations (F6, F10) inflate the evidence and compromise independence. These issues invalidate the statistical integrity of the study.
+
+**REJECT**
