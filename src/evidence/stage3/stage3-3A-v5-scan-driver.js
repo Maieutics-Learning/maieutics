@@ -4,6 +4,10 @@
 // V5 pooled bar is FIXED absolute >= +100 (calib5/conf5), NOT derived from scan5 pooled (v5 prereg). Scan5 pooled sets no bar.
 // DIFFS vs v4 scan driver (only these): (1) seeds 116001-116040; (2) mode/scope/verdict strings. DP perm, rig arm, signV4
 // diagnostic, frozen components otherwise identical.
+// CRASH FIX (2026-12-27, first scan5 fire attempt, NO ledger/scores produced): continuePolicy left `next` undefined
+// when the walker reached a room isolated in adj2 (seed 116032: room 40's only door rewired away, none added) ->
+// TypeError on discover(undefined). Fix: no doors in adj2 => walker stays in place that step (next=cur), preserving
+// the 48-step walk. Countersigned driver hash superseded by this fix; disclosed in scan5 closeout.
 // Stage 3A V4 SCAN driver — derived from stage3-3A-v3-scan-driver.js per stage3-3A-v4-prereg.md (battery complete 3/3).
 // NOT RUN at build: parse-checked constructed-only. Fires only on owner countersign naming this hash + separate fire order.
 // SCAN4 REPORT-ONLY: records signV4 diagnostic (exact one-sided p <= 4598479/2^40 AND W>=28), pooled gap, DP perm, rig totals. No PASS/FAIL asserted.
@@ -476,7 +480,9 @@ function continuePolicy(traceIn, adj, arm, seed, salt, moves) {
     const nbrs = adj[cur];
     let next;
     const unvisited = nbrs.filter(x => counts[x] === 0);
-    if (unvisited.length) {
+    if (!nbrs.length) {
+      next = cur; // room isolated in adj2: no move exists, stay in place this step (crash fix, see header)
+    } else if (unvisited.length) {
       unvisited.sort((a, b) => disc[a] - disc[b]);
       next = unvisited[0];
     } else {
