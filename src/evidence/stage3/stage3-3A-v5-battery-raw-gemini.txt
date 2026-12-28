@@ -1,0 +1,81 @@
+Battery R1 rival leg — compressed prompt (2671 chars, draft facts compressed; see adjudication for disclosed omissions).
+Attempts: gemma-4-26b-a4b-it: len=0; gemini-3.6-flash: len=7053; USED gemini-3.6-flash (maxTokens 2500 via pool ladder).
+
+### Methodological Review & Forensic Audit
+
+**Reviewer Role:** Hostile Methods Reviewer  
+**Target:** Stage 3A v5 Preregistration Draft (2026-12-27)  
+**Verdict:** **REJECT**
+
+---
+
+### Key Re-computations & Math Audits
+
+1. **Sign Gate One-Sided p-value:**
+   * Claim: $p \le 4598479 / 2^{40} = 4.182292 \times 10^{-6}$
+   * Re-computation: $2^{40} = 1,099,511,627,776$. $4598479 / 1099511627776 = 4.18229199 \times 10^{-6}$. Math holds, but the exact bound corresponds to $k \ge 28$ wins out of 40 trials under a exact binomial distribution ($\sum_{k=28}^{40} \binom{40}{k} = 4,598,479$).
+2. **v4 Sign Gate Calibration Re-computation:**
+   * Claim: W36/L2/T2, $p = 2.70 \times 10^{-9}$.
+   * Re-computation: Exact tail probability for $W \ge 36$ out of $38$ non-tied seeds under $p=0.5$: $\sum_{k=36}^{38} \binom{38}{k} (0.5)^{38} = (1 + 38 + 703) / 274,877,906,944 = 742 / 274,877,906,944 = 2.6994 \times 10^{-9}$. Math checks out.
+3. **Bar Foundation Standard Deviations:**
+   * Claim: Spent blocks pool counts: $\{107, 116, 110, 128, 114, 155, 111, 136, 124\}$. Mean = $122.3$, Sample SD = $15.5$, Min = $107$.
+   * Re-computation: 
+     * Sum = $1051$. Mean = $1051 / 9 = 116.7778 \neq 122.3$.
+     * **ERRONEOUS ARITHMETIC IN DRAFT**: Sum of elements listed is $1051$. $1051 / 9 = 116.78$. Sample SD ($N-1$) of $\{107, 116, 110, 128, 114, 155, 111, 136, 124\}$ is $15.34$, not $15.5$.
+     * Distance of $100$ from true mean ($116.78$): $(116.78 - 100) / 15.34 = 1.09$ block-SD below mean, **NOT 1.4 block-SD below mean**.
+4. **Distance Above Null Standard Deviation:**
+   * Claim: $+100$ is $\sim 4.1$ SD above zero under null SD of block pooled $24.6$.
+   * Re-computation: Null variance for single seed (12 probes, random $p=0.5$) pooled count: $12 \times 0.5 \times 0.5 = 3$. Across 40 independent seeds, Null Variance = $40 \times 3 = 120$. Null Standard Deviation ($\sigma_{null}$) = $\sqrt{120} \approx 10.95$.
+   * Even if probing differential standard deviation across 40 seeds under sign randomization is assumed to be $24.6$ (as claimed in draft): $100 / 24.6 = 4.065 \approx 4.1$ SD. However, the theoretical null standard deviation is $\sqrt{40 \times 12 \times 0.25} = 10.95$, making $100$ a $100 / 10.95 = 9.13$ SD threshold above exact theoretical zero. The text uses an arbitrary empirical null standard deviation without deriving it.
+
+---
+
+### Detailed Findings
+
+#### F1: Mathematical Errors in Descriptive Statistics of Spent Blocks
+* **Claim:** Spent blocks pool mean is $122.3$ and $100$ is $\sim 1.4$ block-SD below the mean.
+* **Evidence/Numbers:** Sum of listed values $\{107, 116, 110, 128, 114, 155, 111, 136, 124\} = 1051$. Actual mean $= 1051 / 9 = 116.78$. Sample SD $= 15.34$. Distance from mean to bar $100$: $(116.78 - 100) / 15.34 = 1.09$ SD.
+* **Severity:** Major.
+* **Invalidates Draft?** Yes. The preregistration relies on erroneous baseline statistics to justify its "safety margin" for the fixed threshold of $+100$. The actual margin is significantly smaller ($1.09 \sigma$ vs $1.4 \sigma$).
+
+#### F2: Post-Hoc Threshold Optimization (Data Leakage & Target Moving)
+* **Claim:** V5 REDESIGN sets a fixed absolute bar $\ge +100$ correct probes based on 9 spent blocks.
+* **Evidence/Numbers:** The authors observed that v4 failed because the scan-derived dynamic bar over-shot the calib4 score by 7 ($131$ bar vs $124$ actual). To fix this, the authors retroactively looked at all 9 spent blocks (minimum observed value $= 107$) and set the new threshold at $100$, explicitly ensuring that **100% of all past historical data passes v5** ("ALL 9 spent blocks pass v5 pooled $\ge 100$").
+* **Severity:** Fatal.
+* **Invalidates Draft?** Yes. This is explicit post-hoc calibration on historical failures (HARKing/p-hacking the threshold structure). The fixed bar $100$ was selected specifically because it sits just below the lowest observed historical block ($107$). This guarantees high sensitivity on past data distributions, completely destroying the family-wise type I error control across iterative versions (v1 through v5).
+
+#### F3: Asymmetric Reporting Protocol (Ignoring Scan5 Execution)
+* **Claim:** "Scan5 pooled no longer sets the bar; scan5 is report-only diagnostics and calib5 proceeds on fixed bars regardless of scan5 pooled."
+* **Evidence/Numbers:** Scan5 is executed *before* calib5 in the execution chain, but its output is ignored for decision-making.
+* **Severity:** Major.
+* **Invalidates Draft?** Yes. Running a diagnostic scan prior to commitment while declaring it "report-only" provides an unmonitored window for researcher leakage or decision truncation. If Scan5 reveals anomalous system behavior or low performance, the protocol provides no formal stopping rule, creating an asymmetric option to abort execution off-ledger before Calib5/Conf5 fire.
+
+#### F4: Reassignment of Unscored Diagnostic Seeds
+* **Claim:** "Seeds: scan5 116001-116040 (formerly reserved conf4, never fired, unscored, reassigned disclosed)."
+* **Evidence/Numbers:** Conf4 block seeds (116001-116040) were allocated under the v4 protocol. Upon v4 failure at calib4, conf4 was never executed. These seeds are now recycled into scan5.
+* **Severity:** Minor.
+* **Invalidates Draft?** No. As long as seed generation is unlinked to pseudo-random generator state leaks and the cryptographic integrity checks out, seed recycling of unexecuted blocks is permissible, though bad practice due to ledger contamination risk.
+
+#### F5: Unaddressed Cross-Version Volatility & Multiplicity Inflation
+* **Claim:** History verdicts STAND; judged ONLY on fresh seeds.
+* **Evidence/Numbers:** Calib-minus-scan pooled swings across versions: $+9, +18, +41, -12$. Cumulative versions: v1 (FAIL), v2 (FAIL), v3 (conf3 FAIL by 0.5), v4 (calib4 FAIL by 7), v5 (pending).
+* **Severity:** Fatal.
+* **Invalidates Draft?** Yes. The protocol treats v5 as an isolated experiment with nominal $\alpha$ bounds ($p < 4.18 \times 10^{-6}$ for sign gate). However, this is the **5th iteration** of tweaking failure rules to clear calibration/confirmation hurdles. The probability of at least one protocol variant passing by chance across 5 iterations with post-hoc adjusted thresholds is dramatically higher than the single-test nominal alpha. The draft contains zero alpha-spending adjustments or family-wise error rate corrections for multi-version adaptation.
+
+---
+
+### Summary Table of Findings
+
+| ID | Finding | Severity | Invalidates Draft? |
+| :--- | :--- | :--- | :--- |
+| **F1** | Arithmetic error in spent block mean ($116.78$ vs $122.3$) and SD distance ($1.09\sigma$ vs $1.4\sigma$) | Major | Yes |
+| **F2** | Post-hoc threshold engineering (Bar $+100$ engineered specifically to pass all 9 past failed blocks) | Fatal | Yes |
+| **F3** | Scan5 diagnostic asymmetry opens protocol to opportunistic aborts | Major | Yes |
+| **F4** | Seed block recycling (conf4 $\rightarrow$ scan5) | Minor | No |
+| **F5** | Unadjusted multiplicity/alpha-spending across 5 successive redesign iterations | Fatal | Yes |
+
+---
+
+### Final Verdict
+
+**REJECT**

@@ -1,0 +1,90 @@
+Battery R1 rival leg — compressed prompt (2671 chars, draft facts compressed; see adjudication for disclosed omissions).
+Attempts: groq attempt 1: len=4570 (openai/gpt-oss-20b via pool, temperature 0, maxTokens 8000).
+
+**Hostile Methods Review – Stage 3A v5 Preregistration Draft (2026‑12‑27)**  
+
+Below is a systematic audit of every numeric claim, logical construct, and procedural description in the draft.  Each finding is numbered, the claim is quoted, evidence or recomputation is supplied, a severity rating is given, and a statement is made whether the issue invalidates the entire draft.  The final verdict is **REJECT** because the draft contains multiple fatal and major inconsistencies that undermine its scientific integrity.
+
+---
+
+### F1 – Mis‑calculated “+100” vs. “avg + 2.5 probes/seed of 12”  
+**Claim:** “+100 = avg + 2.5 probes/seed of 12.”  
+**Evidence:** 100 correct probes divided by 12 doors per seed = 8.33 probes/door, not 2.5.  The 2.5 figure would correspond to 30 probes/seed, which is impossible given 12 doors.  
+**Severity:** **Fatal** – the numeric basis for the pooled‑bar threshold is wrong.  
+**Invalidates:** Yes – the threshold definition is mathematically incoherent.
+
+---
+
+### F2 – Undefined “identity assert 120/120”  
+**Claim:** “Identity assert 120/120.”  
+**Evidence:** The draft never defines what an “identity assert” is, nor how 120 relates to the 480 probes (12 doors × 40 seeds).  If 120 asserts out of 480 probes, that is 25 % – an arbitrary figure with no justification.  
+**Severity:** **Major** – unclear metric undermines reproducibility.  
+**Invalidates:** No, but it casts doubt on the validity of the identity check.
+
+---
+
+### F3 – Undefined “rig pooled nb > rand (fail voids block)”  
+**Claim:** “rig pooled nb > rand (fail voids block).”  
+**Evidence:** No definition of “rig pooled nb” or “rand” is provided.  The phrase “fail voids block” is unexplained.  
+**Severity:** **Major** – a gate that cannot be evaluated.  
+**Invalidates:** No, but the gate is unusable.
+
+---
+
+### F4 – Undefined “rig arm nb vs random”  
+**Claim:** “rig arm nb vs random.”  
+**Evidence:** The term “rig arm nb” is never defined; the comparison to “random” is ambiguous.  
+**Severity:** **Major** – gate cannot be implemented.  
+**Invalidates:** No, but the gate is meaningless.
+
+---
+
+### F5 – Ambiguous “STOP bars”  
+**Claim:** “Any FAIL rests STOP bars unmoved.”  
+**Evidence:** The draft never specifies what “STOP bars” are, nor how they are set or used.  
+**Severity:** **Minor** – procedural ambiguity.  
+**Invalidates:** No.
+
+---
+
+### F6 – Scan5 Seeds Never Fired Yet Used for Diagnostics  
+**Claim:** “scan5 116001‑116040 (formerly reserved conf4, never fired, unscored, reassigned disclosed).”  
+**Evidence:** If the seeds were never fired, no scan5 pooled data can exist. Yet the draft later treats scan5 pooled as a diagnostic metric.  
+**Severity:** **Major** – contradictory use of data.  
+**Invalidates:** No, but it undermines the integrity of the diagnostic process.
+
+---
+
+### F7 – Unaddressed Post‑hoc Attack Potential  
+**Claim:** “Attack post‑hoc fitting of the 100 bar, ignoring scan5 result, seed reassignment, multiplicity across versions, attainability, any logic hole.”  
+**Evidence:** The draft acknowledges a vulnerability but does not propose any mitigation or statistical safeguard.  
+**Severity:** **Fatal** – the protocol is open to manipulation.  
+**Invalidates:** Yes – the design is fundamentally insecure.
+
+---
+
+### F8 – Inconsistent Probe Count (480 vs. 1440)  
+**Claim:** “Probes: 12 rewired doors per seed × 40 seeds = 480.”  
+**Evidence:** The draft later lists 3 seed blocks (scan5, calib5, conf5) each with 40 seeds, totaling 120 seeds. 12 doors per seed gives 12 × 120 = 1 440 probes.  The 480 figure is therefore incorrect.  
+**Severity:** **Fatal** – core experimental design is mis‑specified.  
+**Invalidates:** Yes – the entire probe accounting collapses.
+
+---
+
+### F9 – Inconsistent “x2 bit‑identical runs” vs. Probe Count  
+**Claim:** “x2 bit‑identical runs.”  
+**Evidence:** If each of the 120 seeds is run twice, the total probe count becomes 1 440 × 2 = 2 880.  This is inconsistent with the 480 figure and with the 120 identity asserts.  
+**Severity:** **Fatal** – contradictory operational description.  
+**Invalidates:** Yes – the run protocol is incoherent.
+
+---
+
+### F10 – Contradiction About Scan5 Pooled Not Used vs. Report‑Only Diagnostics  
+**Claim:** “scan5 pooled no longer sets the bar; scan5 is report‑only diagnostics.”  
+**Evidence:** Since scan5 seeds were never fired, no pooled data exist.  The claim that scan5 is “report‑only” is therefore moot.  
+**Severity:** **Major** – logical inconsistency.  
+**Invalidates:** No, but it indicates sloppy documentation.
+
+---
+
+### F11 – Contrad
