@@ -1,0 +1,120 @@
+=== ATTEMPT 1 openai/gpt-oss-20b len=2406 ===
+**1. Restatement of the preregistration**
+
+**Claim (plain English)**  
+The “mouse‑side machinery” – a frontier‑directed explorer coupled with a tau‑regularised spectral builder – can **transfer** from the frozen GM0 graph to a fresh 4‑cluster SBM graph (G1) when the builder is allowed to (a) choose its cluster count \(K\) from evidence instead of fixing \(K=3\), and (b) denoise its labels with a short majority‑refinement pass over the doors actually seen.  The claim is that the machinery alone (not GM0’s stored theory, labels, or weights) is responsible for this transfer.
+
+**Arms**  
+- **FULL** – wfB explorer + v2 builder (adaptive \(K\), \(R=2\) refinement).  
+- **FROZEN‑k3** – wfB explorer + B13 verbatim (fixed \(K=3\), \(R=0\)).  
+- **nb+B13** – non‑backtracking explorer + B13 verbatim.  
+- **rand+B13** – random explorer + B13 verbatim (rig control).
+
+**Probe set**  
+For each seed: 24 door‑prediction probes (12 positive, 12 negative) drawn lexicographically from a balanced 24‑pair set.  Each seed yields 960 probes (24 × 40 seeds).  Unlabelled endpoints are predicted false.
+
+**Gates (with numeric thresholds)**  
+
+1. **Primary carrying (FULL vs nb+B13)**  
+   - Pooled correct‑probe gap ≥ +40 of 960 (≈ +1 correct per seed).  
+   - Sign‑v4 exact one‑sided binomial p ≤ 4.182 × 10⁻⁶.  
+   - W ≥ 28 decided seeds (ties excluded; W counts the number of seeds where FULL beats nb+B13).
+
+2. **Secondary K‑transfer (FULL vs FROZEN‑k3)**  
+   - Pooled correct‑probe gap ≥ +40 of 960.  
+   - Exact sign‑flip permutation p < 0.01.
+
+3. **Exact permutation check**  
+   - One‑sided sign‑flip permutation DP (1 × 10⁹‑scale stored + exact‑rational recomputation) p < 0.01 for **both** comparisons (FULL vs nb+B13 and FULL vs FROZEN‑k3).
+
+4. **Rig**  
+   - Pooled nb+B13 accuracy > rand+B13 accuracy on the 24 probes (failure voids the block, bars unmoved).
+
+5. **Integrity**  
+   - Two bit‑identical JSON outputs.  
+   - Identity assert 120/120 rows and GM0 hash `068a7f88`.  
+   - G1 adjacency hash `16762d35`.  
+   - All seed blocks mutually disjoint.
+
+**2. Design critique**
+
+| Issue | Exact phrase | Why it’s problematic | Minimal fix |
+|-------|--------------|----------------------|-------------|
+| **Builder K‑selection mismatch** | “K-selection (absolute eigengap, floor k=3): … use the unregularised Laplacian spectrum …” | The builder embeds with a tau‑regularised Laplacian but selects \(K
+
+=== PLAIN-PROSE RETRY (attempts: [{"attempt":1,"len":0},{"attempt":2,"len":0},{"attempt":3,"len":0},{"attempt":4,"len":8832}]) len=8832 ===
+**1. Restatement of the preregistration**
+
+**Claim (plain English)**  
+The “mouse‑side machinery” – a frontier‑directed explorer coupled with a tau‑regularised spectral builder – can be transferred from the frozen 3‑cluster graph GM0 to a fresh 4‑cluster graph G1.  The transfer is achieved by letting the builder choose its cluster count K from evidence (instead of fixing K = 3) and by applying a short majority‑refinement pass over the doors actually seen.  The claim is that the *machinery* alone, not any stored theory, labels or weights from GM0, is responsible for any improvement on G1.
+
+**Arms**  
+1. **FULL** – wfB explorer + v2 builder (adaptive‑K + R = 2 refinement).  
+2. **FROZEN‑k3** – wfB explorer + B13 verbatim (K = 3, R = 0).  
+3. **nb+B13** – non‑backtracking explorer + B13 verbatim (K = 3, R = 0).  
+4. **rand+B13** – random explorer + B13 verbatim (K = 3, R = 0).
+
+**Probe set**  
+Balanced 24‑pair set per seed (960 probes per block). 12 positive probes (3 intra‑cluster per cluster) and 12 negative probes (2 cross‑cluster per cluster pair).  Candidate lists are lexicographically sampled with a frozen `pickK` function; probe endpoints are unlabelled and predicted false.
+
+**Gates**  
+All gates must pass on both the calibration (calib) and confirmation (conf) blocks (fresh seeds, same values).  
+
+1. **Primary carrying (FULL vs nb+B13)**  
+   * pooled correct‑probe gap ≥ +40 of 960 (average ≥ +1/seed)  
+   * sign‑v4 exact one‑sided binomial p ≤ 4.182 × 10⁻⁶  
+   * W ≥ 28 decided seeds (ties excluded).  
+
+2. **Secondary K‑transfer (FULL vs FROZEN‑k3)**  
+   * pooled correct‑probe gap ≥ +40 of 960  
+   * exact sign‑flip permutation p < 0.01.  
+   * (no sign‑v4/W requirement).  
+
+3. **Exact permutation check** – one‑sided sign‑flip permutation DP (1 × 10⁹‑scale stored + exact‑rational recomputation) p < 0.01 for **both** comparisons.  
+
+4. **Rig** – pooled nb+B13 > rand+B13 on the 24‑probe set (fail voids the block).  
+
+5. **Integrity** – bit‑identical JSON output; identity assert 120/120 and GM0 hash `068a7f88`; G1 hash `16762d35`; all seed blocks mutually disjoint.
+
+**2. Design critique**
+
+| Issue | Exact phrase | Why it’s problematic | Minimal fix |
+|-------|--------------|----------------------|-------------|
+| Undefined “crosses between graphs” | “What crosses between graphs is the machinery, **not** GM0's stored theory, labels, or weights.” | The phrase is ambiguous; it could be interpreted as “cross‑graph transfer” or “cross‑graph comparison.” | Replace with “The improvement observed on G1 is attributable solely to the machinery (explorer + builder), not to any stored theory, labels, or weights from GM0.” |
+| Undefined “sign‑v4” | “sign‑v4 exact one‑sided binomial p ≤ 4.182 × 10⁻⁶” | “sign‑v4” is never defined; the gate mixes a binomial test with a W‑count requirement. | Define “sign‑v4” explicitly (e.g., “sign‑v4 test: the sign of the per‑seed probe‑gap must be positive for at least W seeds”) or remove the term and state the two conditions separately. |
+| Inconsistent use of Laplacian | “K‑selection (absolute eigengap, floor k=3): … unregularised Laplacian spectrum” vs builder uses “tau‑regularised Laplacian.” | The K‑selector and the embedding use different matrices, which may bias K‑choice. | Either use the same Laplacian for both K‑selection and embedding or document the rationale for the difference. |
+| Undefined “pooled” | Gates 1 & 2 refer to “pooled correct‑probe gap” but never define how pooling is performed. | Without a definition, reviewers cannot verify the metric. | Specify that “pooled” means the sum of per‑seed probe‑gaps across all 40 seeds. |
+| Ambiguous majority‑refinement | “R = 2 majority refinement … if u’s current label has bestV votes, keep it; otherwise pick the smallest label id with bestV votes.” | If a room has no observed neighbours, bestV = 0 and the rule is undefined. | Add a clause: “If a room has no observed neighbours, its label remains unchanged.” |
+| Inconsistent probe set for Rig | “pooled nb+B13 > rand+B13 on the 24 probes” vs other gates use 960 probes. | The Rig gate uses a different probe set, making it incomparable to the other gates. | Either use the same 960‑probe set for Rig or state explicitly that Rig is a separate sanity check. |
+| Redundant permutation checks | Gate 3 repeats the permutation test already required in Gate 2. | This duplication is unnecessary and may confuse implementers. | Remove Gate 3 or clarify that it applies to a different comparison (e.g., FULL vs rand+B13). |
+| Seed overlap ambiguity | “Max v1 spent seed = 119040; v1 reserved (unscored) = 120001–121040. All v2 blocks start strictly above both.” | The text says “v1 reserved (unscored) = 120001–121040” but then “v2 starts at 122001.” The ranges are disjoint, but the wording could mislead. | Rephrase: “v2 seeds begin at 122001, which is greater than the highest reserved seed 121040.” |
+| Undefined “W” | “W ≥ 28 decided seeds” | W is never defined; it appears to be the number of seeds where the sign test is decided, but this is unclear. | Define W explicitly (e.g., “W is the number of seeds for which the per‑seed probe‑gap is non‑zero”). |
+| Unclear “exact sign‑flip permutation DP” | “exact sign‑flip permutation DP (1e9‑scale stored + exact‑rational recomputation at closeout)” | The method is not described; reviewers cannot assess its validity. | Provide a brief description of the permutation procedure and why the 1e9‑scale is used. |
+| Over‑statement of claim | “What crosses between graphs is the machinery, **not** GM0's stored theory, labels, or weights.” | The claim implies that the machinery alone is sufficient for transfer, but the gates only test performance on G1, not isolation of the machinery. | Rephrase to “The improvement on G1 is attributable to the adaptive‑K and refinement components of the machinery, as demonstrated by the gates.” |
+
+**3. Gate feasibility and fairness**
+
+*Can a gate be gamed by the agent’s walk?*  
+The gates compare probe accuracy across arms; the walk itself does not influence probe labels (they are unlabelled endpoints).  The only way to influence a gate is by altering the explorer’s evidence phase, but all arms use the same explorer policy (wfB or nb or rand).  Therefore, the agent cannot game the gates by modifying its walk.
+
+*Are the seeds clean relative to the stated spent range?*  
+The draft specifies that v2 seeds start at 122001, which is strictly greater than the highest reserved seed 121040.  Thus, there is no overlap with spent or reserved seeds.  The integrity gate also requires disjoint seed blocks, which is satisfied.
+
+*Are the comparisons fair (same explorer/evidence rules)?*  
+The primary carrying gate compares FULL (wfB) to nb+B13 (nb explorer).  The secondary gate compares FULL to FROZEN‑k3 (both wfB).  The rig gate compares nb+B13 to rand+B13 (both non‑backtracking or random explorers).  All comparisons involve the same explorer type within each pair, so the evidence collected is comparable.  However, the rig gate uses a different probe set (24 probes) than the other gates (960 probes), which could be considered a fairness issue.
+
+**4. Does the claim match what the gates certify?**  
+The gates certify that FULL outperforms nb+B13 by at least +40 probes on average and that this advantage is statistically significant (sign‑v4 binomial test).  They also certify that FULL outperforms FROZEN‑k3 by at least +40 probes and that the difference is significant under a permutation test.  These results demonstrate that the adaptive‑K and refinement components improve performance on G1 relative to the frozen‑k3 baseline and relative to a different explorer.  However, the gates do **not** isolate the contribution of the “machinery” from any residual influence of GM0’s stored theory or labels, because the same explorer and builder are used on both GM0 and G1.  Thus, the claim that “the machinery alone, not GM0’s stored theory, labels, or weights, is responsible for the improvement” is **over‑stated**; the gates only show that the new components improve performance on G1, not that they are the sole source of transfer.
+
+**5. Verdict**
+
+**NEEDS‑FIXES** – The draft requires the following minimal corrections before a driver can be built:
+
+1. Define “sign‑v4”, “W”, and “pooled” explicitly.  
+2. Clarify the Laplacian used for K‑selection and embedding.  
+3. Resolve the redundancy between permutation checks (Gate 3).  
+4. Standardise the probe set used in the Rig gate or explain its distinct purpose.  
+5. Rephrase the claim to avoid over‑statement about the machinery’s sole responsibility.  
+6. Provide a brief description of the majority‑refinement rule for rooms with no observed neighbours.  
+
+Once these issues are addressed, the preregistration will be clear, reproducible, and ready for driver implementation.

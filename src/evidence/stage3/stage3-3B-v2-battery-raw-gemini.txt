@@ -1,0 +1,76 @@
+=== ROUND 1 gemma-4-26b-a4b-it len=95 ===
+{"ok":false,"reason":"timeout>60000ms","wallMs":60001.72500014305,"model":"gemma-4-26b-a4b-it"}
+
+=== ROUND 1 gemini-3.6-flash len=192 ===
+{"ok":false,"reason":"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.","wallMs":1447.6149997711182,"model":"gemini-3.6-flash"}
+
+=== ROUND 1 gemini-3.5-flash len=8375 ===
+### 1. Restatement of Claims, Arms, Probes, and Gates
+
+*   **Primary Claim:** The mouse-side machinery—comprising a frontier-directed explorer policy and a tau-regularised spectral builder that dynamically selects cluster count $K$ from evidence and applies a 2-sweep majority refinement pass over observed doors—successfully transfers to a fresh 4-cluster stochastic block model graph $G1$.
+*   **Arms Evaluated on $G1$:**
+    *   `FULL`: Frontier-directed explorer (`wfB`) + v2 builder (absolute eigengap selection for $K \in \{3,4,5\}$ with floor $k=3$, plus $R=2$ majority refinement).
+    *   `FROZEN-k3`: Frontier-directed explorer (`wfB`) + B13 builder verbatim ($K=3$ fixed, $R=0$ refinement).
+    *   `nb+B13`: Non-backtracking explorer + B13 builder (machinery control).
+    *   `rand+B13`: Random explorer + B13 builder (rig control).
+*   **Probe Set:** 24 balanced room pairs per seed ($12$ intra-cluster positive probes, $12$ inter-cluster negative probes across cluster pairs), total $960$ probes per $40$-seed block. Pairs are sampled via `pickK(mulberry32(777000 + seed), ...)`. Unlabelled endpoints predict false.
+*   **Gates and Criteria (Evaluated on both `calib` and `conf`):**
+    *   *Primary Carrying Gate (`FULL` vs `nb+B13`):* Pooled correct-probe difference $\ge +40$ out of $960$; sign-v4 exact one-sided binomial $p \le 4598479 / 2^{40} \approx 4.18229 \times 10^{-6}$; decided seeds $W \ge 28$.
+    *   *Secondary K-Transfer Gate (`FULL` vs `FROZEN-k3`):* Pooled correct-probe difference $\ge +40$ out of $960$; exact sign-flip permutation $p < 0.01$. Sign-v4 $W \ge 28$ floor is intentionally omitted due to ties when $K=3$.
+    *   *Exact Permutation Check:* One-sided sign-flip permutation $p < 0.01$ for BOTH comparisons (`FULL` vs `nb+B13` and `FULL` vs `FROZEN-k3`).
+    *   *Rig Check:* Pooled `nb+B13` $>$ `rand+B13` over the $24$ probes.
+    *   *Integrity Check:* Bit-identical output across two runs ($x2$); $120/120$ identity assert on $GM0$ (`068a7f88`); $G1$ adjacency hash `16762d35`; mutually disjoint seed blocks.
+
+---
+
+### 2. Adversarial Design Attack & Fixes
+
+*   **Ambiguity in Eigenvalue Normalization/Graph Form:**
+    *   *Quote:* "form $L = I - D^{-1/2} A D^{-1/2}$ with `jacobiEigen` (the same unregularised Laplacian spectrum as v1's selector, NOT the tau-regularised builder matrix)... keep strictly positive eigenvalues $> 1e-9$ up to $m=5$ sorted ascending $\mu_1..\mu_m$."
+    *   *Attack:* The text states $L = I - D^{-1/2} A D^{-1/2}$, whose spectrum lies in $[0, 2]$. For an unregularized normalized Laplacian, $\mu_1 = 0$ corresponds to the trivial eigenvector $D^{1/2}\mathbf{1}$. If "strictly positive eigenvalues $> 1e-9$" are kept as $\mu_1..\mu_m$, it is ambiguous whether $\mu_1$ refers to the trivial eigenvalue (which is zero in exact arithmetic, but might be $10^{-16}$) or the first non-trivial algebraic eigenvalue. Moreover, $d(K) = \mu_K - \mu_{K-1}$ with $\mu_0 := 0$ relies on absolute indexing. If $\mu_1$ is the trivial eigenvalue, $\mu_4$ is the 4th smallest eigenvalue (3rd non-trivial gap). If the zero eigenvalue is discarded by the $> 1e-9$ threshold, indices shift by 1.
+    *   *Minimal Fix:* Explicitly state: "Sort all eigenvalues of $L$ ascending as $\lambda_1 \le \lambda_2 \dots \le \lambda_n$. Retain the first $m=\min(5, n)$ eigenvalues $\mu_1 \dots \mu_m = \lambda_1 \dots \lambda_m$ without filtering zero eigenvalues, setting $\mu_0 := 0$."
+*   **Contradiction between Primary Gate and Permutation Check:**
+    *   *Quote:* "Secondary K-transfer (FULL vs FROZEN-k3): pooled >= +40 of 960 AND exact sign-flip permutation p < .01." vs Gate 3: "one-sided sign-flip permutation... p < .01 for BOTH comparisons."
+    *   *Attack:* Primary carrying gate (FULL vs nb+B13) lists sign-v4 binomial $p \le 4.18 \times 10^{-6}$ in Gate 1, but relies on Gate 3 to enforce its $p < .01$ permutation check, whereas Secondary lists $p < .01$ directly in Gate 2. This creates ambiguity over whether permutation $p < .01$ is a secondary-only bar or a primary requirement.
+    *   *Minimal Fix:* List exact permutation $p < .01$ explicitly under Gate 1 and Gate 2 individually, eliminating Gate 3 as a redundant separate section.
+*   **Undefined Tie-Breaking in Refinement Order:**
+    *   *Quote:* "Perform exactly 2 synchronous sweeps over every room in `lab` (in ascending room-index order)... if u's current label has bestV votes, keep it; otherwise pick the smallest label id with bestV votes."
+    *   *Attack:* "In ascending room-index order" is specified, but updates are defined as "Write all updates simultaneously" (synchronous). For synchronous updates, processing order over room indices does not affect the outcome. However, if any state is read during the sweep rather than from a copy of `lab`, the evaluation order creates implementer divergence.
+    *   *Minimal Fix:* Clarify synchronous semantics: "Read strictly from `lab_old` and write all calculated labels to `lab_new` at the end of each sweep."
+
+---
+
+### 3. Verification of Gameability, Seeds, and Fairness
+
+*   **Gameability by Agent Walk:**
+    *   *Check:* Can the agent alter probe selection or label evaluations?
+    *   *Result:* **No.** Probe pairs are generated using an independent PRNG sequence (`mulberry32(777000 + seed)`), completely decoupled from the agent's step trajectories. Ground truth graph structure and probes are hidden from the agent during evidence accumulation.
+*   **Seed Disjointness:**
+    *   *Spent / Reserved:* v1 spent $119001\text{--}119040$; v1 reserved $120001\text{--}121040$.
+    *   *Draft proposed:* `scan` ($122001\text{--}122040$), `calib` ($123001\text{--}123040$), `conf` ($124001\text{--}124040$).
+    *   *Result:* **Clean.** All proposed seeds are strictly disjoint from all spent and reserved v1 seed blocks ($> 121040$).
+*   **Fairness of Comparative Arms:**
+    *   *Check:* `FULL` vs `FROZEN-k3` uses the exact same `wfB` explorer, same random salt, same stay-put crash fix, and identical 48-step budget. `FULL` vs `nb+B13` holds the budget identical (48 steps).
+    *   *Result:* Comparisons are structurally fair and unconfounded by step count or probe sampling.
+
+---
+
+### 4. Overreach and Claim Support Analysis
+
+*   **Flagged Sentence 1 (Generalization Overreach):**
+    *   *Quote:* "What crosses between graphs is the machinery, **not** GM0's stored theory, labels, or weights."
+    *   *Analysis:* Overreach. Passing on $G1$ only proves transfer to a single alternate instance generated by the exact same SBM parameterization ($N=64, C=4, p_{in}=.22, p_{out}=.022$). It does not establish general machinery transfer across arbitrary graph topologies or variable node counts.
+*   **Flagged Sentence 2 (Overstated Scope of Primary Gate):**
+    *   *Quote:* "Therefore v2's **primary carrying gate is FULL vs nb+B13**... FULL vs FROZEN-k3 becomes a secondary K-transfer gate..."
+    *   *Analysis:* Claim mismatch. The primary carrying gate (`FULL` vs `nb+B13`) compares against a non-backtracking explorer combined with a fixed $k=3$ builder. Passing Gate 1 proves that the *combined system* outperforms a weak baseline, but does *not* prove that adaptive $K$ selection or $R=2$ refinement provided the gain. Isolating the actual algorithmic innovation (adaptive $K$ + refinement) depends entirely on Gate 2 (`FULL` vs `FROZEN-k3`). Demoting Gate 2 to "secondary" means the protocol could claim success for v2 machinery even if adaptive $K$ + refinement provides zero statistically significant improvement over $k=3$ on the same walk trajectories.
+
+---
+
+### 5. Verdict
+
+**NEEDS-FIXES**
+
+*Required Fixes before Driver Build:*
+1.  **Fix Eigenvalue Indexing:** Explicitly define whether $\mu_1$ includes or excludes the zero eigenvalue in $L = I - D^{-1/2}A D^{-1/2}$ to eliminate index shifting between implementations.
+2.  **Fix Gate Hierarchy / Scope Alignment:** Either elevate `FULL` vs `FROZEN-k3` (Secondary Gate) to mandatory co-primary status for claiming machinery transfer, or explicitly restrict the Stage 3B claim to "bundled system performance advantage over `nb+B13`" rather than claiming validated adaptive $K$ transfer.
+3.  **Clarify Synchronous Buffer Semantics:** Explicitly state that room updates in majority refinement read from a immutable double-buffer copy (`lab_old`) to prevent ascending index ordering from introducing asynchronous leakage.
