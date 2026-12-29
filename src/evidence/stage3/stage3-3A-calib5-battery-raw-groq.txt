@@ -1,0 +1,18 @@
+Attempts: groq attempt 1: len=0 | groq attempt 2: len=1591 | promptLen=2750 | groqLen=1591 | TRUNCATED: raw Groq output cuts off mid-F12 ('after seed 116...'), no final ACCEPT/REJECT token.
+
+**Findings**
+
+| # | Claim | Evidence / Numbers | Severity | Invalidates Draft? |
+|---|-------|--------------------|----------|--------------------|
+| **F1** | Retention difference reported as +0.2842 | FULL 0.8292 – FROZEN 0.6188 = 0.2104, not 0.2842 | Minor | No |
+| **F2** | Rig pooled nb 2983>2274 is far larger than 480 probes | 2983 and 2274 are >480, implying a different metric | Minor | No |
+| **F3** | Crash‑fix changes agent behaviour (stay in place when no door) | Patch 907eb46e sets `next = cur` for seed 116032; this alters the walk sequence | Major | Yes (protocol change) |
+| **F4** | Sign test assumes ties excluded from n′ but no evidence of tie handling | n′ reported as 35; no mention of ties | Minor | No |
+| **F5** | Pooled +101 derived from 0.8292 vs 0.6188 | 0.8292–0.6188 = 0.2104 → 0.2104 × 480 = 101.0 | Minor | No |
+| **F6** | Contradictory null‑SD figures (“~4.1 null SD” vs “avg null SD 24.6”) | Numbers listed are inconsistent | Minor | No |
+| **F7** | “All 10 spent blocks (adding scan5 +101) pass v5 pooled≥100 AND v4 sign” – no data for scan5 sign | Scan5 sign test not reported | Minor | No |
+| **F8** | Bar (b) requires W≥28; W=31 satisfies | W31 ≥ 28 | Minor | No |
+| **F9** | “Identity assert 120/120” is unexplained | No context or supporting data | Minor | No |
+| **F10** | “x2 bit‑identical runs” claim unsupported | No evidence of bit‑identical runs | Minor | No |
+| **F11** | “SCAN5 pooled sets NO bar in v5” ambiguous | No definition of “NO bar” | Minor | No |
+| **F12** | Bars fixed before any v5 seed scored, but crash‑fix applied after seed 116

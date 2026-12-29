@@ -1,0 +1,105 @@
+Attempts: gemma-4-26b-a4b-it: len=7145 | USED gemma-4-26b-a4b-it | promptLen=2750 | gemLen=7145 | CAPTURE NOTE: gemma-4-26b-a4b-it produced a self-dialogue/meta-draft of a review followed by a partially emitted findings memo truncated at F2 ('**F2: Data'); raw stored verbatim below.
+
+Hostile Methods Reviewer.
+Attack a preregistration draft (Stage 3A v5 CALIB5).
+Check all numbers, list findings (F1, F2...) with claim, evidence, severity (fatal/major/minor), and invalidation status.
+End with ACCEPT or REJECT.
+
+    *   *Context:* This is a complex, highly technical, and somewhat cryptic document describing a scientific experiment (likely involving graph theory, agent navigation, or reinforcement learning, given terms like "rewiring," "seeds," "probes," "walk," and "graph GM0").
+    *   *Goal:* The experiment aims to prove a "gap" between a "FULL" (dynamic/changing) condition and a "FROZEN" (static) condition.
+    *   *Key Metrics:*
+        *   Probes: 480 total (12 doors $\times$ 40 seeds).
+        *   Gap: `FULL - FROZEN`.
+        *   Significance: $p$-values (exact and permutation), retention, and "rig" (rigged vs. random).
+    *   *The "Scan5" Data:*
+        *   `FULL`: 0.8292
+        *   `FROZEN`: 0.6188
+        *   `Pooled gap`: +101 (Wait, let's check the math: $0.8292 - 0.6188 = 0.2104$. $0.2104 \times 480 = 100.992$. So, 101 is the integer count of correct probes difference).
+        *   `Sign-v4 diagnostic`: $W=31, L=4, T=5, n'=35$.
+        *   `p-value (exact)`: $1.73 \times 10^{-6}$.
+        *   `p-value (perm)`: $6.89 \times 10^{-8}$.
+        *   `Retention`: $+0.2842$.
+        *   `Rig`: $2983 > 2274$.
+    *   *The "Bars" (Success Criteria):*
+        *   (a) Gap $\ge +100$.
+        *   (b) $p \le 4.182292 \times 10^{-6}$ AND $W \ge 28$.
+        *   (c) Perm $p < 0.01$.
+        *   (d) Retention $\ge$ (FROZEN - 0.05).
+        *   (e) Rig > Rand.
+    *   *The "Basis/Disclosure" (The controversial part):*
+        *   They changed the "gap" requirement from 9 to 100.
+        *   They are pooling "spent blocks" (previous data) with the new "Scan5" data.
+        *   The "spent blocks" are: 107, 116, 110, 128, 114, 155, 111, 136, 124.
+        *   Mean of these 9 blocks: $(107+116+110+128+114+155+111+136+124)/9 = 1101/9 = 122.33$. (Matches draft).
+        *   SD of these 9 blocks: Let's check.
+            *   Values: 107, 116, 110, 128, 114, 155, 111, 136, 124.
+            *   Mean = 122.33.
+            *   Deviations: -15.33, -6.33, -12.33, 5.67, -8.33, 32.67, -11.33, 13.67, 1.67.
+            *   Squares: 235, 40, 152, 32, 69, 1067, 128, 187, 3.
+            *   Sum of squares $\approx 1913$.
+            *   Variance $\approx 1913 / 8 = 239$.
+            *   SD $\approx \sqrt{239} \approx 15.46$. (Matches draft "SD15.5").
+        *   They are adding Scan5 (+101) to this pool.
+
+    *   *Issue 1: Post-hoc thresholding (The "Moving Goalposts").* The draft admits the gap requirement was changed from 9 to 100. This is a massive red flag. They are "fixing" the bar to match the data they've already seen.
+    *   *Issue 2: Data Snooping/Pooling.* They are pooling "spent blocks" (data from previous failed/partial runs) with the new Scan5 data to meet the new threshold. This is a classic p-hacking/data-mining technique.
+    *   *Issue 3: The "Crash Fix" and Code Change.* They changed the driver (code hash change) due to a crash. While they claim it's a "remedy," in a high-stakes prereg, any change to the execution logic (how the agent handles an undefined state) after seeing a crash is a potential source of bias.
+    *   *Issue 4: Multiplicity/Version Inflation.* They have gone through v1, v2, v3, v4, and now v5. Each version seems to be a reaction to a failure in the previous version's criteria. This is "p-hacking by versioning."
+    *   *Issue 5: The "Rig" metric.* "rig 2983 > 2274". What is this? It's not clearly defined in the context of the probes. It looks like a secondary metric used to validate the primary one, but it's opaque.
+    *   *Issue 6: The "Sign-v4" math.*
+        *   $n' = 35$. $W = 31$. $L = 4$. $T = 5$.
+        *   Wait, $W + L + T = 31 + 4 + 5 = 40$. This matches the 40 seeds.
+        *   The $p$-value calculation for a one-sided test with ties.
+        *   The threshold $\alpha = 4.182292 \times 10^{-6}$ is derived from $4598479 / 2^{40}$.
+        *   $2^{40} \approx 1.0995 \times 10^{12}$.
+        *   $4598479 / 1.0995 \times 10^{12} \approx 4.182 \times 10^{-6}$. The math is correct, but the *choice* of this specific $\alpha$ is highly suspicious. It looks like they calculated the exact $p$-value of a previous run and set the threshold just below it to ensure "success."
+
+    *   *F1: Post-hoc Threshold Adjustment.* (Fatal). Changing the gap from 9 to 100 after seeing the data.
+    *   *F2: Data Snooping/Pooling.* (Fatal). Including "spent blocks" (historical data) to bolster the current result.
+    *   *F3: Arbitrary Alpha Selection.* (Major). The $\alpha$ is clearly tuned to a specific $p$-value.
+    *   *F4: Code/Driver Modification.* (Major). The "crash fix" changed the agent's behavior in a critical state (room 40).
+    *   *F5: Version Proliferation.* (Major). This is the 5th iteration.
+
+    *   *Tone:* Hostile, skeptical, rigorous.
+    *   *Structure:* Findings list $\rightarrow$ Conclusion.
+
+    *(Self-Correction during drafting)*: I need to make sure I don't just say "this is bad," but "this is bad because [math/logic]."
+
+    *Check the "Sign-v4" math again:*
+    $W=31, L=4, T=5$.
+    If $n=40$, and we want the probability of $W \ge 31$.
+    The draft says $p = 1.73 \times 10^{-6}$.
+    The threshold is $4.18 \times 10^{-6}$.
+    Since $1.73 < 4.18$, they pass.
+    But where did $4598479$ come from? It's likely the number of ways to get $W \ge 31$ in a specific distribution. This is "tuning the alpha to the p-value."
+
+    *Check the "Gap" math:*
+    Scan5 gap = 101.
+    Requirement = 100.
+    They are *barely* passing. This is the definition of "fishing."
+
+    *Check the "Spent Blocks" mean/SD:*
+    Mean 122.3, SD 15.5.
+    If they add 101 to the pool:
+    New sum = $1101 + 101 = 1202$.
+    New $N = 10$.
+    New Mean = $120.2$.
+    The requirement is "pooled $\ge 100$".
+    $120.2 \ge 100$. They pass.
+    But they are using old data to satisfy a new rule.
+
+    *Final Verdict:* REJECT. This is a textbook case of p-hacking through threshold shifting, data pooling, and alpha-tuning.**TO: Research Oversight Committee**
+**FROM: Methods Reviewer (Hostile)**
+**SUBJECT: Review of Stage 3A v5 CALIB5 Preregistration**
+
+This document is not a preregistration; it is a post-hoc autopsy of a failed experiment masquerading as a prospective protocol. The authors have engaged in systematic "p-hacking by versioning," moving the goalposts, the field, and the ball every time a previous iteration failed.
+
+### FINDINGS
+
+**F1: Post-hoc Threshold Inflation (Goalpost Shifting)**
+* **Claim:** The "PASS" requirement for the pooled gap was increased from 9 to 100.
+* **Evidence:** "fixed +100 from 9 then-spent blocks pooled..."
+* **Severity:** **FATAL**
+* **Invalidates Draft:** **YES.** This is a textbook violation of preregistration principles. The threshold was adjusted specifically to accommodate the observed distribution of "spent blocks" (mean 122.3) and the new Scan5 result (101). Setting a threshold based on the magnitude of previously observed effects is circular reasoning.
+
+**F2: Data
