@@ -1,0 +1,65 @@
+Attempts: gemma-4-26b-a4b-it: len=0 | gemini-3.6-flash: len=5838 | USED gemini-3.6-flash | promptLen=2680 | gemLen=5838 | Groq in same run: groq attempt 1: len=0 | groq attempt 2: len=0 | groq attempt 3: len=0
+
+### Methodological Review
+
+**Role:** Hostile Methods Reviewer  
+**Target:** Stage 3A v5 CONF5 Preregistration Draft (`2026-12-29`)  
+**Verdict:** **REJECT**
+
+---
+
+### Findings
+
+#### F1: Math Contradiction in Reported Alpha / Exact Probability Formula
+* **Claim:** The text defines the one-sided sign test alpha standard as $\alpha = 4598479 / 2^{40} = 4.182292\times 10^{-6}$, but reports Calib5 sign-v4 test result as `exact p3.7138e-6 <=4.1823e-6`.
+* **Evidence / Numbers:** 
+  For a binomial distribution $B(n, 0.5)$ with $n=37$ (after excluding 3 ties from $n=40$), the one-sided tail probability for $W \ge 32$ is:
+  $$p(W \ge 32 \mid n=37) = \sum_{k=32}^{37} \binom{37}{k} 0.5^{37} = \frac{37 + 666 + 7770 + 57799 + 293930 + 435897}{2^{37}} = \frac{796099}{137438953472} \approx 5.792389 \times 10^{-6}$$
+  The reported value `3.7138e-6` is mathematical nonsense for $W=32, n'=37$. It appears the author evaluated $p(W \ge 32 \mid n=40) = 3.71385 \times 10^{-6}$, using $n=40$ in the numerator/denominator while simultaneously claiming ties were excluded to yield $n'=37$.
+  Furthermore, the threshold numerator $4598479 / 2^{40} \approx 4.1822923 \times 10^{-6}$ corresponds to $p(W \ge 31 \mid n=40) = 4598479 / 2^{40}$, which is calculated under $n=40$, NOT $n'=37$. 
+* **Severity:** **FATAL**
+* **Invalidates Draft:** Yes. The statistical cutoff and test statistic recomputation fail basic probability theory. The authors are evaluating $n=40$ tail probabilities against an $n=40$ alpha cutoff while explicitly reporting that ties reduce sample size to $n'=37$. Under the correct tie-adjusted sample size ($n'=37$), $W=32$ gives $p = 5.7924 \times 10^{-6}$, which **FAILS** the stated $\alpha = 4.1823 \times 10^{-6}$ threshold.
+
+---
+
+#### F2: Non-reproducible Exact Permutation Distribution Precision Note
+* **Claim:** "perm stored3.05e-7 (exact-rational recompute3.50e-7, 1e9-scale rounding note, both <<.01)"
+* **Evidence / Numbers:** The draft discloses a discrepancy between the stored permutation p-value ($3.05 \times 10^{-7}$) and an "exact-rational recompute" ($3.50 \times 10^{-7}$), attributing it vague hand-waving ("1e9-scale rounding note"). In an exact dynamic programming (DP) permutation test over bounded integer or rational scores, exact values do not suffer from arbitrary $1.15\times$ drift ($3.05$ vs $3.50$) due to floating-point rounding unless the underlying implementation or data representation was altered post-hoc.
+* **Severity:** **MAJOR**
+* **Invalidates Draft:** Yes. If the exact DP permutation engine cannot reproduce its own p-values across runs, the permutation gate gate (c) is uncalibrated and non-deterministic.
+
+---
+
+#### F3: Code Patch Applied Mid-Pipeline After Inspecting Graph Scan Failures
+* **Claim:** "Patched driver 907eb46e stay-put next=cur; calib5 driver 7fc92472 inherited it and fired cleanly."
+* **Evidence / Numbers:** A crash occurred on `seed116032` because `room40` was isolated in `adj2`, causing `continuePolicy` to return `undefined`. The authors manually altered the agent/environment step logic ("stay-put `next=cur`") to patch an unhandled edge case revealed by data generation. 
+* **Severity:** **MAJOR**
+* **Invalidates Draft:** Yes. Modifying behavioral policy drivers to handle structural topology edge cases (isolated nodes) after observing runtime exceptions alters the state-transition graph and execution dynamics across all subsequent runs. This breaks the protocol invariance requirement between failed calibrations and confirmation runs.
+
+---
+
+#### F4: Post-Hoc Bar Selection & Data Leakage via Historical Pooling
+* **Claim:** "fixed +100 based on 9 then-spent blocks pooled... ALL 11 spent blocks pass v5 pooled>=100... set NO bar."
+* **Evidence / Numbers:** The target cutoff ($+100$ correct probes out of $480$) was selected post-hoc by inspecting the empirical distribution of 9 previous blocks (mean $122.3$, min $107$). 
+  The draft attempts to justify this by claiming "v5 was designed with history visible, judged ONLY on fresh seeds." However, the hypothesis testing framework across v1-v5 is a sequential testing process with 4 prior failures (v1 FAIL, v2 FAIL, v3 CONF FAIL, v4 FAIL). Setting bars after observing past sample minimums ($min=107 \implies bar=100$) guarantees the bar is tuned below the empirical historical minimum, artificially inflating the probability of passing fresh seeds without adjusting for serial alpha spending across five iterations.
+* **Severity:** **MAJOR**
+* **Invalidates Draft:** Yes. The draft ignores family-wise error rate (FWER) accumulation across the v1–v5 iterative sequence of re-parameterizations and bar-adjustments.
+
+---
+
+#### F5: Negative Control / Retention Gate Asymmetry and Attainability Exploitation
+* **Claim:** Gate (d) retention requirement: `FULL >= FROZEN - 0.05`. Reported Calib5 values: `FULL 0.8083 vs FROZEN 0.5542 vs RESET 0.5438 vs NONE 0.6604; retention +0.325`.
+* **Evidence / Numbers:** 
+  $$\text{Retention Difference} = \text{FULL} - \text{FROZEN} = 0.8083 - 0.5542 = +0.2541$$
+  The text claims `retention +0.325`, which does not match $0.8083 - 0.5542 = 0.2541$ or $0.8083 - 0.5438 = 0.2645$. 
+  Furthermore, `NONE` (no-behaviour baseline) scores $0.6604$, which is substantially **higher** than both `FROZEN` ($0.5542$) and `RESET` ($0.5438$). 
+* **Severity:** **MAJOR**
+* **Invalidates Draft:** Yes. 
+  1. The reported retention arithmetic ($+0.325$) is incorrect based on the reported numbers.
+  2. The control baselines are degraded: an agent with no behavior (`NONE` = $0.6604$) outperforms an agent with frozen pre-change memory (`FROZEN` = $0.5542$). This indicates that `FROZEN` active memory exerts active interference (worse than random/no behavior), making the non-inferiority bound `FULL >= FROZEN - 0.05` vacuously easy to satisfy.
+
+---
+
+### Verdict
+
+**REJECT**

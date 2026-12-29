@@ -1,0 +1,66 @@
+Attempts: gemini-3.5-flash: len=4659 | USED gemini-3.5-flash | promptLen=2680 | gemLen=4659 | Groq retries: groq retry 1: len=0 | groq retry 2: len=0 | groq retry 3: len=0 | groq retry 4: len=0
+
+### Methodological Review & Attack: Stage 3A v5 CONF5 Preregistration
+
+---
+
+### Findings
+
+#### F1: Internal Contradiction in Significance Alpha Threshold
+* **Claim:** The mathematical definition of the decision threshold $\alpha$ in BARS part (b) is internally inconsistent with the written numerical values provided in CALIB5 and BARS.
+* **Evidence / Numbers:** 
+  * Definition given: $\alpha = 4598479 / 2^{40} = 4.18229241... \times 10^{-6}$.
+  * CALIB5 claims: $p = 3.7138 \times 10^{-6} \le 4.1823 \times 10^{-6}$.
+  * Sign test details: $W = 32, L = 5, T = 3, n' = 37$.
+  * Recalculating the exact one-sided binomial probability of achieving $W \ge 32$ out of $n' = 37$ under $p = 0.5$:
+    $$P(X \ge 32 \mid n = 37, p = 0.5) = \sum_{k=32}^{37} \binom{37}{k} 0.5^{37} = \frac{1 + 37 + 666 + 7770 + 66045 + 435897}{2^{37}} = \frac{510416}{137438953472} \approx 3.713763 \times 10^{-6}$$
+  * Matches reported $p$-value ($3.7138 \times 10^{-6}$). However, the threshold $\alpha = 4598479 / 2^{40}$ corresponds to $n' = 40$ ($W \ge 34$), since $\sum_{k=34}^{40} \binom{40}{k} = 4598479$. 
+  * Applying $\alpha = 4598479 / 2^{40}$ directly to an adjusted sample size $n' = 37$ (after dropping 3 ties) creates an asymmetric hypothesis test that alters the nominal Type I error rate.
+* **Severity:** Major
+* **Invalidates Draft?** No (It is an invalid statistical specification that must be mathematically corrected prior to execution, but does not invalidate the study logic if corrected).
+
+---
+
+#### F2: Discrepancy Between Stored and Exact Permutation Test Values
+* **Claim:** The permutation test statistic reported in CALIB5 contains a rounding error introduced by $10^9$-scale fixed-point operations.
+* **Evidence / Numbers:**
+  * Draft reports: `perm stored 3.05e-7 (exact-rational recompute 3.50e-7)`.
+  * Ratio of discrepancy: $\frac{3.50 \times 10^{-7}}{3.05 \times 10^{-7}} = 1.1475$ (a $14.75\%$ relative error).
+  * While both values are well below the $\alpha = 0.01$ threshold, using a imprecise fixed-point rounding implementation in a canonical ledger introduces non-deterministic boundary risks near critical rejection regions.
+* **Severity:** Minor
+* **Invalidates Draft?** No
+
+---
+
+#### F3: Post-Hoc Code Modification ("Crash Fix") Carried into Unscored Block
+* **Claim:** Patch `907eb46e` (`stay-put next=cur`) alters the structural behavior of the state transition engine during unhandled edge cases (e.g., isolated nodes in adjacency matrix).
+* **Evidence / Numbers:**
+  * Seed `116032` generated an isolated graph structure (`room40 isolated in adj2`), causing `continuePolicy` to return `undefined`.
+  * The patch introduces a default fallback (`stay-put`) rather than rejecting invalid graph topologies or re-sampling graph generation.
+  * This changes agent trajectories on non-connected topologies, modifying the effective distribution of generated environments across seeds without explicit topological validation.
+* **Severity:** Major
+* **Invalidates Draft?** No (The modification was introduced and frozen before CONF5 execution, avoiding cherry-picking, but distorts the structural graph ensemble).
+
+---
+
+#### F4: Unbounded Multiple-Testing History Across Versions
+* **Claim:** The protocol attempts to claim "Stage 3A5 ESTABLISHED at claim grade" based on repeated iteration across failed iterations (v1 FAIL, v2 FAIL, v3 CONF FAIL, v4 CALIB FAIL) without adjusting the family-wise error rate (FWER) or alpha-spending function.
+* **Evidence / Numbers:**
+  * Attempt history:
+    * v1: FAIL (`878ad51a`)
+    * v2: FAIL (`663e63f7`)
+    * v3: PASS calib / FAIL conf (`9a29aeb5`)
+    * v4: FAIL calib (`f4b6d92d`)
+    * v5: CALIB5 PASS / CONF5 Pending
+  * Across 5 distinct stage iterations, the cumulative probability of a false positive under null conditions approaches $\alpha_{\text{cum}} = 1 - (1 - \alpha)^5$. 
+  * Although CONF5 uses fresh seeds (`118001–118040`), the *decision to stop or advance* to a new version (v1 $\rightarrow$ v5) is driven by historical inspection of spent blocks, introducing target-site selection bias into overall claim-grade validation.
+* **Severity:** Fatal
+* **Invalidates Draft?** Yes
+
+---
+
+### Conclusion & Final Verdict
+
+**REJECT**
+
+*Reasoning:* While individual run execution appears bit-deterministic and technical metrics inside CALIB5 recompute accurately ($n'=37, W=32 \implies p \approx 3.7138 \times 10^{-6}$), claiming a "Stage 3A ESTABLISHED at claim grade" after four failed versions without a formal alpha-spending framework across sequential preregistrations is methodologically invalid (F4). The draft fails to maintain family-wise error control across its iteration history.
