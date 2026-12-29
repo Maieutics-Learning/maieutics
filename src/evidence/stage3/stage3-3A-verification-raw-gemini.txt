@@ -1,0 +1,42 @@
+Attempts: first ladder ["gemma-4-26b-a4b-it: len=0","gemini-3.6-flash: len=0","gemini-3.5-flash: len=0"] (all three empty, high demand) | retry ladder gemini-3.5-flash: len=3719 | USED gemini-3.5-flash | promptLen=2925 | NOTE: compressed summary of box structure and stale phrases (2925ch prompt), not full HTML.
+
+Based **ONLY** on the provided text, here is the context-free analysis:
+
+---
+
+### (1) Plain English Summary
+
+*   **What was proven:** 
+    *   **3A Adaptation** has been successfully established at "claim grade" (scoped) in Version 5 (v5). This was confirmed by two passing runs on fresh seeds (`calib5 PASS ledger 98f32fa6` and `conf5 PASS ledger c5605796`). 
+    *   Across all 12 fired blocks, the direction held positive (pooled metrics ranging from `+101` to `+155`, with all permutations `p < .01`).
+    *   Conceptually, it proves that when a system (like a mouse in a maze) faces moved doors, it can re-learn the changed parts while retaining the parts of its memory that are still correct.
+*   **What failed:** 
+    *   Earlier attempts **v1 through v4 failed** (`v1 878ad51a`, `v2 663e63f7`, `v3 conf3 9a29aeb5`, and `v4 calib4 f4b6d92d`), and these failure verdicts remain permanent.
+    *   Stage 1.5's update test (H2) failed to reach full status and "stayed diagnostic-only."
+    *   Stage 2's mechanism only achieved wins as "rescues on noise-type doors only."
+*   **What remains open:** 
+    *   **3B Transfer** and **3C Novelty** have "not yet started."
+    *   The next step depends on the owner's choice: move to 3B, move to 3C, or run "further 3A verification."
+
+---
+
+### (2) Concrete Defects
+
+1.  **Stale Statements Presented alongside/after Current Status:** The text mixes past log updates directly into the status text without clearing them. For example, it claims 3A v5 is established, but then includes outdated inline text saying *"3A rests at STOP"*, *"calib5 has not run"*, *"Version 5 is not yet established"*, and *"conf5 has not run"*.
+2.  **Internal Contradictions:** The text states in the preamble that `calib5` and `conf5` have passed and 3A v5 is established, but later quotes text stating *"calib5 has not run"* and *"conf5 has not run"*.
+3.  **Confusing Structure:** The narrative embeds a "5012-char step 8" that contains a chronological dump of old execution blocks, crash-fix disclosures, draft disclaimers, and order notes, creating severe clutter.
+4.  **Undefined Terms / Jargon:** Terms such as `wfB+B13 explorer-builder constraint`, `Tier D0.12`, `picker-conditioned selection`, `reset rival`, `carrying cell`, `noise-type doors`, `Step-by-step ol`, and `every perm < .01` are introduced without definition.
+5.  **Missing Summary & Outdated References:** The text lacks a clean, consolidated summary section at the end and explicitly notes that its `Sources line links only old v0.2 prereg and results table`, omitting links to the current v5 evidence ledgers (`98f32fa6`, `c5605796`).
+
+---
+
+### (3) Verdict & Top 5 Fixes
+
+**Verdict:** `NEEDS-FIXES`
+
+#### Top 5 Recommended Fixes:
+1.  **Purge Stale Log Text:** Remove historical execution logs and disclaimers that contradict the final result (e.g., delete quotes like *"calib5 has not run"* and *"Version 5 is not yet established"*).
+2.  **Separate Archive from Status:** Move the chronological historical record (v1–v4 failures, scan5 crash-fix disclosure, and step-by-step log) into an appendix or explicit changelog block so it does not clutter the main verdict.
+3.  **Define Domain Jargon:** Briefly define technical constraints and mechanisms mentioned in the text (e.g., `wfB+B13 constraint`, `carrying cell`, `Tier D0.12`).
+4.  **Update Sources/References:** Update the "Sources line" to directly link to the v5 claim-grade ledgers (`98f32fa6` and `c5605796`) rather than linking only to outdated `v0.2` files.
+5.  **Add a Standalone Executive Summary:** Reorganize the text to start with a clean 3-sentence summary of 3A's success and 3B/3C's unstarted status before detailing the maze analogy and step parameters.

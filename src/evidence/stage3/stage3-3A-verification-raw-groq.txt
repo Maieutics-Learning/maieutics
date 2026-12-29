@@ -1,0 +1,61 @@
+Attempts: groq 1: len=5061 | promptLen=6462 | NOTE: rival received compressed plain box text 5886ch (HTML stripped, step 8 condensed); compression omissions disclosed in adjudication.
+
+**1. What was proven, what failed, and what remains open**
+
+| Proven | Failed | Open |
+|--------|--------|------|
+| **3A Adaptation** achieved *claim‑grade* status (v5, scoped).  The mouse‑maze experiment (v5) passed all required metrics: pooled bar +100, sign‑gate, permutation check, retention, rig check, identity assert, and countersign.  The final ledgers “calib5 PASS 98f32fa6” and “conf5 PASS c5605796” certify 3A5 at claim‑grade. | **v1–v4** of 3A failed permanently (calib1 878ad51a, calib2 663e63f7, conf3 9a29aeb5, calib4 f4b6d92d).  No other behaviours (3B, 3C) were run. | **3B Transfer** – not yet started.  **3C Novelty** – not yet started.  Further verification of 3A (additional seeds, alternate maze families) is optional but not required for claim‑grade. |
+
+**2. Concrete readability / accuracy defects**
+
+| Issue | Quote |
+|-------|-------|
+| Undefined at first use | “claim grade” – never defined. |
+| Undefined at first use | “scoped” – never defined. |
+| Undefined at first use | “ledger” – never defined. |
+| Undefined at first use | “Tier D0.12” – never defined. |
+| Undefined at first use | “wfB+B13” – never defined. |
+| Undefined at first use | “fence picker‑conditioned selection” – never defined. |
+| Undefined at first use | “reset rival” – never defined. |
+| Undefined at first use | “sign‑gate” – never defined. |
+| Undefined at first use | “permutation check” – never defined. |
+| Undefined at first use | “rig check” – never defined. |
+| Undefined at first use | “identity assert” – never defined. |
+| Undefined at first use | “DP perm rounding note” – never defined. |
+| Stale statement presented as current | “3A rests at STOP (no further runs until you order them) … order a v4 …” contradicts later “v5 fixed the pooled bar at +100 before compute”. |
+| Contradiction | “3A Adaptation ESTABLISHED at claim grade, scoped” vs later “3A5 ESTABLISHED at claim grade (scoped)”. |
+| Contradiction | “calib5 PASS 98f32fa6 and conf5 PASS c5605796 established 3A5 at claim grade” vs “calib5 has not run; a separate explicit fire order is still required”. |
+| Confusing structure | Long, nested sentences (e.g., “Stage 3 — three behaviours, tested separately: 3A Adaptation ESTABLISHED …”). |
+| Missing links | No explanation of how “bars” (pooled bar, sign gate, etc.) relate to the metrics. |
+| Missing links | No summary of what was learned from the 3A experiment. |
+| Missing summary | No concluding paragraph that restates the significance of the claim‑grade result. |
+| Missing references | “fresh‑eyes consult”, “gemini consult”, “external review” are listed but not linked to any content. |
+| Missing explanation | “carry a reset rival, fence picker‑conditioned selection” – no operational definition. |
+| Missing explanation | “inherit the wfB+B13 joint explorer‑builder constraint” – no description of the constraint. |
+| Missing explanation | “specific sub‑test that must carry the claim” – no example. |
+| Missing explanation | “scan5 driver crash fix and DP perm rounding note” – no details. |
+| Missing explanation | “bars were frozen before firing and never moved within a version” – no rationale. |
+| Missing explanation | “v5 fixed the pooled bar at +100 before compute (sign‑v4 exact‑p gate carried unchanged)” – unclear what “sign‑v4 exact‑p gate” is. |
+
+**3. Verdict and top 5 fixes**
+
+**Verdict:** **NEEDS‑FIXES**
+
+**Top 5 fixes**
+
+1. **Define all technical terms at first use.**  
+   *Add a glossary or inline definitions for “claim grade”, “scoped”, “ledger”, “Tier D0.12”, “wfB+B13”, “fence picker‑conditioned selection”, “reset rival”, “sign‑gate”, “permutation check”, “rig check”, “identity assert”, “DP perm rounding note”.*
+
+2. **Clarify the claim‑grade status of 3A.**  
+   *Replace the contradictory statements “3A Adaptation ESTABLISHED at claim grade, scoped” and “3A5 ESTABLISHED at claim grade (scoped)” with a single, unambiguous sentence: “3A5 has achieved claim‑grade status (scoped) as certified by ledgers 98f32fa6 and c5605796.”*
+
+3. **Separate the experimental narrative into clear sections.**  
+   *Create distinct subsections: “Stage 3 Overview”, “3A Adaptation – Experiment Design”, “3A Results”, “3B Transfer – Planned”, “3C Novelty – Planned”. Use bullet lists or tables for metrics.*
+
+4. **Add a concise summary of findings.**  
+   *Insert a paragraph after the results that states: “The 3A Adaptation experiment demonstrates that the agent can autonomously detect and relearn changed doors while preserving correct knowledge, satisfying all statistical thresholds for claim‑grade.”*
+
+5. **Link references and explain procedural steps.**  
+   *Provide hyperlinks or citations for “fresh‑eyes consult”, “gemini consult”, “external review”, and explain the “scan5 driver crash fix” and “DP perm rounding note” in a footnote or appendix. Clarify the meaning of “carry a reset rival” and “fence picker‑conditioned selection” with a short procedural description.*
+
+Implementing these fixes will resolve the major readability and accuracy issues and bring the paper to a publishable standard.
