@@ -1,0 +1,47 @@
+# Groq 3B v1 battery raw — 2026-12-29 (full uncompressed draft)
+
+## Attempt 1 len=3858 promptTokens=2124 completionTokens=4572
+**Restated claim, arms, probes, and gates**
+
+*Claim.*  The learned “builder‑explorer” machinery can transfer from the frozen Stage‑1 graph GM0 (48 rooms, 3×16 clusters) to a new, independently generated graph G1 (64 rooms, 4×16 clusters).  The transfer is judged by comparing the FULL arm (explorer + K‑selected spectral builder) to the FROZEN‑k3 arm (explorer + builder fixed at k = 3).  If FULL outperforms FROZEN‑k3 on G1 door‑prediction probes, the claim is accepted.
+
+*Arms.*  
+1. **FULL** – wfB explorer + tau‑regularised spectral builder with K chosen per seed from the visited‑room graph.  
+2. **FROZEN‑k3** – same explorer + builder with K = 3 (dims = 2).  
+3. **nb+B13** – non‑backtracking explorer + B13 builder (control).  
+4. **rand+B13** – random explorer + B13 builder (rig control).
+
+*Probes.*  For each of 40 fresh seeds, 24 probe pairs are selected deterministically: 12 intra‑cluster (positive) and 12 cross‑cluster (negative).  Prediction is “same cluster” iff both rooms receive the same builder label; unlabelled rooms count as false.  Total probes per block: 24 × 40 = 960.
+
+*Gates.*  
+1. **Carrying (FULL vs FROZEN‑k3).**  Pooled correct‑probe gap ≥ +24 of 960 **and** at least 28 decided seeds with one‑sided binomial p ≤ 4598479/2^40 ≈ 4.18 × 10⁻⁶.  
+2. **Transfer control (FULL vs nb+B13).**  Same gap and sign‑v4 gate.  
+3. **Exact permutation check.**  One‑sided sign‑flip DP p < 0.01 for both FULL‑FROZEN‑k3 and FULL‑nb+B13.  
+4. **Rig.**  Pooled nb+B13 accuracy > rand+B13 accuracy.  
+5. **Integrity.**  JSON output bit‑identical, GM0 hash `068a7f88`, G1 adjHash asserted, and all seed blocks distinct.
+
+**Ambiguities, contradictions, and statistical risks**
+
+1. *“pooled correct‑probe gap >= +24 of 960”* – 24/960 = 0.025, yet the text says “average >= +1 probe per seed”.  **Fix:** state “gap ≥ +24 per seed (i.e., +960 total)”.
+
+2. *“exact one‑sided binomial p <= 4598479/2^40 = 4.182292e-6”* – the fraction is approximate; the exact rational should be used.  **Fix:** replace with “p ≤ 4598479/2^40 (exact)”.
+
+3. *“k <= m”* in the K‑selection rule, but “If m < 2 fall back to K=3” may violate k ≤ m.  **Fix:** clarify that the fallback applies only when m < 2, overriding the k ≤ m constraint.
+
+4. *“kmeansMultiK(pts, K) (identical to frozen kmeansMulti at K=3)”* – the two functions differ when K ≠ 3.  **Fix:** remove the parenthetical or state “identical to frozen kmeansMultiK at the chosen K”.
+
+5. *“max spent seed across all 51 filed ledgers is 118040”* conflicts with the listed seed ranges 119001‑121040.  **Fix:** update to “max spent seed is 121040”.
+
+6. *“All four seeds blocks distinct.”* – only three blocks (scan, calib, conf) are defined.  **Fix:** correct to “All three seed blocks are distinct”.
+
+7. *“exact one‑sided sign‑flip DP p < .01”* – DP is undefined.  **Fix:** specify the exact permutation test (e.g., “exact sign‑flip permutation test”).
+
+**Can the agent game the probes?**  
+The probe set is chosen deterministically from sorted candidate lists and is independent of the walk.  The agent cannot choose which pairs are probed, but it can influence which rooms receive labels by exploring more or less.  Since unlabelled rooms count as false, an agent that visits many rooms will tend to improve accuracy, but it cannot bias the probe selection itself.  Thus the walk can affect performance but not the probe set.
+
+**Are the seeds clean?**  
+No.  The draft claims a maximum spent seed of 118040, yet the scan, calib, and conf blocks use seeds 119001‑121040.  This inconsistency means the seed usage is not clean relative to the stated limit.
+
+**Verdict**
+
+**NEEDS‑FIXES** – The draft requires the above minimal corrections (gap wording, exact p‑value, K‑selection fallback, kmeans function clarification, seed‑range update, block count, and permutation‑test definition) before it can be accepted.

@@ -1,0 +1,112 @@
+# Gemini 3B v1 battery raw — 2026-12-29
+Draft chars: 6818, prompt chars: 7871
+
+## Round 1 model gemma-4-26b-a4b-it len=194
+{"ok":false,"reason":"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.","wallMs":1084.4950001239777,"model":"gemma-4-26b-a4b-it"}
+
+## Round 1 model gemini-3.6-flash len=93
+{"ok":false,"reason":"timeout>60000ms","wallMs":60002.02999997139,"model":"gemini-3.6-flash"}
+
+## Round 1 model gemini-3.5-flash len=93
+{"ok":false,"reason":"timeout>60000ms","wallMs":60002.36999988556,"model":"gemini-3.5-flash"}
+
+## Round 2 model gemma-4-26b-a4b-it len=194
+{"ok":false,"reason":"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.","wallMs":1222.8499999046326,"model":"gemma-4-26b-a4b-it"}
+
+## Round 2 model gemini-3.6-flash len=9015
+### 1. Exact Claim, Arms, Probes, and Gates
+
+*   **Claim:** The explorer + regularised spectral builder recipe transfers to a fresh, independently designed task family ($G1$) by choosing $K$ from $G1$'s own evidence via a predeclared rule, whereas a fixed $K=3$ assumption does not. What transfers is the machinery, not stored theories, labels, or weights.
+*   **Arms:**
+    *   `FULL`: $wfB$ explorer + $K$-selected tau-regularised spectral builder on $G1$.
+    *   `FROZEN-k3`: $wfB$ explorer + $B13$ verbatim ($K=3$, $dims=2$) on $G1$.
+    *   `nb+B13`: non-backtracking explorer + $B13$ on $G1$.
+    *   `rand+B13`: random explorer + $B13$ on $G1$.
+*   **Probes:** 24 balanced pairs per seed chosen deterministically by `mulberry32(777000 + seed)` from sorted candidate lists (12 positive intra-cluster pairs, 3 from each of 4 clusters; 12 negative cross-cluster pairs, 2 from each of 6 cluster pairs). Total = 960 scored predictions per 40-seed block.
+*   **Gates (must pass at both `calib` and `conf`):**
+    1.  *Carrying (`FULL` vs `FROZEN-k3`):* Pooled correct-probe gap $\ge +24 / 960$ AND sign gate ($W \ge 28$ decided seeds out of 40, exact one-sided binomial $p \le 4598479 / 2^{40} \approx 4.182292 \times 10^{-6}$).
+    2.  *Transfer control (`FULL` vs `nb+B13`):* Pooled gap $\ge +24 / 960$ AND the same sign gate ($W \ge 28$).
+    3.  *Exact permutation check:* One-sided sign-flip DP $p < 0.01$ for both comparisons (`FULL`-`FROZEN-k3` and `FULL`-`nb+B13`).
+    4.  *Rig:* Pooled `nb+B13` > `rand+B13` on the 24 probes.
+    5.  *Integrity:* $\times 2$ bit-identical JSON output; identity assert 120/120 and $GM0$ `068a7f88`; $G1$ `adjHash` asserted; all four seed blocks distinct.
+
+---
+
+### 2. Design Vulnerabilities and Minimal Fixes
+
+*   **Ambiguity in $K$-selection Tie-Breaking:**
+    *   *Quote:* `"tie-break the smallest K when |g(K) - g(best)| <= 1e-12."`
+    *   *Flaw:* Iteration order is unspecified. If $g(2)=0.5$ and $g(4)=0.5000000000000001$, evaluating $K=4$ after $K=2$ might update `best` depending on whether `>` or `>=` is used before applying the epsilon check.
+    *   *Fix:* Specify: "Evaluate candidates strictly in ascending order $K \in \{2,3,4,5\}$. Maintain `best_K` and `best_g`. For candidate $K$, update `best_K = K` and `best_g = g(K)` if and only if $g(K) - \text{best\_g} > 1e-12$."
+*   **Undefined Behavior for Unvisited Graph Disconnection:**
+    *   *Quote:* `"For the visited-room graph, form the normalized Laplacian... compute its eigenvalues... Keep the strictly positive nontrivial eigenvalues... (eigenvalues <= 1e-9 treated as zero and dropped)"`
+    *   *Flaw:* On a disconnected visited-room graph, the normalized Laplacian has multiple zero eigenvalues (algebraic multiplicity equal to the number of connected components). Dropping eigenvalues $\le 1e-9$ leaves only inter-component or intra-component non-zero eigenvalues, but the text does not define whether $m$ is the count of *all* non-zero eigenvalues across all components or if spectral clustering is run per component. If an explorer visits 2 disjoint edges, $m$ could be $< 2$, triggering fallback, but for 3 components it might yield invalid dimensions.
+    *   *Fix:* Append: "The Laplacian is constructed on the subgraph induced by visited rooms. Eigenvalues are computed on the full induced subgraph normalized Laplacian. If the visited graph has multiple connected components, eigenvalues $\le 1e-9$ remain classified as zero."
+*   **Missing Definition of `kmeansMultiK` and Unlabelled Frontier Handling:**
+    *   *Quote:* `"kmeansMultiK(pts, K) (identical to frozen kmeansMulti at K=3), then assigns frontier rooms by plurality vote of their visited neighbours."`
+    *   *Flaw:* "Identical to frozen kmeansMulti at K=3" does not specify seed initialization or tie-breaking for $K \ne 3$. Furthermore, if a frontier room has equal votes from two clusters, or if all visited neighbors are unlabelled, the label assignment is undefined.
+    *   *Fix:* Explicitly define: "`kmeansMultiK` initializes centroids using the deterministic algorithm specified in Stage 3A module `k_means.js` with parameter $K$. Unvisited/frontier room plurality tie-breaks to the smallest cluster index; if no visited neighbors exist, the room remains unlabelled."
+*   **Inconsistency in Integrity Gate Descriptions:**
+    *   *Quote:* `"all four seeds blocks distinct"`
+    *   *Flaw:* The draft defines three seed blocks (`scan`, `calib`, `conf`). "Four seeds blocks" is a copy-paste error from prior multi-arm or 4-block specifications.
+    *   *Fix:* Change "all four seeds blocks distinct" to "all seed blocks (scan, calib, conf) are mutually disjoint".
+*   **Undefined Probe Generation Fallback:**
+    *   *Quote:* `"12 positive pairs: 3 intra-cluster pairs from each of the 4 clusters; 12 negative pairs: 2 cross-cluster pairs from each of the 6 cluster pairs."`
+    *   *Flaw:* Candidate list sorting algorithm is not defined (e.g., node pair $(u, v)$ where $u < v$ sorted lexicographically). If a candidate list has fewer than required pairs due to graph generation artifacts (though unlikely for 16-node complete/dense clusters), behavior is undefined.
+    *   *Fix:* State: "Candidate pair lists are generated by sorting all valid node pairs $(u, v)$ with $u < v$ lexicographically prior to sampling via `mulberry32`."
+
+---
+
+### 3. Check: Gaming, Seeds, and Comparison Fairness
+
+*   **Gaming via Agent Walk:** **No.** The probe set is chosen deterministically by `mulberry32(777000 + seed)` before/independently of the agent's walk. Unobserved rooms predict `false` by rule. The agent cannot influence probe selection.
+*   **Seed Cleanliness:** **Clean.** Stated maximum spent seed across 51 ledgers is `118040`. Draft reserves:
+    *   `scan`: `119001-119040`
+    *   `calib`: `120001-120040`
+    *   `conf`: `121001-121040`
+    *   Diagnostic non-reserved seeds: `1-3`.
+    *   No overlap with spent seeds ($< 118040$) or unallocated gaps.
+*   **Fairness of Comparisons:** **Partially Asymmetric.**
+    *   `FULL` vs `FROZEN-k3`: Both use identical $wfB$ explorer (salt 12, stay-put crash fix, 48-step evidence phase). This comparison is completely fair; only $K$-selection differs.
+    *   `FULL` vs `nb+B13`: Compares both a different explorer ($wfB$ vs non-backtracking) AND a different builder ($K$-selected vs fixed $K=3$). This conflates explorer efficiency with builder adaptation, but as a "transfer control" arm, it is acceptable provided it is not claimed to isolate explorer vs builder contributions independently.
+
+---
+
+### 4. Overreach and Claim Support Analysis
+
+The gates certify cross-graph performance on door-prediction probes for graph $G1$. They do **not** certify general algorithm transfer across arbitrary topographies.
+
+*   **Overreach Flag 1:**
+    *   *Quote:* `"Can the learned machinery carry to a fresh, independently designed task family?"`
+    *   *Correction:* $G1$ is not an "independently designed task family"; it is generated by the identical SBM graph generator with the same $p_{in}, p_{out}$ parameters, altering only the master seed and cluster count ($N=64, K=4$ vs $N=48, K=3$). The text admits this under limits, but phrasing it as a new "task family" in the headline claim is an overstatement.
+*   **Overreach Flag 2:**
+    *   *Quote:* `"If FULL wins, the claim is that the explorer + regularised spectral builder recipe (with k chosen from evidence) transfers..."`
+    *   *Correction:* A PASS only proves transfer to $G1$ (a 4-cluster SBM graph from the exact same distribution generator). It does not prove the "recipe transfers" generally to arbitrary graphs or non-SBM structures.
+*   **Overreach Flag 3:**
+    *   *Quote:* `"What crosses between graphs is the machinery, not GM0's stored theory, labels, or weights"`
+    *   *Correction:* The draft must explicitly state that hyper-parameters ($p_{in}, p_{out}$, regularisation parameter $\tau$, candidate set size $m=5$, maximum steps $= 48$) are hyper-parameters frozen from Stage 1–3A and carried over, which constitutes carried algorithmic configuration.
+
+---
+
+### 5. Verdict
+
+**NEEDS-FIXES**
+
+#### Minimum Required Fixes Before Driver Build:
+1.  **Fix $K$-selection Tie-Break Ambiguity:** Specify strict ascending evaluation order $K \in \{2,3,4,5\}$ and explicit updating criteria for $|g(K) - g(\text{best})| \le 1e-12$.
+2.  **Define Frontier Plurality Tie-Breaks & Missing Neighbor Rules:** Explicitly mandate behavior when a room has zero visited neighbors or tied vote counts.
+3.  **Specify Candidate Pair Ordering:** State that candidate probe pairs $(u, v)$ are sorted lexicographically before indexing with `mulberry32`.
+4.  **Correct Typo in Integrity Gate:** Change "all four seeds blocks distinct" to "all seed blocks (scan, calib, conf) are mutually disjoint".
+5.  **Softener on "Task Family":** Replace "fresh, independently designed task family" with "fresh SBM graph instance with non-matching cluster count ($G1$)" to align claim scope precisely with the experimental limits.
+
+## Groq attempt 1 len=157
+{"ok":true,"outputs":"","promptTokens":2229,"completionTokens":8000,"tokensPerSec":820.5300726771587,"wallMs":9749.835000038147,"model":"openai/gpt-oss-20b"}
+
+## Groq attempt 2 len=144
+{"ok":false,"reason":"auth-403","needsRePaste":true,"providerLink":"https://console.groq.com/keys","wallMs":2206.5,"model":"openai/gpt-oss-20b"}
+
+## Groq attempt 3 len=89
+{"ok":false,"reason":"http-413","wallMs":209.27500009536743,"model":"openai/gpt-oss-20b"}
+
+## Groq attempt 4 len=156
+{"ok":false,"reason":"auth-403","needsRePaste":true,"providerLink":"https://console.groq.com/keys","wallMs":1833.0499999523163,"model":"openai/gpt-oss-20b"}

@@ -1,0 +1,4 @@
+# Gemini 3.5 flash 3B v1 battery raw — 2026-12-29
+len=0
+
+undefined
