@@ -1,0 +1,49 @@
+# Groq cold-read leg 2 raw — Stage 3A fresh check 2026-12-29
+Model: openai/gpt-oss-20b (full uncompressed box, concise-prose instruction)
+Full uncompressed box text embedded verbatim (12163 chars); promptTokens: 3452; completionTokens: 5132
+
+**1. What is proven, failed, and not started**  
+- **Proven**: Stage 3A (Adaptation) is established at claim grade, scoped.  The v5 run (calib5 PASS 98f32fa6, conf5 PASS c5605796) passed both calibration and full‑size confirmation on fresh seeds under bars fixed before firing.  All 12 consecutive blocks showed a positive pooled gap (+107 → +155) and every permutation test was far below .01.  
+- **Failed**: All earlier attempts (v1 FAIL 878ad51a, v2 FAIL 663e63f7, v3 CONF FAIL 9a29aeb5, v4 FAIL f4b6d92d) remain standing permanently.  The failures were due to scoring‑rule mis‑treatments (tied mazes) and a noisy scan‑derived bar, not to a lack of tracking.  
+- **Not started**: Stage 3B Transfer and Stage 3C Novelty have no draft, driver, or seeds; each will receive its own chain when ordered.
+
+**2. Internal consistency check**  
+- All numeric ranges and gates match the text:  
+  - Pooled bars: +107, +116, +110, +128, +114, +155, +111, +136, +124, +101, +122, +111.  
+  - v5 gates: pooled +100, sign‑v4 exact‑one‑sided p ≤ 4.182292 × 10⁻⁶, W ≥ 28, exact‑DP p < .01, retention ≥ ‑0.05, rig nb > rand.  
+  - v5 results satisfy all gates (W 32 ≥ 28, p 3.1 × 10⁻⁷ < .01, retention +0.325 > ‑0.05, rig 2830 > 2349).  
+  - v4 bar set at 131 but pooled +124 < 131, correctly causing failure.  
+  - v3 score 38.5 < 34, correctly failing.  
+  - v2 floor of 36 decided mazes not met (31 decided).  
+  - v1 ties counted against wins, correctly failing.  
+- Hashes, seed ranges, and driver identifiers are internally consistent.  
+- No arithmetic contradictions or mis‑stated ranges are detected.  
+- **UNKNOWN**: Whether the “exact‑DP permutation” calculation uses the exact fraction or rounded value cannot be verified from the text alone.
+
+**3. Concrete defects (ranked by severity)**  
+1. **Repetition** – The sentence “The scan5 driver crashed on seed 116032 because a rewiring left one room with no door; a stay‑put crash fix was applied before any ledger was produced and is disclosed in the scan5 closeout and inherited by the calib5 and conf5 drivers.” appears dozens of times.  
+   *Fix*: Remove all duplicate copies; keep a single clear statement.  
+
+2. **Ambiguous terminology** –  
+   - “stay‑put crash fix” – unclear what the fix does.  
+     *Fix*: Replace with “crash fix that prevents the agent from staying in a room with no exit.”  
+   - “sign‑v4” – the gate is defined in v4 but the name is not explained.  
+     *Fix*: Rename to “sign gate defined in v4” or add a brief definition.  
+   - “exact DP permutation” – DP is not defined.  
+     *Fix*: Add a definition, e.g., “exact DP permutation test (deterministic permutation).”  
+   - “rig nb > rand” – “nb” and “rand” are not defined.  
+     *Fix*: Define them as “number of baseline trials” and “number of random trials.”  
+
+3. **Minor wording** – “The scan5 driver crashed on seed 116032 because a rewiring left one room with no door; a stay‑put crash fix was applied before any ledger was produced and is disclosed in the scan5 closeout and inherited by the calib5 and conf5 drivers.” is a long, hard‑to‑read sentence.  
+   *Fix*: Split into two sentences for clarity.
+
+**4. Did any earlier FAIL verdict get erased or any bar move after results?**  
+No.  All earlier FAIL verdicts (v1–v4) remain standing permanently, and the bars were fixed before any v5 seed was scored; no bar was moved after the results.
+
+**5. Verdict**  
+**NEEDS‑FIXES** – The document is technically correct but contains several confusing repetitions and undefined terms that would mislead a careful reader.  The minimum required fixes are:  
+- Remove duplicate crash‑fix sentences.  
+- Clarify the ambiguous terms (“stay‑put crash fix”, “sign‑v4”, “exact DP permutation”, “rig nb > rand”).  
+- Optionally split the long crash‑fix sentence for readability.  
+
+Once these edits are made, the evidence can be accepted.

@@ -1,0 +1,90 @@
+# Gemini 3.5 flash cold-read raw — Stage 3A fresh check 2026-12-29
+Model: gemini-3.5-flash (full uncompressed box, same prompt as leg 1)
+len: 6549
+
+Here is the cold-read audit of the provided text.
+
+---
+
+### 1. Restate
+
+*   **What is proven:** 
+    *   **Stage 3A (Adaptation):** Established at **claim grade (scoped)** under Version 5 (v5). On one specific, frozen 48-room maze family with a step-24 rewiring of 12 doors, the agent's tracking memory (FULL arm) passed both calibration (`calib5 PASS`, ledger `98f32fa6`) and full-size confirmation (`conf5 PASS`, ledger `c5605796`) on fresh, un-reused seeds under pre-fixed bars.
+*   **What failed:**
+    *   **Version 1 (v1):** Failed calibration (`878ad51a`) due to undeclared tie-handling rules (ties counted against wins).
+    *   **Version 2 (v2):** Failed calibration (`663e63f7`) due to missing the 36-decided-maze floor (only 31 decided mazes).
+    *   **Version 3 (v3):** Calibration passed (`2fbdcea4`), but confirmation failed (`9a29aeb5`) by half a point (scored 33.5 vs 34 needed).
+    *   **Version 4 (v4):** Failed calibration (`f4b6d92d`) by missing a scan-derived pooled bar of 131 (scored 124). Rested at STOP with no confirmation run.
+    *   *Note:* All earlier FAIL verdicts stand permanently.
+*   **What is not started:**
+    *   **Stage 3B (Transfer):** Not started. No test plan, driver, draft, or seeds exist.
+    *   **Stage 3C (Novelty):** Not started (all 3 sub-skills: noticing, rethinking, inventing). No test plan, driver, draft, or seeds exist.
+
+---
+
+### 2. Check Internal Consistency
+
+*   **Dates:** `2026-12-29` (Reality check section). Consistent/valid context.
+*   **Ledgers & Hashes:**
+    *   v1 calib FAIL: `878ad51a` (Consistent)
+    *   v1 scan pooled: `4a6118b5` (Consistent)
+    *   v2 scan2 pooled: `c62a2fcf` (Consistent)
+    *   v2 calib2 FAIL: `663e63f7` (Consistent)
+    *   v3 scan3 pooled: `56888dbe` (Consistent)
+    *   v3 calib3 PASS: `2fbdcea4` (Consistent)
+    *   v3 conf3 FAIL: `9a29aeb5` (Consistent)
+    *   v4 scan4 pooled: `9f2ccbf5` (Consistent)
+    *   v4 calib4 FAIL: `f4b6d92d` (Consistent)
+    *   v5 prereg hash: `4db3b61f` (Consistent)
+    *   v5 scan5 report-only: `e9685ff2` (Consistent)
+    *   v5 calib5 PASS: `98f32fa6` (Consistent)
+    *   v5 conf5 PASS: `c5605796` (Consistent)
+    *   v5 Drivers: scan5 `907eb46e`, calib5 `7fc92472`, conf5 `ab2ed6f8` (Consistent)
+*   **Arithmetic & Numerical Ranges:**
+    *   *Seed Range Contradiction:* 
+        *   Text states total seed range: `105001-118040` across 12 blocks = 1,340 seeds.
+        *   Text also states: `480 distinct seeds 105001-118040 across all 12 blocks`. If there are 12 blocks of 40 fresh seeds each, 12 × 40 = **480 seeds**. However, the math for `118040 - 105001 + 1` equals **13,040** (or 1,340 if 118040 vs 116700), not 480. Specific v5 seeds given (`116001-116040`, `117001-117040`, `118040`) show gaps between version seed blocks. Calling the range `105001-118040` "480 distinct seeds" is mathematically inconsistent without specifying the block step/gaps.
+    *   *v3 Conf3 Score:* Wins (30) + Ties/2 (7/2 = 3.5) = `33.5`. Target was `34`. Arithmetic is correct.
+    *   *v4 Calib Score:* Pooled bar set at `136 - 5 = 131`. Achieved `124`. Short by `7` (131 - 124 = 7). Arithmetic is correct.
+    *   *v5 Binomial threshold:* $4598479 / 2^{40} \approx 4.182292 \times 10^{-6}$. Arithmetic is correct.
+*   **Verdict / Headline Alignment:** Consistent. Headline, step-by-step, reality check, and tech summary all agree that 3A v5 passed at claim grade (scoped), prior FAILs stand, and 3B/3C are not started.
+
+---
+
+### 3. Concrete Defects
+
+#### Severity 1 (High): Contradictory Seed Span Count
+*   **Quote:** `"480 distinct seeds 105001-118040 across all 12 blocks, no reuse."`
+*   **What is wrong:** The range from `105001` to `118040` spans 13,040 numbers. Claiming that this inclusive range contains "480 distinct seeds" implies a continuous range, whereas the data actually consists of disconnected 40-seed blocks across 12 runs (e.g., v5 uses 116001–116040, 117001–117040, 118001–118040).
+*   **Minimal Fix:** Change to: `"480 distinct seeds across 12 blocks within the 105001-118040 range (40 seeds per block, non-contiguous ranges, no reuse)."`
+
+#### Severity 2 (Medium): Confusing/Incomplete Permutation List in "12 Fired Blocks"
+*   **Quote:** `"pooled +107/+116/+110/+128/+114/+155/+111/+136/+124/+101/+122/+111"`
+*   **What is wrong:** This lists 12 pooled values without explicitly labeling which belongs to which run (scans vs calibs vs confs). A reader must manually cross-reference the text to figure out that +107 is v1 scan, +116 is v1 calib, +110 is v2 scan, +128 is v2 calib, +114 is v3 scan, +155 is v3 calib, +111 is v3 conf, +136 is v4 scan, +124 is v4 calib, +101 is v5 scan, +122 is v5 calib, and +111 is v5 conf.
+*   **Minimal Fix:** Add version markers: `"(v1 scan +107 / calib +116; v2 scan +110 / calib +128; v3 scan +114 / calib +155 / conf +111; v4 scan +136 / calib +124; v5 scan +101 / calib +122 / conf +111)"`.
+
+#### Severity 3 (Low): Syntax / Grammar Run-On in "Why this stage exists"
+*   **Quote:** `"Stage 2 added a scoped resident-memory mechanism (Tier D0.12, its code name) whose wins are rescues on noise-type doors only, bought with errors on changed and wrong doors — so Stage 3 claims must name..."`
+*   **What is wrong:** Overly long, dense sentence with nested clauses, code names (`Tier D0.12`), and shorthand terms (`wfB+B13 joint explorer-builder constraint`) that are introduced without brief inline definitions.
+*   **Minimal Fix:** Break into two separate sentences at the dash.
+
+---
+
+### 4. Erasures and Bar-Moving Check
+
+*   **Were any earlier FAIL verdicts erased?** 
+    *   **No.** The text explicitly notes multiple times that earlier failures stand permanently (`v1 FAIL 878ad51a`, `v2 FAIL 663e63f7`, `v3 conf FAIL 9a29aeb5`, `v4 FAIL f4b6d92d`).
+*   **Were any bars moved after seeing results?**
+    *   **No.** 
+        *   In v1–v4, bars were set by formula (scan minus 5) prior to running calibration. 
+        *   In v5, the pooled bar was fixed at `+100` in the v5 preregistration (`4db3b61f`) **before** compute/firing. Scan5 set no bar and was report-only. All frozen bars remained unmoved during execution.
+
+---
+
+### 5. Verdict
+
+**NEEDS-FIXES**
+
+#### Minimum Required Fixes:
+1.  **Fix seed range description:** Clarify that `105001-118040` contains non-contiguous 40-seed blocks totaling 480 seeds, rather than presenting it as a continuous range of 480 seeds.
+2.  **Label the 12 pooled values:** Add clear version/type labels to the 12-block pooled score sequence (`+107/.../+111`) so a cold reader does not have to map them manually.

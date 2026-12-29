@@ -1,0 +1,37 @@
+# Groq cold-read raw — Stage 3A fresh check 2026-12-29
+Prompt chars: 13338, box chars: 12163
+Model: openai/gpt-oss-20b
+
+## Attempt 1 len=2833
+**1. What is proven, what failed, what is not started**
+
+| Stage | Status | What the text says |
+|-------|--------|--------------------|
+| **3A Adaptation** | **Proven** | “3A Adaptation ESTABLISHED at claim grade, scoped.”  The v5 run (calib5 + conf5) passed both the calibration and the full‑size confirmation tests on fresh seeds under bars fixed before firing.  The reality check and the Tech summary repeat this conclusion. |
+| | | The claim is scoped to the single frozen maze family (48‑room graph, step‑24 rewiring).  No claim is made about other tasks. |
+| **3B Transfer** | **Not started** | “3B Transfer … not yet started (each needs its own written test plan, rival audit, your signed approval, and a separate go‑ahead to run).” |
+| **3C Novelty** | **Not started** | “3C Novelty … not yet started (each needs its own written test plan, rival audit, your signed approval, and a separate go‑ahead to run).” |
+
+**Failed runs (earlier versions)**  
+
+| Version | Verdict | Reason (as stated) |
+|---------|---------|--------------------|
+| v1 | FAIL (878ad51a) | Scoring rule on tied mazes – ties counted against wins; bar of 34; rule not pre‑declared. |
+| v2 | FAIL (663e63f7) | Floor rule – only 31 decided mazes, below the required 36. |
+| v3 | FAIL (9a29aeb5) | Confirmation missed by half a point (score 33.5 vs 34 needed). Calibration passed (2fbdcea4). |
+| v4 | FAIL (f4b6d92d) | Scan‑derived bar noisy; calibration short by 7. |
+| v5 | **PASS** (calib5 + conf5) | Both calibration and confirmation passed under the fixed bar of +100. |
+
+All earlier FAIL verdicts “stand permanently” and were never erased.
+
+---
+
+**2. Internal consistency check**
+
+| Item | Text | Consistency check | Result |
+|------|------|-------------------|--------|
+| **Seed ranges** | “scan5 116001‑116040, calib5 117001‑117040, conf5 118001‑118040; 480 distinct seeds 105001‑118040 across all 12 blocks” | The three blocks listed contain 120 seeds, not 480. The range 105001‑118040 covers 13 040 numbers, far more than 480. | **Inconsistent** – the seed range statement does not match the listed seeds. |
+| **Pooled values** | “pooled +107 to +155 across 12 blocks” | Only six pooled values are listed (+107, +116, +110, +128, +155, +111). | **Incomplete** – not all 12 values are shown, but no arithmetic contradiction. |
+| **Bar values** | v1 bar of 34, v2 bar of 36, v3 bar of 34, v4 bar of 131, v5 bar of +100 | Bars change per version; no rule that bars must stay constant. | **Consistent** – the text explains that bars are set per version. |
+| **Sign‑v4 gate** | “sign‑v4 exact one‑sided binomial p ≤ 4598479/2^40 = 4.182292e‑6 AND W ≥ 28 (ties excluded)” | v5 calibration: W32, p = 3.7e‑6; v5 confirmation: W32, p = 9.7e‑7. Both satisfy the gate. | **Consistent** |
+| **Retention gate** | “retention ≥ –0.05” | v5 calibration: +0.325; v5
