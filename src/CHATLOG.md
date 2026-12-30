@@ -6,6 +6,8 @@ future session (or a contextless me) reconstructs state after compaction.
 Keep entries short; link code paths, not whole code. Numbers are sacred:
 never "feels faster" — wall time, accuracy, loss, token counts.
 
+- 2026-12-30 STAGE 3B V3 DRAFT + BATTERY + SCAN DRIVER BUILT NO COMPUTE (owner standing order "Lets continue on 3B until we get a working variant"): draft 07433a89 (11745B) + driver 8e7c2e9b (63547B) derived from v2 driver 7eaefbc3 frozen prefix verbatim identity120/120 GM0 068a7f88, minimal diff = missing-data soft SBM EM (K=selected, lambda=10, R=8) over visited rooms' observed door rows replacing R=2 majority smoothing on FULL only + seeds125001/126001/127001 + EM diagnostics. Spent-block pricing only 119001-40/122001-40 (initial harness leak reading unvisited-room adjacency caught and fixed before any decision, bit-identical hash 45522fb1); 16/16 lambda x R grid variants pass both gates on both spent blocks; chosen lambda10/R8 +56/+62 vs FROZEN, +131/+155 vs NB, sign-v4 PASS. All prior verdicts stand (v1 FAIL ed098762, v2 FAIL 4817c5c1, 3A5 ESTABLISHED). Battery R1 Leg1 exact PASS, Groq auth-403 + Gemini ladder high-demand/timeout WAIVED verbatim raws; driver parse PASS constructed-only + non-reserved diagnostic smoke seeds1-3 only identity120/120 GM0 068a7f88 G1 16762d35 K {3:2,4:1} emIterations8 emPriorStrength10; zero reserved seeds scored. AWAITING owner countersign naming draft+driver hashes then separate fire order -> scan125001-40 x1 report-only.
+
 ## Conventions
 - Chatlog-as-AI-memory, durable-store-is-git,
   session entries with measurements. NOT used here: game content, persona system,

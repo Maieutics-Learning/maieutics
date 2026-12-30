@@ -1,0 +1,16 @@
+=== ATTEMPT 1 gemma-4-26b-a4b-it (short probe) ===
+{"ok":false,"reason":"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.","model":"gemma-4-26b-a4b-it"}
+=== ATTEMPT 2 gemini-3.6-flash ===
+{"ok":false,"reason":"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.","model":"gemini-3.6-flash"}
+=== ATTEMPT 3 gemini-3.5-flash ===
+{"ok":false,"reason":"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.","model":"gemini-3.5-flash"}
+=== ATTEMPT 4 gemini-3.7-flash ===
+{"ok":false,"reason":"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.","model":"gemini-3.7-flash"}
+=== ATTEMPT 5 gemini-flash-latest ===
+{"ok":false,"reason":"timeout>60000ms","model":"gemini-flash-latest"}
+=== ATTEMPT 6 gemini-3.8-flash ===
+{"ok":false,"reason":"timeout>60000ms","model":"gemini-3.8-flash"}
+=== ATTEMPT 7 gemini-2.5-flash ===
+{"ok":false,"reason":"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and settings.","model":"gemini-2.5-flash"}
+=== ADJUDICATION ===
+WAIVED: all ladder models unavailable (high demand / timeouts / retired). No bar moved.

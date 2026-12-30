@@ -1,0 +1,6 @@
+=== ATTEMPT 1 openai/gpt-oss-20b (full draft, maxTokens=3600) ===
+{"ok":false,"reason":"auth-403","needsRePaste":true,"providerLink":"https://console.groq.com/keys","wallMs":...,"model":"openai/gpt-oss-20b"}
+=== ATTEMPT 2 openai/gpt-oss-20b (short probe, maxTokens=256) ===
+{"ok":true,"outputs":"OK","promptTokens":73,"completionTokens":46,"tokensPerSec":72.07150745666242,"wallMs":638.2750000953674,"model":"openai/gpt-oss-20b"}
+=== ADJUDICATION ===
+WAIVED: full-draft review call returned auth-403 (needsRePaste); short probe confirms endpoint reachability but not key validity for the full call. No bar moved.
