@@ -1,0 +1,74 @@
+### 1. Restate: Proven, Failed, and Not Started
+
+* **What is Proven (Established at Claim Grade, Scoped):**
+  * **3A Adaptation:** Proven on a single frozen 48-room graph (GM0) with a step-24 door rewiring protocol. 3A5 passed both calibration (`98f32fa6`) and confirmation (`c5605796`) tests on fresh seeds (117001–118040 and 118001–118040) with bars fixed prior to execution.
+  * **3B Transfer:** Proven on a single frozen 64-room 4-cluster graph family (G1) under a 48-step walk / 24-pair probe protocol. 3B v4 passed scan (`d726caa0`), calibration (`2b9ceba4`), and confirmation (`583ff46a`) on fresh seeds (128001–130040) with fixed bars and a BIC model-selection rule.
+* **What Failed:**
+  * **3A Earlier Versions:** 3A v1 (calibration FAIL `878ad51a`), 3A v2 (calibration FAIL `663e63f7`), 3A v3 (confirmation FAIL `9a29aeb5`), and 3A v4 (calibration FAIL `f4b6d92d`).
+  * **3B Earlier Versions:** 3B v1 (scan FAIL `ed098762`), 3B v2 (scan FAIL `4817c5c1`), and 3B v3 (scan FAIL `2ec6f07e`).
+* **What is Not Started:**
+  * **3C Novelty:** Not started (no draft, test plan, driver, or scored seeds exist).
+
+---
+
+### 2. Internal Consistency Check
+
+* **Seed Ranges & Counts:**
+  * **3A Blocks:** The text states 12 non-overlapping 40-seed blocks spanning 105001–118040 (480 seeds total). The named v5 blocks are scan5 (116001–116040), calib5 (117001–117040), and conf5 (118001–118040). These are mathematically disjoint and consistent.
+  * **3B Blocks:** v1 spent 119001–119040; v2 spent 122001–122040; v3 spent 125001–125040; v4 spent 128001–128040 (scan), 129001–129040 (calib), and 130001–130040 (conf). All seed ranges are mutually disjoint and consistent.
+* **Arithmetic & Math Contradictions:**
+  * **3A Probes:** 12 changed doors per maze across 40 mazes per block = $12 \times 40 = 480$ probes per block. Consistent.
+  * **3B Probes:** 24 probe pairs per seed across 40 seeds per block = $24 \times 40 = 960$ probes per block. Consistent.
+  * **3A v1 Calib Wins:** States 32 outright wins against a bar of 34, while ties counted against wins.
+  * **3A v2 Calib2:** States 30 wins, 1 loss, 9 ties = 40 mazes. $30 / (30 + 1) = 30 / 31 = 96.77\%$ (rounds to 96.8%). Text states "31 decided, under the 36 floor." Consistent.
+  * **3A v3 Conf3:** States 30 wins, 3 losses, 7 ties = 40 mazes. Score formula $W + T/2 = 30 + 7/2 = 33.5$. Short of 34 needed. Consistent.
+  * **3A v4 Calib4:** $W36 + L2 + T2 = 40$ mazes. Short of bar +131 by 7 (+124 reported). Consistent.
+  * **3A v5 Calib5 & Conf5:** Calib5: $W32 + L5 + T3 = 40$ mazes; Conf5: $W32 + L4 + T4 = 40$ mazes. Both $W \ge 28$. Consistent.
+  * **3B v1 Scan:** $W9 + L17 + T14 = 40$ seeds. $FULL-FROZEN-k3 = -23$. Consistent.
+  * **3B v3 Scan:** $W31 + L7 + T2 = 40$ seeds. Consistent.
+  * **3B v4 Scan/Calib/Conf:** Scan: $W35 + L2 + T3 = 40$; Calib: $W33 + L3 + T4 = 40$; Conf: $W35 + L2 + T3 = 40$. Consistent.
+* **Dates & Hashes:**
+  * Date given: `2026-12-29`. Ledger hashes (`98f32fa6`, `c5605796`, `d726caa0`, `2b9ceba4`, `583ff46a`, `ed098762`, `4817c5c1`, `2ec6f07e`, etc.) match between opening summaries and detailed breakdowns.
+* **Verdicts & Headlines:** Headline, step-by-step narratives, and Tech summaries align completely on 3A5 PASS (scoped) and 3B v4 PASS (scoped).
+
+---
+
+### 3. Concrete Defects
+
+#### Severity 1: High (Factual Typo / Internal Ambiguity)
+1. **Misnamed Typo in Pre-flight Prompt:**
+   * *Quote:* `Owner "countrersigned, was groq working earlier?" is recorded as countersignature...`
+   * *Defect:* Contains an obvious spelling typo (`countrersigned`) in a quoted critical audit string.
+   * *Minimal Fix:* Change `countrersigned` to `countersigned`.
+
+#### Severity 2: Medium (Minor Narrative Distortions)
+2. **Confusing Framing of Scanner Role:**
+   * *Quote:* `...in v1-v4 it set the pooled bar for calibration, while in v5 the bar was fixed at +100 before any v5 seed scored so scan5 set no bar...` vs later text `scan5 (+101, e9685ff2) was report-only and set no bar.`
+   * *Defect:* Scanning in v1–v4 dynamically established the calibration threshold ($\text{scan} - 5$), which was identified as a defect (scan noise). The text repeatedly says "fixed before firing" for v1–v4, which conflicts with the statement that the calibration bar floated relative to the scan output in v1–v4.
+   * *Minimal Fix:* Clarify: *"In v1–v4, calibration bars were derived from scan results (scan minus 5) prior to running calibration; in v5, the pooled bar was hard-fixed at +100 prior to scan5."*
+
+#### Severity 3: Low (Clarity / Formatting)
+3. **Run-on Inline Structuring:**
+   * *Quote:* `3A Adaptation ESTABLISHED at claim grade, scoped (...); 3B Transfer ESTABLISHED at claim grade, scoped (...) and 3C Novelty not yet started (...)`
+   * *Defect:* The opening paragraph is an extremely long, unseparated run-on sentence containing nested parenthetical ledgers, making visual parsing difficult for a cold-reader.
+   * *Minimal Fix:* Format the three sub-headings (3A, 3B, 3C) using bullet points or line breaks.
+
+---
+
+### 4. Erasure of FAIL Verdicts & Post-Hoc Bar Moving
+
+* **Erasure Check:** No earlier `FAIL` verdicts were erased or overridden. The text explicitly asserts multiple times that all prior failed attempts remain permanent records:
+  * 3A failures stand permanently: v1 calib (`878ad51a`), v2 calib2 (`663e63f7`), v3 conf3 (`9a29aeb5`), v4 calib4 (`f4b6d92d`).
+  * 3B failures stand permanently: v1 scan (`ed098762`), v2 scan (`4817c5c1`), v3 scan (`2ec6f07e`).
+* **Bar-Moving Check:** No bars were moved after observing results.
+  * For 3A v5, the bar (+100) was fixed in the preregistration before any v5 seeds scored.
+  * For 3B v4, all gates (+40 pooled, sign-v4, permutation $<.01$, rig) were fixed prior to running scan, calib, and conf blocks.
+  * Small driver crash fixes (3A v5 stay-put rule on room disconnection) and dynamic programming floating-point rounding notes are explicitly disclosed as non-bar-moving modifications.
+
+---
+
+### 5. Final Verdict
+
+**NEEDS-FIXES**
+
+*Reason:* The text is logically consistent, mathematically verified, and rigorously preserves historical failures without moving evaluation bars. However, it requires minimal editorial fixes for the minor typos and ambiguous narrative phrasing highlighted in Section 3 (specifically fixing the raw string typo `countrersigned` and clarifying the dynamic scan-derived bar derivation in earlier 3A versions).

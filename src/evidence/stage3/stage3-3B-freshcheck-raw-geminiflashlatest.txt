@@ -1,0 +1,87 @@
+### 1. Restatement of Status
+
+* **Proven (Established at claim grade, scoped):**
+  * **Stage 3A (Adaptation):** Established at claim grade (v5), scoped to one frozen 48-room maze family with a step-24 rewiring. Passed calibration (`98f32fa6`) and confirmation (`c5605796`) on fresh seeds.
+  * **Stage 3B (Transfer):** Established at claim grade (v4), scoped to one frozen 64-room, 4-cluster graph family ($G_1$) and a 48-step walk / 24-pair probe protocol. Passed scan (`d726caa0`), calibration $\times 2$ (`2b9ceba4`), and confirmation $\times 2$ (`583ff46a`).
+* **Failed (Verdicts stand permanently):**
+  * **3A earlier versions:** 3A v1 calibration FAIL (`878ad51a`), 3A v2 calibration FAIL (`663e63f7`), 3A v3 confirmation FAIL (`9a29aeb5` — though calib3 passed), and 3A v4 calibration FAIL (`f4b6d92d`).
+  * **3B earlier versions:** 3B v1 report-only scan FAIL (`ed098762`), 3B v2 report-only scan FAIL (`4817c5c1`), and 3B v3 report-only scan FAIL (`2ec6f07e`).
+* **Not Started:**
+  * **Stage 3C (Novelty):** Not started. No draft, battery, driver, or seeds exist.
+
+---
+
+### 2. Internal Consistency Check
+
+* **Seed Ranges & Counts:**
+  * **3A v5:** Scan 116001–116040 (40 seeds), Calib 117001–117040 (40 seeds), Conf 118001–118040 (40 seeds).
+  * **3A Total Blocks:** Text mentions "480 distinct seeds across 12 non-overlapping 40-seed blocks spanning 105001–118040". $12 \times 40 = 480$. Range math: $118040 - 105001 + 1 = 13040$ total range span (with disclosed unused gaps). Consistent.
+  * **3B Seeds:** v1 scan: 119001–119040; v2 scan: 122001–122040; v3 scan: 125001–125040; v4 scan: 128001–128040; v4 calib: 129001–129040; v4 conf: 130001–130040. All 40-seed blocks, all strictly non-overlapping. Consistent.
+  * **Ledger Counts:** In 3B v4 conf, it states: *"all 17 filed ledgers (680 rows, max spent 129040)"*. Arithmetic: $17 \times 40 = 680$. The 17 ledgers prior to 3B conf are: 3A scan1-5, calib1-5, conf3, conf5 (12 ledgers) + 3B scan v1, v2, v3, v4, and calib v4 (5 ledgers) = 17 ledgers. Max spent seed prior to conf was indeed 129040. Exactly consistent.
+* **Score Tallies and Gates:**
+  * 3A v2 calib: 30 wins, 1 loss, 9 ties = 40 mazes. Decided = $30 + 1 = 31$. $30 / 31 = 96.77\% \approx 96.8\%$. Consistent.
+  * 3A v3 conf: 30 wins, 3 losses, 7 ties = 40 mazes. Half-win score: $30 + 7/2 = 33.5$. Threshold was 34. Consistent.
+  * 3A v4 calib: 36 wins, 2 losses, 2 ties = 40 mazes.
+  * 3A v5 calib: 32 wins, 5 losses, 3 ties = 40 mazes.
+  * 3A v5 conf: 32 wins, 4 losses, 4 ties = 40 mazes.
+  * 3B v1 scan: W9 / L17 / T14 = 40 mazes.
+  * 3B v3 scan: W31 / L7 / T2 = 40 mazes.
+  * 3B v4 scan: W35 / L2 / T3 = 40 mazes.
+  * 3B v4 calib: W33 / L3 / T4 = 40 mazes.
+  * 3B v4 conf: W35 / L2 / T3 = 40 mazes.
+  * 3B $K$-distributions per 40-seed block:
+    * 3B v1: 20 + 12 + 8 = 40.
+    * 3B v2: 17 + 20 + 3 = 40.
+    * 3B v3: 19 + 16 + 5 = 40.
+    * 3B v4 scan: 3 + 37 = 40.
+    * 3B v4 calib: 2 + 38 = 40.
+    * 3B v4 conf: 2 + 38 = 40.
+* **Dates and External Context:**
+  * Date `2026-12-29` appears in the Reality Check. Whether this date is historically accurate or projective is **UNKNOWN** from the text alone.
+  * Any unquoted details of referenced sources/preregistrations are **UNKNOWN**.
+
+---
+
+### 3. Defects Confusing to a Cold Reader
+
+1. **Premature Contradictory Claim on 3C Novelty**
+   * *Severity:* High
+   * *Quote:* `"Scope limits: this is one 48-room graph with a step-24 rewiring, not a claim about other tasks; 3B Transfer and 3C Novelty are not started. No further 3A runs are implied."`
+   * *Issue:* This sentence sits inside the 3A Reality Check section. While accurate when 3A was completed, in the context of the whole document it directly contradicts the headline and subsequent sections, which state that 3B Transfer is finished and `ESTABLISHED at claim grade`.
+   * *Minimal Fix:* Update the sentence to reflect the current section state: `"Scope limits: this is one 48-room graph with a step-24 rewiring, not a claim about other tasks; 3C Novelty is not started (3B Transfer completed below). No further 3A runs are implied."`
+
+2. **Erroneous "See also" Attribution at End of 3B**
+   * *Severity:* Medium
+   * *Quote:* `"3B Transfer is ESTABLISHED at claim grade, scoped to this one frozen 64-room 4-cluster G1 family and 48-step walk / 24-pair probe protocol; earlier 3B v1/v2/v3 FAILs stand permanently, 3C Novelty not started. See 3B v4 draft, battery + spent pricing, 3B v4 scan driver, 3B v4 countersign, scan closeout and scan ledger."`
+   * *Issue:* At the conclusion of the entire 3B section (after passing scan, calib, and conf), the pointer only directs the reader to the **scan** artifacts (`3B v4 scan driver`, `scan closeout and scan ledger`), omitting the final calibration and confirmation closeouts and ledgers that actually established the claim.
+   * *Minimal Fix:* Change to: `"See 3B v4 conf draft, conf battery, conf driver, conf countersign, conf closeout, and conf ledger 583ff46a (along with scan and calib records)."`
+
+3. **Malformed Heading and Missing Spacing**
+   * *Severity:* Low
+   * *Quote:* `"MEASURED — 3A + 3B CLAIM-GRADE (SCOPED)Why this stage exists: Stage 1.5..."`
+   * *Issue:* Missing paragraph break or whitespace between the section banner/verdict and the heading `"Why this stage exists:"`.
+   * *Minimal Fix:* Insert a newline or `\n\n` before `"Why this stage exists:"`.
+
+---
+
+### 4. Audit of Erased Verdicts and Moving Bars
+
+* **Were earlier FAIL verdicts erased?**
+  * **No.** All failures are explicitly preserved and accounted for:
+    * 3A v1 FAIL (`878ad51a`), v2 FAIL (`663e63f7`), v3 conf FAIL (`9a29aeb5`), and v4 FAIL (`f4b6d92d`) all explicitly stand.
+    * 3B v1 scan FAIL (`ed098762`), v2 scan FAIL (`4817c5c1`), and v3 scan FAIL (`2ec6f07e`) all explicitly stand as stops; calib/conf seeds for those versions remained unscored.
+* **Were any bars moved after seeing results?**
+  * **No.**
+    * In 3A v1–v4, scan-derived bars were calculated via predeclared rules (though acknowledged as noisy). In 3A v5, the pooled bar was fixed at $+100$ in preregistration *before* any v5 compute took place. Scan5 set no bar, and calib5/conf5 held to the frozen $+100$ bar.
+    * In 3B v1–v4, all gates were frozen prior to running test blocks. Failed scans terminated the versions without bar changes, leaving calibration/confirmation seeds unscored. When algorithms were revised for subsequent versions (v2, v3, v4), tuning/pricing was performed strictly on prior spent blocks, and the evaluation was deployed onto fresh, reserved seeds under predeclared gates.
+
+---
+
+### 5. Verdict
+
+**NEEDS-FIXES**
+
+The text maintains strict arithmetic and methodological consistency regarding seed tracking, ledger accounting, and non-erasure of failures. However, it requires fixes for:
+1. The internal contradiction in the 3A reality check stating that `"3B Transfer and 3C Novelty are not started"`.
+2. The truncated citation at the end of 3B that omits the confirmation closeout and ledger records.
+3. The smashed header formatting between `MEASURED — 3A + 3B CLAIM-GRADE (SCOPED)` and `Why this stage exists:`.

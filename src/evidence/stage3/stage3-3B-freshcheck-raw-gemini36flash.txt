@@ -1,0 +1,73 @@
+Here is the cold-read audit based strictly on the provided text.
+
+---
+
+### 1. Restatement: Proven, Failed, and Not Started
+
+*   **Proven (Established at Claim Grade, Scoped):**
+    *   **3A Adaptation:** Proven on one frozen 48-room maze family ($GM0$) with a step-24 12-door rewiring. Passed calibration (`calib5` ledger `98f32fa6`) and confirmation (`conf5` ledger `c5605796`) under pre-fixed bars (v5).
+    *   **3B Transfer:** Proven on one frozen 64-room 4-cluster graph ($G1$) with a 48-step walk / 24-pair probe protocol. Passed scan (`d726caa0`), calibration (`2b9ceba4` $\times 2$), and confirmation (`583ff46a` $\times 2$) on version 4 using BIC model selection for cluster count $K$.
+*   **Failed (Earlier versions standing permanently as FAIL):**
+    *   **3A Failures:** 3A v1 (calibration FAIL `878ad51a`), 3A v2 (calibration FAIL `663e63f7`), 3A v3 (confirmation FAIL `9a29aeb5`), 3A v4 (calibration FAIL `f4b6d92d`).
+    *   **3B Failures:** 3B v1 (scan FAIL `ed098762`), 3B v2 (scan FAIL `4817c5c1`), 3B v3 (scan FAIL `2ec6f07e`).
+*   **Not Started:**
+    *   **3C Novelty:** Not started. Has no draft, no driver, no test plan, and no scored seeds.
+
+---
+
+### 2. Internal Consistency Check
+
+*   **Seed Ranges:**
+    *   *3A Blocks:* 12 non-overlapping 40-seed blocks spanning 105001–118040. Disclosed spent seeds: scan5 (116001–116040), calib5 (117001–117040), conf5 (118001–118040). Internal arithmetic and non-overlapping ranges are consistent.
+    *   *3B Blocks:* v1 scan (119001–119040), v1 calib unscored (120001–120040), v1 conf unscored (121001–121040); v2 scan (122001–122040), v2 calib unscored (123001–123040), v2 conf unscored (124001–124040); v3 scan (125001–125040), v3 calib unscored (126001–126040), v3 conf unscored (127001–127040); v4 scan (128001–128040), v4 calib (129001–129040), v4 conf (130001–130040). All seed blocks are perfectly sequential, non-overlapping, and consistent.
+*   **Sign-v4 Exact-p Threshold Math:**
+    *   Formula given: $4598479 / 2^{40} \approx 4.182292\text{e-}6$.
+    *   Every stated failure margin matches this threshold: 3B v2 missed at $2.06\text{e-}5$; 3B v3 missed at $5.81\text{e-}5$.
+    *   Every stated pass beats this threshold: 3A calib5 ($3.7\text{e-}6$), 3A conf5 ($9.7\text{e-}7$); 3B v4 scan ($5.12\text{e-}9$), calib ($1.14\text{e-}7$), conf ($5.12\text{e-}9$).
+*   **3A Version Math & Probes:**
+    *   40 seeds $\times$ 12 probes/seed = 480 total answers.
+    *   3A v3 conf3: Wins = 30, Losses = 3, Ties = 7. Score = $30 + 7/2 = 33.5$. Stated threshold $\ge 34$. Consistent (missed by 0.5 points).
+    *   3A v4 calib4: Bar set at $136 - 5 = 131$. Result = 124. Consistent (short by 7).
+*   **Contradictions / Discrepancies:**
+    *   *Date check:* The date `2026-12-29` appears in the 3A reality check. Whether this is intentional project timeline context or a typo cannot be verified from the text alone (**UNKNOWN**).
+    *   All ledger hashes, step numbers, room counts, and verdict summaries are internally consistent across the headline, step-by-step text, reality checks, and Tech summaries.
+
+---
+
+### 3. Concrete Reader-Facing Defects (Ranked by Severity)
+
+1.  **High Severity — Typo in Operational Action Name ("countrersigned")**
+    *   *Quote:* `Owner "countrersigned, was groq working earlier?" is recorded as countersignature...`
+    *   *Issue:* The text includes a literal spelling error (`countrersigned`) inside a quoted formal record string, creating ambiguity as to whether this was the exact string matched by an automated execution script.
+    *   *Minimal Fix:* Fix spelling to `Owner "countersigned, was groq working earlier?"...`
+2.  **Medium Severity — Run Count Label Discrepancy in 3B Headline vs Summary**
+    *   *Quote 1 (Headline):* `v4 scan PASS d726caa0 + calib PASS ×2 2b9ceba4 + conf PASS ×2 583ff46a`
+    *   *Quote 2 (Summary):* `Separate owner "fire" fired the countersigned calib driver ×1 (internally ×2 bit-identical)...`
+    *   *Issue:* The top summary reads `calib PASS ×2` and `conf PASS ×2`, which could lead a reader to think two separate driver commands were executed, whereas the text later clarifies it was a single fire command that ran $\times 2$ bit-identical internally.
+    *   *Minimal Fix:* Clarify headline to read `calib PASS (×2 internal) 2b9ceba4 + conf PASS (×2 internal) 583ff46a`.
+3.  **Low Severity — Inconsistent Cryptographic Hash Length Presentation**
+    *   *Quote:* `calib5 PASS ledger 98f32fa6` vs `draft (sha256 3545ab67…)` vs `prereg 4db3b61f`
+    *   *Issue:* Ledger/prereg hashes are presented as 8-character strings without ellipsis, while draft sha256 hashes are presented as 8-character strings followed by an ellipsis (`…`).
+    *   *Minimal Fix:* Standardize all hash references throughout the document to a consistent format (e.g., full 8-character hex prefixes without trailing ellipses).
+
+---
+
+### 4. Erasure of Failures and Bar-Moving Check
+
+*   **Were any earlier FAIL verdicts erased?**
+    *   **No.** The document repeatedly states that all earlier failed runs stand permanently and were never erased:
+        *   3A: `earlier v1-v4 FAIL verdicts stand permanently`, `v1 FAIL 878ad51a, v2 FAIL 663e63f7, v3 calib PASS 2fbdcea4 / conf FAIL 9a29aeb5, v4 FAIL f4b6d92d`.
+        *   3B: `earlier 3B scan FAILs stand permanently`, `v1 FAIL ed098762`, `v2 FAIL 4817c5c1`, `v3 FAIL 2ec6f07e`.
+*   **Were any bars moved after seeing results?**
+    *   **No.** 
+        *   In 3A v1–v4, bars were frozen before firing each version. In 3A v5, the pooled bar was fixed at +100 prior to compute.
+        *   In 3B v1–v4, all gate bars remained unchanged and frozen before runs (`all gate bars are unchanged`, `no bar moved`). 
+        *   Failed scan attempts (e.g., 3B v1–v3) rested with STOP, leaving calibration and confirmation seeds completely unscored.
+
+---
+
+### 5. Verdict
+
+**NEEDS-FIXES**
+
+*Reasoning:* The text is rigorous, fully auditable, and mathematically self-consistent, with clear provenance and no erasure of failed attempts or post-hoc bar moving. However, it requires minor textual cleanup (fixing the quoted owner string typo `"countrersigned"` and clarifying the $\times 2$ internal run notation) to ensure context-free clarity for a cold reader.
