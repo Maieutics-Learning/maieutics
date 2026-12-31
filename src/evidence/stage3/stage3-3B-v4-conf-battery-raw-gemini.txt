@@ -1,0 +1,87 @@
+=== Gemini ladder raw — Stage 3B v4 conf draft (2026-12-31) ===
+Draft chars: 7153, prompt chars: 8258
+
+=== MODEL gemma-4-26b-a4b-it (len 193) ===
+{"ok":false,"reason":"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.","wallMs":926.6299998760223,"model":"gemma-4-26b-a4b-it"}
+
+=== MODEL gemini-3.6-flash (len 94) ===
+{"ok":false,"reason":"timeout>60000ms","wallMs":60002.234999895096,"model":"gemini-3.6-flash"}
+
+=== MODEL gemini-3.5-flash (len 93) ===
+{"ok":false,"reason":"timeout>60000ms","wallMs":60000.83500003815,"model":"gemini-3.5-flash"}
+
+=== MODEL gemini-flash-latest (len 7817) ===
+### 1. Summary of Claim, Arms, Probes, and Gates
+
+- **Claim:** The frozen explorer and builder machinery can transfer to a fresh graph $G1$ with 4 clusters of 16 rooms (compared to $GM0$'s 3 clusters of 16 rooms) without being given the true cluster count, using BIC model selection ($K \in \{3,4,5\}$) over multi-start missing-data soft SBM EM to determine $K$ solely from observed evidence.
+- **Arms:**
+  1. `FULL`: BIC selection over $K \in \{3,4,5\}$ using multi-start missing-data soft SBM EM (4 deterministic initializations S1–S4) on the evidence collected by the `wfB` walker.
+  2. `FROZEN-k3`: Baseline B13 spectral clustering with fixed $K=3$, $\text{dims}=2$, $R=0$, evaluated on the exact same evidence collected by the `FULL` walker.
+  3. `nb+B13`: Near-Bayes explorer paired with B13 ($K=3$) clustering evaluated on its own walk trace.
+  4. `rand+B13`: Random explorer paired with B13 ($K=3$) clustering evaluated on its own walk trace.
+- **Probe Set:** 24 pairs per seed (12 positive, 12 negative), fixed independently of the walk. Over 40 seeds, this yields $24 \times 40 = 960$ probes per block.
+- **Gates:**
+  - *Gate 1 (Primary Carrying: FULL vs nb+B13):* Pooled probe gap $\ge +40$ out of 960; AND exact one-sided sign-v4 binomial $p \le 4598479 / 2^{40} \approx 4.18229 \times 10^{-6}$ over decided seeds $n' = W + L$; AND $W \ge 28$; AND exact one-sided sign-flip permutation $p < 0.01$.
+  - *Gate 2 (Secondary K-transfer: FULL vs FROZEN-k3):* Pooled probe gap $\ge +40$ out of 960; AND exact sign-flip permutation $p < 0.01$. (No sign-v4 floor or binomial threshold required).
+  - *Gate 3 (Exact Permutation Check):* Exact one-sided sign-flip dynamic program evaluated across all $2^{40}$ permutations (using $10^9$-scale DP corroborated by exact-rational DP).
+  - *Gate 4 (Rig Check):* Pooled gap of `nb+B13` minus `rand+B13` $> 0$ across the 960 probes (failure voids the block).
+  - *Gate 5 (Replication):* Fired $\times 2$ bit-identical on fresh seeds 130001–130040 (identical ledger JSON and hashes across both executions).
+
+---
+
+### 2. Design Vulnerabilities, Ambiguities, and Contradictions
+
+1. **Undefined Scoring Metric for Probes**
+   - *Quote:* `"balanced predeclared 24-pair probe set/seed (12 positive + 12 negative) = 960/block independent of the walk."`
+   - *Attack:* The draft never defines how a model scores or classifies a probe pair. Does the model output a probability that an edge exists, a binary same-cluster prediction, or a likelihood ratio? What threshold maps partition estimates to positive/negative probe classifications?
+   - *Minimal Fix:* Explicitly specify the scoring function, e.g.: "A probe pair $(u, v)$ is predicted positive if $u$ and $v$ share an estimated cluster assignment, and negative otherwise; probe accuracy is the count of matching ground-truth classifications."
+
+2. **Under-specified Initialization Algorithms S1–S4**
+   - *Quote:* `"(S1 v3 spectral+smooth2; S2 observed-adjacency normalized Laplacian spectral; S3 raw induced spectral; S4 compaction of S2)"`
+   - *Attack:* These labels are algorithmic sketches, not mathematical or algorithmic specifications. An implementer cannot unambiguously construct S1 ("smooth2") or S4 ("compaction") without external documentation.
+   - *Minimal Fix:* Reference the exact frozen driver functions or commit hash containing the canonical mathematical code definitions for S1, S2, S3, and S4.
+
+3. **Ambiguity in Permutation Test DP Metric**
+   - *Quote:* `"Gate 3: Exact permutation check: exact sign-flip DP over all 2^40 sign flips (one-sided..."`
+   - *Attack:* The text does not declare the exact test statistic being flipped. Is the dynamic program flipping per-seed probe difference scores ($FULL_i - nb_i$) or binary seed wins?
+   - *Minimal Fix:* State explicitly: "The exact sign-flip DP computes the distribution of the sum of per-seed probe score differences $\sum_{i=1}^{40} s_i (FULL_i - Baseline_i)$ where $s_i \in \{-1, +1\}$."
+
+4. **Mathematical Mismatch in Degrees of Freedom for SBM BIC**
+   - *Quote:* `"-2*LL(K) + (K*(K+1)/2) * ln(nObs)"`
+   - *Attack:* The penalty term $(K(K+1)/2) \ln(nObs)$ accounts only for the symmetric block connection probability matrix $B \in \mathbb{R}^{K \times K}$. It completely omits the free parameters for cluster assignment priors ($\pi \in \Delta^{K-1}$, adding $K-1$ degrees of freedom). While acceptable if explicitly predeclared, calling this standard BIC without specifying that cluster mixing proportions are fixed or excluded creates ambiguity.
+   - *Minimal Fix:* Clarify: "where parameter count $p = K(K+1)/2$ parameterizes the symmetric block matrix, with cluster mixture priors omitted from the BIC penalty by design."
+
+---
+
+### 3. Procedural Checks
+
+- **Gaming via the Agent's Walk:** 
+  The probe set is explicitly predeclared and chosen *independently of the walk* (12 positive, 12 negative). However, because `nObs` in BIC is derived from observed unique room pairs, a walker staying put or walking in tight cycles could reduce `nObs`, deflating the penalty term. Because the explorer is completely frozen (`wfB` explorer salt 12, 48 steps, inherited stay-put fix), the walker cannot dynamically game the walk or adapt to probe locations.
+- **Seed Cleanliness:** 
+  Clean. The maximum spent seed in past records is 129040. The confirmatory draft specifies seeds 130001–130040. This leaves a 960-seed gap (129041–130000) and ensures zero overlap with spent blocks.
+- **Fairness of Comparisons:** 
+  - `FULL` vs `FROZEN-k3`: Completely fair; both evaluate the identical evidence collected by the `FULL` walker.
+  - `FULL` vs `nb+B13`: Mixed comparison; `nb+B13` uses its own explorer trace. This compares the joint system (explorer + builder) rather than the builder alone.
+- **Replication Specification:** 
+  Yes, $\times 2$ bit-identical replication is fully operationalized: the draft explicitly mandates byte-for-byte identical ledger JSON hashes across two separate runs and internal row-by-row equality assertions.
+
+---
+
+### 4. Claim Scope and Overreach
+
+- **Overreach in Claim vs. What is Certified:**
+  - *Quote:* `"Can the frozen explorer + builder machinery carry to a fresh graph G1 with a different number of clusters (4×16 rooms versus GM0's 3×16) without being told the cluster count?"`
+  - *Analysis:* The text later concedes in the scope section that conf PASS only applies to "this one frozen 64-room 4-cluster G1 family and the 48-step walk / 24-pair probe protocol." However, the introductory claim implies a broader capacity: transferring to a fresh graph without being told the cluster count. Testing exactly *one* graph instance ($G1$ with fixed seed `20261215` and adjHash `16762d35`) cannot statistically certify transfer across a graph distribution or class—it only proves performance on a single fixed 64-node topology.
+  - *Flagged Sentence:* `"The named assumption on trial is the builder's cluster count k=3; FULL's BIC K selection is explicitly allowed to override that starting hypothesis from the mouse's own observed evidence."`
+  - *Issue:* Overrides for $K=5$ are permitted by the code, but in scan and calib, $K=5$ was selected 0 times ($K \in \{3,4\}$ only). The machinery is only demonstrably distinguishing between $K=3$ and $K=4$ on this specific graph instance.
+
+---
+
+### 5. Verdict
+
+**NEEDS-FIXES**
+
+Before driver build and countersigning, the following minimum fixes are required:
+1. Provide the exact mathematical formula mapping the final partition estimate / SBM parameters to probe pair evaluations (how positive/negative classifications and probe wins are calculated).
+2. Explicitly define the test statistic summed in the exact permutation check (Gate 3).
+3. Anchor initializations S1–S4 by explicitly citing their immutable code identifiers/hashes to prevent implementation ambiguity.
