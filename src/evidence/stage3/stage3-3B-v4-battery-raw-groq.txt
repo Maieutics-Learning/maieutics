@@ -1,0 +1,20 @@
+=== Attempt 1 (maxTokens 4000) ===
+{
+  "draftLen": 11531,
+  "promptLen": 12585,
+  "raw": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"ok\":true,\"outputs\":\"\",\"promptTokens\":3751,\"completionTokens\":4000,\"tokensPerSec\":822.7253187368889,\"wallMs\":4861.920000076294,\"model\":\"openai/gpt-oss-20b\"}",
+    "len": 157
+  }
+}
+=== Attempt 2 (maxTokens 16000, shortened prompt) ===
+{
+  "draftLen": 11531,
+  "promptLen": 12088,
+  "raw": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"ok\":false,\"reason\":\"auth-403\",\"needsRePaste\":true,\"providerLink\":\"https://console.groq.com/keys\",\"wallMs\":10485.325000047684,\"model\":\"openai/gpt-oss-20b\"}",
+    "len": 156
+  }
+}

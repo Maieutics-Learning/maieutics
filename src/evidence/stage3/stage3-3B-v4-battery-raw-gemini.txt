@@ -1,0 +1,59 @@
+=== model gemma-4-26b-a4b-it ===
+Error: timeout-45s
+
+=== model gemini-3.6-flash ===
+### 1. Restatement of Elements
+
+*   **Claim:** The frozen explorer + builder machinery carries to a fresh graph $G1$ with 4 clusters ($4 \times 16$ rooms) without being given the cluster count $k=4$, adapting dynamically from the $GM0$ baseline ($k=3$).
+*   **Arms:**
+    *   `FULL`: v4 dynamic model selection ($K \in \{3,4,5\}$ via BIC on observed door rows + 4-start missing-data soft SBM EM).
+    *   `FROZEN-k3`: Baseline spectral clustering hard-coded to $K=3$ ($dims=2, R=0$).
+    *   `nb+B13`: Near-Bayes explorer + B13 ($K=3$) on its own trace.
+    *   `rand+B13`: Random explorer + B13 ($K=3$).
+*   **Probes:** Predeclared balanced 24-pair set per seed (12 positive, 12 negative) across 40 seeds = 960 total binary probes per block. Evaluated via `pairAcc`.
+*   **Numeric Gates:**
+    1.  *Primary carrying (`FULL` vs `nb+B13`):* Pooled gap $\ge \mathbf{+40 / 960}$; sign-v4 exact one-sided binomial $p \le 4598479 / 2^{40} \approx 4.182292 \times 10^{-6}$; Decided seeds $W+L \ge 28$; Exact sign-flip permutation $p < 0.01$.
+    2.  *Secondary K-transfer (`FULL` vs `FROZEN-k3`):* Pooled gap $\ge \mathbf{+40 / 960}$; Exact sign-flip permutation $p < 0.01$.
+    3.  *Rig check:* Pooled `nb+B13` $-$ `rand+B13` $> 0$ over the same 960 probes.
+    4.  *Replication:* Calibration and Confirmation blocks each executed $\times 2$ bit-identical.
+
+---
+
+### 2. Quotes, Issues, and Minimal Fixes
+
+*   **Contradiction / Ambiguity in Statistical Test:**
+    *   *Quote:* `"sign-v4 exact one-sided binomial p <= 4598479/2^40 = 4.182292286714073e-6 AND W >= 28 decided seeds... required wins for n'=28..40 = 26,27,28,28,29,30,30,31,32,32,33,34,34"`
+    *   *Issue:* $4598479 / 2^{40}$ is the exact probability of $\ge 34$ wins out of 40 trials ($\sum_{k=34}^{40} \binom{40}{k} / 2^{40}$). However, the draft states $W \ge 28$ decided seeds and gives conditional win thresholds for $n' < 40$. $p$-values calculated on conditional $n' < 40$ using the fixed $N=40$ cutoff threshold distort the alpha level.
+    *   *Minimal Fix:* Explicitly define sign-v4 as a conditional exact binomial test: $p = \sum_{k=W}^{n'} \binom{n'}{k} 0.5^{n'} \le 4.182292 \times 10^{-6}$ evaluated over the observed decided seeds $n' = W + L$.
+
+*   **Ambiguous Term in Algorithmic Specification:**
+    *   *Quote:* `"ln(nObs) where nObs is the number of observed door rows"`
+    *   *Issue:* "Door rows" is ambiguous. It could mean the count of unique visited rooms ($|V_{visited}|$) or the total count of observed pair observations ($|E_{observed}|$). $BIC = -2LL + \text{params} \times \ln(N)$ requires a precise definition of $N$.
+    *   *Minimal Fix:* Clarify text: `"where nObs is the total count of unique evaluated room pairs in v3ObsPairs."`
+
+*   **Bar-Moving Risk / Overreach in Execution Mandate:**
+    *   *Quote:* `"Scan report-only sets NO bar... A scan PASS (if it occurs) only licenses the predeclared calib draft at the same bars"`
+    *   *Issue:* The draft references running a "scan" pass prior to calibration, but does not explicitly state that a scan FAIL permanently terminates the trial.
+    *   *Minimal Fix:* Append to the scan protocol: `"A scan FAIL halts testing and records a terminal trial FAIL without proceeding to calibration."`
+
+---
+
+### 3. Gaming, Fresh Seeds, and Arm Fairness
+
+*   **Can any gate be gamed by the agent's walk?** No. The explorer policy (`wfB`, salt 12, 48 steps) is completely frozen across all arms and independent of the `FULL` arm's v4 inference changes. The probe pairs (24 per seed) are fixed *a priori* and independent of the path taken.
+*   **Are fresh seeds clean?** Yes. Scan (128001–128040), Calibration (129001–129040), and Confirmation (130001–130040) are strictly above all 15 spent ledger seeds ($\le 125040$) and prior reserved blocks.
+*   **Are arms/evidence fair?** Yes. All algorithms process identical observation inputs (`v3ObsPairs` derived solely from visited room door rows). Unvisited pairs are strictly excluded rather than treated as negative edges. Control arms (`FROZEN-k3`, `nb+B13`, `rand+B13`) remain byte-for-byte identical to v3.
+
+---
+
+### 4. Overstatement Assessment
+
+*   **Does the claim overstate what a PASS certifies?** No. The draft explicitly limits scope: a PASS establishes Stage 3B transfer *"scoped to this one frozen 64-room 4-cluster G1 family and the 48-step walk / 24-pair probe protocol — not a claim about arbitrary graphs, arbitrary cluster counts, or arbitrary task transfers."*
+
+---
+
+### 5. Verdict
+
+**NEEDS-FIXES**
+
+*Reasoning:* The mathematical definition of the `sign-v4` threshold for cases where ties occur ($n' = W + L < 40$) contains a statistical contradiction between the $N=40$ fixed tail and the variable $n'$ conditional threshold table. Furthermore, the variable $nObs$ in the BIC calculation requires unambiguous mathematical formalization before code execution.
