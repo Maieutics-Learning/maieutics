@@ -1,0 +1,83 @@
+=== Gemini ladder raw — Stage 3B v4 calib draft (2026-12-31) ===
+Draft chars: 6454, prompt chars: 7559
+
+=== MODEL gemma-4-26b-a4b-it (len 95) ===
+{"ok":false,"reason":"timeout>60000ms","wallMs":60003.50500011444,"model":"gemma-4-26b-a4b-it"}
+
+=== MODEL gemini-3.6-flash (len 94) ===
+{"ok":false,"reason":"timeout>60000ms","wallMs":60004.515000104904,"model":"gemini-3.6-flash"}
+
+=== MODEL gemini-3.5-flash (len 6610) ===
+### 1. Restatement of Claim, Arms, Probes, and Gates
+
+**Exact Claim:** The frozen explorer and builder machinery can transfer to a fresh 64-room graph $G_1$ containing 4 clusters of 16 rooms without being provided the cluster count ($k=3$ vs $k=4$), using BIC model selection over multi-start missing-data soft SBM EM.
+
+**Arms:**
+- `FULL`: BIC selection over $K \in \{3,4,5\}$ using multi-start missing-data soft SBM EM from 4 initializations ($S_1$ to $S_4$), using the selected $K$'s best fit.
+- `nb+B13`: Non-backtracking walker evidence with $B_{13}$ spectral $K=3$.
+- `rand+B13`: Random walker evidence with $B_{13}$ spectral $K=3$.
+- `FROZEN-k3`: Baseline using $B_{13}$ spectral $K=3$, $\text{dims}=2$, $R=0$ evaluated on the `FULL` walker's evidence.
+
+**Probe Set:** 24 pairs per seed (12 positive, 12 negative), yielding 960 probes per 40-seed block ($24 \times 40 = 960$), evaluated independently of the walk.
+
+**Gates:**
+1. **Primary carrying (`FULL` vs `nb+B13`):** Pooled score gap $\ge +40$ out of 960 probes AND exact one-sided binomial sign test $p = \sum_{k=W}^{n'} C(n',k) 0.5^{n'} \le 4598479 / 2^{40} \approx 4.182292 \times 10^{-6}$ over decided seeds ($n' = W + L$) with $W \ge 28$, AND exact sign-flip permutation $p < 0.01$.
+2. **Secondary K-transfer (`FULL` vs `FROZEN-k3`):** Pooled score gap $\ge +40$ out of 960 probes AND exact sign-flip permutation $p < 0.01$. No binomial sign-test floor is required.
+3. **Exact permutation check:** One-sided exact sign-flip DP over all $2^{40}$ sign flips, corroborated by exact-rational DP.
+4. **Rig check:** Pooled score gap $\text{nb+B13} - \text{rand+B13} > 0$ over the same 960 probes (failure voids the block).
+5. **Replication:** Calibration fires $\times 2$ bit-identical on fresh seeds 129001–129040; confirmation later fires $\times 2$ bit-identical on fresh seeds 130001–130040.
+
+---
+
+### 2. Adversarial Design Attack and Minimal Fixes
+
+- **Underspecified Model Selection Tie-Breaking**
+  - *Quote:* `"choose K minimizing BIC(K) = -2*LL(K) + (K*(K+1)/2) * ln(nObs)"`
+  - *Defect:* If two candidate $K$ values yield identical minimum BIC values, or if multiple initializations $S_1\dots S_4$ tie for maximum log-likelihood within a $K$, no deterministic tie-breaker is specified.
+  - *Fix:* Explicitly state: "If initializations tie on log-likelihood, select the lower index $S_i$. If values of $K$ tie on BIC, select the smaller $K$."
+
+- **Ambiguous Definition of `nObs` Edge-Pair Inclusion**
+  - *Quote:* `"nObs is the total count of unique evaluated room pairs in v3ObsPairs (rows with at least one visited endpoint; pairs with both endpoints unvisited are excluded entirely..."`
+  - *Defect:* It is unclear whether `nObs` counts only pairs that had an unblocked path/door checked, or all pairs where at least one room was entered during the walk. An implementer could compute sample size $n$ differently, altering the penalty factor $\ln(n_{\text{Obs}})$.
+  - *Fix:* Clarify whether `nObs` means the number of visited rooms times all other rooms, or unique physical door observations recorded.
+
+- **Binomial Sign Test Target $n'$ Shrinkage Vulnerability**
+  - *Quote:* `"over observed decided seeds n' = W + L against FIXED alpha 4598479/2^40 = 4.182292286714073e-6, AND W >= 28"`
+  - *Defect:* If ties occur ($T > 0$), $n' < 40$. Testing against a fixed alpha derived for $n'=40$ ($4598479 / 2^{40}$) means that if $n'$ shrinks (e.g., $n'=35$), requiring $W \ge 28$ yields a local alpha of $\sum_{k=28}^{35} C(35,k) 0.5^{35} \approx 0.000304$, which is nearly 100 times looser than the target alpha.
+  - *Fix:* Mandate that the threshold $p$-value be dynamically evaluated using $n' = W + L$ as the exponent: $p = \sum_{k=W}^{n'} C(n',k) 0.5^{n'} \le 4598479 / 2^{40}$.
+
+---
+
+### 3. Verification of Rigging, Seeds, Protocols, and Replication
+
+- **Agent Gaming:** The walk trajectory determines `v3ObsPairs`. Because `FULL` uses the walker's evidence to run model selection while `FROZEN-k3` uses the `FULL` walker's evidence passively, the agent cannot selectively hide evidence from one arm without affecting both. However, because the probe set is declared independently of the walk, the agent cannot game probe generation.
+- **Seed Cleanliness:** The calibration range (129001–129040) is strictly above the highest reported spent seed (128040) and skips all previously reserved unscored blocks (120001–120040, 123001–123040, 126001–126040, 128001–128040). Seeds are clean and mutually disjoint.
+- **Fair Comparisons:** `FROZEN-k3` is evaluated directly on the `FULL` walker's evidence, ensuring that differences stem strictly from model estimation and cluster count ($K$), not mismatched exploration histories.
+- **$\times 2$ Bit-Identical Execution:** The draft requires execution twice on two independent driver runs or environments, confirming identical output hashes before declaring a PASS.
+
+---
+
+### 4. Supportability of Claims and Claim Overreach
+
+The draft appropriately limits its formal claim scope in the text. However, two sentences contain minor overreach:
+
+1. **Overreach Sentence:**
+   - *Quote:* `"Standing owner order (2026-12-30/31): 'Lets continue with things until we pass 3B.' Filed after the report-only 3B v4 scan PASS... which licensed this predeclared calib draft at the same frozen bars."`
+   - *Analysis:* Claiming the scan "passed" all frozen gates is informal. The draft itself admits the scan was "report-only" and "set no bar." A report-only scan cannot formally "PASS" a gate; it merely meets the criteria informally.
+   - *Fix:* Change to: "Filed after the report-only 3B v4 scan met all gate criteria..."
+
+2. **Overreach Sentence:**
+   - *Quote:* `"The selected K's best fit is FULL's final group map."`
+   - *Analysis:* This implies the group map recovers true underlying clusters. In reality, it is merely an estimated parameter matrix used to predict probe pair connectivity.
+   - *Fix:* Change to: "The selected K's best fit forms FULL's final partition estimate for probe evaluation."
+
+---
+
+### 5. Verdict
+
+**NEEDS-FIXES**
+
+**Minimum Required Fixes Before Driver Build:**
+1. Specify explicit tie-breaking rules for equal BIC values across $K \in \{3,4,5\}$ and equal log-likelihood fits among initializations $S_1\dots S_4$.
+2. Formally define `nObs` down to the exact data structure iteration logic (whether it counts evaluated pairs or visited endpoints).
+3. Fix the sign-test gate rule to state explicitly that when ties occur ($n' < 40$), the evaluated $p$-value $P(\text{Binomial}(n', 0.5) \ge W)$ must remain $\le 4.182292 \times 10^{-6}$, preventing sign-test dilution under ties.
