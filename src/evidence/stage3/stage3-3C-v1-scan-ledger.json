@@ -1,0 +1,2706 @@
+{
+  "scope": "Stage 3C V1 SCAN (fresh seeds 131001-131040; x2 bit-identical; report-only, sets no bar; fires only after countersign naming this driver hash + separate fire order)",
+  "mode": "3C-V1-SCAN",
+  "seeds": [
+    131001,
+    131002,
+    131003,
+    131004,
+    131005,
+    131006,
+    131007,
+    131008,
+    131009,
+    131010,
+    131011,
+    131012,
+    131013,
+    131014,
+    131015,
+    131016,
+    131017,
+    131018,
+    131019,
+    131020,
+    131021,
+    131022,
+    131023,
+    131024,
+    131025,
+    131026,
+    131027,
+    131028,
+    131029,
+    131030,
+    131031,
+    131032,
+    131033,
+    131034,
+    131035,
+    131036,
+    131037,
+    131038,
+    131039,
+    131040
+  ],
+  "adjHash": "068a7f88",
+  "identityMatched": 120,
+  "spec": "GM0 48 rooms 3x16 adjHash 068a7f88; step-24 novel cluster of 16 rooms (IDs 48-63, p_in .22) attached by 3 seed-chosen doors to one existing cluster, no agent flag; wfB salt12 48 steps (stay-put fix inherited); (i) mouse-side structural-surprise flag s=seenNew-seenOld>=1 on entered post-intervention rooms at step 48, matched novel vs familiar, paired permutation and eligible-seed sign vs sham no-novel control; (ii) adaptive-k BIC K in {3,4,5} 4-start EM (lambda=10,R=8) vs FROZEN k3 / RESET on 24 post-novel probes/seed; (iii) 8-move window steps 40-47 novelty-directed frontier policy (shortest observed path to frontier rooms adjacent to step-40 flagged rooms) vs plain frozen wfB control, driven only by its own step-40 surprise flags and no cue in observations; artifact-only auditor keep/retire at step 48",
+  "selectedKDistribution": {
+    "4": 39,
+    "5": 1
+  },
+  "emMode": "soft-SBM-EM-missing-data",
+  "emIterations": 8,
+  "emPriorStrength": 10,
+  "multiStarts": 4,
+  "modelSelection": "BIC-on-observed-door-LL",
+  "replication": "x2-bit-identical",
+  "bitIdentical": true,
+  "surpriseCut": 1,
+  "detectStep": 40,
+  "windowStart": 40,
+  "windowMoves": 8,
+  "rows": [
+    {
+      "seed": 131001,
+      "attachedCluster": 2,
+      "attachmentDoors": [
+        [
+          52,
+          36
+        ],
+        [
+          55,
+          39
+        ],
+        [
+          60,
+          33
+        ]
+      ],
+      "novelInternalDoors": 31,
+      "enteredFull": 60,
+      "selectedK": 4,
+      "selectedKReset": 3,
+      "detection": {
+        "novelSupply": 14,
+        "familiarSupply": 1,
+        "m": 1,
+        "novelFlag48": 0,
+        "familiarFlag48": 0,
+        "rateNovel48": 0,
+        "rateFamiliar48": 0,
+        "shamRooms": 4,
+        "shamFlag": 0,
+        "shamRate": 0,
+        "flaggedRoomsAt40": 6,
+        "flaggedFrontierAt40": 14,
+        "auditor": {
+          "flagged": 6,
+          "keep": 2,
+          "retire": 4
+        }
+      },
+      "revision": {
+        "FULL": 1,
+        "FROZEN_K3": 0.9583333333333334,
+        "RESET": 0.8333333333333334,
+        "NB_BIC": 0.625,
+        "RAND_BIC": 0.7083333333333334,
+        "NB_B13": 0.5,
+        "RAND_B13": 0.5,
+        "diffFullFrozen": 0.04166666666666663,
+        "diffFullReset": 0.16666666666666663,
+        "diffNbRandBic": -0.08333333333333337,
+        "diffNbRandK3": 0
+      },
+      "invention": {
+        "FULL": 3,
+        "FROZEN": 3,
+        "NB": 1,
+        "RAND": 2,
+        "diffFullFrozen": 0,
+        "diffNbRand": -1,
+        "familiarFull": 0,
+        "familiarFrozen": 0
+      }
+    },
+    {
+      "seed": 131002,
+      "attachedCluster": 2,
+      "attachmentDoors": [
+        [
+          60,
+          44
+        ],
+        [
+          61,
+          34
+        ],
+        [
+          62,
+          45
+        ]
+      ],
+      "novelInternalDoors": 27,
+      "enteredFull": 47,
+      "selectedK": 4,
+      "selectedKReset": 4,
+      "detection": {
+        "novelSupply": 0,
+        "familiarSupply": 5,
+        "m": 0,
+        "novelFlag48": 0,
+        "familiarFlag48": 0,
+        "rateNovel48": null,
+        "rateFamiliar48": null,
+        "shamRooms": 5,
+        "shamFlag": 0,
+        "shamRate": 0,
+        "flaggedRoomsAt40": 0,
+        "flaggedFrontierAt40": 0,
+        "auditor": {
+          "flagged": 0,
+          "keep": 0,
+          "retire": 0
+        }
+      },
+      "revision": {
+        "FULL": 0.9583333333333334,
+        "FROZEN_K3": 0.5,
+        "RESET": 0.8333333333333334,
+        "NB_BIC": 0.7083333333333334,
+        "RAND_BIC": 0.6666666666666666,
+        "NB_B13": 0.5,
+        "RAND_B13": 0.5,
+        "diffFullFrozen": 0.45833333333333337,
+        "diffFullReset": 0.125,
+        "diffNbRandBic": 0.04166666666666674,
+        "diffNbRandK3": 0
+      },
+      "invention": {
+        "FULL": 0,
+        "FROZEN": 0,
+        "NB": 0,
+        "RAND": 0,
+        "diffFullFrozen": 0,
+        "diffNbRand": 0,
+        "familiarFull": 5,
+        "familiarFrozen": 5
+      }
+    },
+    {
+      "seed": 131003,
+      "attachedCluster": 0,
+      "attachmentDoors": [
+        [
+          49,
+          15
+        ],
+        [
+          53,
+          0
+        ],
+        [
+          60,
+          12
+        ]
+      ],
+      "novelInternalDoors": 24,
+      "enteredFull": 47,
+      "selectedK": 4,
+      "selectedKReset": 4,
+      "detection": {
+        "novelSupply": 0,
+        "familiarSupply": 5,
+        "m": 0,
+        "novelFlag48": 0,
+        "familiarFlag48": 0,
+        "rateNovel48": null,
+        "rateFamiliar48": null,
+        "shamRooms": 5,
+        "shamFlag": 0,
+        "shamRate": 0,
+        "flaggedRoomsAt40": 0,
+        "flaggedFrontierAt40": 0,
+        "auditor": {
+          "flagged": 0,
+          "keep": 0,
+          "retire": 0
+        }
+      },
+      "revision": {
+        "FULL": 0.875,
+        "FROZEN_K3": 0.5,
+        "RESET": 0.625,
+        "NB_BIC": 0.75,
+        "RAND_BIC": 0.875,
+        "NB_B13": 0.5833333333333334,
+        "RAND_B13": 0.5,
+        "diffFullFrozen": 0.375,
+        "diffFullReset": 0.25,
+        "diffNbRandBic": -0.125,
+        "diffNbRandK3": 0.08333333333333337
+      },
+      "invention": {
+        "FULL": 0,
+        "FROZEN": 0,
+        "NB": 0,
+        "RAND": 0,
+        "diffFullFrozen": 0,
+        "diffNbRand": 0,
+        "familiarFull": 5,
+        "familiarFrozen": 5
+      }
+    },
+    {
+      "seed": 131004,
+      "attachedCluster": 1,
+      "attachmentDoors": [
+        [
+          48,
+          26
+        ],
+        [
+          52,
+          28
+        ],
+        [
+          60,
+          30
+        ]
+      ],
+      "novelInternalDoors": 26,
+      "enteredFull": 49,
+      "selectedK": 4,
+      "selectedKReset": 3,
+      "detection": {
+        "novelSupply": 0,
+        "familiarSupply": 10,
+        "m": 0,
+        "novelFlag48": 0,
+        "familiarFlag48": 0,
+        "rateNovel48": null,
+        "rateFamiliar48": null,
+        "shamRooms": 10,
+        "shamFlag": 1,
+        "shamRate": 0.1,
+        "flaggedRoomsAt40": 1,
+        "flaggedFrontierAt40": 6,
+        "auditor": {
+          "flagged": 1,
+          "keep": 0,
+          "retire": 1
+        }
+      },
+      "revision": {
+        "FULL": 0.6666666666666666,
+        "FROZEN_K3": 0.2916666666666667,
+        "RESET": 0.6666666666666666,
+        "NB_BIC": 0.75,
+        "RAND_BIC": 0.9166666666666666,
+        "NB_B13": 0.2916666666666667,
+        "RAND_B13": 0.5,
+        "diffFullFrozen": 0.37499999999999994,
+        "diffFullReset": 0,
+        "diffNbRandBic": -0.16666666666666663,
+        "diffNbRandK3": -0.20833333333333331
+      },
+      "invention": {
+        "FULL": 0,
+        "FROZEN": 0,
+        "NB": 0,
+        "RAND": 0,
+        "diffFullFrozen": 0,
+        "diffNbRand": 0,
+        "familiarFull": 3,
+        "familiarFrozen": 5
+      }
+    },
+    {
+      "seed": 131005,
+      "attachedCluster": 2,
+      "attachmentDoors": [
+        [
+          49,
+          32
+        ],
+        [
+          59,
+          39
+        ],
+        [
+          62,
+          44
+        ]
+      ],
+      "novelInternalDoors": 19,
+      "enteredFull": 50,
+      "selectedK": 4,
+      "selectedKReset": 3,
+      "detection": {
+        "novelSupply": 0,
+        "familiarSupply": 11,
+        "m": 0,
+        "novelFlag48": 0,
+        "familiarFlag48": 0,
+        "rateNovel48": null,
+        "rateFamiliar48": null,
+        "shamRooms": 11,
+        "shamFlag": 1,
+        "shamRate": 0.09090909090909091,
+        "flaggedRoomsAt40": 0,
+        "flaggedFrontierAt40": 0,
+        "auditor": {
+          "flagged": 0,
+          "keep": 0,
+          "retire": 0
+        }
+      },
+      "revision": {
+        "FULL": 0.5416666666666666,
+        "FROZEN_K3": 0.2916666666666667,
+        "RESET": 0.5416666666666666,
+        "NB_BIC": 0.5416666666666666,
+        "RAND_BIC": 0.7083333333333334,
+        "NB_B13": 0.3333333333333333,
+        "RAND_B13": 0.5,
+        "diffFullFrozen": 0.24999999999999994,
+        "diffFullReset": 0,
+        "diffNbRandBic": -0.16666666666666674,
+        "diffNbRandK3": -0.16666666666666669
+      },
+      "invention": {
+        "FULL": 0,
+        "FROZEN": 0,
+        "NB": 7,
+        "RAND": 0,
+        "diffFullFrozen": 0,
+        "diffNbRand": 7,
+        "familiarFull": 6,
+        "familiarFrozen": 6
+      }
+    },
+    {
+      "seed": 131006,
+      "attachedCluster": 1,
+      "attachmentDoors": [
+        [
+          51,
+          28
+        ],
+        [
+          60,
+          21
+        ],
+        [
+          61,
+          25
+        ]
+      ],
+      "novelInternalDoors": 29,
+      "enteredFull": 47,
+      "selectedK": 4,
+      "selectedKReset": 4,
+      "detection": {
+        "novelSupply": 0,
+        "familiarSupply": 4,
+        "m": 0,
+        "novelFlag48": 0,
+        "familiarFlag48": 0,
+        "rateNovel48": null,
+        "rateFamiliar48": null,
+        "shamRooms": 4,
+        "shamFlag": 0,
+        "shamRate": 0,
+        "flaggedRoomsAt40": 0,
+        "flaggedFrontierAt40": 0,
+        "auditor": {
+          "flagged": 0,
+          "keep": 0,
+          "retire": 0
+        }
+      },
+      "revision": {
+        "FULL": 1,
+        "FROZEN_K3": 0.5,
+        "RESET": 0.6666666666666666,
+        "NB_BIC": 0.75,
+        "RAND_BIC": 1,
+        "NB_B13": 0.75,
+        "RAND_B13": 0.5,
+        "diffFullFrozen": 0.5,
+        "diffFullReset": 0.33333333333333337,
+        "diffNbRandBic": -0.25,
+        "diffNbRandK3": 0.25
+      },
+      "invention": {
+        "FULL": 0,
+        "FROZEN": 0,
+        "NB": 0,
+        "RAND": 0,
+        "diffFullFrozen": 0,
+        "diffNbRand": 0,
+        "familiarFull": 7,
+        "familiarFrozen": 7
+      }
+    },
+    {
+      "seed": 131007,
+      "attachedCluster": 1,
+      "attachmentDoors": [
+        [
+          55,
+          20
+        ],
+        [
+          59,
+          17
+        ],
+        [
+          61,
+          23
+        ]
+      ],
+      "novelInternalDoors": 31,
+      "enteredFull": 59,
+      "selectedK": 4,
+      "selectedKReset": 3,
+      "detection": {
+        "novelSupply": 10,
+        "familiarSupply": 3,
+        "m": 3,
+        "novelFlag48": 1,
+        "familiarFlag48": 0,
+        "rateNovel48": 0.3333333333333333,
+        "rateFamiliar48": 0,
+        "shamRooms": 6,
+        "shamFlag": 0,
+        "shamRate": 0,
+        "flaggedRoomsAt40": 1,
+        "flaggedFrontierAt40": 4,
+        "auditor": {
+          "flagged": 1,
+          "keep": 0,
+          "retire": 1
+        }
+      },
+      "revision": {
+        "FULL": 1,
+        "FROZEN_K3": 0.9583333333333334,
+        "RESET": 1,
+        "NB_BIC": 0.7083333333333334,
+        "RAND_BIC": 0.9583333333333334,
+        "NB_B13": 0.5,
+        "RAND_B13": 0.625,
+        "diffFullFrozen": 0.04166666666666663,
+        "diffFullReset": 0,
+        "diffNbRandBic": -0.25,
+        "diffNbRandK3": -0.125
+      },
+      "invention": {
+        "FULL": 8,
+        "FROZEN": 8,
+        "NB": 8,
+        "RAND": 5,
+        "diffFullFrozen": 0,
+        "diffNbRand": 3,
+        "familiarFull": 0,
+        "familiarFrozen": 0
+      }
+    },
+    {
+      "seed": 131008,
+      "attachedCluster": 2,
+      "attachmentDoors": [
+        [
+          53,
+          45
+        ],
+        [
+          54,
+          39
+        ],
+        [
+          60,
+          40
+        ]
+      ],
+      "novelInternalDoors": 30,
+      "enteredFull": 57,
+      "selectedK": 4,
+      "selectedKReset": 4,
+      "detection": {
+        "novelSupply": 6,
+        "familiarSupply": 7,
+        "m": 6,
+        "novelFlag48": 4,
+        "familiarFlag48": 0,
+        "rateNovel48": 0.6666666666666666,
+        "rateFamiliar48": 0,
+        "shamRooms": 11,
+        "shamFlag": 1,
+        "shamRate": 0.09090909090909091,
+        "flaggedRoomsAt40": 0,
+        "flaggedFrontierAt40": 0,
+        "auditor": {
+          "flagged": 0,
+          "keep": 0,
+          "retire": 0
+        }
+      },
+      "revision": {
+        "FULL": 0.8333333333333334,
+        "FROZEN_K3": 0.6666666666666666,
+        "RESET": 0.8333333333333334,
+        "NB_BIC": 1,
+        "RAND_BIC": 0.875,
+        "NB_B13": 1,
+        "RAND_B13": 0.7916666666666666,
+        "diffFullFrozen": 0.16666666666666674,
+        "diffFullReset": 0,
+        "diffNbRandBic": 0.125,
+        "diffNbRandK3": 0.20833333333333337
+      },
+      "invention": {
+        "FULL": 6,
+        "FROZEN": 6,
+        "NB": 0,
+        "RAND": 0,
+        "diffFullFrozen": 0,
+        "diffNbRand": 0,
+        "familiarFull": 1,
+        "familiarFrozen": 1
+      }
+    },
+    {
+      "seed": 131009,
+      "attachedCluster": 1,
+      "attachmentDoors": [
+        [
+          53,
+          16
+        ],
+        [
+          60,
+          29
+        ],
+        [
+          62,
+          25
+        ]
+      ],
+      "novelInternalDoors": 30,
+      "enteredFull": 47,
+      "selectedK": 4,
+      "selectedKReset": 4,
+      "detection": {
+        "novelSupply": 0,
+        "familiarSupply": 4,
+        "m": 0,
+        "novelFlag48": 0,
+        "familiarFlag48": 0,
+        "rateNovel48": null,
+        "rateFamiliar48": null,
+        "shamRooms": 4,
+        "shamFlag": 0,
+        "shamRate": 0,
+        "flaggedRoomsAt40": 0,
+        "flaggedFrontierAt40": 0,
+        "auditor": {
+          "flagged": 0,
+          "keep": 0,
+          "retire": 0
+        }
+      },
+      "revision": {
+        "FULL": 1,
+        "FROZEN_K3": 0.5,
+        "RESET": 0.6666666666666666,
+        "NB_BIC": 0.9166666666666666,
+        "RAND_BIC": 1,
+        "NB_B13": 0.4166666666666667,
+        "RAND_B13": 0.5,
+        "diffFullFrozen": 0.5,
+        "diffFullReset": 0.33333333333333337,
+        "diffNbRandBic": -0.08333333333333337,
+        "diffNbRandK3": -0.08333333333333331
+      },
+      "invention": {
+        "FULL": 0,
+        "FROZEN": 0,
+        "NB": 0,
+        "RAND": 0,
+        "diffFullFrozen": 0,
+        "diffNbRand": 0,
+        "familiarFull": 7,
+        "familiarFrozen": 7
+      }
+    },
+    {
+      "seed": 131010,
+      "attachedCluster": 1,
+      "attachmentDoors": [
+        [
+          54,
+          25
+        ],
+        [
+          58,
+          21
+        ],
+        [
+          59,
+          27
+        ]
+      ],
+      "novelInternalDoors": 31,
+      "enteredFull": 56,
+      "selectedK": 4,
+      "selectedKReset": 4,
+      "detection": {
+        "novelSupply": 16,
+        "familiarSupply": 0,
+        "m": 0,
+        "novelFlag48": 0,
+        "familiarFlag48": 0,
+        "rateNovel48": null,
+        "rateFamiliar48": null,
+        "shamRooms": 3,
+        "shamFlag": 0,
+        "shamRate": 0,
+        "flaggedRoomsAt40": 5,
+        "flaggedFrontierAt40": 14,
+        "auditor": {
+          "flagged": 5,
+          "keep": 1,
+          "retire": 4
+        }
+      },
+      "revision": {
+        "FULL": 1,
+        "FROZEN_K3": 1,
+        "RESET": 0.9166666666666666,
+        "NB_BIC": 1,
+        "RAND_BIC": 0.875,
+        "NB_B13": 0.5,
+        "RAND_B13": 0.4166666666666667,
+        "diffFullFrozen": 0,
+        "diffFullReset": 0.08333333333333337,
+        "diffNbRandBic": 0.125,
+        "diffNbRandK3": 0.08333333333333331
+      },
+      "invention": {
+        "FULL": 5,
+        "FROZEN": 5,
+        "NB": 3,
+        "RAND": 2,
+        "diffFullFrozen": 0,
+        "diffNbRand": 1,
+        "familiarFull": 0,
+        "familiarFrozen": 0
+      }
+    },
+    {
+      "seed": 131011,
+      "attachedCluster": 1,
+      "attachmentDoors": [
+        [
+          51,
+          20
+        ],
+        [
+          58,
+          28
+        ],
+        [
+          62,
+          17
+        ]
+      ],
+      "novelInternalDoors": 28,
+      "enteredFull": 59,
+      "selectedK": 4,
+      "selectedKReset": 3,
+      "detection": {
+        "novelSupply": 10,
+        "familiarSupply": 2,
+        "m": 2,
+        "novelFlag48": 1,
+        "familiarFlag48": 0,
+        "rateNovel48": 0.5,
+        "rateFamiliar48": 0,
+        "shamRooms": 5,
+        "shamFlag": 0,
+        "shamRate": 0,
+        "flaggedRoomsAt40": 2,
+        "flaggedFrontierAt40": 4,
+        "auditor": {
+          "flagged": 2,
+          "keep": 0,
+          "retire": 2
+        }
+      },
+      "revision": {
+        "FULL": 0.9583333333333334,
+        "FROZEN_K3": 0.75,
+        "RESET": 0.9583333333333334,
+        "NB_BIC": 1,
+        "RAND_BIC": 0.9583333333333334,
+        "NB_B13": 0.5,
+        "RAND_B13": 0.4583333333333333,
+        "diffFullFrozen": 0.20833333333333337,
+        "diffFullReset": 0,
+        "diffNbRandBic": 0.04166666666666663,
+        "diffNbRandK3": 0.041666666666666685
+      },
+      "invention": {
+        "FULL": 5,
+        "FROZEN": 6,
+        "NB": 5,
+        "RAND": 0,
+        "diffFullFrozen": -1,
+        "diffNbRand": 5,
+        "familiarFull": 0,
+        "familiarFrozen": 0
+      }
+    },
+    {
+      "seed": 131012,
+      "attachedCluster": 0,
+      "attachmentDoors": [
+        [
+          50,
+          1
+        ],
+        [
+          52,
+          4
+        ],
+        [
+          55,
+          7
+        ]
+      ],
+      "novelInternalDoors": 24,
+      "enteredFull": 47,
+      "selectedK": 4,
+      "selectedKReset": 3,
+      "detection": {
+        "novelSupply": 0,
+        "familiarSupply": 6,
+        "m": 0,
+        "novelFlag48": 0,
+        "familiarFlag48": 0,
+        "rateNovel48": null,
+        "rateFamiliar48": null,
+        "shamRooms": 6,
+        "shamFlag": 0,
+        "shamRate": 0,
+        "flaggedRoomsAt40": 0,
+        "flaggedFrontierAt40": 0,
+        "auditor": {
+          "flagged": 0,
+          "keep": 0,
+          "retire": 0
+        }
+      },
+      "revision": {
+        "FULL": 0.9166666666666666,
+        "FROZEN_K3": 0.5,
+        "RESET": 0.5416666666666666,
+        "NB_BIC": 0.9583333333333334,
+        "RAND_BIC": 0.9583333333333334,
+        "NB_B13": 0.5833333333333334,
+        "RAND_B13": 0.5,
+        "diffFullFrozen": 0.41666666666666663,
+        "diffFullReset": 0.375,
+        "diffNbRandBic": 0,
+        "diffNbRandK3": 0.08333333333333337
+      },
+      "invention": {
+        "FULL": 0,
+        "FROZEN": 0,
+        "NB": 0,
+        "RAND": 0,
+        "diffFullFrozen": 0,
+        "diffNbRand": 0,
+        "familiarFull": 5,
+        "familiarFrozen": 5
+      }
+    },
+    {
+      "seed": 131013,
+      "attachedCluster": 1,
+      "attachmentDoors": [
+        [
+          52,
+          25
+        ],
+        [
+          58,
+          16
+        ],
+        [
+          63,
+          30
+        ]
+      ],
+      "novelInternalDoors": 26,
+      "enteredFull": 46,
+      "selectedK": 4,
+      "selectedKReset": 3,
+      "detection": {
+        "novelSupply": 0,
+        "familiarSupply": 4,
+        "m": 0,
+        "novelFlag48": 0,
+        "familiarFlag48": 0,
+        "rateNovel48": null,
+        "rateFamiliar48": null,
+        "shamRooms": 4,
+        "shamFlag": 0,
+        "shamRate": 0,
+        "flaggedRoomsAt40": 0,
+        "flaggedFrontierAt40": 0,
+        "auditor": {
+          "flagged": 0,
+          "keep": 0,
+          "retire": 0
+        }
+      },
+      "revision": {
+        "FULL": 1,
+        "FROZEN_K3": 0.5,
+        "RESET": 0.8333333333333334,
+        "NB_BIC": 0.875,
+        "RAND_BIC": 0.7083333333333334,
+        "NB_B13": 0.4166666666666667,
+        "RAND_B13": 0.3333333333333333,
+        "diffFullFrozen": 0.5,
+        "diffFullReset": 0.16666666666666663,
+        "diffNbRandBic": 0.16666666666666663,
+        "diffNbRandK3": 0.08333333333333337
+      },
+      "invention": {
+        "FULL": 0,
+        "FROZEN": 0,
+        "NB": 0,
+        "RAND": 0,
+        "diffFullFrozen": 0,
+        "diffNbRand": 0,
+        "familiarFull": 8,
+        "familiarFrozen": 8
+      }
+    },
+    {
+      "seed": 131014,
+      "attachedCluster": 1,
+      "attachmentDoors": [
+        [
+          54,
+          22
+        ],
+        [
+          56,
+          29
+        ],
+        [
+          57,
+          17
+        ]
+      ],
+      "novelInternalDoors": 32,
+      "enteredFull": 53,
+      "selectedK": 4,
+      "selectedKReset": 4,
+      "detection": {
+        "novelSupply": 2,
+        "familiarSupply": 3,
+        "m": 2,
+        "novelFlag48": 1,
+        "familiarFlag48": 0,
+        "rateNovel48": 0.5,
+        "rateFamiliar48": 0,
+        "shamRooms": 3,
+        "shamFlag": 0,
+        "shamRate": 0,
+        "flaggedRoomsAt40": 0,
+        "flaggedFrontierAt40": 0,
+        "auditor": {
+          "flagged": 0,
+          "keep": 0,
+          "retire": 0
+        }
+      },
+      "revision": {
+        "FULL": 1,
+        "FROZEN_K3": 0.375,
+        "RESET": 1,
+        "NB_BIC": 0.7916666666666666,
+        "RAND_BIC": 0.4583333333333333,
+        "NB_B13": 0.5,
+        "RAND_B13": 0.5416666666666666,
+        "diffFullFrozen": 0.625,
+        "diffFullReset": 0,
+        "diffNbRandBic": 0.3333333333333333,
+        "diffNbRandK3": -0.04166666666666663
+      },
+      "invention": {
+        "FULL": 2,
+        "FROZEN": 2,
+        "NB": 3,
+        "RAND": 0,
+        "diffFullFrozen": 0,
+        "diffNbRand": 3,
+        "familiarFull": 5,
+        "familiarFrozen": 5
+      }
+    },
+    {
+      "seed": 131015,
+      "attachedCluster": 2,
+      "attachmentDoors": [
+        [
+          55,
+          36
+        ],
+        [
+          60,
+          45
+        ],
+        [
+          62,
+          33
+        ]
+      ],
+      "novelInternalDoors": 23,
+      "enteredFull": 62,
+      "selectedK": 4,
+      "selectedKReset": 3,
+      "detection": {
+        "novelSupply": 14,
+        "familiarSupply": 1,
+        "m": 1,
+        "novelFlag48": 0,
+        "familiarFlag48": 0,
+        "rateNovel48": 0,
+        "rateFamiliar48": 0,
+        "shamRooms": 3,
+        "shamFlag": 0,
+        "shamRate": 0,
+        "flaggedRoomsAt40": 4,
+        "flaggedFrontierAt40": 14,
+        "auditor": {
+          "flagged": 4,
+          "keep": 1,
+          "retire": 3
+        }
+      },
+      "revision": {
+        "FULL": 1,
+        "FROZEN_K3": 1,
+        "RESET": 1,
+        "NB_BIC": 0.75,
+        "RAND_BIC": 0.9583333333333334,
+        "NB_B13": 0.5,
+        "RAND_B13": 0.4166666666666667,
+        "diffFullFrozen": 0,
+        "diffFullReset": 0,
+        "diffNbRandBic": -0.20833333333333337,
+        "diffNbRandK3": 0.08333333333333331
+      },
+      "invention": {
+        "FULL": 4,
+        "FROZEN": 5,
+        "NB": 4,
+        "RAND": 5,
+        "diffFullFrozen": -1,
+        "diffNbRand": -1,
+        "familiarFull": 0,
+        "familiarFrozen": 0
+      }
+    },
+    {
+      "seed": 131016,
+      "attachedCluster": 0,
+      "attachmentDoors": [
+        [
+          48,
+          1
+        ],
+        [
+          53,
+          10
+        ],
+        [
+          63,
+          5
+        ]
+      ],
+      "novelInternalDoors": 24,
+      "enteredFull": 48,
+      "selectedK": 4,
+      "selectedKReset": 4,
+      "detection": {
+        "novelSupply": 0,
+        "familiarSupply": 5,
+        "m": 0,
+        "novelFlag48": 0,
+        "familiarFlag48": 0,
+        "rateNovel48": null,
+        "rateFamiliar48": null,
+        "shamRooms": 5,
+        "shamFlag": 0,
+        "shamRate": 0,
+        "flaggedRoomsAt40": 0,
+        "flaggedFrontierAt40": 0,
+        "auditor": {
+          "flagged": 0,
+          "keep": 0,
+          "retire": 0
+        }
+      },
+      "revision": {
+        "FULL": 0.625,
+        "FROZEN_K3": 0.4166666666666667,
+        "RESET": 0.7083333333333334,
+        "NB_BIC": 0.75,
+        "RAND_BIC": 0.625,
+        "NB_B13": 0.5,
+        "RAND_B13": 0.4166666666666667,
+        "diffFullFrozen": 0.20833333333333331,
+        "diffFullReset": -0.08333333333333337,
+        "diffNbRandBic": 0.125,
+        "diffNbRandK3": 0.08333333333333331
+      },
+      "invention": {
+        "FULL": 0,
+        "FROZEN": 0,
+        "NB": 0,
+        "RAND": 0,
+        "diffFullFrozen": 0,
+        "diffNbRand": 0,
+        "familiarFull": 6,
+        "familiarFrozen": 6
+      }
+    },
+    {
+      "seed": 131017,
+      "attachedCluster": 2,
+      "attachmentDoors": [
+        [
+          48,
+          43
+        ],
+        [
+          49,
+          39
+        ],
+        [
+          63,
+          34
+        ]
+      ],
+      "novelInternalDoors": 22,
+      "enteredFull": 61,
+      "selectedK": 4,
+      "selectedKReset": 3,
+      "detection": {
+        "novelSupply": 11,
+        "familiarSupply": 1,
+        "m": 1,
+        "novelFlag48": 1,
+        "familiarFlag48": 0,
+        "rateNovel48": 1,
+        "rateFamiliar48": 0,
+        "shamRooms": 2,
+        "shamFlag": 0,
+        "shamRate": 0,
+        "flaggedRoomsAt40": 2,
+        "flaggedFrontierAt40": 9,
+        "auditor": {
+          "flagged": 2,
+          "keep": 0,
+          "retire": 2
+        }
+      },
+      "revision": {
+        "FULL": 0.9583333333333334,
+        "FROZEN_K3": 0.8333333333333334,
+        "RESET": 0.7916666666666666,
+        "NB_BIC": 0.9583333333333334,
+        "RAND_BIC": 0.9583333333333334,
+        "NB_B13": 0.7916666666666666,
+        "RAND_B13": 0.5,
+        "diffFullFrozen": 0.125,
+        "diffFullReset": 0.16666666666666674,
+        "diffNbRandBic": 0,
+        "diffNbRandK3": 0.29166666666666663
+      },
+      "invention": {
+        "FULL": 3,
+        "FROZEN": 0,
+        "NB": 0,
+        "RAND": 0,
+        "diffFullFrozen": 3,
+        "diffNbRand": 0,
+        "familiarFull": 0,
+        "familiarFrozen": 8
+      }
+    },
+    {
+      "seed": 131018,
+      "attachedCluster": 2,
+      "attachmentDoors": [
+        [
+          48,
+          35
+        ],
+        [
+          52,
+          37
+        ],
+        [
+          62,
+          40
+        ]
+      ],
+      "novelInternalDoors": 29,
+      "enteredFull": 55,
+      "selectedK": 4,
+      "selectedKReset": 4,
+      "detection": {
+        "novelSupply": 6,
+        "familiarSupply": 7,
+        "m": 6,
+        "novelFlag48": 3,
+        "familiarFlag48": 0,
+        "rateNovel48": 0.5,
+        "rateFamiliar48": 0,
+        "shamRooms": 11,
+        "shamFlag": 1,
+        "shamRate": 0.09090909090909091,
+        "flaggedRoomsAt40": 0,
+        "flaggedFrontierAt40": 0,
+        "auditor": {
+          "flagged": 0,
+          "keep": 0,
+          "retire": 0
+        }
+      },
+      "revision": {
+        "FULL": 0.8333333333333334,
+        "FROZEN_K3": 0.6666666666666666,
+        "RESET": 0.875,
+        "NB_BIC": 0.5,
+        "RAND_BIC": 0.7916666666666666,
+        "NB_B13": 0.5,
+        "RAND_B13": 0.375,
+        "diffFullFrozen": 0.16666666666666674,
+        "diffFullReset": -0.04166666666666663,
+        "diffNbRandBic": -0.29166666666666663,
+        "diffNbRandK3": 0.125
+      },
+      "invention": {
+        "FULL": 6,
+        "FROZEN": 6,
+        "NB": 0,
+        "RAND": 0,
+        "diffFullFrozen": 0,
+        "diffNbRand": 0,
+        "familiarFull": 1,
+        "familiarFrozen": 1
+      }
+    },
+    {
+      "seed": 131019,
+      "attachedCluster": 0,
+      "attachmentDoors": [
+        [
+          52,
+          12
+        ],
+        [
+          54,
+          15
+        ],
+        [
+          60,
+          9
+        ]
+      ],
+      "novelInternalDoors": 28,
+      "enteredFull": 48,
+      "selectedK": 4,
+      "selectedKReset": 3,
+      "detection": {
+        "novelSupply": 0,
+        "familiarSupply": 12,
+        "m": 0,
+        "novelFlag48": 0,
+        "familiarFlag48": 0,
+        "rateNovel48": null,
+        "rateFamiliar48": null,
+        "shamRooms": 12,
+        "shamFlag": 0,
+        "shamRate": 0,
+        "flaggedRoomsAt40": 0,
+        "flaggedFrontierAt40": 0,
+        "auditor": {
+          "flagged": 0,
+          "keep": 0,
+          "retire": 0
+        }
+      },
+      "revision": {
+        "FULL": 0.875,
+        "FROZEN_K3": 0.5,
+        "RESET": 0.625,
+        "NB_BIC": 0.8333333333333334,
+        "RAND_BIC": 0.875,
+        "NB_B13": 0.5,
+        "RAND_B13": 0.5,
+        "diffFullFrozen": 0.375,
+        "diffFullReset": 0.25,
+        "diffNbRandBic": -0.04166666666666663,
+        "diffNbRandK3": 0
+      },
+      "invention": {
+        "FULL": 0,
+        "FROZEN": 0,
+        "NB": 0,
+        "RAND": 0,
+        "diffFullFrozen": 0,
+        "diffNbRand": 0,
+        "familiarFull": 5,
+        "familiarFrozen": 5
+      }
+    },
+    {
+      "seed": 131020,
+      "attachedCluster": 2,
+      "attachmentDoors": [
+        [
+          51,
+          38
+        ],
+        [
+          57,
+          46
+        ],
+        [
+          59,
+          32
+        ]
+      ],
+      "novelInternalDoors": 28,
+      "enteredFull": 59,
+      "selectedK": 4,
+      "selectedKReset": 3,
+      "detection": {
+        "novelSupply": 5,
+        "familiarSupply": 7,
+        "m": 5,
+        "novelFlag48": 4,
+        "familiarFlag48": 0,
+        "rateNovel48": 0.8,
+        "rateFamiliar48": 0,
+        "shamRooms": 8,
+        "shamFlag": 0,
+        "shamRate": 0,
+        "flaggedRoomsAt40": 0,
+        "flaggedFrontierAt40": 0,
+        "auditor": {
+          "flagged": 0,
+          "keep": 0,
+          "retire": 0
+        }
+      },
+      "revision": {
+        "FULL": 0.7916666666666666,
+        "FROZEN_K3": 0.625,
+        "RESET": 0.8333333333333334,
+        "NB_BIC": 0.875,
+        "RAND_BIC": 0.7083333333333334,
+        "NB_B13": 0.375,
+        "RAND_B13": 0.5,
+        "diffFullFrozen": 0.16666666666666663,
+        "diffFullReset": -0.04166666666666674,
+        "diffNbRandBic": 0.16666666666666663,
+        "diffNbRandK3": -0.125
+      },
+      "invention": {
+        "FULL": 5,
+        "FROZEN": 5,
+        "NB": 0,
+        "RAND": 0,
+        "diffFullFrozen": 0,
+        "diffNbRand": 0,
+        "familiarFull": 2,
+        "familiarFrozen": 2
+      }
+    },
+    {
+      "seed": 131021,
+      "attachedCluster": 1,
+      "attachmentDoors": [
+        [
+          54,
+          20
+        ],
+        [
+          56,
+          29
+        ],
+        [
+          61,
+          17
+        ]
+      ],
+      "novelInternalDoors": 19,
+      "enteredFull": 48,
+      "selectedK": 4,
+      "selectedKReset": 3,
+      "detection": {
+        "novelSupply": 0,
+        "familiarSupply": 10,
+        "m": 0,
+        "novelFlag48": 0,
+        "familiarFlag48": 0,
+        "rateNovel48": null,
+        "rateFamiliar48": null,
+        "shamRooms": 10,
+        "shamFlag": 1,
+        "shamRate": 0.1,
+        "flaggedRoomsAt40": 1,
+        "flaggedFrontierAt40": 5,
+        "auditor": {
+          "flagged": 1,
+          "keep": 0,
+          "retire": 1
+        }
+      },
+      "revision": {
+        "FULL": 0.75,
+        "FROZEN_K3": 0.4166666666666667,
+        "RESET": 0.75,
+        "NB_BIC": 0.875,
+        "RAND_BIC": 0.9583333333333334,
+        "NB_B13": 0.5,
+        "RAND_B13": 0.5,
+        "diffFullFrozen": 0.3333333333333333,
+        "diffFullReset": 0,
+        "diffNbRandBic": -0.08333333333333337,
+        "diffNbRandK3": 0
+      },
+      "invention": {
+        "FULL": 0,
+        "FROZEN": 0,
+        "NB": 0,
+        "RAND": 0,
+        "diffFullFrozen": 0,
+        "diffNbRand": 0,
+        "familiarFull": 4,
+        "familiarFrozen": 5
+      }
+    },
+    {
+      "seed": 131022,
+      "attachedCluster": 1,
+      "attachmentDoors": [
+        [
+          50,
+          23
+        ],
+        [
+          54,
+          18
+        ],
+        [
+          58,
+          19
+        ]
+      ],
+      "novelInternalDoors": 29,
+      "enteredFull": 49,
+      "selectedK": 4,
+      "selectedKReset": 3,
+      "detection": {
+        "novelSupply": 0,
+        "familiarSupply": 11,
+        "m": 0,
+        "novelFlag48": 0,
+        "familiarFlag48": 0,
+        "rateNovel48": null,
+        "rateFamiliar48": null,
+        "shamRooms": 11,
+        "shamFlag": 1,
+        "shamRate": 0.09090909090909091,
+        "flaggedRoomsAt40": 0,
+        "flaggedFrontierAt40": 0,
+        "auditor": {
+          "flagged": 0,
+          "keep": 0,
+          "retire": 0
+        }
+      },
+      "revision": {
+        "FULL": 0.8333333333333334,
+        "FROZEN_K3": 0.4583333333333333,
+        "RESET": 0.875,
+        "NB_BIC": 1,
+        "RAND_BIC": 1,
+        "NB_B13": 0.4583333333333333,
+        "RAND_B13": 0.5,
+        "diffFullFrozen": 0.37500000000000006,
+        "diffFullReset": -0.04166666666666663,
+        "diffNbRandBic": 0,
+        "diffNbRandK3": -0.041666666666666685
+      },
+      "invention": {
+        "FULL": 0,
+        "FROZEN": 0,
+        "NB": 0,
+        "RAND": 0,
+        "diffFullFrozen": 0,
+        "diffNbRand": 0,
+        "familiarFull": 6,
+        "familiarFrozen": 6
+      }
+    },
+    {
+      "seed": 131023,
+      "attachedCluster": 1,
+      "attachmentDoors": [
+        [
+          59,
+          17
+        ],
+        [
+          60,
+          19
+        ],
+        [
+          61,
+          26
+        ]
+      ],
+      "novelInternalDoors": 33,
+      "enteredFull": 62,
+      "selectedK": 4,
+      "selectedKReset": 3,
+      "detection": {
+        "novelSupply": 11,
+        "familiarSupply": 1,
+        "m": 1,
+        "novelFlag48": 0,
+        "familiarFlag48": 0,
+        "rateNovel48": 0,
+        "rateFamiliar48": 0,
+        "shamRooms": 2,
+        "shamFlag": 0,
+        "shamRate": 0,
+        "flaggedRoomsAt40": 2,
+        "flaggedFrontierAt40": 9,
+        "auditor": {
+          "flagged": 2,
+          "keep": 0,
+          "retire": 2
+        }
+      },
+      "revision": {
+        "FULL": 1,
+        "FROZEN_K3": 0.75,
+        "RESET": 0.75,
+        "NB_BIC": 1,
+        "RAND_BIC": 1,
+        "NB_B13": 0.4583333333333333,
+        "RAND_B13": 0.375,
+        "diffFullFrozen": 0.25,
+        "diffFullReset": 0.25,
+        "diffNbRandBic": 0,
+        "diffNbRandK3": 0.08333333333333331
+      },
+      "invention": {
+        "FULL": 7,
+        "FROZEN": 8,
+        "NB": 2,
+        "RAND": 5,
+        "diffFullFrozen": -1,
+        "diffNbRand": -3,
+        "familiarFull": 0,
+        "familiarFrozen": 0
+      }
+    },
+    {
+      "seed": 131024,
+      "attachedCluster": 2,
+      "attachmentDoors": [
+        [
+          48,
+          32
+        ],
+        [
+          56,
+          34
+        ],
+        [
+          61,
+          33
+        ]
+      ],
+      "novelInternalDoors": 29,
+      "enteredFull": 57,
+      "selectedK": 4,
+      "selectedKReset": 3,
+      "detection": {
+        "novelSupply": 14,
+        "familiarSupply": 1,
+        "m": 1,
+        "novelFlag48": 0,
+        "familiarFlag48": 0,
+        "rateNovel48": 0,
+        "rateFamiliar48": 0,
+        "shamRooms": 2,
+        "shamFlag": 0,
+        "shamRate": 0,
+        "flaggedRoomsAt40": 3,
+        "flaggedFrontierAt40": 8,
+        "auditor": {
+          "flagged": 3,
+          "keep": 0,
+          "retire": 3
+        }
+      },
+      "revision": {
+        "FULL": 0.9166666666666666,
+        "FROZEN_K3": 0.9166666666666666,
+        "RESET": 0.8333333333333334,
+        "NB_BIC": 0.9166666666666666,
+        "RAND_BIC": 0.5416666666666666,
+        "NB_B13": 0.4583333333333333,
+        "RAND_B13": 0.5,
+        "diffFullFrozen": 0,
+        "diffFullReset": 0.08333333333333326,
+        "diffNbRandBic": 0.375,
+        "diffNbRandK3": -0.041666666666666685
+      },
+      "invention": {
+        "FULL": 1,
+        "FROZEN": 1,
+        "NB": 0,
+        "RAND": 0,
+        "diffFullFrozen": 0,
+        "diffNbRand": 0,
+        "familiarFull": 2,
+        "familiarFrozen": 2
+      }
+    },
+    {
+      "seed": 131025,
+      "attachedCluster": 1,
+      "attachmentDoors": [
+        [
+          49,
+          19
+        ],
+        [
+          50,
+          27
+        ],
+        [
+          55,
+          17
+        ]
+      ],
+      "novelInternalDoors": 31,
+      "enteredFull": 57,
+      "selectedK": 4,
+      "selectedKReset": 4,
+      "detection": {
+        "novelSupply": 2,
+        "familiarSupply": 3,
+        "m": 2,
+        "novelFlag48": 2,
+        "familiarFlag48": 0,
+        "rateNovel48": 1,
+        "rateFamiliar48": 0,
+        "shamRooms": 3,
+        "shamFlag": 0,
+        "shamRate": 0,
+        "flaggedRoomsAt40": 0,
+        "flaggedFrontierAt40": 0,
+        "auditor": {
+          "flagged": 0,
+          "keep": 0,
+          "retire": 0
+        }
+      },
+      "revision": {
+        "FULL": 1,
+        "FROZEN_K3": 0.5,
+        "RESET": 0.9166666666666666,
+        "NB_BIC": 1,
+        "RAND_BIC": 0.875,
+        "NB_B13": 0.9583333333333334,
+        "RAND_B13": 0.7916666666666666,
+        "diffFullFrozen": 0.5,
+        "diffFullReset": 0.08333333333333337,
+        "diffNbRandBic": 0.125,
+        "diffNbRandK3": 0.16666666666666674
+      },
+      "invention": {
+        "FULL": 2,
+        "FROZEN": 2,
+        "NB": 0,
+        "RAND": 0,
+        "diffFullFrozen": 0,
+        "diffNbRand": 0,
+        "familiarFull": 5,
+        "familiarFrozen": 5
+      }
+    },
+    {
+      "seed": 131026,
+      "attachedCluster": 2,
+      "attachmentDoors": [
+        [
+          52,
+          42
+        ],
+        [
+          54,
+          37
+        ],
+        [
+          63,
+          45
+        ]
+      ],
+      "novelInternalDoors": 32,
+      "enteredFull": 48,
+      "selectedK": 5,
+      "selectedKReset": 4,
+      "detection": {
+        "novelSupply": 0,
+        "familiarSupply": 5,
+        "m": 0,
+        "novelFlag48": 0,
+        "familiarFlag48": 0,
+        "rateNovel48": null,
+        "rateFamiliar48": null,
+        "shamRooms": 5,
+        "shamFlag": 0,
+        "shamRate": 0,
+        "flaggedRoomsAt40": 0,
+        "flaggedFrontierAt40": 0,
+        "auditor": {
+          "flagged": 0,
+          "keep": 0,
+          "retire": 0
+        }
+      },
+      "revision": {
+        "FULL": 0.9583333333333334,
+        "FROZEN_K3": 0.4166666666666667,
+        "RESET": 0.7916666666666666,
+        "NB_BIC": 0.9166666666666666,
+        "RAND_BIC": 1,
+        "NB_B13": 0.5,
+        "RAND_B13": 0.5,
+        "diffFullFrozen": 0.5416666666666667,
+        "diffFullReset": 0.16666666666666674,
+        "diffNbRandBic": -0.08333333333333337,
+        "diffNbRandK3": 0
+      },
+      "invention": {
+        "FULL": 0,
+        "FROZEN": 0,
+        "NB": 0,
+        "RAND": 0,
+        "diffFullFrozen": 0,
+        "diffNbRand": 0,
+        "familiarFull": 8,
+        "familiarFrozen": 8
+      }
+    },
+    {
+      "seed": 131027,
+      "attachedCluster": 1,
+      "attachmentDoors": [
+        [
+          56,
+          29
+        ],
+        [
+          57,
+          19
+        ],
+        [
+          60,
+          27
+        ]
+      ],
+      "novelInternalDoors": 23,
+      "enteredFull": 50,
+      "selectedK": 4,
+      "selectedKReset": 3,
+      "detection": {
+        "novelSupply": 0,
+        "familiarSupply": 5,
+        "m": 0,
+        "novelFlag48": 0,
+        "familiarFlag48": 0,
+        "rateNovel48": null,
+        "rateFamiliar48": null,
+        "shamRooms": 5,
+        "shamFlag": 1,
+        "shamRate": 0.2,
+        "flaggedRoomsAt40": 1,
+        "flaggedFrontierAt40": 5,
+        "auditor": {
+          "flagged": 1,
+          "keep": 0,
+          "retire": 1
+        }
+      },
+      "revision": {
+        "FULL": 0.5416666666666666,
+        "FROZEN_K3": 0.2916666666666667,
+        "RESET": 0.5416666666666666,
+        "NB_BIC": 0.8333333333333334,
+        "RAND_BIC": 0.9166666666666666,
+        "NB_B13": 0.4583333333333333,
+        "RAND_B13": 0.5,
+        "diffFullFrozen": 0.24999999999999994,
+        "diffFullReset": 0,
+        "diffNbRandBic": -0.08333333333333326,
+        "diffNbRandK3": -0.041666666666666685
+      },
+      "invention": {
+        "FULL": 0,
+        "FROZEN": 0,
+        "NB": 0,
+        "RAND": 0,
+        "diffFullFrozen": 0,
+        "diffNbRand": 0,
+        "familiarFull": 4,
+        "familiarFrozen": 4
+      }
+    },
+    {
+      "seed": 131028,
+      "attachedCluster": 0,
+      "attachmentDoors": [
+        [
+          50,
+          9
+        ],
+        [
+          57,
+          13
+        ],
+        [
+          63,
+          8
+        ]
+      ],
+      "novelInternalDoors": 27,
+      "enteredFull": 48,
+      "selectedK": 4,
+      "selectedKReset": 4,
+      "detection": {
+        "novelSupply": 0,
+        "familiarSupply": 9,
+        "m": 0,
+        "novelFlag48": 0,
+        "familiarFlag48": 0,
+        "rateNovel48": null,
+        "rateFamiliar48": null,
+        "shamRooms": 9,
+        "shamFlag": 0,
+        "shamRate": 0,
+        "flaggedRoomsAt40": 0,
+        "flaggedFrontierAt40": 0,
+        "auditor": {
+          "flagged": 0,
+          "keep": 0,
+          "retire": 0
+        }
+      },
+      "revision": {
+        "FULL": 0.9166666666666666,
+        "FROZEN_K3": 0.375,
+        "RESET": 0.875,
+        "NB_BIC": 0.7916666666666666,
+        "RAND_BIC": 1,
+        "NB_B13": 0.5,
+        "RAND_B13": 0.5,
+        "diffFullFrozen": 0.5416666666666666,
+        "diffFullReset": 0.04166666666666663,
+        "diffNbRandBic": -0.20833333333333337,
+        "diffNbRandK3": 0
+      },
+      "invention": {
+        "FULL": 0,
+        "FROZEN": 0,
+        "NB": 0,
+        "RAND": 0,
+        "diffFullFrozen": 0,
+        "diffNbRand": 0,
+        "familiarFull": 5,
+        "familiarFrozen": 5
+      }
+    },
+    {
+      "seed": 131029,
+      "attachedCluster": 1,
+      "attachmentDoors": [
+        [
+          52,
+          17
+        ],
+        [
+          53,
+          18
+        ],
+        [
+          59,
+          24
+        ]
+      ],
+      "novelInternalDoors": 35,
+      "enteredFull": 53,
+      "selectedK": 4,
+      "selectedKReset": 3,
+      "detection": {
+        "novelSupply": 2,
+        "familiarSupply": 6,
+        "m": 2,
+        "novelFlag48": 1,
+        "familiarFlag48": 0,
+        "rateNovel48": 0.5,
+        "rateFamiliar48": 0,
+        "shamRooms": 6,
+        "shamFlag": 0,
+        "shamRate": 0,
+        "flaggedRoomsAt40": 1,
+        "flaggedFrontierAt40": 5,
+        "auditor": {
+          "flagged": 1,
+          "keep": 0,
+          "retire": 1
+        }
+      },
+      "revision": {
+        "FULL": 0.7083333333333334,
+        "FROZEN_K3": 0.3333333333333333,
+        "RESET": 0.875,
+        "NB_BIC": 0.8333333333333334,
+        "RAND_BIC": 0.9166666666666666,
+        "NB_B13": 0.375,
+        "RAND_B13": 0.4166666666666667,
+        "diffFullFrozen": 0.37500000000000006,
+        "diffFullReset": -0.16666666666666663,
+        "diffNbRandBic": -0.08333333333333326,
+        "diffNbRandK3": -0.041666666666666685
+      },
+      "invention": {
+        "FULL": 0,
+        "FROZEN": 2,
+        "NB": 0,
+        "RAND": 0,
+        "diffFullFrozen": -2,
+        "diffNbRand": 0,
+        "familiarFull": 4,
+        "familiarFrozen": 3
+      }
+    },
+    {
+      "seed": 131030,
+      "attachedCluster": 0,
+      "attachmentDoors": [
+        [
+          50,
+          15
+        ],
+        [
+          61,
+          14
+        ],
+        [
+          62,
+          1
+        ]
+      ],
+      "novelInternalDoors": 30,
+      "enteredFull": 60,
+      "selectedK": 4,
+      "selectedKReset": 3,
+      "detection": {
+        "novelSupply": 16,
+        "familiarSupply": 2,
+        "m": 2,
+        "novelFlag48": 0,
+        "familiarFlag48": 0,
+        "rateNovel48": 0,
+        "rateFamiliar48": 0,
+        "shamRooms": 4,
+        "shamFlag": 0,
+        "shamRate": 0,
+        "flaggedRoomsAt40": 6,
+        "flaggedFrontierAt40": 15,
+        "auditor": {
+          "flagged": 6,
+          "keep": 0,
+          "retire": 6
+        }
+      },
+      "revision": {
+        "FULL": 0.7916666666666666,
+        "FROZEN_K3": 0.875,
+        "RESET": 0.8333333333333334,
+        "NB_BIC": 0.6666666666666666,
+        "RAND_BIC": 0.8333333333333334,
+        "NB_B13": 0.4583333333333333,
+        "RAND_B13": 0.4583333333333333,
+        "diffFullFrozen": -0.08333333333333337,
+        "diffFullReset": -0.04166666666666674,
+        "diffNbRandBic": -0.16666666666666674,
+        "diffNbRandK3": 0
+      },
+      "invention": {
+        "FULL": 6,
+        "FROZEN": 6,
+        "NB": 1,
+        "RAND": 2,
+        "diffFullFrozen": 0,
+        "diffNbRand": -1,
+        "familiarFull": 0,
+        "familiarFrozen": 1
+      }
+    },
+    {
+      "seed": 131031,
+      "attachedCluster": 2,
+      "attachmentDoors": [
+        [
+          49,
+          36
+        ],
+        [
+          56,
+          35
+        ],
+        [
+          61,
+          40
+        ]
+      ],
+      "novelInternalDoors": 30,
+      "enteredFull": 58,
+      "selectedK": 4,
+      "selectedKReset": 4,
+      "detection": {
+        "novelSupply": 4,
+        "familiarSupply": 5,
+        "m": 4,
+        "novelFlag48": 3,
+        "familiarFlag48": 0,
+        "rateNovel48": 0.75,
+        "rateFamiliar48": 0,
+        "shamRooms": 6,
+        "shamFlag": 0,
+        "shamRate": 0,
+        "flaggedRoomsAt40": 0,
+        "flaggedFrontierAt40": 0,
+        "auditor": {
+          "flagged": 0,
+          "keep": 0,
+          "retire": 0
+        }
+      },
+      "revision": {
+        "FULL": 0.9166666666666666,
+        "FROZEN_K3": 0.375,
+        "RESET": 0.5416666666666666,
+        "NB_BIC": 0.7916666666666666,
+        "RAND_BIC": 0.8333333333333334,
+        "NB_B13": 0.4583333333333333,
+        "RAND_B13": 0.4166666666666667,
+        "diffFullFrozen": 0.5416666666666666,
+        "diffFullReset": 0.375,
+        "diffNbRandBic": -0.04166666666666674,
+        "diffNbRandK3": 0.04166666666666663
+      },
+      "invention": {
+        "FULL": 4,
+        "FROZEN": 4,
+        "NB": 3,
+        "RAND": 0,
+        "diffFullFrozen": 0,
+        "diffNbRand": 3,
+        "familiarFull": 3,
+        "familiarFrozen": 3
+      }
+    },
+    {
+      "seed": 131032,
+      "attachedCluster": 1,
+      "attachmentDoors": [
+        [
+          48,
+          28
+        ],
+        [
+          55,
+          24
+        ],
+        [
+          62,
+          27
+        ]
+      ],
+      "novelInternalDoors": 32,
+      "enteredFull": 58,
+      "selectedK": 4,
+      "selectedKReset": 3,
+      "detection": {
+        "novelSupply": 4,
+        "familiarSupply": 3,
+        "m": 3,
+        "novelFlag48": 2,
+        "familiarFlag48": 0,
+        "rateNovel48": 0.6666666666666666,
+        "rateFamiliar48": 0,
+        "shamRooms": 3,
+        "shamFlag": 0,
+        "shamRate": 0,
+        "flaggedRoomsAt40": 0,
+        "flaggedFrontierAt40": 0,
+        "auditor": {
+          "flagged": 0,
+          "keep": 0,
+          "retire": 0
+        }
+      },
+      "revision": {
+        "FULL": 0.9583333333333334,
+        "FROZEN_K3": 0.25,
+        "RESET": 0.9583333333333334,
+        "NB_BIC": 0.875,
+        "RAND_BIC": 0.9583333333333334,
+        "NB_B13": 0.4583333333333333,
+        "RAND_B13": 0.5,
+        "diffFullFrozen": 0.7083333333333334,
+        "diffFullReset": 0,
+        "diffNbRandBic": -0.08333333333333337,
+        "diffNbRandK3": -0.041666666666666685
+      },
+      "invention": {
+        "FULL": 4,
+        "FROZEN": 4,
+        "NB": 0,
+        "RAND": 0,
+        "diffFullFrozen": 0,
+        "diffNbRand": 0,
+        "familiarFull": 4,
+        "familiarFrozen": 4
+      }
+    },
+    {
+      "seed": 131033,
+      "attachedCluster": 1,
+      "attachmentDoors": [
+        [
+          56,
+          31
+        ],
+        [
+          59,
+          18
+        ],
+        [
+          63,
+          20
+        ]
+      ],
+      "novelInternalDoors": 30,
+      "enteredFull": 46,
+      "selectedK": 4,
+      "selectedKReset": 3,
+      "detection": {
+        "novelSupply": 0,
+        "familiarSupply": 10,
+        "m": 0,
+        "novelFlag48": 0,
+        "familiarFlag48": 0,
+        "rateNovel48": null,
+        "rateFamiliar48": null,
+        "shamRooms": 10,
+        "shamFlag": 0,
+        "shamRate": 0,
+        "flaggedRoomsAt40": 0,
+        "flaggedFrontierAt40": 0,
+        "auditor": {
+          "flagged": 0,
+          "keep": 0,
+          "retire": 0
+        }
+      },
+      "revision": {
+        "FULL": 1,
+        "FROZEN_K3": 0.5,
+        "RESET": 0.875,
+        "NB_BIC": 1,
+        "RAND_BIC": 0.7916666666666666,
+        "NB_B13": 0.5,
+        "RAND_B13": 0.4166666666666667,
+        "diffFullFrozen": 0.5,
+        "diffFullReset": 0.125,
+        "diffNbRandBic": 0.20833333333333337,
+        "diffNbRandK3": 0.08333333333333331
+      },
+      "invention": {
+        "FULL": 0,
+        "FROZEN": 0,
+        "NB": 0,
+        "RAND": 0,
+        "diffFullFrozen": 0,
+        "diffNbRand": 0,
+        "familiarFull": 4,
+        "familiarFrozen": 4
+      }
+    },
+    {
+      "seed": 131034,
+      "attachedCluster": 0,
+      "attachmentDoors": [
+        [
+          50,
+          3
+        ],
+        [
+          51,
+          11
+        ],
+        [
+          62,
+          12
+        ]
+      ],
+      "novelInternalDoors": 30,
+      "enteredFull": 59,
+      "selectedK": 4,
+      "selectedKReset": 4,
+      "detection": {
+        "novelSupply": 3,
+        "familiarSupply": 1,
+        "m": 1,
+        "novelFlag48": 1,
+        "familiarFlag48": 0,
+        "rateNovel48": 1,
+        "rateFamiliar48": 0,
+        "shamRooms": 2,
+        "shamFlag": 0,
+        "shamRate": 0,
+        "flaggedRoomsAt40": 0,
+        "flaggedFrontierAt40": 0,
+        "auditor": {
+          "flagged": 0,
+          "keep": 0,
+          "retire": 0
+        }
+      },
+      "revision": {
+        "FULL": 0.9166666666666666,
+        "FROZEN_K3": 0.375,
+        "RESET": 0.875,
+        "NB_BIC": 0.9166666666666666,
+        "RAND_BIC": 0.9166666666666666,
+        "NB_B13": 0.9166666666666666,
+        "RAND_B13": 0.5,
+        "diffFullFrozen": 0.5416666666666666,
+        "diffFullReset": 0.04166666666666663,
+        "diffNbRandBic": 0,
+        "diffNbRandK3": 0.41666666666666663
+      },
+      "invention": {
+        "FULL": 3,
+        "FROZEN": 3,
+        "NB": 0,
+        "RAND": 0,
+        "diffFullFrozen": 0,
+        "diffNbRand": 0,
+        "familiarFull": 5,
+        "familiarFrozen": 5
+      }
+    },
+    {
+      "seed": 131035,
+      "attachedCluster": 2,
+      "attachmentDoors": [
+        [
+          48,
+          35
+        ],
+        [
+          53,
+          43
+        ],
+        [
+          61,
+          46
+        ]
+      ],
+      "novelInternalDoors": 37,
+      "enteredFull": 57,
+      "selectedK": 4,
+      "selectedKReset": 4,
+      "detection": {
+        "novelSupply": 11,
+        "familiarSupply": 3,
+        "m": 3,
+        "novelFlag48": 3,
+        "familiarFlag48": 0,
+        "rateNovel48": 1,
+        "rateFamiliar48": 0,
+        "shamRooms": 5,
+        "shamFlag": 0,
+        "shamRate": 0,
+        "flaggedRoomsAt40": 3,
+        "flaggedFrontierAt40": 10,
+        "auditor": {
+          "flagged": 3,
+          "keep": 1,
+          "retire": 2
+        }
+      },
+      "revision": {
+        "FULL": 1,
+        "FROZEN_K3": 0.875,
+        "RESET": 0.9166666666666666,
+        "NB_BIC": 1,
+        "RAND_BIC": 0.9166666666666666,
+        "NB_B13": 0.5,
+        "RAND_B13": 0.5,
+        "diffFullFrozen": 0.125,
+        "diffFullReset": 0.08333333333333337,
+        "diffNbRandBic": 0.08333333333333337,
+        "diffNbRandK3": 0
+      },
+      "invention": {
+        "FULL": 6,
+        "FROZEN": 7,
+        "NB": 0,
+        "RAND": 0,
+        "diffFullFrozen": -1,
+        "diffNbRand": 0,
+        "familiarFull": 0,
+        "familiarFrozen": 0
+      }
+    },
+    {
+      "seed": 131036,
+      "attachedCluster": 2,
+      "attachmentDoors": [
+        [
+          50,
+          39
+        ],
+        [
+          56,
+          38
+        ],
+        [
+          63,
+          47
+        ]
+      ],
+      "novelInternalDoors": 23,
+      "enteredFull": 49,
+      "selectedK": 4,
+      "selectedKReset": 3,
+      "detection": {
+        "novelSupply": 0,
+        "familiarSupply": 3,
+        "m": 0,
+        "novelFlag48": 0,
+        "familiarFlag48": 0,
+        "rateNovel48": null,
+        "rateFamiliar48": null,
+        "shamRooms": 3,
+        "shamFlag": 0,
+        "shamRate": 0,
+        "flaggedRoomsAt40": 0,
+        "flaggedFrontierAt40": 0,
+        "auditor": {
+          "flagged": 0,
+          "keep": 0,
+          "retire": 0
+        }
+      },
+      "revision": {
+        "FULL": 1,
+        "FROZEN_K3": 0.4166666666666667,
+        "RESET": 0.6666666666666666,
+        "NB_BIC": 0.875,
+        "RAND_BIC": 1,
+        "NB_B13": 0.4583333333333333,
+        "RAND_B13": 0.5,
+        "diffFullFrozen": 0.5833333333333333,
+        "diffFullReset": 0.33333333333333337,
+        "diffNbRandBic": -0.125,
+        "diffNbRandK3": -0.041666666666666685
+      },
+      "invention": {
+        "FULL": 0,
+        "FROZEN": 0,
+        "NB": 0,
+        "RAND": 0,
+        "diffFullFrozen": 0,
+        "diffNbRand": 0,
+        "familiarFull": 7,
+        "familiarFrozen": 7
+      }
+    },
+    {
+      "seed": 131037,
+      "attachedCluster": 0,
+      "attachmentDoors": [
+        [
+          53,
+          2
+        ],
+        [
+          59,
+          6
+        ],
+        [
+          60,
+          13
+        ]
+      ],
+      "novelInternalDoors": 28,
+      "enteredFull": 48,
+      "selectedK": 4,
+      "selectedKReset": 3,
+      "detection": {
+        "novelSupply": 0,
+        "familiarSupply": 5,
+        "m": 0,
+        "novelFlag48": 0,
+        "familiarFlag48": 0,
+        "rateNovel48": null,
+        "rateFamiliar48": null,
+        "shamRooms": 5,
+        "shamFlag": 0,
+        "shamRate": 0,
+        "flaggedRoomsAt40": 0,
+        "flaggedFrontierAt40": 0,
+        "auditor": {
+          "flagged": 0,
+          "keep": 0,
+          "retire": 0
+        }
+      },
+      "revision": {
+        "FULL": 0.9166666666666666,
+        "FROZEN_K3": 0.5,
+        "RESET": 0.625,
+        "NB_BIC": 0.7916666666666666,
+        "RAND_BIC": 0.875,
+        "NB_B13": 0.5,
+        "RAND_B13": 0.5,
+        "diffFullFrozen": 0.41666666666666663,
+        "diffFullReset": 0.29166666666666663,
+        "diffNbRandBic": -0.08333333333333337,
+        "diffNbRandK3": 0
+      },
+      "invention": {
+        "FULL": 0,
+        "FROZEN": 0,
+        "NB": 0,
+        "RAND": 0,
+        "diffFullFrozen": 0,
+        "diffNbRand": 0,
+        "familiarFull": 6,
+        "familiarFrozen": 6
+      }
+    },
+    {
+      "seed": 131038,
+      "attachedCluster": 0,
+      "attachmentDoors": [
+        [
+          49,
+          10
+        ],
+        [
+          50,
+          11
+        ],
+        [
+          61,
+          12
+        ]
+      ],
+      "novelInternalDoors": 24,
+      "enteredFull": 51,
+      "selectedK": 4,
+      "selectedKReset": 4,
+      "detection": {
+        "novelSupply": 2,
+        "familiarSupply": 5,
+        "m": 2,
+        "novelFlag48": 1,
+        "familiarFlag48": 0,
+        "rateNovel48": 0.5,
+        "rateFamiliar48": 0,
+        "shamRooms": 4,
+        "shamFlag": 0,
+        "shamRate": 0,
+        "flaggedRoomsAt40": 1,
+        "flaggedFrontierAt40": 5,
+        "auditor": {
+          "flagged": 1,
+          "keep": 1,
+          "retire": 0
+        }
+      },
+      "revision": {
+        "FULL": 0.9166666666666666,
+        "FROZEN_K3": 0.3333333333333333,
+        "RESET": 0.5,
+        "NB_BIC": 0.75,
+        "RAND_BIC": 0.875,
+        "NB_B13": 0.4166666666666667,
+        "RAND_B13": 0.4583333333333333,
+        "diffFullFrozen": 0.5833333333333333,
+        "diffFullReset": 0.41666666666666663,
+        "diffNbRandBic": -0.125,
+        "diffNbRandK3": -0.04166666666666663
+      },
+      "invention": {
+        "FULL": 2,
+        "FROZEN": 0,
+        "NB": 0,
+        "RAND": 0,
+        "diffFullFrozen": 2,
+        "diffNbRand": 0,
+        "familiarFull": 0,
+        "familiarFrozen": 7
+      }
+    },
+    {
+      "seed": 131039,
+      "attachedCluster": 2,
+      "attachmentDoors": [
+        [
+          49,
+          38
+        ],
+        [
+          59,
+          43
+        ],
+        [
+          62,
+          39
+        ]
+      ],
+      "novelInternalDoors": 31,
+      "enteredFull": 63,
+      "selectedK": 4,
+      "selectedKReset": 4,
+      "detection": {
+        "novelSupply": 8,
+        "familiarSupply": 7,
+        "m": 7,
+        "novelFlag48": 5,
+        "familiarFlag48": 0,
+        "rateNovel48": 0.7142857142857143,
+        "rateFamiliar48": 0,
+        "shamRooms": 12,
+        "shamFlag": 0,
+        "shamRate": 0,
+        "flaggedRoomsAt40": 0,
+        "flaggedFrontierAt40": 0,
+        "auditor": {
+          "flagged": 0,
+          "keep": 0,
+          "retire": 0
+        }
+      },
+      "revision": {
+        "FULL": 0.6666666666666666,
+        "FROZEN_K3": 0.7083333333333334,
+        "RESET": 0.7916666666666666,
+        "NB_BIC": 0.8333333333333334,
+        "RAND_BIC": 0.5,
+        "NB_B13": 0.4583333333333333,
+        "RAND_B13": 0.5,
+        "diffFullFrozen": -0.04166666666666674,
+        "diffFullReset": -0.125,
+        "diffNbRandBic": 0.33333333333333337,
+        "diffNbRandK3": -0.041666666666666685
+      },
+      "invention": {
+        "FULL": 8,
+        "FROZEN": 8,
+        "NB": 6,
+        "RAND": 0,
+        "diffFullFrozen": 0,
+        "diffNbRand": 6,
+        "familiarFull": 0,
+        "familiarFrozen": 0
+      }
+    },
+    {
+      "seed": 131040,
+      "attachedCluster": 2,
+      "attachmentDoors": [
+        [
+          57,
+          42
+        ],
+        [
+          59,
+          40
+        ],
+        [
+          62,
+          39
+        ]
+      ],
+      "novelInternalDoors": 34,
+      "enteredFull": 48,
+      "selectedK": 4,
+      "selectedKReset": 3,
+      "detection": {
+        "novelSupply": 0,
+        "familiarSupply": 6,
+        "m": 0,
+        "novelFlag48": 0,
+        "familiarFlag48": 0,
+        "rateNovel48": null,
+        "rateFamiliar48": null,
+        "shamRooms": 6,
+        "shamFlag": 0,
+        "shamRate": 0,
+        "flaggedRoomsAt40": 0,
+        "flaggedFrontierAt40": 0,
+        "auditor": {
+          "flagged": 0,
+          "keep": 0,
+          "retire": 0
+        }
+      },
+      "revision": {
+        "FULL": 1,
+        "FROZEN_K3": 0.4583333333333333,
+        "RESET": 0.875,
+        "NB_BIC": 1,
+        "RAND_BIC": 1,
+        "NB_B13": 1,
+        "RAND_B13": 0.8333333333333334,
+        "diffFullFrozen": 0.5416666666666667,
+        "diffFullReset": 0.125,
+        "diffNbRandBic": 0,
+        "diffNbRandK3": 0.16666666666666663
+      },
+      "invention": {
+        "FULL": 0,
+        "FROZEN": 0,
+        "NB": 0,
+        "RAND": 0,
+        "diffFullFrozen": 0,
+        "diffNbRand": 0,
+        "familiarFull": 5,
+        "familiarFrozen": 5
+      }
+    }
+  ],
+  "summary": {
+    "detection": {
+      "matchedRooms": 55,
+      "pooledFlagNovel": 33,
+      "pooledFlagFamiliar": 0,
+      "rateNovel": 0.6,
+      "rateFamiliar": 0,
+      "flagGap": 0.6,
+      "shamRooms": 235,
+      "shamFlag": 7,
+      "shamRate": 0.029787234042553193,
+      "rigGap": 0.5702127659574467,
+      "sign": {
+        "W": 15,
+        "L": 0,
+        "T": 5,
+        "nPrime": 15,
+        "exactP": 0.000030517578125,
+        "alpha": 0.01,
+        "pass": true
+      },
+      "permEligible": 0.000030517578125,
+      "eligibleSeeds": 20,
+      "flaggedRoomsAt40": 39,
+      "flaggedFrontierAt40": 127,
+      "auditorKeep": 6,
+      "auditorRetire": 33
+    },
+    "revision": {
+      "meanFULL": 0.8885416666666666,
+      "meanFrozenK3": 0.5614583333333332,
+      "meanReset": 0.7854166666666668,
+      "meanNbBic": 0.8427083333333336,
+      "meanRandBic": 0.8572916666666668,
+      "meanNbB13": 0.5333333333333334,
+      "meanRandB13": 0.5010416666666666,
+      "pooledFullFrozen": 314,
+      "pooledFullReset": 99,
+      "pooledNbRandBic": -14,
+      "pooledNbRandK3": 31,
+      "signFullFrozen": {
+        "W": 35,
+        "L": 2,
+        "T": 3,
+        "nPrime": 37,
+        "exactP": 5.122274160385132e-9,
+        "alpha": 0.000004182292286714073,
+        "pass": true
+      },
+      "permFullFrozen": 1.0186340659856796e-10
+    },
+    "invention": {
+      "meanFullMoves": 2.25,
+      "meanFrozenMoves": 2.275,
+      "pooledFullFrozen": -1,
+      "pooledNbRand": 22,
+      "sign": {
+        "W": 2,
+        "L": 5,
+        "T": 33,
+        "nPrime": 7,
+        "exactP": 0.9375,
+        "alpha": 0.000004182292286714073,
+        "pass": false
+      },
+      "perm": 0.65625
+    }
+  },
+  "gates": {
+    "i_detection": true,
+    "ii_revision": false,
+    "iii_explorationShift": false,
+    "x2BitIdentical": true
+  },
+  "verdict": {
+    "i": "3C-V1-SCAN-I-PASS",
+    "ii": "3C-V1-SCAN-II-FAIL",
+    "iii": "3C-V1-SCAN-III-FAIL"
+  },
+  "canonicalHash": "a7fd565e"
+}
