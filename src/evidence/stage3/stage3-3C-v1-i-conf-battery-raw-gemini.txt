@@ -1,0 +1,66 @@
+=== ATTEMPT 1 1 gemini-3.5-flash  ===
+{"ok":false,"reason":"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.","wallMs":3141.25,"model":"gemini-3.5-flash"}
+
+=== ATTEMPT 2 1 gemini-3.6-flash  ===
+{"ok":false,"reason":"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.","wallMs":8584.049999952316,"model":"gemini-3.6-flash"}
+
+=== ATTEMPT 3 1 gemini-flash-latest  ===
+### Task 1: Scope, Gates, Seeds, and Licensing Restatement
+
+- Single sub-claim tested: Sub-claim (i) detection (flagging unfamiliar/novel-cluster structure post-step-24 more than familiar structure and more than a no-novel sham walk on a frozen 48-room 3-cluster maze gaining a 16-room 4th cluster at step 24).
+- Fresh seed block: Seeds `133001–133040` (40 seeds total).
+- Frozen gate bars:
+  1. `flagGap = rateNovel - rateFamiliar >= +0.20` on matched entered post-intervention rooms.
+  2. Eligible seeds (`m > 0`) `>= 10`; if `< 10`, fails automatically.
+  3. Sign test on eligible decided seeds: `W >= 8` AND exact one-sided binomial `p <= 0.01` evaluated dynamically at `n' = W + L`.
+  4. Exact sign-flip permutation `p < .01` over eligible per-seed rate differences (enumerating all `2^n` assignments exactly via DP).
+  5. Rig gap: `rigGap = rateNovel - shamRate >= +0.20` (sham = matched no-novel 48-room walk on entered post-step-24 rooms).
+  6. Integrity/replication: GM0 identity 120/120 assert, GM0 adjHash `068a7f88`, ×2 bit-identical internal full-ledger JSON equality, fresh seeds `133001–133040`.
+- Licensing: A confirmation PASS establishes sub-claim (i) detection at claim grade scoped strictly to this one frozen GM0+novel-cluster family and 48-step wfB walk. Any FAIL terminates sub-claim (i) at STOP with all bars unmoved. (Note: The calib PASS already occurred; this draft governs the confirmation run, licensing nothing prior to execution).
+
+---
+
+### Task 2: Adversarial Design Review (Numbered Findings)
+
+1. Ambiguity in Permutation Test Tie Handling
+   - Phrase: "Exact sign-flip permutation p < .01 over eligible per-seed rate diffs (frozen exactPermP DP enumerating all 2^n sign assignments exactly... one-sided statistic sum_i s_i d_i...)"
+   - Risk: Does `n` in `2^n` include zero-difference seeds (ties where `d_i = 0`), or are ties excluded so `n = W + L`? In the scan result, `p = 32 / 2^20` implies `n = 20` (including 5 ties, since `W15/L0/T5`), whereas in the calib result, BigInt `4/4096` implies `n = 12` (`2^12 = 4096`, including 2 ties since `W10/L0/T2`). If `d_i = 0`, flipping its sign contributes 0 to the sum, but changes the denominator count `2^n`. 
+   - Minimal fix: State explicitly: "The permutation sample space enumerates `2^n` assignments where `n` equals all eligible seeds (including per-seed rate diff ties `d_i = 0`), matching the DP implementation."
+
+2. Contradictory Labeling of Document Status
+   - Phrase: Heading says "Stage 3C v1 sub-claim (i) CONF prereg DRAFT", but the review instructions refer to a "scientific CALIBRATION prereg DRAFT". Furthermore, the text states "This draft licenses nothing: no conf seed has been scored."
+   - Risk: Mixing "calib" and "conf" terminology could lead an implementer to apply calibration-grade reporting instead of confirmation-grade assertions.
+   - Minimal fix: Standardize the preamble to declare this strictly as the "Stage 3C v1 sub-claim (i) Confirmation Preregistration Draft" and clarify that calibration has already executed and concluded.
+
+3. Ambiguity Regarding Non-novel Sham Matching Door Closure
+   - Phrase: "sham = same seed's no-novel 48-room walk under the identical detector on entered post-step-24 rooms; shamRate reported, no extra shamRate>0 condition"
+   - Risk: The mechanism defines `s(b)` using doors observed across steps 0..48. On the sham walk, rooms entered post-step-24 could be scored against doors seen before step 24 or doors seen after step 24. It is not explicitly stated whether the sham walk uses step 24 as the split index for `s(b)` or if sham rooms are matched via `pickK` or pooled across all entered post-24 rooms.
+   - Minimal fix: Specify: "shamRate is computed over all unique rooms entered on or after step 25 during the sham walk, using the identical split step 24 for the surprise score `s(b)`."
+
+---
+
+### Task 3: Bar Invariance, Binomial Form, and Diagnostic Isolation
+
+- Invariance vs. Scan: The gate values (`flagGap >= +0.20`, eligible `>= 10`, `W >= 8`, binomial `p <= 0.01`, permutation `p < .01`, `rigGap >= +0.20`) match the frozen thresholds without drift or tightening post-scan.
+- Dynamic Binomial Isolation: Gate 3 explicitly declares dynamic evaluation at `n' = W + L` with alpha `0.01`, and correctly disclaims the sign-v4 lookup table.
+- Non-smuggling of (ii)/(iii): Diagnostics for (ii) and (iii) and auditor telemetry (`keep`/`retire`) are clearly isolated as non-evaluative reporting, ensuring no hidden rejection gates affect the verdict.
+
+---
+
+### Task 4: Seed Cleanliness and Overreach
+
+- Cleanliness: Stated max spent seed across all 20 ledgers is `132040`. The proposed conf range `133001–133040` leaves a clean 960-seed gap above the spent ledger. Integrity requires internal ×2 bit-identical JSON matching.
+- Scope Limits: The draft appropriately restricts claims to the GM0+novel-cluster family under a 48-step wfB walk and explicitly disclaims arbitrary novelty, revision, or exploration shifts.
+- Potential Overstatement: 
+  - Phrase: "A conf PASS ×2 establishes sub-claim (i) detection at claim grade..."
+  - Finding: While appropriately scoped in the body, ensuring this does not imply general detection is critical. The text explicitly limits this to "this one frozen GM0+novel-cluster family and 48-step wfB walk", preventing claim overreach.
+
+---
+
+### Task 5: Verdict
+
+NEEDS-FIXES
+
+Minimum required fixes:
+1. Clarify that in Gate 4 the exact sign-flip permutation denominator `2^n` includes eligible tied seeds (`d_i = 0`) to avoid implementer divergence between `n = eligible` vs `n = W + L`.
+2. Explicitly specify the step boundary and room selection method used to calculate `shamRate` for Gate 5.

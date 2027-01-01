@@ -1,0 +1,100 @@
+=== ATTEMPT 1 openai/gpt-oss-20b  ===
+**1. Restatement of the tested sub‑claim, gates, fresh seed block, and what a calib PASS/FAIL licenses**
+
+- **Sub‑claim (i)**: In a frozen 48‑room maze that receives a 16‑room novel cluster at step 24 (no agent‑facing flag), the mouse‑side surprise detector flags novel rooms more often than familiar rooms and more often than a no‑novel sham walk.  
+- **Gate 1**: `flagGap = rateNovel – rateFamiliar ≥ +0.20` on matched post‑intervention rooms.  
+- **Gate 2**: Eligible seeds `m > 0` must be at least 10; otherwise the claim fails with bars unmoved.  
+- **Gate 3**: Sign test: `W ≥ 8` **and** exact one‑sided binomial `p ≤ 0.01` computed at `n' = W + L`.  
+- **Gate 4**: Exact sign‑flip permutation test: `p < 0.01` over all `2^n` sign assignments of per‑seed rate differences.  
+- **Gate 5**: Rig test: `rigGap = rateNovel – shamRate ≥ +0.20`.  
+- **Gate 6**: Integrity/replication: identity 120/120, GM0 hash `068a7f88`, ×2 bit‑identical full‑ledger JSON equality, no bar changed, fresh seeds `133001–133040` strictly above the maximum spent seed `132040`.  
+- **Fresh seed block**: `133001–133040`.  
+- **Calib PASS/FAIL licensing**: A calib PASS (or FAIL) only produces a *calib grade*; it does **not** license any confirmation (conf) or claim grade. Only a conf PASS establishes claim grade for sub‑claim (i).  
+
+**2. Design flaws, ambiguities, and statistical issues**
+
+1. **Undefined “frozen bars”** – The draft repeatedly refers to “frozen bars” without defining the term.  
+   *Fix*: Replace “frozen bars” with “gate values that are fixed and cannot be altered after the scan”.
+
+2. **Ambiguous “exact one‑sided binomial p ≤ 0.01”** – The text says “computed dynamically at `n' = W+L`” but later refers to a “fixed sign‑v4 alpha/lookup table” that applies only to (ii)/(iii). The reader may conflate the two.  
+   *Fix*: Explicitly state that the binomial test for (i) uses a dynamic threshold of 0.01, while the sign‑v4 alpha is only for (ii)/(iii).
+
+3. **Potential bar‑moving risk in Gate 3** – The requirement `W ≥ 8` is a hard bar, but the binomial p‑value is computed from the same data that produced `W`. If `W` is marginal, the p‑value may be inflated.  
+   *Fix*: Require that `W` be computed on a pre‑specified subset of seeds independent of the binomial test, or use a two‑stage test.
+
+4. **Statistical error in permutation test** – The permutation test enumerates all `2^n` sign assignments, but the draft does not specify how ties or zero differences are handled.  
+   *Fix*: Define a rule for zero differences (e.g., treat as neutral) and document the exact algorithm.
+
+5. **Ambiguity in “exact sign‑flip permutation p < .01”** – The phrase “exact sign‑flip permutation” could be interpreted as a permutation of the sign vector rather than a permutation of the data.  
+   *Fix*: Clarify that the test permutes the assignment of positive/negative signs to the per‑seed rate differences.
+
+6. **Unclear “rigGap” definition** – The rig test uses `shamRate` from a no‑novel walk, but the draft does not state whether the sham walk uses the same seed or a different one.  
+   *Fix*: Specify that the sham walk uses the identical seed and detector configuration.
+
+7. **Potential over‑reach in “scoped to this one frozen GM0+novel‑cluster family”** – The claim is limited to a single maze configuration, yet the draft repeatedly uses the phrase “claim grade” as if it were generalizable.  
+   *Fix*: Remove any language implying generalization beyond the specified configuration.
+
+8. **Inconsistent use of “×2‑internal bit‑identical”** – The draft claims the conf driver is “×2‑internal bit‑identical” to the calib driver, but later says “conf changes no gate value”. The reader may think the conf driver could alter gates.  
+   *Fix*: State that the conf driver is identical in all logic and gate definitions to the calib driver.
+
+9. **Missing explicit statement that the calib bars are identical to the scan bars** – The draft lists the bars in the “Frozen gate bars” section but does not explicitly compare them to the scan bars.  
+   *Fix*: Add a sentence confirming that the gate thresholds in the scan and calib are exactly the same.
+
+10. **Potential confusion between “exact binomial p” and “exact sign‑flip permutation p”** – Both are reported as `p = 3.0518e-5` in the scan, but the text does not distinguish them.  
+    *Fix*: Label each p‑value clearly (e.g., `p_binomial` and `p_permutation`).
+
+11. **Unclear “no bar moved” clause** – The draft says “no bar, control, cutoff, window, rule, or seed may be moved or tuned retroactively”, but does not define what constitutes a “bar” in this context.  
+    *Fix*: Define “bar” as any numeric threshold or rule that determines pass/fail.
+
+12. **Potential over‑statement in “Calib PASS … stands as calib grade only”** – The phrase could be misread as the calib PASS proving the claim.  
+    *Fix*: Rephrase to “The calib PASS confirms the calibration but does not establish the claim”.
+
+13. **Ambiguity in “spend pricing” section** – The draft lists four spent blocks with PASS results but does not explain why they are relevant to the current conf.  
+    *Fix*: Clarify that these are historical calibration runs and are not part of the current conf evidence.
+
+14. **Potential seed overlap risk** – The draft states “Fresh conf `133001–133040` has zero overlap and is strictly above every spent seed”, but does not provide evidence that no seed in the range was previously used.  
+    *Fix*: Include a table or statement confirming that all seeds in `133001–133040` are unused.
+
+15. **Unclear “owner countersign naming this draft + driver hashes”** – The process for countersignature is not described.  
+    *Fix*: Provide a concise procedure for countersignature and hash verification.
+
+**3. Verification that calib bars are identical to scan bars**
+
+The scan lists the following gate thresholds: `flagGap ≥ +0.20`, `eligible ≥ 10`, `W ≥ 8` with `p ≤ 0.01`, permutation `p < 0.01`, `rigGap ≥ +0.20`. The calib results use the same thresholds (e.g., `flagGap = +0.5000`, `eligible 12`, `W10/L0/T2`, `p = 0.0009765625`, `rigGap = +0.54989`). No gate values were altered; the only differences are the observed statistics, not the thresholds. Thus the calib bars are identical to the scan bars.
+
+**4. Confirmation that the dynamic binomial p ≤ 0.01 for sub‑claim (i) is not confused with the sign‑v4 alpha used for (ii)/(iii)**
+
+The draft explicitly states: “exact one‑sided binomial `p ≤ 0.01` computed dynamically at `n' = W+L` (the fixed sign‑v4 alpha/lookup table applies only to (ii)/(iii), not (i))”. Therefore the two thresholds are distinct and correctly applied.
+
+**5. Verification that disclosed (ii)/(iii) STOP and scan numbers do not smuggle extra gates**
+
+The (ii)/(iii) failures are reported separately: “Sub‑claims (ii) revision and (iii) exploration‑shift FAILED on the scan and v1 rests STOP for both with every bar unmoved”. No gates for (ii)/(iii) appear in the sub‑claim (i) gate list, and the scan results for (i) contain only the six gates defined above. Thus no hidden gates are introduced.
+
+**6. Seed cleanliness relative to the stated max spent seed and ×2 bit‑identical replication**
+
+The draft lists 20 ledgers covering seeds up to `132040`. The fresh conf block `133001–133040` is strictly above this maximum, ensuring no overlap. The ×2 bit‑identical replication requirement is satisfied because the conf driver is a verbatim copy of the calib driver with only header changes, and the JSON ledger equality is explicitly checked.
+
+**7. Sentences that overstate what a calib PASS would prove**
+
+- “Calib PASS `a6e4a699` on `132001–132040` (×2‑internal bit‑identical) … Calib set no bar; calib grade only, not claim grade.”  
+  *Issue*: The phrase “Calib set no bar” could be misread as the calib PASS proving the claim.  
+  *Fix*: Rephrase to “The calib PASS confirms calibration but does not establish the claim”.
+
+- “Calib PASS `a6e4a699` … Calib set no bar; calib grade only, not claim grade.”  
+  *Issue*: Repetition of the same sentence may cause confusion.  
+  *Fix*: Consolidate into a single clear statement.
+
+**8. Verdict**
+
+**NEEDS‑FIXES** – The draft requires the following minimal corrections:
+
+1. Define “frozen bars” and “bar” explicitly.  
+2. Clarify the distinction between the dynamic binomial test for (i) and the sign‑v4 alpha for (ii)/(iii).  
+3. Specify handling of ties in the permutation test.  
+4. Confirm that the sham walk uses the identical seed.  
+5. Remove any language implying generalization beyond the specified maze configuration.  
+6. Rephrase statements that could be misread as the calib PASS proving the claim.  
+7. Provide evidence that all fresh conf seeds are unused.  
+8. Add a concise countersignature procedure.
+
+Once these fixes are incorporated, the draft will be ready for driver build.
