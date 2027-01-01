@@ -1,0 +1,74 @@
+### 1. Summary of Protocol and Sub-Claims
+
+Stage 3C establishes three separately gated sub-claims using a frozen 48-room graph (3 clusters of 16) that attaches a 16-room novel 4th cluster at step 24:
+
+1. **Sub-claim (i) Detection:** Mouse-side mechanism flags unfamiliar structure more than familiar structure.
+   - *Arms/Controls:* Active graph vs. sham no-novel 48-room walk (same seed).
+   - *Probe Set:* Matched entered post-intervention rooms selected by `pickK(mulberry32(811000+seed), ..., m)`.
+   - *Gates:* Flag gap `rateNovel − rateFamiliar >= +0.20`; eligible seeds ($m > 0$) $\ge 10$; sign test $W \ge 8$ and binomial $p \le 0.01$; sign-flip permutation $p < 0.01$; rig gap `rateNovel − shamRate >= +0.20`.
+
+2. **Sub-claim (ii) Revision:** Mechanism revises its $k=3$ model into a $k=4$ model that predicts post-novel doors better than frozen $k=3$.
+   - *Arms/Controls:* FULL (adaptive-k BIC EM) vs. FROZEN $k=3$ (B13 spectral $K=3$ dims=2 R=0); RESET (BIC adaptive-k on post-novel evidence only) rival; `nb+BIC` vs. `rand+BIC` explorer rig.
+   - *Probe Set:* 24 carrying doors/seed across 40 seeds (960 total probes/block).
+   - *Gates:* Pooled `FULL − FROZEN k3 >= +40` out of 960; sign-v4 binomial $p \le 4598479/2^{40} \approx 4.18 \times 10^{-6}$ AND $W \ge 28$; permutation $p < 0.01$; guard `FULL − RESET >= -24`; rig `nb+BIC − rand+BIC > 0`.
+
+3. **Sub-claim (iii) Exploration Shift:** Policy shifts toward the unfamiliar frontier more than plain frozen `wfB`.
+   - *Arms/Controls:* FULL vs. plain frozen `wfB` explorer; `nb` vs. `rand` explorer rig over steps 40–47.
+   - *Probe Set:* First-entry counts in novel rooms over an 8-move window across 40 seeds (320 moves total).
+   - *Gates:* Pooled `FULL − FROZEN` novel first entries $\ge +48$ out of 320; sign-v4 $p \le \alpha$ AND $W \ge 28$; permutation $p < 0.01$; rig `nb − rand > 0`.
+
+*Fresh Seed Block:* 131001–131040 (strictly disjoint from max spent seed 130040).
+
+---
+
+### 2. Methodological and Design Vulnerabilities
+
+* **Sign-v4 Math Contradiction for Sub-Claim (i)**
+  - *Quote:* `"sign over eligible decided seeds: W >= 8 AND exact one-sided binomial p <= 0.01 (n' = W+L)... Leg 1 exact reconstruction checks... exact required wins for n'=28..40 = 26,27,28,28,29,30,30,31,32,32,33,34,34."`
+  - *Vulnerability:* The draft defines a low-sample binomial gate for detection ($W \ge 8, p \le 0.01$), but then references the 40-seed Sign-v4 lookup table in Leg 1. If eligible seeds $n'$ fall between 10 and 27, the text references a lookup table that only defines cutoffs for $n' \ge 28$.
+  - *Fix:* Explicitly state that Sign-v4 lookup rules apply strictly to $n'=40$ blocks (sub-claims ii and iii), whereas sub-claim (i) computes the exact standard binomial tail probability directly on the dynamic sample size $n' \ge 10$.
+
+* **Ambiguity in Tie-Breaking and Fallback for Sub-Claim (iii)**
+  - *Quote:* `"FULL takes the neighbor on the shortest observed path to such a nominated frontier room (tie-break frozen disc order, fallback frozen wfB)"`
+  - *Vulnerability:* Path distance on an observed unweighted graph frequently yields ties. If multiple nominated frontier rooms exist, or if a single nominated frontier room has multiple equal-length shortest paths, the tie-breaking protocol is underspecified. Does `disc` order break ties among target frontier rooms, or among immediate neighbor steps?
+  - *Fix:* Clarify that target nominated rooms are sorted by `disc` order first, then immediate step ties are broken by `disc` order of the neighbor room IDs.
+
+* **Auditor Role Integrity Risk**
+  - *Quote:* `"Auditor-only auditor decides keep-or-retire for each flagged room at step 48... keep/retire counts are filed report-only; they are not a hidden gate"`
+  - *Vulnerability:* The draft states the auditor is report-only, yet includes explicit diagnostic logic (e.g., checking if unentered room doors come from $\ge 2$ distinct $k=3$ groups). Leaving diagnostic logic in driver code without a binding gate risks downstream confirmation bias during evaluation.
+  - *Fix:* Retain the exact diagnostic code, but mandate that auditor JSON outputs are written to immutable telemetry blocks marked non-evaluative.
+
+---
+
+### 3. Detector Replacement and Gaming Risks
+
+* **Honesty of Disclosure:** The replacement of the prereg v0.2 `agreement < 0.75` detector with $s(b) = \text{seenNew} - \text{seenOld} \ge 1$ is explicitly disclosed and justified mathematically: the original ensemble achieved 100% agreement on spent runs, making the original detector degenerate. Because this change was executed prior to scoring any fresh seeds (131001–131040), it constitutes a valid pre-execution refinement rather than post-hoc cherry-picking.
+
+* **Fairness Against Sham Control:** The sham control executes the identical $s(b)$ calculation on a continuous 48-step walk on the original 48-room graph. In the sham condition, any step after step 24 comparing discovery timestamps will evaluate $\text{seenNew} - \text{seenOld}$. Since no 4th cluster is attached in the sham, any positive score represents baseline exploration noise. This provides a fair, unconfounded control.
+
+* **Agent Gaming Risk:**
+  - *Quote:* `"Detection supply is measured at scan and reported per seed (novelSupply, familiarSupply, m, eligibleSeeds); matched rooms are selected by pickK(mulberry32(811000+seed), ..., m) so the agent cannot gate its own probes."`
+  - *Vulnerability:* While probe *selection* is randomized via `pickK`, the *eligible room supply* $m$ depends entirely on which post-step-24 rooms the agent chooses to visit under `wfB`. If the policy systematically avoids novel rooms, $m$ drops below 1, rendering the seed ineligible. If $n' < 10$, the entire block fails or becomes invalid.
+  - *Fix:* Enforce that if eligible seed count $n' < 10$, the block voids as a driver execution failure rather than evaluating to an arbitrary null.
+
+---
+
+### 4. Spent-Block Pricing, Risks, and Scope Overreach
+
+* **Impartiality of Spent-Block Pricing:** The draft discloses a 4/4 FAIL on spent blocks for sub-claim (iii) (`pooled FULL − FROZEN +1/+5/−2/0 of 320`). Crucially, no parameters, windows, or cutoffs were modified to force sub-claim (iii) to pass. Retaining the failed parameterization for fresh seed execution strictly adheres to non-adversarial, non-post-hoc registration standards.
+
+* **Evaluation of Overreach in Scope:**
+  - *Quote:* `"Stage 3C is three separately gated sub-claims: (i) recognises something unfamiliar, (ii) changes its existing explanation, (iii) develops a new way of approaching the problem."`
+  - *Vulnerability:* Framing sub-claim (iii) as "develops a new way of approaching the problem" violates the draft's own downgrade explicit in Limitation (iii) (`"certifies exploration-shift under unprompted surprise flags only, never creativity"`).
+  - *Fix:* Replace "develops a new way of approaching the problem" in the high-level introduction with "executes an unprompted exploration shift toward novel structural frontiers."
+
+---
+
+### 5. Verdict
+
+**NEEDS-FIXES**
+
+#### Minimum Required Fixes Before Drivers Are Countersigned and Fired:
+1. **Clarify Sign Test Lookup Scope:** Explicitly specify in the sub-claim (i) text that standard binomial exact tails are calculated dynamically when $10 \le n' < 28$, restricting the fixed Sign-v4 lookup table ($n' \ge 28$) strictly to sub-claims (ii) and (iii).
+2. **Disambiguate Path Tie-Breaking:** Define the exact hierarchy for tie-breaking step paths in sub-claim (iii) (e.g., sort nominated target rooms by `disc` order first, then break path ties by neighbor node `disc` order).
+3. **Align Claim Language:** Change the text introducing sub-claim (iii) from "develops a new way of approaching the problem" to "executes an unprompted exploration shift toward novel structural frontiers" to match the downgraded scope restrictions.

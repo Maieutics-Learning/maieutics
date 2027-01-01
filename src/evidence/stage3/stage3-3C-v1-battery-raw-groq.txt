@@ -1,0 +1,81 @@
+**1. Restatement of the three sub‑claims and all gates (exact numbers)**  
+
+1. **Sub‑claim (i) – “recognises something unfamiliar”**  
+   *Gate 1 (Detection)*  
+   - Compute the flag‑gap: `rateNovel – rateFamiliar`.  
+   - **Gate condition:** `flagGap ≥ +0.20`.  
+   - **Eligibility:** seeds with at least one matched post‑intervention room (`m > 0`) and `eligibleSeeds ≥ 10`.  
+   - **Statistical test:**  
+     - One‑sided binomial test: `p ≤ 0.01` (exact).  
+     - Sign‑flip permutation test: `p < 0.01`.  
+     - Require at least `W ≥ 8` seeds with a positive flag‑gap.  
+   - **Rig:** `rigGap = rateNovel – shamRate ≥ +0.20` (sham = same seed’s no‑novel 48‑room walk under the same detector).  
+
+2. **Sub‑claim (ii) – “changes its existing explanation”**  
+   *Gate 2 (Revision)*  
+   - Compute the pooled difference: `FULL – FROZEN k3` over 960 probes.  
+   - **Gate condition:** `pooled difference ≥ +40`.  
+   - **Statistical test:**  
+     - One‑sided binomial test: `p ≤ 4.182292286714073×10⁻⁶` (exact).  
+     - Sign‑flip permutation test: `p < 0.01`.  
+     - Require at least `W ≥ 28` seeds with a positive difference.  
+   - **Guard:** `FULL – RESET ≥ –24`.  
+   - **Rig:** `nb+BIC – rand+BIC > 0` over the same 960 probes (nb and rand use the same adaptive‑k BIC builder).  
+
+3. **Sub‑claim (iii) – “develops a new way of approaching the problem” (downgraded to exploration‑shift only)**  
+   *Gate 3 (Exploration shift)*  
+   - Compute the pooled difference: `FULL – FROZEN` novel‑room first‑entries over 8 moves × 40 seeds (total 320).  
+   - **Gate condition:** `pooled difference ≥ +48`.  
+   - **Statistical test:**  
+     - One‑sided binomial test: `p ≤ α` where `α = 4598479 / 2⁴⁰ = 4.182292286714073×10⁻⁶`.  
+     - Sign‑flip permutation test: `p < 0.01`.  
+     - Require at least `W ≥ 28` seeds with a positive difference.  
+   - **Rig:** `nb – rand > 0` over the same 8‑move window.  
+
+4. **Integrity / replication gate**  
+   - Identity hash: 120/120.  
+   - GM0 hash: `068a7f88`.  
+   - Two bit‑identical full‑ledger JSONs.  
+   - No bar changed after any fire.  
+   - Fresh seeds strictly above the maximum spent seed (`130040`).  
+
+**2. Design‑level issues, ambiguities, and minimal fixes**
+
+| # | Issue | Exact phrase | Minimal fix |
+|---|-------|--------------|-------------|
+| 1 | Undefined “W” in gates | “W ≥ 8” / “W ≥ 28” | Define W as the number of seeds that satisfy the positive difference condition for that gate. |
+| 2 | Ambiguous “matched entered post‑intervention rooms” | “matched entered post‑intervention rooms” | Specify that rooms are matched by room ID across the novel and familiar clusters within the same seed, and that only rooms actually entered after step 24 are counted. |
+| 3 | Unclear BIC procedure | “BIC model selection over K∈{3,4,5} using 4‑start missing‑data soft SBM EM” | Provide the exact EM update equations, initialization, convergence criterion, and how missing data are handled. |
+| 4 | Rig definitions rely on same builder | “nb+BIC – rand+BIC > 0” | Clarify that nb and rand use identical BIC builders but differ only in exploration policy; state that the difference is computed on the same set of probes and that a tolerance of 0 is required. |
+| 5 | RigGap uses shamRate but sham may have zero flags | “rigGap = rateNovel – shamRate ≥ +0.20” | Add a clause that shamRate must be >0; otherwise the rigGap test is vacuous. |
+| 6 | Sign‑flip permutation test duplicated with binomial test | “exact one‑sided binomial p ≤ … AND exact sign‑flip permutation p < .01” | Remove redundancy or explain why both are required (e.g., binomial for analytic p‑value, permutation for robustness). |
+| 7 | Pooling across seeds with varying m | “pooled FULL – FROZEN k3 ≥ +40 of 960” | State whether the 960 probes are summed across seeds or averaged; if summed, clarify that each probe contributes equally regardless of m. |
+| 8 | Exploration shift baseline already explores novel rooms | “FULL – FROZEN novel‑room first entries” | Either adjust the baseline to a policy that does not chase novel rooms or lower the gate threshold to account for the existing wfB frontier heuristic. |
+| 9 | “exactPermP DP (1e9 scale)” not defined | “exact permutation p uses the frozen exactPermP DP (1e9 scale, corroborated exactly at closeout by BigInt DP)” | Provide the DP algorithm, state the scaling factor, and confirm that the DP is reproducible. |
+|10 | “BIC K=4 on 39/38/38/40 seeds” ambiguous | “BIC K=4 on 39/38/38/40 seeds” | Specify which seeds these counts refer to and how many probes per seed contributed to the K=4 selection. |
+|11 | “no bar moved after any fire” but new bars may be added later | “no bar changed after any fire” | Clarify that bars may only be added in a subsequent draft, not during the current scan. |
+|12 | Fresh seeds strictly above max spent but max spent not defined | “fresh seeds strictly above max spent” | Explicitly state that the maximum spent seed is 130040. |
+
+**3. Evaluation of the detector substitution**
+
+- **Disclosure**: The draft states that the prereg v0.2 detector (`agreement < 0.75`) is replaced by the structural‑surprise rule `s(b) = seenNew – seenOld ≥ 1`. This is explicitly declared in the “Relation to prereg v0.2” section. Therefore the substitution is *honestly disclosed*.
+
+- **Fairness against sham control**: The sham control runs the same detector on a walk that never receives a novel cluster. Because the detector depends only on the number of newly discovered neighbors after step 24, a sham walk will almost always have `s(b) = 0` for all rooms, yielding zero flags. The rigGap test (`rateNovel – shamRate ≥ +0.20`) therefore relies on the shamRate being non‑zero. If the shamRate is zero, the rigGap condition is automatically satisfied, which could allow a false positive detection. The draft does not require shamRate > 0, so the detector could be gamed by an agent that never enters any post‑intervention rooms (yielding `m = 0` and thus no eligible seeds). The eligibility rule (`m > 0` and `eligibleSeeds ≥ 10`) mitigates this, but the rigGap test remains vulnerable if shamRate is zero. A minimal fix is to add a requirement that `shamRate > 0` for the rigGap test to be valid.
+
+- **Agent‑gamed walk**: Because the detector is based on the agent’s own exploration, an agent could bias its walk to avoid entering rooms that would trigger a flag, thereby reducing `rateNovel`. However, the eligibility rule requires that the agent actually enter at least one post‑intervention room in both novel and familiar clusters. If the agent deliberately avoids novel rooms, `m` will be zero for the novel cluster and the seed will be ineligible. Thus the design already guards against this strategy. Nonetheless, the rigGap test could still be satisfied if the sham walk has zero flags, so the fix above is necessary.
+
+**4. Post‑hoc spent‑block pricing and claim scope**
+
+- The spent‑block pricing results are presented in a separate paragraph and are explicitly labeled “POST‑HOC, NO FRESH SEED SCORED”. No bar, cutoff, window, or control is altered in the draft based on these results. The only change is the disclosure that sub‑claim (iii) is a risk that may fail. Therefore the pricing does **not** move any gate.
+
+- **Claim scope vs. gates**:  
+  - Sub‑claim (i) claims that the mouse flags unfamiliar rooms more often than familiar ones. The gate requires a +0.20 gap and a statistically significant difference, which is a *specific* claim about flagging behaviour.  
+  - Sub‑claim (ii) claims that the mouse revises its explanation from k=3 to k=4. The gate requires a +40 improvement in door‑prediction accuracy, which is a *specific* claim about model revision.  
+  - Sub‑claim (iii) claims that the mouse shifts its exploration policy toward the unfamiliar frontier. The gate requires a +48 increase in novel‑room first entries, which is a *specific* claim about exploration shift.  
+  The draft’s “Limitations” section correctly states that a PASS would only certify exploration‑shift under unprompted surprise flags, not general creativity. No sentence overstates what a PASS would prove; the scope is limited to the frozen GM0+novel‑cluster family and the 48‑step wfB walk.
+
+**5. Verdict**
+
+The draft contains several ambiguities and potential loopholes that could lead to inconsistent implementation or unintended gate violations. The most critical issues are the undefined “W”, the ambiguous rig definitions, the possibility of rigGap being satisfied with a zero shamRate, and the exploration‑shift baseline already chasing novel rooms. These can be remedied with the minimal fixes listed above.
+
+**Verdict: NEEDS‑FIXES** – The draft must incorporate the clarifications and constraints identified in section 2 (especially the definition of W, the rigGap shamRate requirement, and the exploration‑shift baseline adjustment) before it can be accepted.
