@@ -1,0 +1,15 @@
+[1 gemini-3.5-flash] {"ok":false,"reason":"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.","wallMs":8910.134999990463,"model":"gemini-3.5-flash"}
+
+[1 gemini-3.6-flash] {"ok":false,"reason":"timeout>60000ms","wallMs":60006.15499997139,"model":"gemini-3.6-flash"}
+
+[1 gemini-flash-latest] {"ok":false,"reason":"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.","wallMs":7624.925000190735,"model":"gemini-flash-latest"}
+
+[1 gemma-4-26b-a4b-it] {"ok":false,"reason":"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.","wallMs":939.3500001430511,"model":"gemma-4-26b-a4b-it"}
+
+[2 gemini-3.5-flash] {"ok":false,"reason":"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-","wallMs":20364.245000123978,"model":"gemini-3.5-flash"}
+
+[2 gemini-3.6-flash] {"ok":false,"reason":"timeout>60000ms","wallMs":60017.05500006676,"model":"gemini-3.6-flash"}
+
+[2 gemini-flash-latest] {"ok":false,"reason":"timeout>60000ms","wallMs":60004.97000002861,"model":"gemini-flash-latest"}
+
+[2 gemma-4-26b-a4b-it] {"ok":false,"reason":"timeout>60000ms","wallMs":60010.94499993324,"model":"gemma-4-26b-a4b-it"}
