@@ -1,0 +1,372 @@
+# Maieutics Stage 3A, 3B and 3C — Previous Answer Transcript
+
+I can load it now. The earlier failure was a retrieval problem, not an access restriction or a problem with the repository.
+
+I found the actual `index.html` on the repository's `main` branch using GitHub's raw-file endpoint. The repository is public, and GitHub reports that it was updated on December 31, 2026, with a push on January 2, 2027.
+
+**More importantly, the actual file changes the interpretation considerably.** My previous report's suggestion that Stage 3A/B/C might simply be three UI screens was wrong. This is a detailed experimental roadmap for building a self-directed, self-learning AI.
+
+The first thing to understand is that the author explicitly distinguishes two numbering systems:
+
+- **Stages 0–3:** Experimental test gates. They establish whether particular capabilities have genuinely been demonstrated.
+- **S0 and P0–P5:** Engineering/build phases. They describe the construction of the actual system.
+
+Stage 3 is therefore not the same thing as P3. That distinction is essential to understanding the roadmap.
+
+## 1. What Stage 3 actually represents
+
+The page's experimental progression is:
+
+| Gate | What it is trying to establish |
+|---|---|
+| Stage 0 | Foundations, protocol, and authorization |
+| Stage 1 | Discovery of relationships |
+| Stage 1.5 | Structured representation of discovered relationships |
+| Stage 2 | Whether stored knowledge actually influences decisions |
+| Stage 3 | Whether that knowledge can support more general, stable, and transferable concepts |
+
+The important transition is from **having memory that can be used** to **having knowledge that can be generalized and applied in unfamiliar circumstances**.
+
+The author's Help section describes the learning lifecycle as:
+
+1. Acquire a relationship.
+2. Represent it in structured memory.
+3. Challenge it with contradictory evidence.
+4. Investigate whether the contradiction is noise, environmental change, or a genuine error.
+5. Decide whether to preserve, revise, or discard the theory.
+6. Verify whether that decision actually helped.
+
+That last part is especially important. The author explicitly treats grabbing an immediate advantage when the theory predicts otherwise as evidence that memory is merely decorative.
+
+In other words, Monty shouldn't just remember what it learned. Its stored knowledge should change what it does, including when the correct action is to reject or revise its previous understanding.
+
+## 2. A crucial distinction: the three Stage 3 sub-stages
+
+There is a subtle but important point in reading the roadmap: Stage 3 is an experimental claim, not simply a collection of engineering tasks.
+
+The architecture document and the checklist describe different levels of the same ambition.
+
+The architecture proposes a system with:
+- L1: structured, durable memory.
+- L2: navigation and decision-making.
+- L3: resource allocation and execution.
+- L4: auditing and the evidence ledger.
+- L5: external examination and frozen competitors.
+
+The Stage 3 tests should establish whether the resulting system can actually do something beyond the capabilities of the preceding memory experiments.
+
+I would interpret the three subdivisions in that context as increasingly demanding tests of generalization, rather than three independent capabilities that happen to share a number.
+
+There is also an important authorial caveat: the architecture and its tests are proposals and gates, not evidence that those capabilities already exist.
+
+## 3. Stage 3A — Can the agent discover a relationship and build an internal representation?
+
+**PASS — v5**
+
+This is the first major test of whether Monty can form useful knowledge from exploration.
+
+The author is testing whether the system can:
+- Explore an unfamiliar environment.
+- Gather information without being given the answer.
+- Form its own representation of the environment.
+- Use that representation to make predictions about unvisited areas.
+
+The important distinction is between an external evaluator discovering a pattern and the agent itself discovering it.
+
+The earlier Stage 1 experiments demonstrated that an outside checker could decode relationships from exploration. That did not establish that the agent had developed an internal model.
+
+Stage 1.5 addressed this missing capability. Stage 3A develops the next part of this line of investigation.
+
+**What I think the author is getting at:** Monty needs an internal world model, not simply a database of observations. It should be able to infer structure that is not directly represented in its observations.
+
+This is a prerequisite for genuinely useful reasoning about unfamiliar situations.
+
+## 4. Stage 3B — Can that internal model be revised when the environment changes?
+
+**PASS — v4**
+
+This is arguably the most interesting part of Stage 3.
+
+Having a model is one thing. Knowing when that model is no longer correct is another.
+
+The author tests whether an existing internal representation can accommodate new structural information.
+
+The experiment uses:
+- A growing graph environment.
+- A previously established three-cluster structure.
+- An environmental change that introduces a fourth cluster.
+- Probes that test whether the agent's representation changes appropriately.
+
+The three comparison conditions are particularly important:
+
+| Condition | Meaning |
+|---|---|
+| FULL | The agent retains its learned structural knowledge and can update it. |
+| FROZEN | It retains the original model without adapting it. |
+| RESET | It loses the stored model and has to start again. |
+
+The point is to distinguish genuine revision from merely having more information available.
+
+The author uses a model-selection procedure involving BIC and a soft stochastic block model (SBM) to assess the inferred structure.
+
+There is also an important validity control: the scoring machinery itself must demonstrate that it can distinguish real structure from scrambled evidence. A seemingly impressive result is not accepted if this control fails.
+
+**What I think the author means:** Monty should not become attached to its existing theories. New evidence must be capable of changing its internal representation.
+
+This is the beginning of something resembling scientific theory revision: establish a model, encounter evidence that conflicts with it, revise the model, and test whether the revision improves predictions.
+
+However, this is still a controlled graph experiment. It does not establish that Monty can revise arbitrary scientific theories or understand why a real-world explanation is wrong.
+
+## 5. Stage 3C — Can it notice novelty, revise its understanding, and invent a new approach?
+
+**Partially established**
+
+This is where the ambition increases substantially.
+
+The author explicitly separates three behaviours:
+
+| Capability | What it means |
+|---|---|
+| (i) Novelty detection | Recognise that something genuinely unfamiliar has appeared. |
+| (ii) Model revision | Change the existing explanation in response to the novelty. |
+| (iii) Exploration shift | Independently change exploration behaviour to pursue new structural opportunities. |
+
+These are deliberately separate.
+
+The author makes a very important observation in the ELI5 explanation:
+
+> Noticing is not revising is not inventing.
+
+That is a particularly good distinction.
+
+An AI might notice that an environment has changed without understanding what changed. It might update its model without changing its behaviour. Or it might explore differently without having understood why.
+
+The author wants evidence that distinguishes these abilities.
+
+### The actual results
+
+| Sub-claim | Result | Interpretation |
+|---|---|---|
+| 3C (i): Novelty detection | **ESTABLISHED** | The system demonstrated statistically supported detection of unfamiliar structure in the tested environment. |
+| 3C (ii): Model revision | **STOP / FAIL** | The experiment failed its frozen validity requirement. Despite promising raw results, the control failed, so the revision claim was not established. |
+| 3C (iii): Exploration shift | **STOP / FAIL** | The system did not achieve the predefined improvement in exploration toward novel structural frontiers. |
+
+There is an important detail here: (i) went through calibration and confirmatory testing. It was not simply a promising initial result.
+
+For (ii) and (iii), the failures are retained. Their thresholds and controls were not relaxed to obtain a pass.
+
+The result is a useful separation of capabilities:
+
+**Monty has demonstrated that it can detect a particular kind of novelty. It has not yet demonstrated that it can reliably revise its explanation because of that novelty or independently redirect its exploration to exploit it.**
+
+The author is therefore not claiming that Stage 3C is complete.
+
+## 6. What Stage 3 means for Monty's larger ambition
+
+This is where I think the roadmap becomes particularly interesting.
+
+The author is trying to establish a chain of increasingly sophisticated cognitive behaviours.
+
+### The intended progression
+
+1. **Discover:** Identify relationships in an environment rather than merely receive them. Stage 3A established.
+2. **Represent:** Build an internal model that captures those relationships. Stage 3A established.
+3. **Revise:** Change the model when new evidence demonstrates that the previous explanation is inadequate. Stage 3B established.
+4. **Notice novelty:** Recognise when something fundamentally unfamiliar appears. Stage 3C (i) established.
+5. **Adapt behaviour:** Change the way the system explores because of what it has discovered. Not established.
+6. **Develop new approaches:** Go beyond following its existing exploration policy. Not established.
+
+I would describe the intended destination as a machine that can progressively construct, challenge, and improve its own understanding of the world.
+
+That is much closer to autonomous scientific discovery than conventional AI memory.
+
+However, there is a critical qualification: the Stage 3 results are demonstrated on a particular synthetic growing-graph environment. They do not yet demonstrate broad scientific reasoning, open-ended creativity, or autonomous learning in the real world.
+
+### The particularly interesting biological connection
+
+There are three cognitive ideas here that I think are worth separating:
+
+**1. Internal world models**
+
+An organism doesn't simply store sensory observations. It develops expectations about its environment. The system's internal representations should help predict what it hasn't yet encountered.
+
+**2. Prediction error and model updating**
+
+When reality contradicts expectations, an intelligent system should be able to determine whether its model needs updating. This is closely related to predictive-processing approaches to cognition, although the current experiments do not demonstrate a biological predictive-processing mechanism.
+
+**3. Intrinsic motivation and exploration**
+
+Detecting something unfamiliar is not the same as being motivated to investigate it. A system needs a mechanism that turns uncertainty, novelty, or potential learning value into decisions about where to direct its attention and resources.
+
+This third idea is especially relevant to the failed Stage 3C exploration-shift experiment.
+
+The proposed architecture puts this responsibility into L2, the navigator and arbiter, with L1 supplying structured knowledge.
+
+## 7. What the general architecture in index.html is telling us
+
+The diagram near the top of `index.html` is arguably more important than the individual Stage 3 experiments.
+
+It describes the finished product as a system of interacting cognitive functions.
+
+| Component | Intended responsibility |
+|---|---|
+| INTAKE | Perception, data ingestion, and parsing |
+| TIME | Short-term working memory and temporal continuity |
+| MEMORY | Durable knowledge, reusable concepts, and negative experience |
+| EXPLORE | Navigation through knowledge and the environment |
+| DAILY OPERATION | Suggesting, evaluating, funding, executing and recording attempts |
+| GROWTH | Accumulating proven abilities |
+| WORLD | External information, challenges and independent evaluation |
+| LEDGER | Auditable records of decisions and outcomes |
+
+The relationships between these components matter.
+
+For example:
+- Memory informs exploration.
+- Exploration returns newly discovered structures to memory.
+- Exploration directs the operational loop.
+- The operational loop produces new abilities.
+- Those abilities are tested against external material.
+- External observations return through intake and exploration.
+
+This is intended to be a continuously operating cognitive architecture, not simply an LLM connected to a vector database.
+
+### The five engineering layers
+
+The separate L0–L5 build architecture gives a more concrete implementation picture:
+
+| Layer | Intended role |
+|---|---|
+| L0 | Monty language model, sensors and health monitoring |
+| L1 | Mesostructured alien-graph memory |
+| L2 | neoRL navigator and decision arbiter |
+| L3 | Resource allocator and execution |
+| L4 | Independent auditor and evidence ledger |
+| L5 | External examiner and frozen competitors |
+
+L4 is particularly important. It prevents the system from deciding that it has learned something simply because it believes it has.
+
+The environment must provide evidence, and the auditor must be able to inspect the records independently.
+
+The architecture also explicitly distinguishes the project's research records from the product's eventual operational memory. The GitHub evidence files document how the developers establish claims; they are not themselves Monty's mind.
+
+### The other important idea: self-direction
+
+The architecture proposes a sequence in which Monty:
+
+1. Measures its own confusion and identifies learning opportunities.
+2. Selects a curiosity mechanism.
+3. Prioritises possible experiments under a budget.
+4. Selects from an externally controlled pool of challenges.
+5. Executes experiments through a constrained hand.
+6. Gets independently evaluated.
+7. Updates its knowledge or records a failure.
+
+That is a proposed autonomous learning market.
+
+Rather than being told what to learn next, the machine should eventually determine what is worth investigating, how much it is worth spending, and whether the outcome justifies changing its beliefs.
+
+This is a meaningful conceptual step beyond a self-improving prompt or an AI agent that simply calls tools.
+
+## 8. What I think the author is really trying to build
+
+My interpretation is that the author is pursuing three connected goals.
+
+**First: an AI that develops its own knowledge.**
+
+Not just collecting information, but forming structures, relationships, theories, and expectations from experience.
+
+**Second: an AI that can improve its own knowledge.**
+
+It must recognise when something is wrong, investigate contradictions, abandon bad theories, and preserve knowledge that continues to work.
+
+**Third: an AI that directs its own development.**
+
+It must decide what to investigate, which experiments are worth performing, how to allocate resources, and which new abilities deserve to become permanent parts of its repertoire.
+
+These correspond roughly to knowledge formation, knowledge revision, and autonomous learning.
+
+The important thing is that the author is trying to establish these capabilities experimentally before integrating them into a larger autonomous system.
+
+### What I find particularly good about the author's approach
+
+There are several decisions I think are scientifically sensible:
+
+- A frozen rival prevents the system from claiming improvement simply because it has accumulated more information.
+- Reset controls help establish whether memory is actually contributing.
+- Contradictory evidence is deliberately introduced rather than avoided.
+- Independent auditing prevents the agent from grading its own success.
+- Failed experiments remain failed, rather than having their thresholds adjusted afterwards.
+- The architecture distinguishes experimental evidence from the eventual operational system.
+
+That last distinction is particularly important. Passing a small experimental test does not automatically mean a component is ready to become part of Monty's autonomous runtime.
+
+## 9. What happens next?
+
+The current `index.html` provides an unusually explicit answer.
+
+It says the author's next intended direction is **generalising Stage 3A and Stage 3B**, following the Stage 3C work.
+
+The proposed engineering sequence separately includes:
+
+| Build phase | Purpose |
+|---|---|
+| P0 | Repair and validate the perception layer |
+| P1 | Establish temporal learning |
+| P2 | Establish that memory is genuinely used |
+| P3 | Establish navigation |
+| P4 | Close the operational loop |
+| P5 | Grow and evaluate reusable abilities |
+
+And there is a separate integration sequence:
+
+| Milestone | Purpose |
+|---|---|
+| B1–B3 | Build and establish the underlying capabilities |
+| B4 | Connect Monty to the decider and auditing loop |
+| B5 | Further integration and full-system progression |
+
+The file explicitly says B4 is gated behind Stage 3 and B1–B3.
+
+That is important: even though the experiments have produced impressive results, the author is not treating the system as ready for unrestricted autonomous operation.
+
+**My recommendation:** I would preserve the distinction between the next scientific question and the next engineering milestone. Generalising 3A and 3B should test whether those demonstrated capabilities survive outside the original graph environment. Meanwhile, the implementation work should keep advancing only behind its own evidence gates.
+
+I would particularly avoid treating 3C(i)'s novelty detector as an autonomous curiosity mechanism yet. Detection alone doesn't establish that the agent can decide what is worth pursuing.
+
+## 10. My overall assessment
+
+I think the author is trying to build something more ambitious than a conventional autonomous agent.
+
+The vision is a system that can:
+- Observe the world.
+- Build its own understanding.
+- Remember what matters.
+- Notice when its understanding is challenged.
+- Revise its theories.
+- Identify opportunities for further learning.
+- Decide what to investigate.
+- Develop new abilities.
+- Evaluate whether those abilities genuinely improve its performance.
+
+That is an interesting intersection of machine learning, cognitive architectures, scientific discovery, reinforcement learning, and metacognition.
+
+But I would make one important distinction:
+
+**The roadmap describes a proposed route towards autonomous intelligence; the experiments establish narrowly scoped pieces of that route, not autonomous intelligence itself.**
+
+For Monty, the biggest remaining conceptual gap is between *knowing that something is unfamiliar* and *deciding how to learn from it*.
+
+That is where I would concentrate attention.
+
+### Sources in the repository
+
+- [index.html — full gameplan and current verdicts](https://github.com/Maieutics-Learning/maieutics/blob/main/index.html)
+- [Machine architecture v2.5](https://github.com/Maieutics-Learning/maieutics/blob/main/src/evidence/next-steps/selfdirected-machine-synthesis-v2.md)
+- [Results index](https://github.com/Maieutics-Learning/maieutics/blob/main/src/RESULTS_INDEX.md)
+- [Stage 3B v4 confirmation](https://github.com/Maieutics-Learning/maieutics/blob/main/src/evidence/stage3/stage3-3B-v4-conf-closeout.md)
+- [Stage 3C detection confirmation](https://github.com/Maieutics-Learning/maieutics/blob/main/src/evidence/stage3/stage3-3C-v1-i-conf-closeout.md)
+
+One final observation: I think the most important question to put to the author is whether **generalisation of the 3A/3B abilities is the intended bridge towards genuinely open-ended learning**, or whether a separate cognitive mechanism is expected to provide that bridge.
+
+Those are different research problems, and the answer could substantially change what should be built next.
