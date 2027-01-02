@@ -1,0 +1,105 @@
+**1. Restatement of the draft’s core claims and operational details**
+
+1.1 **Sub‑claims**  
+- **M1 upgrade** – replace the write‑once door memory (`doors[room]`) with a time‑stamped re‑observation that refreshes the door list on every entry.  
+- **M2 upgrade** – replace the pure frontier walker with a change‑directed explorer that (i) immediately follows any newly observed door to an unvisited room, (ii) performs a breadth‑first search (BFS) toward endpoints of any door delta, (iii) every third step performs a stale‑room recheck, and (iv) otherwise falls back to the original frontier policy, preferring the most recently discovered unvisited neighbors when a door delta has ever been seen.  
+- **General claim** – these two mechanistic changes, with all other components (builder, probes, controls, and every frozen bar) held verbatim, will generalize the performance of G‑3A, G‑3B, and G‑3C(i) to the same frozen thresholds that were set in G‑v1.
+
+1.2 **Frozen gates (verbatim from G‑v1)**  
+
+- **G‑3A** – pooled FULL‑FROZEN changed ≥ +100/480; sign‑v4 exact one‑sided binomial p ≤ 4.182292 × 10⁻⁶ AND W ≥ 28; exact sign‑flip DP permutation p < 0.01; retention ≥ −0.05; pooled rig nb > rand; ×2 bit‑identical.  
+- **G‑3B** – primary FULL‑nb+B13 pooled ≥ +40/960; sign‑v4 exact‑p ≤ 4.182292 × 10⁻⁶ & W ≥ 28; exact permutation < 0.01; secondary FULL‑FROZEN‑k3 pooled ≥ +40 & permutation < 0.01; rig nb > rand; ×2 bit‑identical.  
+- **G‑3C(i)** – flagGap ≥ +0.20; eligibleSeeds ≥ 10; sign W ≥ 8 & dynamic exact binomial p ≤ 0.01; exact sign‑flip permutation < 0.01; rigGap ≥ +0.20; ×2 bit‑identical.  
+- **G‑3C(ii) & (iii)** – remain v1 FAILs; no gates, verdicts, or licenses are reopened.
+
+1.3 **Fresh seed blocks**  
+
+| Block | G‑3A | G‑3B | G‑3C | Replication | Status |
+|-------|------|------|------|-------------|--------|
+| SCAN  | 143001–143040 | 144001–144040 | 145001–145040 | ×2‑internal | report‑only, no bar change |
+| CALIB | 146001–146040 | 147001–147040 | 148001–148040 | ×2‑internal | licensed only by that challenge’s SCAN PASS |
+| CONF  | 149001–149040 | 150001–150040 | 151001–151040 | ×2‑internal | licensed only by that challenge’s CALIB PASS |
+
+1.4 **Licensing logic**  
+
+- SCAN PASS → only a CALIB draft at the same frozen bars; SCAN FAIL → STOP, no CALIB or CONF.  
+- CALIB PASS → only a CONF draft; CALIB FAIL → STOP.  
+- CONF PASS → establishes the upgraded capability at claim grade, scoped strictly to the instantiated G‑2 graph (`masterSeedUsed=20261221`, `adjHash=aaced5e0`); CONF FAIL → STOP.  
+- No build stage (B1–B5, P0–P5) is licensed.
+
+---
+
+**2. Design contradictions, ambiguities, and potential statistical or bar‑moving risks**
+
+2.1 **Ambiguous adjacency reference in M1**  
+*Exact phrase:* “`doors[room]` is refreshed on **every** entry using the current adjacency at that step; `order` = entered ∪ current observed neighbors; …”  
+*Issue:* “current adjacency” could be interpreted as the pre‑intervention or post‑intervention graph.  
+*Fix:* Explicitly state that evidenceTimedV2 uses `adjPre` for steps before the intervention and `adjPost` for steps after, consistent with the policy’s use of adjacency histories.
+
+2.2 **Contradictory statement about oracle flag**  
+*Exact phrase:* “no oracle flag and no use of `INTERVENTION_STEP` in policy (the intervention step is used only to splice the two adjacency histories and in pricing harnesses).”  
+*Issue:* If no oracle flag is used, how does the policy know when to switch from pre‑ to post‑intervention behavior?  
+*Fix:* Clarify that the policy infers the phase from the adjacency history itself; remove the mention of `INTERVENTION_STEP` from the policy description.
+
+2.3 **Potential confusion over “no oracle flag” vs. “INTERVENTION_STEP”**  
+*Exact phrase:* “no oracle flag and no use of `INTERVENTION_STEP` in policy.”  
+*Issue:* The same sentence later says `INTERVENTION_STEP` is used in pricing harnesses, which could be misread as a policy dependency.  
+*Fix:* Separate the policy description from the harness description; state that `INTERVENTION_STEP` is only used in the harness, not in the explorer policy.
+
+2.4 **Unclear handling of future adjacency in M2c**  
+*Exact phrase:* “Pre‑change trace replay uses `adjPre` only; post‑change continuation uses `adjPost` only for `discover` and current neighbors.”  
+*Issue:* The policy description does not explicitly forbid the use of future adjacency during pre‑change steps, which could lead to an oracle leak.  
+*Fix:* Add a clause that the policy may only access the adjacency history that is available at the current step; future adjacency is never consulted during pre‑change steps.
+
+2.5 **Statistical over‑claim of “mechanistic upgrade”**  
+*Exact phrase:* “The generalization claim of G‑v2 is mechanistic, not a bar move: replace write‑once door memory … while holding the builder, probes, controls and every frozen bar verbatim.”  
+*Issue:* The draft presents this as a proven result, yet the only evidence is spent‑seed pricing.  
+*Fix:* Rephrase to “The draft proposes that the mechanistic upgrades will generalize …” and note that empirical validation is pending.
+
+2.6 **Potential bar‑moving risk in “×2 bit‑identical”**  
+*Exact phrase:* “×2 bit‑identical.”  
+*Issue:* The requirement for bit‑identical replication is not formally justified; if the replication fails, the bar could be inadvertently moved.  
+*Fix:* Provide a justification or a formal requirement that the replication must be bit‑identical for the bar to remain frozen.
+
+2.7 **Ambiguity in “no ground‑truth labels or adjacency leak”**  
+*Exact phrase:* “No room‑ID, ground‑truth adjacency, cluster label or intervention flag is ever given to the agent.”  
+*Issue:* The phrase “intervention flag” is later used in the policy description, creating a contradiction.  
+*Fix:* Clarify that the agent never receives an explicit intervention flag; the policy infers the phase from adjacency history.
+
+2.8 **Potential statistical error in “exact sign‑flip DP permutation p < 0.01”**  
+*Exact phrase:* “exact sign‑flip DP permutation p < 0.01.”  
+*Issue:* The draft does not specify the number of permutations or the method used, which could lead to mis‑calculation of the p‑value.  
+*Fix:* Specify the permutation test design (e.g., 10,000 random permutations) and the exact statistic used.
+
+---
+
+**3. Verification of key claims**
+
+(a) **Bars identical** – The draft explicitly states “Frozen bars (verbatim from G‑v1; ZERO numerical changes)” and lists the same thresholds as in G‑v1. No numerical differences are present. ✔️
+
+(b) **SCAN sets no bar; CALIB/CONF use same frozen values** – The licensing logic section states that SCAN PASS licenses only a CALIB draft at the same bars, and that CALIB PASS licenses only a CONF draft. No bars are altered. ✔️
+
+(c) **3C (ii)/(iii) v1 FAILs not reopened** – The draft says “non‑evaluative telemetry only; no gate, no verdict, no license; their v1 FAILs stand permanently STOP with bars unmoved.” Thus telemetry cannot reopen them. ✔️
+
+(d) **G‑2 clusters and K set** – The “Family G2 unchanged” section lists `C1=5` clusters, `P_IN1=.22`, `P_OUT1=.022`, and the builder uses `K∈{3,4,5,6}`. Consistency is maintained. ✔️
+
+(e) **No ground‑truth leakage** – The draft explicitly states that no room‑ID, adjacency, cluster label, or intervention flag is given to the agent. ✔️
+
+(f) **M1/M2c use no oracle flag or future adjacency** – The policy description for M2c explicitly forbids the use of `INTERVENTION_STEP` and only references adjacency histories. M1 uses the current adjacency at each step, which is defined by the history. ✔️
+
+---
+
+**4. Seed cleanliness and replication**
+
+- The maximum spent seed is 136040. All fresh blocks start at 143001, well above this limit.  
+- G‑v1 reserved seeds are 137001–142040; the fresh blocks do not overlap.  
+- Each block is marked “×2‑internal” replication, implying two identical runs per seed. The draft does not provide evidence of the replication, but the statement is clear.  
+- No sentence in the draft overstates what a PASS would prove; all claims are framed as proposals or licensing conditions, not as proven results.
+
+---
+
+**5. Verdict**
+
+The draft is **ready for countersign** once the minor ambiguities identified in section 2 are resolved. The core mechanistic changes are clearly specified, all frozen bars are preserved, and seed hygiene is maintained. The only outstanding issues are clarifications around adjacency usage, oracle flag references, and the statistical test description. Addressing these will bring the draft to a clean, unambiguous state.
+
+**Verdict: ACCEPT AS DRAFT (ready for countersign)**

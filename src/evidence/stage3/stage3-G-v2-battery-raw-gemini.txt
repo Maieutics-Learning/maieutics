@@ -1,0 +1,8 @@
+{"round":1,"model":"gemini-3.5-flash","len":93,"text":"{\"ok\":false,\"reason\":\"timeout>60000ms\",\"wallMs\":60005.15499997139,\"model\":\"gemini-3.5-flash\"}"}
+{"round":1,"model":"gemini-3.6-flash","len":191,"text":"{\"ok\":false,\"reason\":\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\"wallMs\":2370.664999961853,\"model\":\"gemini-3.6-flash\"}"}
+{"round":1,"model":"gemini-flash-latest","len":195,"text":"{\"ok\":false,\"reason\":\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\"wallMs\":1534.0400002002716,\"model\":\"gemini-flash-latest\"}"}
+{"round":1,"model":"gemma-4-26b-a4b-it","len":95,"text":"{\"ok\":false,\"reason\":\"timeout>60000ms\",\"wallMs\":60013.05999994278,\"model\":\"gemma-4-26b-a4b-it\"}"}
+{"round":2,"model":"gemini-3.5-flash","len":191,"text":"{\"ok\":false,\"reason\":\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\"wallMs\":16207.97000002861,\"model\":\"gemini-3.5-flash\"}"}
+{"round":2,"model":"gemini-3.6-flash","len":191,"text":"{\"ok\":false,\"reason\":\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\"wallMs\":4685.235000133514,\"model\":\"gemini-3.6-flash\"}"}
+{"round":2,"model":"gemini-flash-latest","len":96,"text":"{\"ok\":false,\"reason\":\"timeout>60000ms\",\"wallMs\":60006.91499996185,\"model\":\"gemini-flash-latest\"}"}
+{"round":2,"model":"gemma-4-26b-a4b-it","len":95,"text":"{\"ok\":false,\"reason\":\"timeout>60000ms\",\"wallMs\":60015.31500005722,\"model\":\"gemma-4-26b-a4b-it\"}"}
