@@ -1,0 +1,117 @@
+=== Groq adversarial battery R1 — Stage 3 G-v1 prereg DRAFT ===
+draftLen=7573 promptLen=8964 model=openai/gpt-oss-20b
+
+**1. Restatement of the three sub‑claims, frozen gates, seed blocks, and PASS licensing**
+
+1.1 **Sub‑claim G‑3A – Adaptation on G2**  
+The agent must detect that, at step 24, 12 doors on the new G2 graph have been rewired (3 intra‑cluster removals/additions, 3 inter‑cluster removals/additions). The probe set consists of the 12 changed pairs plus 12 unchanged doors, sampled per 40‑seed block. Four arms are evaluated:  
+- **FULL** – evidence from all 48 steps.  
+- **FROZEN** – evidence only from steps 0–24.  
+- **RESET** – evidence only from steps 25–48.  
+- **NONE** – a baseline explorer that never receives evidence.  
+The frozen bars for G‑3A are:  
+- **FULL–FROZEN changed gap** ≥ +100 of 480 (p ≤ 4.182292 × 10⁻⁶, W ≥ 28).  
+- **FULL–FROZEN unchanged retention** ≥ −0.05.  
+- **rig vs. nb** – pooled rig > pooled nb on 24 probes/seed (bit‑identical ×2).  
+- **sign‑flip DP permutation** p < 0.01.  
+
+1.2 **Sub‑claim G‑3B – Transfer to G2**  
+A fresh G2 walk of 48 steps is performed. Probes are 24 balanced pairs per seed (12 intra‑cluster, 12 cross‑cluster). Arms:  
+- **FULL** – generalized BIC builder.  
+- **FROZEN‑k3** – B13 with K = 3 on full evidence.  
+- **nb+B13** – nb explorer plus B13.  
+- **rand+B13** – rand explorer plus B13.  
+Frozen bars for G‑3B:  
+- **FULL–nb+B13 pooled** ≥ +40 of 960 (p ≤ 4.182292 × 10⁻⁶, W ≥ 28, permutation < 0.01).  
+- **FULL–FROZEN‑k3 pooled** ≥ +40 of 960 (permutation < 0.01).  
+- **rig vs. nb** – pooled rig > pooled nb (bit‑identical ×2).  
+
+1.3 **Sub‑claim G‑3C(i) – Novelty detection on G2**  
+At step 24 a 6th cluster of 16 rooms is added to G2, connected by exactly three doors to one of the existing five clusters. The detector is the same mouse‑side structural surprise rule as in 3C (i). Probes are 24 post‑intervention rooms per seed, matched against a sham walk on plain G2. Frozen bars for G‑3C(i):  
+- **flagGap** ≥ +0.20.  
+- **eligible seeds** ≥ 10.  
+- **sign W** ≥ 8 with dynamic exact binomial p ≤ 0.01.  
+- **rigGap** ≥ +0.20.  
+- **sign‑flip permutation** p < 0.01.  
+
+1.4 **Seed blocks**  
+- **SCAN**: 134001–134040 (G‑3A), 135001–135040 (G‑3B), 136001–136040 (G‑3C).  
+- **CALIB**: 137001–137040 (G‑3A), 138001–138040 (G‑3B), 139001–139040 (G‑3C).  
+- **CONF**: 140001–140040 (G‑3A), 141001–141040 (G‑3B), 142001–142040 (G‑3C).  
+All ranges are disjoint and strictly above the stated maximum spent seed 133040.  
+
+1.5 **PASS licensing**  
+- A **SCAN PASS** only licenses the corresponding **CALIB** draft at the same frozen bars; a SCAN FAIL stops that challenge permanently.  
+- A **CALIB PASS** (×2‑internal) licenses the corresponding **CONF** draft at the same frozen bars; a CALIB FAIL stops that challenge permanently.  
+- A **CONF PASS** establishes the generalized capability at claim grade, scoped to G2 (5 × 16 rooms, masterSeed 20261221, adjHash aaced5e0) and the frozen protocols; a CONF FAIL stops that challenge permanently.  
+No build stages (B1–B5, P0–P5) are licensed by this wave.
+
+---
+
+**2. Design issues – contradictions, undefined terms, ambiguities, statistical errors, bar‑moving risks, and claim overreach**
+
+2.1 **Undefined “exact one‑sided binomial p”** – *“exact one-sided binomial p ≤ 4598479/2^40 = 4.182292e-6”*  
+The numerator 4598479 is not explained; the expression conflates a raw count with a probability. **Fix:** state the exact number of successes and the total trials, then compute the binomial probability explicitly.
+
+2.2 **Unexplained “W” statistic** – *“W ≥ 28 on decided mazes”*  
+The meaning of W (e.g., a Wilcoxon rank‑sum statistic) is never defined. **Fix:** define W and its null distribution.
+
+2.3 **Undefined “exact sign‑flip DP permutation”** – *“exact sign‑flip DP permutation p < .01”*  
+DP is not defined; the procedure for generating permutations is unclear. **Fix:** provide a precise description of the permutation test, including how many permutations are used.
+
+2.4 **Ambiguous “rig pooled nb > rand”** – *“rig pooled nb > rand on 24 probes/seed; ×2 bit‑identical”*  
+It is unclear whether “rig” refers to the rigged arm, and how the comparison is performed. **Fix:** specify the exact comparison metric and the meaning of “×2 bit‑identical”.
+
+2.5 **Inconsistent K specification** – *“BIC model selection over K ∈ {3,4,5,6}”* vs. *“B13 K=3”*  
+The builder for G‑3B uses K = 3, but the generalized builder allows K up to 6. The relationship between the two is not clarified. **Fix:** state explicitly that the B13 K = 3 arm is a special case of the generalized builder and that the full builder uses the full K set.
+
+2.6 **Bar‑moving risk in “FROZEN/RESET still differ only by evidence window”** – *“FROZEN/RESET still differ only by evidence window”*  
+If the evidence window is the only difference, the bars may inadvertently shift if the evidence distribution changes. **Fix:** add a clause that the bars are fixed regardless of evidence window length.
+
+2.7 **Claim overreach in “established 3A v5 / 3B v4 / 3C (i) bars”** – *“frozen bars (unchanged)”*  
+The draft claims that the bars are identical to the established versions, but later sections modify the builder (e.g., extending K to 6). This could alter the statistical properties. **Fix:** verify that the statistical tests remain unchanged under the new builder and explicitly state that the bars are preserved.
+
+2.8 **Seed range inconsistency** – *“max spent 133040”*  
+The seed ranges extend to 142040, contradicting the stated maximum. **Fix:** correct the maximum spent seed to 142040 or adjust the ranges accordingly.
+
+2.9 **Ambiguous “×2 bit‑identical replication”** – *“×2-internal”*  
+It is unclear whether this refers to two independent runs or two identical runs. **Fix:** clarify that two independent runs are performed and that results must be bit‑identical.
+
+2.10 **Unclear “no ground‑truth labels or adjacency leak”** – *“no room‑ID, ground‑truth adjacency, or cluster label is ever given to the agent”*  
+While the statement is reassuring, it does not guarantee that the agent cannot infer adjacency from observed door patterns. **Fix:** add a formal privacy guarantee or a statement that adjacency inference is statistically impossible under the protocol.
+
+---
+
+**3. Verification of specific conditions**
+
+3.1 **All bars identical to established 3A v5 / 3B v4 / 3C (i)** – **YES**. The draft explicitly states that the frozen bars are unchanged and lists the same numerical thresholds.
+
+3.2 **SCAN sets no bar; CALIB/CONF use same frozen values** – **YES**. The Ruling rule section states that SCAN PASS licenses only a CALIB draft at the same bars, and CALIB PASS licenses a CONF draft at the same bars. No bars are altered by SCAN.
+
+3.3 **3C (ii)/(iii) v1 FAILs not reopened by telemetry** – **YES**. The draft declares that the v1 scan FAILs for revision rig and exploration‑shift remain permanently STOP with bars unmoved; no telemetry can reopen them.
+
+3.4 **G2’s 5 clusters and K ∈ {3,4,5,6} consistently specified** – **YES**. The builder description lists K ∈ {3,4,5,6} for the generalized builder, and the 5‑cluster G2 graph is defined in the frozen substrate. The B13 K = 3 arm is a special case but is explicitly noted.
+
+3.5 **No ground‑truth labels or adjacency leak to the agent** – **YES**. The draft explicitly states that no room‑ID, ground‑truth adjacency, or cluster label is ever given to the agent. The protocol relies only on observed door rows, which is consistent with the claim.
+
+---
+
+**4. Seed cleanliness and overstatement checks**
+
+4.1 **Seed cleanliness** – The seed ranges are disjoint and all lie above the stated maximum spent seed 133040. However, the statement *“max spent 133040”* is incorrect because the highest seed used is 142040. **Fix:** update the maximum spent seed to 142040.
+
+4.2 **Overstatement of PASS proof** – The sentence *“CONF PASS establishes the generalized capability at claim grade, scoped to G2 (5×16 rooms, masterSeed 20261221, adjHash aaced5e0) and the frozen protocols above.”* implies that the CONF PASS proves the capability for all possible G2 graphs with the same parameters. This is an overstatement because the proof is limited to the specific random seeds and the specific graph instantiation. **Fix:** rephrase to state that the CONF PASS demonstrates the capability for the instantiated G2 graph under the frozen protocol, not for all possible G2 graphs.
+
+---
+
+**5. Verdict**
+
+**NEEDS‑FIXES** – The draft requires the following minimal fixes before it can be countersigned:
+
+1. Clarify and correct the statistical test descriptions (exact binomial, W, permutation tests).  
+2. Define all ambiguous terms (W, DP, rig, ×2 bit‑identical).  
+3. Resolve the inconsistency between the stated maximum spent seed and the actual seed ranges.  
+4. Explicitly state that the generalized builder’s extension to K = 6 does not alter the frozen bars.  
+5. Rephrase the claim about CONF PASS to avoid overstatement of generality.  
+
+Once these issues are addressed, the draft can be considered ready for countersignature.

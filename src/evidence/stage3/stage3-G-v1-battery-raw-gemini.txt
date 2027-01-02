@@ -1,0 +1,65 @@
+=== Gemini adversarial battery R1 — Stage 3 G-v1 prereg DRAFT ===
+draftLen=7573 promptLen=8964
+
+MODEL: gemini-3.5-flash (round 1)
+1. Restatement of Claims, Gates, Seeds, and Licensing
+The draft evaluates three sub-claims on a new generalized graph family G2 (80 rooms, 5 clusters of 16):
+- G-3A (Adaptation on G2): Evaluates whether an agent adapts to 12 rewired doors at step 24. Frozen gates: pooled FULL minus FROZEN changed gap >= +100 out of 480; sign-v4 exact one-sided binomial p <= 4598479/2^40 (4.182292e-6) AND Wilcoxon/Sign W >= 28 on decided mazes; exact sign-flip DP permutation p < .01; retention FULL minus FROZEN unchanged gap >= -0.05; rig pooled nb > rand on 24 probes per seed; x2 bit-identical replication.
+- G-3B (Transfer to G2): Evaluates transfer on an unperturbed 48-step walk over G2 across 24 balanced probes per seed (960 total). Frozen gates: primary FULL minus nb+B13 pooled >= +40 out of 960, sign-v4 exact-p <= 4.182292e-6 & W >= 28, exact permutation < .01; secondary FULL minus FROZEN-k3 pooled >= +40 & permutation < .01; rig nb > rand (pooled); x2 bit-identical replication.
+- G-3C(i) (Novelty Detection on G2): Evaluates detection of a 16-room 6th cluster added at step 24. Frozen gates: flagGap >= +0.20; eligible seeds >= 10; sign W >= 8 & dynamic exact binomial p <= .01; exact sign-flip permutation < .01; rigGap >= +0.20; x2 bit-identical replication.
+
+Fresh Seed Blocks (Disjoint, above max spent 133040):
+- G-3A: Scan 134001-134040; Calib 137001-137040; Conf 140001-140040.
+- G-3B: Scan 135001-135040; Calib 138001-138040; Conf 141001-141040.
+- G-3C: Scan 136001-136040; Calib 139001-139040; Conf 142001-142040.
+
+Licensing:
+- SCAN PASS is report-only and licenses ONLY a calib draft for that specific challenge at the exact same bars.
+- CALIB PASS licenses ONLY a conf draft for that challenge at the exact same bars.
+- CONF PASS establishes the generalized capability at claim grade, strictly scoped to G2 (5x16, masterSeed 20261221, adjHash aaced5e0) and frozen protocols. Any FAIL halts that branch at STOP with bars unmoved.
+
+2. Adversarial Design Attack and Minimal Fixes
+
+Finding 1: Ambiguity in G-3A sample pool for unchanged probes.
+- Quote: "12 unchanged doors sampled by pickK(mulberry32(444000+seed), unchanged, 12)"
+- Vulnerable detail: "unchanged doors" could mean all original doors that were not removed, or all non-door pairs whose status did not change. Furthermore, standard 3A protocols evaluate same-vs-cross cluster pair predictions, whereas "doors" implies only existing edges.
+- Minimal fix: Clarify text to state: "12 unchanged pairs sampled via pickK from the set of all intra- and cross-cluster pairs whose true adjacency status is identical at step 0 and step 24."
+
+Finding 2: Undefined variable and contradiction in G-3C(i) cluster counts.
+- Quote: "N3=96, C3=5, NOVEL_START=80, NOVEL_SIZE=16"
+- Vulnerable detail: If N3=96 and NOVEL_SIZE=16, the total number of clusters after adding the 6th cluster is 6, but the parameter reads C3=5. If C3 denotes base clusters, it conflicts with how cluster parameters are specified elsewhere; if it denotes total clusters, it is mathematically incorrect (5 base + 1 novel = 6).
+- Minimal fix: Change the inline parameter string to read "N3=96, C3=6, NOVEL_START=80, NOVEL_SIZE=16".
+
+Finding 3: Logical inconsistency in builder substitution vs bar preservation in G-3A.
+- Quote: "The B13 K=3 builder in 3A v5 becomes the BIC K∈{3,4,5,6} builder here so that one builder serves all three challenges"
+- Vulnerable detail: The prereg claims all bars are verbatim unchanged from 3A v5, yet 3A v5 derived its baseline performance and gap metrics using a fixed K=3 model (B13). Introducing model selection over K in {3,4,5,6} changes the variance and expected baseline performance of FULL, FROZEN, and RESET arms. Retaining exact numerical threshold bars (e.g., gap >= +100) while altering the underlying model selection space constitutes an uncontrolled shift in task difficulty.
+- Minimal fix: Explicitly declare this as an architectural generalization delta, or require that FROZEN and RESET controls in G-3A also run the BIC K in {3,4,5,6} builder across identical evidence windows to preserve comparative control integrity.
+
+Finding 4: Overreach in claim scope statement.
+- Quote: "CONF PASS (×2-internal) establishes the generalized capability at claim grade, scoped to G2"
+- Vulnerable detail: Testing on a single fixed graph instance G2 (adjHash aaced5e0 generated from one masterSeed 20261221) tests generalization to a larger graph family size, but does not prove generalization across the *entire family* of 5x16 graphs. Claiming a general G2 capability from one adjacency matrix is overreach.
+- Minimal fix: Change to: "CONF PASS establishes capability at claim grade, scoped strictly to the specific G2 instance (masterSeed 20261221, adjHash aaced5e0)."
+
+3. Specific Protocol Checks
+(a) Bar Identicality: Verified. The numerical bars for 3A (+100 gap, W>=28, p<=4.182292e-6, perm p<.01, retention >= -0.05), 3B (+40 gap, W>=28, p<=4.182292e-6, perm p<.01), and 3C(i) (flagGap >= +0.20, eligible >= 10, W>=8, perm p<.01, rigGap >= +0.20) match prior established waves exactly.
+(b) Scan and Calib/Conf Bars: Verified. Scan is explicitly report-only; calib and conf enforce identical frozen thresholds.
+(c) Non-reopening of 3C(ii)/(iii): Verified. Explicitly designated as non-evaluative telemetry with no gate or verdict, leaving prior STOP/FAIL verdicts permanently standing.
+(d) G2 Topology and Builder K Space: Verified with exception of Finding 2. Base G2 is consistently 80 rooms, 5 clusters of 16; builder search space K in {3,4,5,6} covers the 5 planted base clusters.
+(e) Agent Information Leakage: Verified. The text explicitly asserts: "no room-ID, ground-truth adjacency, or cluster label is ever given to the agent."
+
+4. Seed Cleanliness and Claim Overreach Check
+- Seed Ranges: Disjoint and strictly above the stated maximum spent seed of 133040. Block allocations run from 134001 to 142040 without overlap across stages or sub-challenges.
+- Replication: Require x2 bit-identical execution across runs.
+- Overstated Sentences:
+  1. "This wave asks the single generalized question: do those three established capabilities survive on a new, larger graph family G2..."
+     - Overstatement: Evaluating one deterministic graph instance (adjHash `aaced5e0`) does not evaluate the entire "graph family G2", only that specific instance.
+  2. "CONF PASS (×2-internal) establishes the generalized capability at claim grade, scoped to G2..."
+     - Overstatement: Conflates passing on instance `aaced5e0` with establishing general capability across the unobserved G2 distribution.
+
+5. Verdict
+NEEDS-FIXES
+
+Minimum Required Fixes:
+1. Fix Finding 2: Correct `C3=5` to `C3=6` (or explicitly define `C3` as base cluster count) in the G-3C(i) specification block.
+2. Fix Finding 1: Explicitly define the probe sampling universe for "12 unchanged doors" in G-3A to state whether it samples existing edges or all unchanged pair adjacencies.
+3. Fix Finding 4 / Section 4: Qualify all assertions of "generalized capability on G2" to explicitly state "scoped strictly to G2 instance adjHash aaced5e0".
